@@ -6,6 +6,14 @@
 <meta name="theme-color" content="#04060d">
 <title>Hunter System</title>
 <meta name="description" content="Solo Leveling–style self-improvement: a study system with flashcards and a workout tracker in one app. Runs in the browser, no account needed.">
+<!-- phone install: "Add to Home Screen" opens it full screen like an app -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hunter">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 /* One shell, two apps. Each app runs untouched in its own frame and keeps its own level and save.
    Both frames stay loaded, so a running timer keeps going while you switch. */
@@ -62,6 +70,10 @@ iframe[hidden]{display:none}
   });
   window.addEventListener('hashchange',function(){ show(pick(),false); });
   show(pick(),false);
+  /* offline support, only on a real website (a file opened from disk can't use it) */
+  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+    window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
 })();
 </script>
 </body>

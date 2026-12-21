@@ -249,6 +249,7 @@ input[type=range]{width:100%;height:28px;accent-color:#5cc0ff;background:none;ma
 .sheet{z-index:50;background:rgba(2,4,18,.78);backdrop-filter:blur(4px);align-items:end;justify-items:center}
 @media(min-width:640px){.sheet{align-items:center}}
 .sheet-win{width:min(100%,620px);max-height:calc(100dvh - 24px);overflow:auto;margin-bottom:10px}
+.sheet-win::after{display:none}
 .sheet-win .sys-h{position:sticky;top:0;background:#0a0f45;z-index:2;border-radius:14px 14px 0 0}
 .form{display:flex;flex-direction:column;gap:18px;padding:14px}
 .fld{display:flex;flex-direction:column;gap:8px}
@@ -396,7 +397,7 @@ select{width:100%;background:rgba(2,4,24,.7);color:var(--ice);border:1px solid v
 .mycards{display:flex;flex-direction:column;max-height:320px;overflow:auto;border:1px solid rgba(88,170,255,.18);border-radius:10px}
 .mycard{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-top:1px solid rgba(88,170,255,.12);font-size:13px}
 .mycard:first-child{border-top:0}
-.mycard div{flex:1;min-width:0;overflow-wrap:anywhere}
+.mycard>div{flex:1;min-width:0;overflow-wrap:anywhere}
 .mycard small{display:block;color:var(--soft);font-size:12px}
 .mycard .ib{width:32px;height:32px}
 details.more{border-top:1px solid var(--line)}
@@ -518,6 +519,53 @@ details.more>.form{padding-top:0}
 .lnk{color:var(--gold);font-weight:700;font-size:12px;padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
 .lnk:hover{color:#ffe3a3}
 .task.moved{min-height:48px}
+.pri-lbrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.pri-lbrow .pri-lb{margin-top:0}
+
+/* plan editor */
+.plan .sheet-win{display:flex;flex-direction:column}
+.plan .form{padding-bottom:4px}
+.plist{display:flex;flex-direction:column;gap:8px}
+.prow{display:flex;gap:8px;align-items:center}
+.prow input[type=text]{flex:1;min-width:0}
+input[type=number]{width:86px;flex:none;background:rgba(2,4,24,.7);color:var(--ice);border:1px solid var(--line);border-radius:10px;padding:11px 10px;font:700 14px/1.4 var(--f-ui);font-variant-numeric:tabular-nums}
+input[type=number]:focus-visible,select:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.pstep{display:flex;align-items:center;flex:none;height:44px;border:1px solid var(--line);border-radius:10px;background:rgba(2,4,24,.5)}
+.pstep button{width:30px;height:100%;font-size:19px;line-height:1;color:var(--soft)}
+.pstep button:disabled{opacity:.3;cursor:default}
+.pstep span{min-width:38px;text-align:center;font-size:11.5px;font-weight:700;color:var(--soft);white-space:nowrap}
+.wdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wday{min-height:46px;border-radius:10px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:700;font-size:12.5px;color:var(--soft);background:rgba(90,130,255,.05)}
+.wday small{font-size:10px;font-weight:600;opacity:.75}
+.wday[aria-pressed="true"]{border-color:var(--glow);color:#fff;background:rgba(76,201,255,.16);box-shadow:0 0 14px rgba(76,201,255,.3)}
+.tpls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tpl{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(90,130,255,.06)}
+.tpl:hover{border-color:var(--line-hi)}
+.tpl b{font-size:13px}
+.tpl small{font-size:11px;color:var(--soft);font-weight:500}
+.pfoot{position:sticky;bottom:0;z-index:2;display:flex;gap:10px;justify-content:flex-end;padding:12px 14px;border-top:1px solid var(--line);background:#0a0f45;border-radius:0 0 14px 14px}
+.pfoot .btn{flex:1;max-width:200px}
+
+/* deck manager */
+.dmlist{display:flex;flex-direction:column;border:1px solid rgba(88,170,255,.18);border-radius:10px}
+.dmrow{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border-top:1px solid rgba(88,170,255,.12);min-height:52px}
+.dmrow:first-child{border-top:0}
+.dmrow>i{width:10px;height:10px;border-radius:50%;background:var(--dc);box-shadow:0 0 8px var(--dc);flex:none;margin-right:4px}
+.dmrow .nm{flex:1;min-width:0;font-weight:700;font-size:13.5px;overflow-wrap:anywhere}
+.dmrow .nm small{display:block;font-weight:500;color:var(--mute);font-size:11.5px}
+.dmrow.off .nm,.dmrow.off>i{opacity:.5}
+.dmrow input[type=text]{flex:1;min-width:0;padding:8px 10px}
+.dmrow .ib[aria-pressed="true"]{color:var(--mute)}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:34px;height:34px;border-radius:50%;background:var(--dc);border:2px solid transparent;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.sw[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 12px var(--dc)}
+.mycard .ib{flex:none}
+.deckbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px}
+.deckbar .lb{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.mycard.edit>div{display:flex;flex-direction:column;gap:8px}
+
+/* phones: 16px fields stop iOS from zooming in on focus */
+@media(hover:none) and (pointer:coarse){input[type=text],input[type=number],textarea,select{font-size:16px}}
 </style>
 
 <header class="top"><div class="top-in">
@@ -596,8 +644,16 @@ details.more>.form{padding-top:0}
 
 <div class="ov sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Меню">
   <div class="sys sheet-win">
-    <div class="sys-h">System menu<button class="ib r" data-act="sheet-close" aria-label="Закрыть" style="width:30px;height:30px"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div>
+    <div class="sys-h">System menu<button class="ib r" data-act="sheet-close" aria-label="Закрыть" style="margin:-6px -8px -6px auto"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div>
     <div class="form" id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="ov sheet plan" id="plan" hidden role="dialog" aria-modal="true" aria-label="Настройка плана">
+  <div class="sys sheet-win">
+    <div class="sys-h">Daily plan · настройка<button class="ib r" data-act="plan-close" aria-label="Закрыть без сохранения" style="margin:-6px -8px -6px auto"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div>
+    <div class="form" id="planBody"></div>
+    <div class="pfoot"><button class="btn" data-act="plan-close">Отмена</button><button class="btn solid" data-act="plan-save">Сохранить</button></div>
   </div>
 </div>
 
@@ -1787,18 +1843,11 @@ const TIMER_MODES = {
   '50': {focus:50, brk:10, label:'50 + 10',  hint:'Длинный фокус: 50 мин, 10 мин отдых'}
 };
 
-const WORKOUT = [
-  {id:'w-push',  name:'Отжимания',    reps:150, xp:30},
-  {id:'w-squat', name:'Приседания',   reps:150, xp:30},
-  {id:'w-crunch',name:'Скручивания',  reps:100, xp:25},
-  {id:'w-pull',  name:'Подтягивания', reps:50,  xp:40}
-];
-const PENALTY_ITEMS = [
-  {id:'p-push',  name:'Отжимания',    reps:300, base:150, doubled:true},
-  {id:'p-squat', name:'Приседания',   reps:300, base:150, doubled:true},
-  {id:'p-pull',  name:'Подтягивания', reps:100, base:50,  doubled:true},
-  {id:'p-crunch',name:'Скручивания',  reps:100, base:100, doubled:false}
-];
+/* ---------- the daily plan: each user can change it (Tasks → «Настроить план») ----------
+   plan = {workout:[{id,name,reps,xp}], study:{0..6:[{id,name,block}]}}   (0 = Sunday; block 0 = no block number)
+   state.plans = [{from:'YYYY-MM-DD', plan}], oldest first. A day uses the newest plan that started on or before it,
+   so changing the plan never rewrites past days. Days before the first entry use PLAN_MEDIC (the original plan). */
+const PLAN_MAX_WORKOUT=12, PLAN_MAX_STUDY=16, PLAN_NAME_MAX=40, PLAN_REPS_MAX=9999, PLAN_HISTORY_MAX=400, WORKOUT_XP=30;
 /* [subject, block]; block 0 means "no block number" */
 const SCHEDULE = {
   1:[['Анатомия (повтор)',1],['Анатомия (повтор)',2],['Хирургия',1],['Хирургия',2],['Латынь',1],['Химия',1]],
@@ -1809,6 +1858,75 @@ const SCHEDULE = {
   6:[['Анатомия',1],['Анатомия',2],['Физика',1],['Биология',1],['Латынь',1],['Химия',1]],
   0:[['Отдых и медитация восстанавливающей маны',0]]
 };
+function schedToStudy(sched){const o={};for(let wd=0;wd<7;wd++)o[wd]=(sched[wd]||[]).map((e,i)=>({id:'s'+i,name:e[0],block:e[1]}));return o;}
+/* ids w-push… and s0, s1… are the ones old saves already use */
+const PLAN_MEDIC = {
+  workout:[
+    {id:'w-push',  name:'Отжимания',    reps:150, xp:30},
+    {id:'w-squat', name:'Приседания',   reps:150, xp:30},
+    {id:'w-crunch',name:'Скручивания',  reps:100, xp:25},
+    {id:'w-pull',  name:'Подтягивания', reps:50,  xp:40}
+  ],
+  study:schedToStudy(SCHEDULE)
+};
+const PLAN_UNIVERSAL = {
+  workout:[
+    {id:'w-push',  name:'Отжимания',          reps:50, xp:30},
+    {id:'w-squat', name:'Приседания',         reps:50, xp:30},
+    {id:'w-plank', name:'Планка, секунд',     reps:60, xp:25}
+  ],
+  study:schedToStudy({1:[['Учёба',1],['Учёба',2],['Чтение',0]],2:[['Учёба',1],['Учёба',2],['Чтение',0]],3:[['Учёба',1],['Учёба',2],['Чтение',0]],
+    4:[['Учёба',1],['Учёба',2],['Чтение',0]],5:[['Учёба',1],['Учёба',2],['Чтение',0]],6:[['Учёба',1],['Чтение',0]],0:[['Отдых и прогулка',0]]})
+};
+const PLAN_EMPTY = {workout:[],study:{0:[],1:[],2:[],3:[],4:[],5:[],6:[]}};
+const PLAN_TEMPLATES = [
+  {id:'medic',     name:'Студент-медик', hint:'тренировка + предметы 1 курса', plan:PLAN_MEDIC},
+  {id:'universal', name:'Универсальный', hint:'лёгкая тренировка + 2 блока учёбы', plan:PLAN_UNIVERSAL},
+  {id:'empty',     name:'Пустой',        hint:'всё с нуля', plan:PLAN_EMPTY}
+];
+function clonePlan(p){return JSON.parse(JSON.stringify(p));}
+function planFor(state,key){
+  let p=PLAN_MEDIC;const L=state&&state.plans;
+  if(L)for(const e of L){if(e.from<=key)p=e.plan;else break;}
+  return p;
+}
+function isRestName(n){return /отдых|медитац/i.test(n);}
+/* makes any plan-like object safe: trims names, drops bad rows, keeps ids unique */
+function cleanPlan(raw){
+  const p={workout:[],study:{}},used=new Set();
+  const idOk=id=>typeof id==='string'&&/^[\w-]{1,16}$/.test(id);
+  const nm=v=>String(v==null?'':v).replace(/\s+/g,' ').trim().slice(0,PLAN_NAME_MAX);
+  (raw&&Array.isArray(raw.workout)?raw.workout:[]).forEach(w=>{
+    if(!isObj(w)||p.workout.length>=PLAN_MAX_WORKOUT)return;
+    const name=nm(w.name),reps=Math.round(Number(w.reps));
+    if(!name||!idOk(w.id)||used.has(w.id)||!(reps>=1))return;
+    used.add(w.id);
+    p.workout.push({id:w.id,name,reps:Math.min(reps,PLAN_REPS_MAX),xp:Math.floor(num(w.xp==null?WORKOUT_XP:w.xp,200))});
+  });
+  for(let wd=0;wd<7;wd++){
+    const day=[],seen=new Set(used),src=raw&&isObj(raw.study)&&Array.isArray(raw.study[wd])?raw.study[wd]:[];
+    src.forEach(e=>{
+      if(!isObj(e)||day.length>=PLAN_MAX_STUDY)return;
+      const name=nm(e.name);if(!name||!idOk(e.id)||seen.has(e.id))return;
+      seen.add(e.id);day.push({id:e.id,name,block:Math.floor(num(e.block,20))});
+    });
+    p.study[wd]=day;
+  }
+  return p;
+}
+function tasksFor(state,key){
+  const wd=keyWeekday(key),p=planFor(state,key),out=[];
+  p.workout.forEach(w=>out.push({id:w.id,kind:'workout',name:w.name,reps:w.reps,xp:w.xp,stat:'str',block:0}));
+  (p.study[wd]||[]).forEach(e=>out.push({id:e.id,kind:'study',name:e.name,block:e.block,xp:STUDY_XP,stat:'int',rest:isRestName(e.name)}));
+  return out;
+}
+/* the penalty doubles the workout of the plan; with no workout in the plan it asks for two extra focus blocks */
+function penaltyItems(state,key){
+  const k=(state.penalty&&state.penalty.active&&state.penalty.forDate)||key||localKey(new Date());
+  const w=planFor(state,k).workout;
+  if(!w.length)return [{id:'p-focus',name:'Фокус-блоки по 30 минут',reps:2,base:2,doubled:false,note:'вместо тренировки'}];
+  return w.map(x=>({id:'p-'+(x.id.indexOf('w-')===0?x.id.slice(2):x.id),name:x.name,reps:x.reps*2,base:x.reps,doubled:true}));
+}
 const RANKS = [
   {k:'E',min:1, color:'#8b97b8'},
   {k:'D',min:10,color:'#3be3a5'},
@@ -1832,8 +1950,9 @@ const TITLES = [
   {id:'a2',ach:'streak7',en:'Unbroken',            ru:'Несломленный',      need:'7 полных дней подряд'},
   {id:'a3',ach:'cards',  en:'Keeper of the Grimoire',ru:'Хранитель гримуара',need:'300 повторений карточек'},
   {id:'a4',ach:'focus',  en:'Deep Focus',          ru:'Глубокий фокус',    need:'50 часов фокуса на таймере'},
-  {id:'a5',ach:'iron',   en:'Iron Body',           ru:'Железное тело',     need:'5000 отжиманий за всё время'}
+  {id:'a5',ach:'iron',   en:'Iron Body',           ru:'Железное тело',     need:'15 000 повторений за всё время'}
 ];
+const IRON_REPS=15000;
 const GATE_XP   = [30,45,65,90,125,180];
 const GATE_MULT = [1,1.25,1.5,1.75,2,2.5];
 const GATE_NOUN = ['Пещера','Склеп','Цитадель','Бездна','Шпиль','Катакомбы','Бастион','Гробница','Чертог','Лабиринт'];
@@ -1886,13 +2005,6 @@ function isKey(k){
 function isMode(m){return typeof m==='string'&&Object.prototype.hasOwnProperty.call(TIMER_MODES,m);}
 function weekStart(k){return addDays(k,-((keyWeekday(k)+6)%7));}
 
-function tasksFor(key){
-  const wd=keyWeekday(key), out=[];
-  WORKOUT.forEach(w=>out.push({id:w.id,kind:'workout',name:w.name,reps:w.reps,xp:w.xp,stat:'str',block:0}));
-  (SCHEDULE[wd]||[]).forEach((e,i)=>out.push({id:'s'+i,kind:'study',name:e[0],block:e[1],xp:STUDY_XP,stat:'int',rest:wd===0}));
-  return out;
-}
-
 /* ---------- levels ---------- */
 function xpTotalFor(n){return 150*(n-1)+20*(n-1)*(n-2);}
 function statTotalFor(n){return 100*(n-1)+15*(n-1)*(n-2);}
@@ -1913,8 +2025,8 @@ function defaultState(today){
     days:{},penalty:{active:false,forDate:null,missed:0,items:{},served:0},
     gates:{day:null,list:[],total:0,hist:{}},timers:{},xpLog:{},
     stats:{focusMin:0,breaks:0},boss:{claimed:{},defeated:0},
-    cards:{custom:[],prog:{},daily:{},newPerDay:NEW_PER_DAY_DEFAULT},
-    updatedAt:0};
+    cards:{custom:[],decks:[],hidden:{},prog:{},daily:{},newPerDay:NEW_PER_DAY_DEFAULT},
+    plans:[],updatedAt:0};
 }
 function ensureDay(state,key){
   if(!state.days[key])state.days[key]={done:{},bonus:false,closed:false};
@@ -1928,36 +2040,43 @@ function addXp(state,xp,stat,statXp,key){
 }
 
 /* ---------- stats ---------- */
-function dayDoneCount(state,key){const d=state.days[key];if(!d)return 0;return tasksFor(key).filter(t=>d.done[t.id]).length;}
-function dayComplete(state,key){const d=state.days[key];return !!d&&tasksFor(key).every(t=>d.done[t.id]);}
+function dayDoneCount(state,key){const d=state.days[key];if(!d)return 0;return tasksFor(state,key).filter(t=>d.done[t.id]).length;}
+/* a day with an empty plan is neither complete nor failed: no penalty, and streaks just step over it */
+function dayComplete(state,key){const d=state.days[key],t=tasksFor(state,key);return !!d&&t.length>0&&t.every(x=>d.done[x.id]);}
+function dayEmpty(state,key){return tasksFor(state,key).length===0;}
 function calcStreak(state,today){
   let n=dayComplete(state,today)?1:0,k=addDays(today,-1),guard=0;
-  while(k>=state.startDate&&guard++<4000&&dayComplete(state,k)){n++;k=addDays(k,-1);}
+  while(k>=state.startDate&&guard++<4000){
+    if(!dayEmpty(state,k)){if(!dayComplete(state,k))break;n++;}
+    k=addDays(k,-1);
+  }
   return n;
 }
 function bestStreak(state,today){
   let best=0,run=0,k=state.startDate,guard=0;
   while(k<=today&&guard++<4000){
     if(dayComplete(state,k)){run++;if(run>best)best=run;}
-    else if(k<today)run=0;
+    else if(k<today&&!dayEmpty(state,k))run=0;
     k=addDays(k,1);
   }
   return best;
 }
 function cardReviewsTotal(state){let n=0;for(const k in state.cards.daily)n+=state.cards.daily[k].rev||0;return n;}
 function totals(state,today){
-  const reps={'w-push':0,'w-squat':0,'w-crunch':0,'w-pull':0};
-  let blocks=0,fullDays=0,priDays=0;
+  const reps={};   /* exercise name -> reps done, over the whole history */
+  let repsAll=0,blocks=0,fullDays=0,priDays=0;
   for(const k in state.days){
     if(!isKey(k)||k>today)continue;
     const d=state.days[k];
-    WORKOUT.forEach(w=>{if(d.done[w.id])reps[w.id]+=w.reps;});
-    tasksFor(k).forEach(t=>{if(t.kind==='study'&&d.done[t.id])blocks++;});
+    tasksFor(state,k).forEach(t=>{
+      if(!d.done[t.id])return;
+      if(t.kind==='workout'){reps[t.name]=(reps[t.name]||0)+t.reps;repsAll+=t.reps;}else blocks++;
+    });
     if(dayComplete(state,k))fullDays++;
     if(d.priBonus)priDays++;
   }
   let quiz=0;for(const k in state.cards.daily)quiz+=state.cards.daily[k].quizOk||0;
-  return {reps,blocks,fullDays,priDays,focusMin:state.stats.focusMin||0,gates:state.gates.total||0,
+  return {reps,repsAll,blocks,fullDays,priDays,focusMin:state.stats.focusMin||0,gates:state.gates.total||0,
     cards:cardReviewsTotal(state),quiz,bosses:state.boss.defeated||0,penalties:state.penalty.served||0,
     streak:calcStreak(state,today),best:bestStreak(state,today)};
 }
@@ -1972,7 +2091,7 @@ function heatGrid(state,today,weeks){
   for(let w=0;w<weeks;w++){
     const col=[];
     for(let d=0;d<7;d++){
-      const k=addDays(start,w*7+d),total=tasksFor(k).length,done=dayDoneCount(state,k);
+      const k=addDays(start,w*7+d),total=tasksFor(state,k).length,done=dayDoneCount(state,k);
       col.push({key:k,future:k>today,before:k<state.startDate,done,total,v:total?done/total:0});
     }
     cols.push(col);
@@ -1987,7 +2106,7 @@ function achieved(state,ach,today){
     case 'streak7':return bestStreak(state,today||localKey(new Date()))>=7;
     case 'cards':return cardReviewsTotal(state)>=300;
     case 'focus':return (state.stats.focusMin||0)>=3000;
-    case 'iron':{let n=0;for(const k in state.days)if(state.days[k].done['w-push'])n+=150;return n>=5000;}
+    case 'iron':{let n=0;for(const k in state.days){const d=state.days[k];if(isKey(k))tasksFor(state,k).forEach(t=>{if(t.kind==='workout'&&d.done[t.id])n+=t.reps;});}return n>=IRON_REPS;}
   }
   return false;
 }
@@ -2008,7 +2127,7 @@ function snap(s,today){
 /* ---------- main quest: 1-3 priorities of the day ---------- */
 function priList(state,key){
   const d=state.days[key];if(!d||!d.pri)return [];
-  const tasks=tasksFor(key);
+  const tasks=tasksFor(state,key);
   return d.pri.map(p=>{
     if(p.text!=null)return {id:p.id,kind:'custom',name:p.text,done:!!p.done};
     const t=tasks.find(x=>x.id===p.id);
@@ -2030,7 +2149,7 @@ function priResult(state,key,before,extra){
 }
 function priToggleTask(state,key,id){
   const d=ensureDay(state,key);if(d.closed)return null;
-  if(!tasksFor(key).some(t=>t.id===id))return null;
+  if(!tasksFor(state,key).some(t=>t.id===id))return null;
   if(!d.pri)d.pri=[];
   const i=d.pri.findIndex(p=>p.id===id),before=snap(state,key);
   if(i>=0){if(d.done[id])return null;d.pri.splice(i,1);return priResult(state,key,before,{on:false});}
@@ -2060,7 +2179,7 @@ function priToggleCustom(state,key,id,on){
 }
 
 function toggleTask(state,key,id,on){
-  const tasks=tasksFor(key), t=tasks.find(x=>x.id===id);
+  const tasks=tasksFor(state,key), t=tasks.find(x=>x.id===id);
   if(!t)return null;
   const day=ensureDay(state,key);
   if(day.closed)return null;
@@ -2082,7 +2201,7 @@ function rollover(state,today){
   let k=state.startDate,guard=0;
   while(k<today&&guard++<4000){
     const d=ensureDay(state,k);
-    if(!d.closed){d.closed=true;if(!tasksFor(k).every(t=>d.done[t.id]))missed.push(k);}
+    if(!d.closed){d.closed=true;if(!tasksFor(state,k).every(t=>d.done[t.id]))missed.push(k);}
     k=addDays(k,1);
   }
   let activated=false;
@@ -2097,9 +2216,37 @@ function rollover(state,today){
 }
 function togglePenaltyItem(state,id,on){
   if(!state.penalty.active)return false;
-  if(!PENALTY_ITEMS.some(p=>p.id===id))return false;
+  const items=penaltyItems(state);
+  if(!items.some(p=>p.id===id))return false;
   if(on)state.penalty.items[id]=true;else delete state.penalty.items[id];
-  return PENALTY_ITEMS.every(p=>state.penalty.items[p.id]);
+  return items.every(p=>state.penalty.items[p.id]);
+}
+
+/* ---------- changing the plan (from today on) ----------
+   A tick survives only if the task keeps its id, kind and name; other ticks give their XP back,
+   so removing and re-adding a task can't farm XP. Past days keep their own plan. */
+function applyPlan(state,key,raw){
+  const day=ensureDay(state,key);if(day.closed)return null;
+  const plan=cleanPlan(raw),before=snap(state,key),old=tasksFor(state,key);
+  state.plans=(state.plans||[]).filter(e=>e.from<key);
+  state.plans.push({from:key,plan});
+  if(state.plans.length>PLAN_HISTORY_MAX)state.plans=state.plans.slice(-PLAN_HISTORY_MAX);
+  const now=tasksFor(state,key),byId={};now.forEach(t=>{byId[t.id]=t;});
+  let xp=0;
+  old.forEach(t=>{
+    if(!day.done[t.id])return;
+    const n=byId[t.id];
+    if(!n||n.kind!==t.kind||n.name!==t.name){delete day.done[t.id];addXp(state,-t.xp,t.stat,-t.xp,key);xp-=t.xp;}
+    else if(n.xp!==t.xp){addXp(state,n.xp-t.xp,n.stat,n.xp-t.xp,key);xp+=n.xp-t.xp;}
+  });
+  Object.keys(day.done).forEach(id=>{if(!byId[id])delete day.done[id];});
+  Object.keys(state.timers||{}).forEach(k=>{const i=k.indexOf('|');if(k.slice(0,i)===key&&!byId[k.slice(i+1)])delete state.timers[k];});
+  const complete=now.length>0&&now.every(t=>day.done[t.id]);
+  if(complete&&!day.bonus){day.bonus=true;addXp(state,DAILY_BONUS,null,0,key);xp+=DAILY_BONUS;}
+  else if(!complete&&day.bonus){day.bonus=false;addXp(state,-DAILY_BONUS,null,0,key);xp-=DAILY_BONUS;}
+  if(day.pri){day.pri=day.pri.filter(p=>p.text!=null||byId[p.id]);if(!day.pri.length)delete day.pri;}
+  xp+=syncPri(state,key);
+  return {plan,xp,complete,before,after:snap(state,key)};
 }
 function clearPenalty(state){
   const served=(state.penalty.served||0)+1;
@@ -2112,8 +2259,10 @@ function genDailyGates(state,key,rng){
   const ri=rankIndex(levelOf(state.xp,xpTotalFor));
   const ranks=[Math.max(0,ri-1),ri,Math.min(5,ri+1)];
   const kinds=['str','int',rng()<0.5?'str':'int'];
-  const subs=tasksFor(key).filter(t=>t.kind==='study'&&!t.rest).map(t=>t.name.replace(/\s*\(повтор\)/,''));
-  const pool=subs.length?subs:['Анатомия','Латынь','Химия','Физика','Биология'];
+  const subs=tasksFor(state,key).filter(t=>t.kind==='study'&&!t.rest).map(t=>t.name.replace(/\s*\(повтор\)/,''));
+  let pool=subs;
+  if(!pool.length){const p=planFor(state,key);for(let wd=0;wd<7;wd++)(p.study[wd]||[]).forEach(e=>{if(!isRestName(e.name))pool.push(e.name.replace(/\s*\(повтор\)/,''));});}
+  if(!pool.length)pool=['текущая тема'];
   const usedName={},usedText={};
   return ranks.map((rank,i)=>{
     const kind=kinds[i],m=GATE_MULT[rank],bank=kind==='str'?GATE_STR:GATE_INT;
@@ -2150,7 +2299,7 @@ function bossInfo(state,today){
   for(let i=0;i<7;i++){
     const k=addDays(ws,i);
     if(k<state.startDate){days.push({key:k,skip:true});continue;}
-    const total=tasksFor(k).length,done=dayDoneCount(state,k),g=state.gates.hist[k]||0;
+    const total=tasksFor(state,k).length,done=dayDoneCount(state,k),g=state.gates.hist[k]||0;
     hp+=total*BOSS_HP_PER_TASK;
     const d=done*BOSS_HP_PER_TASK+g*BOSS_GATE_DMG;
     dmg+=d;days.push({key:k,dmg:d,total,done,gates:g,future:k>today});
@@ -2199,12 +2348,52 @@ function timerAdvance(rec,now){
 }
 
 /* ---------- flashcards: SM-2 style spaced repetition ---------- */
-const CARD_DECKS = (typeof STARTER_DECKS!=='undefined'?STARTER_DECKS:[]).map(d=>({id:d.id,name:d.name,color:d.color})).concat([{id:'my',name:'Мои карточки',color:'#e8edf7'}]);
+/* decks = ready-made (STARTER_DECKS) + the user's own (state.cards.decks) + «Мои карточки».
+   Any deck can be hidden (state.cards.hidden): hidden decks drop out of «Повторить всё», mixed quiz and counters. */
+const STARTER_DECK_LIST = (typeof STARTER_DECKS!=='undefined'?STARTER_DECKS:[]).map(d=>({id:d.id,name:d.name,color:d.color,starter:true}));
+const MY_DECK = {id:'my',name:'Мои карточки',color:'#e8edf7'};
+const DECK_COLORS = ['#3987e5','#e66767','#199e70','#c98500','#d55181','#9085e9','#4cc9ff','#ff7a45','#3be3a5','#ffbf3c'];
+const DECK_MAX=60, DECK_NAME_MAX=40;
 const STARTER_CARDS = [];
 (typeof STARTER_DECKS!=='undefined'?STARTER_DECKS:[]).forEach(d=>d.cards.forEach((c,i)=>STARTER_CARDS.push({id:c[2]||d.id+'-'+(i+1),deck:d.id,front:c[0],back:c[1],starter:true})));
-function deckById(id){return CARD_DECKS.find(d=>d.id===id)||null;}
+function decksOf(state){return STARTER_DECK_LIST.concat(state.cards.decks||[],[MY_DECK]);}
+function deckById(state,id){return decksOf(state).find(d=>d.id===id)||null;}
+function deckHidden(state,id){return !!(state.cards.hidden&&state.cards.hidden[id]);}
 function allCards(state){return STARTER_CARDS.concat(state.cards.custom);}
-function cardsOf(state,deck){return allCards(state).filter(c=>!deck||c.deck===deck);}
+function cardsOf(state,deck){return allCards(state).filter(c=>deck?c.deck===deck:!deckHidden(state,c.deck));}
+function deckName(v){return String(v==null?'':v).replace(/\s+/g,' ').trim().slice(0,DECK_NAME_MAX);}
+function addDeck(state,name,color){
+  name=deckName(name);if(!name||(state.cards.decks||[]).length>=DECK_MAX)return null;
+  if(decksOf(state).some(d=>d.name.toLowerCase()===name.toLowerCase()))return null;
+  const taken=new Set(decksOf(state).map(d=>d.id));let id;
+  do{id='d'+Date.now().toString(36).slice(-6)+Math.floor(Math.random()*1296).toString(36);}while(taken.has(id));
+  if(!DECK_COLORS.includes(color))color=DECK_COLORS[(state.cards.decks||[]).length%DECK_COLORS.length];
+  const d={id,name,color};
+  if(!state.cards.decks)state.cards.decks=[];
+  state.cards.decks.push(d);return d;
+}
+function renameDeck(state,id,name){
+  const d=(state.cards.decks||[]).find(x=>x.id===id);name=deckName(name);
+  if(!d||!name)return false;
+  if(decksOf(state).some(x=>x.id!==id&&x.name.toLowerCase()===name.toLowerCase()))return false;
+  d.name=name;return true;
+}
+/* only the user's own decks can be deleted; their cards and progress go with them */
+function deleteDeck(state,id){
+  const i=(state.cards.decks||[]).findIndex(x=>x.id===id);if(i<0)return 0;
+  state.cards.decks.splice(i,1);
+  const gone=state.cards.custom.filter(c=>c.deck===id);
+  gone.forEach(c=>{delete state.cards.prog[c.id];});
+  state.cards.custom=state.cards.custom.filter(c=>c.deck!==id);
+  if(state.cards.hidden)delete state.cards.hidden[id];
+  return gone.length+1;
+}
+function setDeckHidden(state,id,on){
+  if(id==='my'||!deckById(state,id))return false;
+  if(!state.cards.hidden)state.cards.hidden={};
+  if(on)state.cards.hidden[id]=true;else delete state.cards.hidden[id];
+  return true;
+}
 function cardDaily(state,key){
   if(!state.cards.daily[key])state.cards.daily[key]={rev:0,xp:0,new:0,quiz:0,quizOk:0,qxp:0,bonus:false};
   return state.cards.daily[key];
@@ -2292,7 +2481,7 @@ function quizXpToday(d){return d.qxp||0;}
 const CARD_TEXT_MAX=400, CUSTOM_MAX=2000;let CARD_SEQ=0;
 function cleanText(s){return String(s==null?'':s).replace(/\s+/g,' ').trim().slice(0,CARD_TEXT_MAX);}
 function addCustomCards(state,deck,pairs){
-  if(!deckById(deck))deck='my';
+  if(!deckById(state,deck))deck='my';
   const added=[];
   pairs.forEach(p=>{
     const f=cleanText(p[0]),b=cleanText(p[1]);
@@ -2303,6 +2492,12 @@ function addCustomCards(state,deck,pairs){
     state.cards.custom.push(c);added.push(c);
   });
   return added;
+}
+function editCustomCard(state,id,front,back,deck){
+  const c=state.cards.custom.find(x=>x.id===id);if(!c)return false;
+  const f=cleanText(front),b=cleanText(back);if(!f||!b)return false;
+  c.front=f;c.back=b;if(deck&&deckById(state,deck))c.deck=deck;
+  return true;
 }
 function deleteCustomCard(state,id){
   const i=state.cards.custom.findIndex(c=>c.id===id);
@@ -2339,15 +2534,21 @@ function normalizeState(raw){
     s.vol={sfx:cl(raw.vol.sfx,.8),amb:cl(raw.vol.amb,.5)};
   }
   if(isMode(raw.timerMode))s.timerMode=raw.timerMode;
+  /* plans first: the days below are checked against them */
+  if(Array.isArray(raw.plans)){
+    const m={};
+    raw.plans.forEach(e=>{if(isObj(e)&&isKey(e.from))m[e.from]=cleanPlan(e.plan);});
+    s.plans=Object.keys(m).sort().slice(-PLAN_HISTORY_MAX).map(k=>({from:k,plan:m[k]}));
+  }
   const rd=isObj(raw.days)?raw.days:{};
   const dayKeys=newest(rd,HISTORY_MAX);
   dayKeys.forEach(k=>{
     const r=isObj(rd[k])?rd[k]:{},done={};
     if(isObj(r.done))Object.keys(r.done).forEach(id=>{if(r.done[id]===true&&/^[\w-]{1,16}$/.test(id))done[id]=true;});
-    const all=tasksFor(k).every(t=>done[t.id]);
+    const all=tasksFor(s,k).every(t=>done[t.id]);
     s.days[k]={done,bonus:!!r.bonus&&all,closed:!!r.closed};
     if(Array.isArray(r.pri)){
-      const ids=new Set(tasksFor(k).map(t=>t.id)),pri=[];
+      const ids=new Set(tasksFor(s,k).map(t=>t.id)),pri=[];
       r.pri.forEach(p=>{
         if(!isObj(p)||typeof p.id!=='string'||pri.length>=PRI_MAX||pri.some(x=>x.id===p.id))return;
         if(/^q\d{1,3}$/.test(p.id)){const t=String(p.text==null?'':p.text).replace(/\s+/g,' ').trim().slice(0,PRI_TEXT_MAX);if(t)pri.push({id:p.id,text:t,done:p.done===true});}
@@ -2363,7 +2564,7 @@ function normalizeState(raw){
   const p=raw.penalty;
   if(isObj(p)){
     const items={};
-    if(isObj(p.items))PENALTY_ITEMS.forEach(i=>{if(p.items[i.id]===true)items[i.id]=true;});
+    if(isObj(p.items))Object.keys(p.items).slice(0,40).forEach(id=>{if(p.items[id]===true&&/^p-[\w-]{1,20}$/.test(id))items[id]=true;});
     s.penalty={active:!!p.active,forDate:isKey(p.forDate)?p.forDate:null,missed:Math.floor(num(p.missed,9999)),items,served:Math.floor(num(p.served,99999))};
   }
   const g=raw.gates;
@@ -2395,11 +2596,18 @@ function normalizeState(raw){
   }
   const c=raw.cards;
   if(isObj(c)){
+    if(Array.isArray(c.decks))c.decks.slice(0,DECK_MAX).forEach(d=>{
+      if(!isObj(d)||typeof d.id!=='string'||!/^d[a-z0-9]{1,20}$/.test(d.id)||deckById(s,d.id))return;
+      const name=deckName(d.name);if(!name)return;
+      const color=typeof d.color==='string'&&/^#[0-9a-f]{6}$/i.test(d.color)?d.color.toLowerCase():DECK_COLORS[s.cards.decks.length%DECK_COLORS.length];
+      s.cards.decks.push({id:d.id,name,color});
+    });
+    if(isObj(c.hidden))Object.keys(c.hidden).forEach(id=>{if(c.hidden[id]===true&&id!=='my'&&deckById(s,id))s.cards.hidden[id]=true;});
     if(Array.isArray(c.custom))c.custom.slice(0,CUSTOM_MAX).forEach(x=>{
       if(!isObj(x)||typeof x.id!=='string'||!/^u[a-z0-9]{1,30}$/.test(x.id))return;
       const f=cleanText(x.front),b=cleanText(x.back);if(!f||!b)return;
       if(s.cards.custom.some(y=>y.id===x.id))return;
-      s.cards.custom.push({id:x.id,deck:deckById(x.deck)?x.deck:'my',front:f,back:b});
+      s.cards.custom.push({id:x.id,deck:deckById(s,x.deck)?x.deck:'my',front:f,back:b});
     });
     const valid=new Set(STARTER_CARDS.map(x=>x.id).concat(s.cards.custom.map(x=>x.id)));
     if(isObj(c.prog))Object.keys(c.prog).forEach(id=>{
@@ -2966,7 +3174,11 @@ const ICON={
   sfx:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 010 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   off:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg>',
-  trash:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  trash:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  pen:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5h4l10-10-4-4-10 10zM13 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  eyeOff:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
 };
 const SIGIL='<svg class="sigil" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 62 30 86 14 78 46 92 58 68 66 60 92 50 80 40 92 32 66 8 58 22 46 14 14 38 30Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M33 49 47 56 45 61 32 54ZM67 49 53 56 55 61 68 54Z" fill="currentColor"/></svg>';
 
@@ -2979,6 +3191,7 @@ let pzPreview=null,importDraft=null,gateSel=null,study=null;
 let pClock=null,dClock=null,lastTickSec=-1,lastMark=-1,modesSig='';
 let lvQueue=[];
 let priEdit=false;
+let planDraft=null,cardEdit=null,deckEdit=null,deckColor=null,cardDeckSel='';
 
 function loadLocal(){try{const t=localStorage.getItem(LS_KEY);if(t)return normalizeState(JSON.parse(t));}catch(e){}return null;}
 function saveLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}}
@@ -3028,7 +3241,7 @@ const Snd=(function(){
   };
 })();
 function lockScroll(){
-  const any=['#pz','#timer','#study','#sheet','#lv'].some(id=>{const e=$(id);return e&&!e.hidden;});
+  const any=['#pz','#timer','#study','#sheet','#plan','#lv'].some(id=>{const e=$(id);return e&&!e.hidden;});
   document.body.style.overflow=any?'hidden':'';
 }
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p);}catch(e){}}
@@ -3153,7 +3366,7 @@ function heatHTML(){
 function renderHome(){
   const L=levelInfo(state.xp),R=rankFor(L.level),T=equippedTitle(state,currentKey);
   const str=statInfo(state.strXp),int=statInfo(state.intXp);
-  const tasks=tasksFor(currentKey),day=ensureDay(state,currentKey);
+  const tasks=tasksFor(state,currentKey),day=ensureDay(state,currentKey);
   const done=tasks.filter(t=>day.done[t.id]).length;
   const tot=totals(state,currentKey);
   const nextR=RANKS.find(r=>r.min>L.level);
@@ -3175,6 +3388,7 @@ function renderHome(){
   }).join('');
   const kp=(v,l,hot)=>'<div class="kpi'+(hot?' hot':'')+'"><b>'+v+'</b><span>'+l+'</span></div>';
   const focusH=(tot.focusMin/60);
+  const topEx=Object.keys(tot.reps).sort((a,b)=>tot.reps[b]-tot.reps[a]).slice(0,4).map(n=>esc(n)+' '+fmt(tot.reps[n])+' · ').join('');
   $('#homeRest').innerHTML=priCardHTML()+
     '<div class="grid2">'+
       '<article class="sys stat str"><div class="sys-h">Strength · STR<span class="r">LV '+str.level+'</span></div><div class="sys-b">'+
@@ -3185,14 +3399,14 @@ function renderHome(){
         '<div class="barmeta"><span>'+fmt(int.cur)+' / '+fmt(int.need)+' XP</span><span>учёба и карточки</span></div></div></article>'+
     '</div>'+
     '<article class="sys"><div class="sys-h">Daily quest<span class="r">'+WEEKDAYS[keyWeekday(currentKey)]+'</span></div><div class="sys-b today">'+
-      '<div class="grow"><div class="barmeta"><span>Выполнено '+done+' из '+tasks.length+'</span><span>+'+DAILY_BONUS+' XP за полный день</span></div>'+barHTML(done/tasks.length,done===tasks.length?'ok':'')+
+      '<div class="grow"><div class="barmeta"><span>'+(tasks.length?'Выполнено '+done+' из '+tasks.length:'На сегодня заданий нет')+'</span><span>+'+DAILY_BONUS+' XP за полный день</span></div>'+barHTML(tasks.length?done/tasks.length:0,tasks.length&&done===tasks.length?'ok':'')+
       '<div class="note">До полуночи: <b data-cd>--:--:--</b></div></div>'+
-      '<button class="btn solid" data-act="tab" data-tab="tasks">Открыть Tasks</button></div></article>'+
+      (tasks.length?'<button class="btn solid" data-act="tab" data-tab="tasks">Открыть Tasks</button>':'<button class="btn solid" data-act="plan-open">Настроить план</button>')+'</div></article>'+
     '<article class="sys"><div class="sys-h">Status<span class="r">с '+esc(shortKey(state.startDate))+'</span></div><div class="sys-b"><div class="kpis">'+
       kp(tot.streak,'дней подряд',tot.streak>=3)+kp(tot.best,'лучшая серия')+kp(tot.fullDays,'полных дней')+kp(tot.blocks,'учебных блоков')+
-      kp((focusH>=10?Math.round(focusH):focusH.toFixed(1)).toString().replace('.',','),'часов фокуса')+kp(fmt(tot.reps['w-push']),'отжиманий')+
+      kp((focusH>=10?Math.round(focusH):focusH.toFixed(1)).toString().replace('.',','),'часов фокуса')+kp(fmt(tot.repsAll),'повторений')+
       kp(fmt(tot.cards),'повторений карточек')+kp(tot.gates,'врат закрыто')+
-    '</div><p class="note" style="margin-top:10px">Приседаний '+fmt(tot.reps['w-squat'])+' · скручиваний '+fmt(tot.reps['w-crunch'])+' · подтягиваний '+fmt(tot.reps['w-pull'])+' · главное сделано '+tot.priDays+' '+plural(tot.priDays,'день','дня','дней')+' · боссов '+tot.bosses+' · штрафов '+tot.penalties+'</p></div></article>'+
+    '</div><p class="note" style="margin-top:10px">'+topEx+'главное сделано '+tot.priDays+' '+plural(tot.priDays,'день','дня','дней')+' · боссов '+tot.bosses+' · штрафов '+tot.penalties+'</p></div></article>'+
     '<article class="sys"><div class="sys-h">Опыт за 14 дней<span class="r">'+fmt(xpSeries(state,currentKey,14).reduce((a,d)=>a+d.xp,0))+' XP</span></div><div class="sys-b">'+xpChartHTML()+'</div></article>'+
     '<article class="sys"><div class="sys-h">Активность<span class="r">12 недель</span></div><div class="sys-b" style="display:flex;flex-direction:column;gap:10px">'+heatHTML()+'</div></article>'+
     '<article class="sys"><div class="sys-h">Rank</div><div class="sys-b"><div class="ladder">'+ladder+'</div></div></article>'+
@@ -3210,8 +3424,8 @@ function priCardHTML(){
   const all=n>0&&dn===n,editing=priEdit||!n,full=n>=PRI_MAX;
   let body;
   if(editing){
-    const chosen=new Set(list.map(p=>p.id));
-    const chips=tasksFor(currentKey).map(t=>{
+    const chosen=new Set(list.map(p=>p.id)),planTasks=tasksFor(state,currentKey);
+    const chips=planTasks.map(t=>{
       const on=chosen.has(t.id),off=(on&&day.done[t.id])||(!on&&full);
       return '<button class="chip pri-chip'+(on?' on':'')+'" data-act="pri-pick" data-id="'+t.id+'" aria-pressed="'+on+'"'+(off?' disabled':'')+'>'+esc(t.name)+' <small>'+(t.kind==='workout'?t.reps:(t.block?'блок '+t.block:'учёба'))+'</small></button>';
     }).join('');
@@ -3219,9 +3433,10 @@ function priCardHTML(){
     body='<div class="sys-b pri-edit">'+
       '<p class="note">Выбери 1–'+PRI_MAX+' дела, которые сегодня важнее всего. Они встанут наверх, остальное подождёт. Сделаешь всё главное, получишь +'+PRI_BONUS+' XP.</p>'+
       (own?'<div class="chips">'+own+'</div>':'')+
-      '<div class="pri-lb">Из плана на сегодня</div><div class="chips">'+chips+'</div>'+
+      '<div class="pri-lbrow"><span class="pri-lb">Из плана на сегодня</span><button class="lnk" data-act="plan-open">Изменить план</button></div>'+
+      (planTasks.length?'<div class="chips">'+chips+'</div>':'<p class="note">В плане на сегодня пусто. Впиши своё дело ниже или настрой план.</p>')+
       '<label class="pri-lb" for="priText">Своя задача</label>'+
-      '<div class="pri-add"><input type="text" id="priText" maxlength="'+PRI_TEXT_MAX+'" autocomplete="off" placeholder="Например: 10 вопросов по терапии"'+(full?' disabled':'')+'><button class="btn" data-act="pri-add"'+(full?' disabled':'')+'>Добавить</button></div>'+
+      '<div class="pri-add"><input type="text" id="priText" maxlength="'+PRI_TEXT_MAX+'" autocomplete="off" placeholder="Например: прочитать главу"'+(full?' disabled':'')+'><button class="btn" data-act="pri-add"'+(full?' disabled':'')+'>Добавить</button></div>'+
       '<div class="pri-bot"><span class="muted small">Выбрано '+n+' из '+PRI_MAX+'</span><button class="btn solid" data-act="pri-done"'+(n?'':' disabled')+'>Готово</button></div>'+
       '</div>';
   }else{
@@ -3253,38 +3468,71 @@ function taskRow(t,day){
     '<button class="chk" data-act="chk" data-id="'+t.id+'" role="checkbox" aria-checked="'+done+'" aria-label="Отметить: '+esc(t.name)+(t.block?', блок '+t.block:'')+'">'+ICON.check+'</button></li>';
 }
 function renderTasks(){
-  const tasks=tasksFor(currentKey),day=ensureDay(state,currentKey),wd=keyWeekday(currentKey);
+  const tasks=tasksFor(state,currentKey),day=ensureDay(state,currentKey),wd=keyWeekday(currentKey);
   const w=tasks.filter(t=>t.kind==='workout'),s=tasks.filter(t=>t.kind==='study');
   const top=t=>priHas(state,currentKey,t.id),rest=a=>{const r=a.filter(t=>!top(t));return r.length?r.map(t=>taskRow(t,day)).join(''):'<li class="task moved"><span class="note">Всё отсюда стоит в «главном» наверху.</span></li>';};
   const done=tasks.filter(t=>day.done[t.id]).length,wdn=w.filter(t=>day.done[t.id]).length,sd=s.filter(t=>day.done[t.id]).length;
-  const p=keyParts(currentKey),full=done===tasks.length;
+  const p=keyParts(currentKey),n=tasks.length,full=n>0&&done===n,restDay=!s.length||s.every(t=>t.rest);
   $('#p-tasks').innerHTML=
-    '<article class="sys artcard"><div class="art-bg" aria-hidden="true"></div><div class="art-scrim" aria-hidden="true"></div><div class="sys-b daybar"><div class="dayhead"><h2>'+WEEKDAYS[wd]+', '+p[2]+' '+MONTHS[p[1]-1]+'</h2><span class="muted small">Квесты обновляются сами каждый день</span></div>'+
-    barHTML(done/tasks.length,full?'ok':'')+
-    '<div class="barmeta"><span>'+done+' из '+tasks.length+' выполнено</span><span>'+(full?'Бонус +'+DAILY_BONUS+' XP получен':'Бонус за полный день +'+DAILY_BONUS+' XP')+'</span></div></div></article>'+
+    '<article class="sys artcard"><div class="art-bg" aria-hidden="true"></div><div class="art-scrim" aria-hidden="true"></div><div class="sys-b daybar"><div class="dayhead"><h2>'+WEEKDAYS[wd]+', '+p[2]+' '+MONTHS[p[1]-1]+'</h2><span class="muted small">'+(n?'Квесты обновляются сами каждый день':'План на сегодня пуст')+'</span></div>'+
+    barHTML(n?done/n:0,full?'ok':'')+
+    '<div class="barmeta"><span>'+(n?done+' из '+n+' выполнено':'Нет заданий: серия не прервётся, штрафа не будет')+'</span><span>'+(full?'Бонус +'+DAILY_BONUS+' XP получен':'Бонус за полный день +'+DAILY_BONUS+' XP')+'</span></div>'+
+    '<div class="row"><button class="btn sm" data-act="plan-open">'+ICON.pen+'Настроить план</button></div></div></article>'+
     priCardHTML()+
-    '<article class="sys"><div class="sys-h">Daily quest · Training<span class="r">'+wdn+'/'+w.length+'</span></div><ul class="tasks">'+rest(w)+'</ul></article>'+
-    '<article class="sys"><div class="sys-h">'+(wd===0?'Rest day · Mana recovery':'Study quest · '+WEEKDAYS[wd])+'<span class="r">'+sd+'/'+s.length+'</span></div>'+
-      (wd===0?'<div class="rest"><b>День отдыха</b><span class="note">Без учебных блоков. Тренировка остаётся, медитацию можно засечь таймером.</span></div>':'')+
+    '<article class="sys"><div class="sys-h">Daily quest · Training<span class="r">'+wdn+'/'+w.length+'</span></div><ul class="tasks">'+
+      (w.length?rest(w):'<li class="task moved"><span class="note">Тренировки в плане нет. Добавить упражнения можно в «Настроить план».</span></li>')+'</ul></article>'+
+    '<article class="sys"><div class="sys-h">'+(restDay?'Rest day · Mana recovery':'Study quest · '+WEEKDAYS[wd])+'<span class="r">'+sd+'/'+s.length+'</span></div>'+
+      (!s.length?'<div class="rest"><b>День без учёбы</b><span class="note">Учебных блоков на этот день нет. Добавить их можно в «Настроить план».</span></div>':
+        restDay?'<div class="rest"><b>День отдыха</b><span class="note">Без учебных блоков.'+(w.length?' Тренировка остаётся.':'')+' Отдых можно засечь таймером.</span></div>':'')+
       '<ul class="tasks">'+(s.length?rest(s):'')+'</ul></article>'+
     '<p class="note">Режим таймера: '+TIMER_MODES[state.timerMode].label+' ('+TIMER_MODES[state.timerMode].hint+'). Сменить можно в таймере или в меню. Когда фокус закончится, блок отметится сам.</p>';
 }
 
 /* ---------- cards ---------- */
+function deckCardHTML(dk){
+  const st=deckStats(state,currentKey,dk.id),q=sessionQueue(state,currentKey,dk.id).length;
+  return '<div class="deck" style="--dc:'+dk.color+'"><div class="deck-top"><i></i><div class="deck-name">'+esc(dk.name)+'</div><div class="deck-total">'+st.total+' '+plural(st.total,'карточка','карточки','карточек')+'</div></div>'+
+    (st.total?'<div class="dcount"><span class="due"><b>'+st.due+'</b>к повторению</span><span class="new"><b>'+st.fresh+'</b>новых</span><span class="lrn"><b>'+st.learned+'</b>в памяти</span></div>'+barHTML((st.learned+st.due)/st.total,'int')
+      :'<p class="note">Пустая колода. Добавь карточки ниже, в «Добавить свои карточки».</p>')+
+    '<div class="row"><button class="btn solid" data-act="study" data-id="'+dk.id+'"'+(q?'':' disabled')+'>'+(q?'Учить · '+q:(st.total?'На сегодня всё':'Нет карточек'))+'</button><button class="btn" data-act="quiz" data-id="'+dk.id+'"'+(makeQuiz(state,dk.id,1).length?'':' disabled')+'>Квиз</button></div></div>';
+}
+function deckMgrHTML(hiddenN){
+  const counts={};allCards(state).forEach(c=>{counts[c.deck]=(counts[c.deck]||0)+1;});
+  const rows=decksOf(state).map(dk=>{
+    const own=!dk.starter&&dk.id!=='my',hid=deckHidden(state,dk.id),n=counts[dk.id]||0;
+    if(deckEdit===dk.id)return '<div class="dmrow" style="--dc:'+dk.color+'"><i></i><input type="text" id="dRen" maxlength="'+DECK_NAME_MAX+'" value="'+esc(dk.name)+'" autocomplete="off" aria-label="Новое название колоды"><button class="btn sm solid" data-act="deck-ren-ok" data-id="'+dk.id+'">OK</button><button class="btn sm" data-act="deck-ren-no">Отмена</button></div>';
+    const tools=(dk.id==='my'?'':'<button class="ib" data-act="deck-hide" data-id="'+dk.id+'" aria-pressed="'+hid+'" aria-label="'+(hid?'Показать':'Скрыть')+' колоду «'+esc(dk.name)+'»">'+(hid?ICON.eyeOff:ICON.eye)+'</button>')+
+      (own?'<button class="ib" data-act="deck-ren" data-id="'+dk.id+'" aria-label="Переименовать колоду «'+esc(dk.name)+'»">'+ICON.pen+'</button><button class="ib" data-act="deck-del" data-id="'+dk.id+'" aria-label="Удалить колоду «'+esc(dk.name)+'»">'+ICON.trash+'</button>':'');
+    return '<div class="dmrow'+(hid?' off':'')+'" style="--dc:'+dk.color+'"><i></i><div class="nm">'+esc(dk.name)+'<small>'+n+' '+plural(n,'карточка','карточки','карточек')+(dk.starter?' · готовая':own?' · твоя':'')+(hid?' · скрыта':'')+'</small></div>'+tools+'</div>';
+  }).join('');
+  const col=deckColor||DECK_COLORS[(state.cards.decks||[]).length%DECK_COLORS.length];
+  const sw=DECK_COLORS.map(c=>'<button class="sw" style="--dc:'+c+'" data-act="deck-color" data-id="'+c+'" aria-pressed="'+(c===col)+'" aria-label="Цвет колоды '+c+'"></button>').join('');
+  return '<details class="more" id="cDecks"><summary>Колоды · создать и скрыть'+(hiddenN?' · скрыто '+hiddenN:'')+'</summary><div class="form">'+
+    '<div class="fld"><label for="dName">Новая колода</label><div class="pri-add"><input type="text" id="dName" maxlength="'+DECK_NAME_MAX+'" autocomplete="off" placeholder="Например: Английский"><button class="btn" data-act="deck-add">Создать</button></div>'+
+    '<div class="swatches" role="group" aria-label="Цвет колоды">'+sw+'</div></div>'+
+    '<div class="msg" id="dMsg"></div>'+
+    '<div class="fld"><span class="lb">Все колоды</span><div class="dmlist">'+rows+'</div>'+
+    '<span class="note">Глаз прячет колоду: она пропадает из списка, из «Повторить всё» и из смешанного квиза, а прогресс по ней сохраняется. Удалить можно только свои колоды, вместе с их карточками.</span></div>'+
+    '</div></details>';
+}
 function renderCards(){
+  const openDet=new Set($$('#p-cards details[open]').map(x=>x.id));
   const all=deckStats(state,currentKey,null),queueAll=sessionQueue(state,currentKey,null).length;
   const d=state.cards.daily[currentKey]||{rev:0,xp:0,quizOk:0,qxp:0};
-  const decks=CARD_DECKS.map(dk=>{
-    const st=deckStats(state,currentKey,dk.id);
-    if(dk.id==='my'&&st.total===0)return '';
-    const q=sessionQueue(state,currentKey,dk.id).length;
-    return '<div class="deck" style="--dc:'+dk.color+'"><div class="deck-top"><i></i><div class="deck-name">'+esc(dk.name)+'</div><div class="deck-total">'+st.total+' '+plural(st.total,'карточка','карточки','карточек')+'</div></div>'+
-      '<div class="dcount"><span class="due"><b>'+st.due+'</b>к повторению</span><span class="new"><b>'+st.fresh+'</b>новых</span><span class="lrn"><b>'+st.learned+'</b>в памяти</span></div>'+
-      barHTML(st.total?(st.learned+st.due)/st.total:0,'int')+
-      '<div class="row"><button class="btn solid" data-act="study" data-id="'+dk.id+'"'+(q?'':' disabled')+'>'+(q?'Учить · '+q:'На сегодня всё')+'</button><button class="btn" data-act="quiz" data-id="'+dk.id+'"'+(makeQuiz(state,dk.id,1).length?'':' disabled')+'>Квиз</button></div></div>';
+  const visible=decksOf(state).filter(dk=>!deckHidden(state,dk.id));
+  const hiddenN=decksOf(state).length-visible.length;
+  const decks=visible.filter(dk=>!(dk.id==='my'&&!cardsOf(state,'my').length)).map(deckCardHTML).join('');
+  if(!visible.some(dk=>dk.id===cardDeckSel))cardDeckSel=visible.length?visible[0].id:'my';
+  const deckOpts=visible.map(dk=>'<option value="'+dk.id+'"'+(dk.id===cardDeckSel?' selected':'')+'>'+esc(dk.name)+'</option>').join('');
+  const mine=state.cards.custom.slice().reverse().map(c=>{
+    const dk=deckById(state,c.deck);
+    if(cardEdit===c.id)return '<div class="mycard edit"><div>'+
+      '<input type="text" id="eFront" maxlength="400" value="'+esc(c.front)+'" autocomplete="off" aria-label="Вопрос">'+
+      '<input type="text" id="eBack" maxlength="400" value="'+esc(c.back)+'" autocomplete="off" aria-label="Ответ">'+
+      '<select id="eDeck" aria-label="Колода">'+decksOf(state).map(x=>'<option value="'+x.id+'"'+(x.id===c.deck?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>'+
+      '<div class="row"><button class="btn sm solid" data-act="card-save" data-id="'+c.id+'">Сохранить</button><button class="btn sm" data-act="card-cancel">Отмена</button></div></div></div>';
+    return '<div class="mycard"><div>'+esc(c.front)+'<small>'+esc(c.back)+' · '+esc(dk?dk.name:'')+'</small></div><button class="ib" data-act="card-edit" data-id="'+c.id+'" aria-label="Изменить карточку">'+ICON.pen+'</button><button class="ib" data-act="card-del" data-id="'+c.id+'" aria-label="Удалить карточку">'+ICON.trash+'</button></div>';
   }).join('');
-  const deckOpts=CARD_DECKS.map(dk=>'<option value="'+dk.id+'">'+esc(dk.name)+'</option>').join('');
-  const mine=state.cards.custom.slice().reverse().map(c=>{const dk=deckById(c.deck);return '<div class="mycard"><div>'+esc(c.front)+'<small>'+esc(c.back)+' · '+esc(dk?dk.name:'')+'</small></div><button class="ib" data-act="card-del" data-id="'+c.id+'" aria-label="Удалить карточку">'+ICON.trash+'</button></div>';}).join('');
   $('#p-cards').innerHTML=
     '<article class="sys"><div class="sys-h">Grimoire · повторение<span class="r">сегодня '+d.rev+' '+plural(d.rev,'ответ','ответа','ответов')+'</span></div><div class="sys-b gsum">'+
       '<div class="gnum">'+all.due+'<small>к повторению сейчас</small></div>'+
@@ -3292,8 +3540,9 @@ function renderCards(){
       '<div class="note">Новых на сегодня осталось: '+newLeftToday(state,currentKey)+'. Квиз сегодня: '+(d.qxp||0)+' / '+QUIZ_XP_CAP+' XP.</div></div>'+
       '<div class="row"><button class="btn solid" data-act="study" data-id=""'+(queueAll?'':' disabled')+'>'+(queueAll?'Повторить всё · '+queueAll:'Всё повторено')+'</button><button class="btn" data-act="quiz" data-id="">Смешанный квиз</button></div>'+
     '</div></article>'+
-    '<div class="decks">'+decks+'</div>'+
-    '<article class="sys"><details class="more"><summary>Добавить свои карточки</summary><div class="form">'+
+    '<div class="deckbar"><span class="lb">Колоды · '+visible.length+'</span><button class="lnk" data-act="decks-manage">Создать или скрыть</button></div>'+
+    (decks?'<div class="decks">'+decks+'</div>':'<article class="sys"><div class="sys-b"><p class="note">Все колоды скрыты. Вернуть их или создать свою можно ниже, в разделе «Колоды».</p></div></article>')+
+    '<article class="sys"><details class="more" id="cAdd"><summary>Добавить свои карточки</summary><div class="form">'+
       '<div class="fld"><label for="cDeck">Колода</label><select id="cDeck">'+deckOpts+'</select></div>'+
       '<div class="fld"><label for="cFront">Вопрос</label><input type="text" id="cFront" maxlength="400" autocomplete="off" placeholder="Например: os sacrum"></div>'+
       '<div class="fld"><label for="cBack">Ответ</label><input type="text" id="cBack" maxlength="400" autocomplete="off" placeholder="крестец"></div>'+
@@ -3303,9 +3552,42 @@ function renderCards(){
       '<div class="row"><button class="btn" data-act="card-bulk">Добавить строки</button></div>'+
       '<div class="msg" id="cMsg"></div>'+
     '</div></details>'+
-    (mine?'<details class="more"><summary>Мои карточки · '+state.cards.custom.length+'</summary><div class="form"><div class="mycards">'+mine+'</div></div></details>':'')+
+    (mine?'<details class="more" id="cMine"><summary>Мои карточки · '+state.cards.custom.length+'</summary><div class="form"><div class="mycards">'+mine+'</div></div></details>':'')+
+    deckMgrHTML(hiddenN)+
     '</article>'+
-    '<p class="note">Интервальное повторение: «Снова» вернёт карточку в эту же сессию, «Хорошо» и «Легко» отодвигают следующий показ на дни и недели. Стартовые колоды составлены по программе 1 курса, сверяй формулировки со своими лекциями.</p>';
+    '<p class="note">Интервальное повторение: «Снова» вернёт карточку в эту же сессию, «Хорошо» и «Легко» отодвигают следующий показ на дни и недели. Готовые колоды составлены по программе 1 курса медвуза: ненужные можно скрыть, свои — создать в «Колоды».</p>';
+  openDet.forEach(id=>{const el=document.getElementById(id);if(el)el.open=true;});
+}
+function openDetails(id){const el=document.getElementById(id);if(el)el.open=true;}
+function deckAddNow(){
+  const inp=$('#dName');if(!inp)return;
+  const name=inp.value;
+  if(!name.trim()){setMsg('#dMsg','Впиши название колоды.','bad');Snd.play('error');inp.focus();return;}
+  const dk=addDeck(state,name,deckColor);
+  if(!dk){setMsg('#dMsg',(state.cards.decks||[]).length>=DECK_MAX?'Достигнут лимит: '+DECK_MAX+' колод.':'Колода с таким названием уже есть.','bad');Snd.play('error');return;}
+  touch();Snd.play('equip');deckColor=null;cardDeckSel=dk.id;
+  renderCards();openDetails('cAdd');openDetails('cDecks');
+  setMsg('#dMsg','Колода «'+dk.name+'» создана. Добавь в неё карточки выше.','good');
+  const f=$('#cFront');if(f)f.focus({preventScroll:true});
+}
+function deckRenameNow(id){
+  const inp=$('#dRen');if(!inp)return;
+  if(!renameDeck(state,id,inp.value)){setMsg('#dMsg','Название пустое или уже занято.','bad');Snd.play('error');inp.focus();return;}
+  deckEdit=null;touch();Snd.play('equip');renderCards();
+  const b=$('[data-act="deck-ren"][data-id="'+id+'"]');if(b)b.focus({preventScroll:true});
+}
+function deckDeleteNow(id,btn){
+  const key='deck:'+id;
+  if(delArm!==key){delArm=key;btn.innerHTML='<span style="font-size:11px;font-weight:800;color:#ff9aa8">Да?</span>';setTimeout(()=>{if(delArm===key)delArm=null;},3000);return;}
+  delArm=null;
+  const dk=deckById(state,id);
+  if(deleteDeck(state,id)){touch();Snd.play('uncheck');renderCards();toast('GRIMOIRE','Колода «'+(dk?dk.name:'')+'» удалена','bad');}
+}
+function cardSaveNow(id){
+  const f=$('#eFront'),b=$('#eBack'),dk=$('#eDeck');if(!f||!b)return;
+  if(!editCustomCard(state,id,f.value,b.value,dk?dk.value:null)){Snd.play('error');(f.value.trim()?b:f).focus();return;}
+  cardEdit=null;touch();Snd.play('equip');renderCards();
+  const e=$('[data-act="card-edit"][data-id="'+id+'"]');if(e)e.focus({preventScroll:true});
 }
 
 /* study & quiz overlay */
@@ -3330,7 +3612,7 @@ function closeStudy(){
   lockScroll();
   Snd.play('close');refreshMood();renderAll();
 }
-function studyTitle(){const dk=study.deck?deckById(study.deck):null;return (study.mode==='quiz'?'Квиз · ':'')+(dk?dk.name:'Все колоды');}
+function studyTitle(){const dk=study.deck?deckById(state,study.deck):null;return (study.mode==='quiz'?'Квиз · ':'')+(dk?dk.name:'Все колоды');}
 function renderStudy(fresh){
   if(!study)return;
   $('#stTitle').textContent=studyTitle();
@@ -3343,7 +3625,7 @@ function renderReview(fresh){
   if(s.idx>=total){return renderResult();}
   const card=allCards(state).find(c=>c.id===s.queue[s.idx]);
   if(!card){s.idx++;return renderReview(fresh);}
-  const dk=deckById(card.deck)||{name:'',color:'#888'},isNew=!state.cards.prog[card.id],long=card.back.length>220;
+  const dk=deckById(state,card.deck)||{name:'',color:'#888'},isNew=!state.cards.prog[card.id],long=card.back.length>220;
   const tag='<span class="tag" style="--dc:'+dk.color+'"><i></i>'+esc(dk.name)+(isNew?' · новая':'')+'</span>';
   $('#stStage').innerHTML='<div class="fcard'+(long?' tall':'')+(fresh?' enter':'')+(s.flipped?' flipped':'')+'" data-act="flip" role="button" tabindex="0" aria-label="'+(s.flipped?'Ответ показан':'Показать ответ')+'">'+
     '<div class="face front">'+tag+'<div class="q">'+esc(card.front)+'</div><div class="hint">Вспомни ответ и нажми на карточку</div></div>'+
@@ -3382,7 +3664,7 @@ function renderQuizView(fresh){
   $('#stCount').textContent=Math.min(s.qi+(s.answered>=0?1:0),total)+' / '+total;
   $('#stBar').style.width=Math.round((s.qi+(s.answered>=0?1:0))/total*100)+'%';
   if(s.qi>=total)return renderResult();
-  const q=s.quiz[s.qi],card=allCards(state).find(c=>c.id===q.id)||{deck:'my'},dk=deckById(card.deck)||{name:'',color:'#888'};
+  const q=s.quiz[s.qi],card=allCards(state).find(c=>c.id===q.id)||{deck:'my'},dk=deckById(state,card.deck)||{name:'',color:'#888'};
   const opts=q.options.map((o,i)=>{
     let cls='';if(s.answered>=0){if(i===q.answer)cls=' right';else if(i===s.answered)cls=' wrong';}
     return '<button class="qopt'+cls+'" data-act="qans" data-id="'+i+'"'+(s.answered>=0?' disabled':'')+'><em>'+(i+1)+'</em><span>'+esc(o)+'</span></button>';
@@ -3421,26 +3703,23 @@ function addOneCard(){
   if(!f.trim()||!b.trim()){setMsg('#cMsg','Заполни вопрос и ответ.','bad');Snd.play('error');return;}
   const added=addCustomCards(state,deck,[[f,b]]);
   if(!added.length){setMsg('#cMsg','Не получилось добавить: достигнут лимит карточек.','bad');return;}
-  touch();Snd.play('equip');renderCards();
-  const det=$('#p-cards details.more');if(det)det.open=true;
-  setMsg('#cMsg','Карточка добавлена в колоду «'+(deckById(added[0].deck)||{}).name+'».','good');
-  const fs=$('#cDeck');if(fs)fs.value=deck;
+  cardDeckSel=added[0].deck;touch();Snd.play('equip');renderCards();openDetails('cAdd');
+  setMsg('#cMsg','Карточка добавлена в колоду «'+(deckById(state,added[0].deck)||{}).name+'».','good');
   const ff=$('#cFront');if(ff)ff.focus();
 }
 function addBulk(){
   const deck=$('#cDeck').value,res=parseBulk($('#cBulk').value);
   if(!res.pairs.length){setMsg('#cMsg','Не нашёл ни одной строки вида «вопрос — ответ».','bad');Snd.play('error');return;}
   const added=addCustomCards(state,deck,res.pairs);
-  touch();Snd.play('equip');renderCards();
-  const det=$('#p-cards details.more');if(det)det.open=true;
-  const fs=$('#cDeck');if(fs)fs.value=deck;
+  if(added.length)cardDeckSel=added[0].deck;
+  touch();Snd.play('equip');renderCards();openDetails('cAdd');
   setMsg('#cMsg','Добавлено карточек: '+added.length+'.'+(res.bad.length?' Пропущены строки без разделителя: '+res.bad.slice(0,8).join(', ')+(res.bad.length>8?'…':'')+'.':''),res.bad.length?'':'good');
 }
 let delArm=null;
 function deleteCard(id,btn){
   if(delArm!==id){delArm=id;btn.innerHTML='<span style="font-size:11px;font-weight:800;color:#ff9aa8">Да?</span>';setTimeout(()=>{if(delArm===id)delArm=null;},3000);return;}
   delArm=null;
-  if(deleteCustomCard(state,id)){touch();Snd.play('uncheck');renderCards();const d=$$('#p-cards details.more');d.forEach(x=>x.open=true);}
+  if(deleteCustomCard(state,id)){if(cardEdit===id)cardEdit=null;touch();Snd.play('uncheck');renderCards();}
 }
 
 /* ---------- dungeon ---------- */
@@ -3465,7 +3744,8 @@ function bossHTML(){
     '<div class="boss-top"><button class="ib" data-act="boss-poke" aria-label="Ударить босса" style="width:auto;height:auto">'+SIGIL+'</button><div><div class="boss-name">'+esc(b.boss.name)+'</div><div class="boss-sub">'+esc(b.boss.en)+' · '+status+'</div></div></div>'+
     '<div class="hp" role="meter" aria-valuemin="0" aria-valuemax="'+b.hp+'" aria-valuenow="'+left+'" aria-label="Здоровье босса"><i style="width:'+(b.hp?left/b.hp*100:0)+'%"></i><span>'+fmt(left)+' / '+fmt(b.hp)+' HP</span></div>'+
     '<div class="bdays">'+days+'</div>'+
-    (b.defeated?'<p class="note">Босс недели повержен. Награда получена: +'+b.xp+' XP. Новый босс придёт в понедельник.</p>':
+    (!b.hp?'<p class="note">В плане этой недели нет заданий, поэтому бить босса нечем. Добавь задания в «Настроить план» на вкладке Tasks.</p>':
+     b.defeated?'<p class="note">Босс недели повержен. Награда получена: +'+b.xp+' XP. Новый босс придёт в понедельник.</p>':
       '<p class="note">Каждое выполненное задание наносит '+BOSS_HP_PER_TASK+' урона, каждые зачищенные врата ещё '+BOSS_GATE_DMG+'. Победи до конца воскресенья: +'+BOSS_XP_STR+' STR и +'+BOSS_XP_INT+' INT опыта и титул «Покоритель рейда».</p>')+
   '</div></article>';
 }
@@ -3497,17 +3777,19 @@ function renderDungeon(){
 
 /* ---------- penalty ---------- */
 function renderPenalty(){
-  const tasks=tasksFor(currentKey),day=ensureDay(state,currentKey),left=tasks.filter(t=>!day.done[t.id]).length;
-  const cards=PENALTY_ITEMS.map(p=>'<div class="pcard"><b>'+p.reps+'</b><span>'+esc(p.name)+(p.doubled?' · ×2':'')+'</span></div>').join('');
+  const tasks=tasksFor(state,currentKey),day=ensureDay(state,currentKey),left=tasks.filter(t=>!day.done[t.id]).length;
+  const items=penaltyItems(state,currentKey),hasW=planFor(state,currentKey).workout.length>0;
+  const cards=items.map(p=>'<div class="pcard"><b>'+p.reps+'</b><span>'+esc(p.name)+(p.doubled?' · ×2':'')+'</span></div>').join('');
   $('#p-penalty').innerHTML=
     '<article class="sys danger"><div class="sys-h">Penalty zone<span class="r">'+(state.penalty.active?'ACTIVE':left===0?'SAFE':'ARMED')+'</span></div>'+
       '<div class="pclock"><div id="pClock"></div></div>'+
-      '<div class="sys-b"><div class="barmeta"><span>'+(left===0?'Все задания выполнены':'Осталось заданий: '+left+' из '+tasks.length)+'</span><span>до полуночи</span></div>'+
-      barHTML((tasks.length-left)/tasks.length,left===0?'ok':'red')+'</div></article>'+
+      '<div class="sys-b"><div class="barmeta"><span>'+(!tasks.length?'На сегодня заданий нет':left===0?'Все задания выполнены':'Осталось заданий: '+left+' из '+tasks.length)+'</span><span>до полуночи</span></div>'+
+      barHTML(tasks.length?(tasks.length-left)/tasks.length:1,left===0?'ok':'red')+'</div></article>'+
     '<article class="sys danger"><div class="sys-h">Если не успеть</div><div class="sys-b"><ul class="rules">'+
       '<li>В полночь проверяются все задания дня: тренировка и учебные блоки.</li>'+
       '<li>Если хоть одно не отмечено, откроется Penalty Zone, а вход в систему закроется.</li>'+
-      '<li>В штрафе отжимания, приседания и подтягивания удваиваются.</li>'+
+      '<li>'+(hasW?'В штрафе упражнения тренировки удваиваются.':'Тренировки в плане нет, поэтому штраф — два дополнительных фокус-блока.')+'</li>'+
+      '<li>День, в плане которого нет заданий, не проверяется.</li>'+
       '<li>Пока все пункты штрафа не отмечены, остальные разделы недоступны.</li></ul></div></article>'+
     '<article class="sys danger"><div class="sys-h">Штраф, если сработает</div><div class="sys-b"><div class="pcards">'+cards+'</div>'+
       '<p class="note" style="margin-top:12px">Делай подходами с отдыхом и следи за техникой. Штрафов выполнено: '+(state.penalty.served||0)+'.</p>'+
@@ -3518,22 +3800,22 @@ function renderPenalty(){
 function renderPenaltyOverlay(){
   const pz=$('#pz'),preview=!!pzPreview;
   if(!state.penalty.active&&!preview){pz.hidden=true;lockScroll();return;}
-  const items=preview?pzPreview.items:state.penalty.items;
-  const n=PENALTY_ITEMS.filter(p=>items[p.id]).length,all=n===PENALTY_ITEMS.length;
+  const items=preview?pzPreview.items:state.penalty.items,list=penaltyItems(state,currentKey);
+  const n=list.filter(p=>items[p.id]).length,all=n===list.length;
   let reason='';
   if(!preview){
     const pe=state.penalty;
-    if(pe.forDate){const tl=tasksFor(pe.forDate),d=state.days[pe.forDate]||{done:{}},miss=tl.filter(t=>!d.done[t.id]).length;
+    if(pe.forDate){const tl=tasksFor(state,pe.forDate),d=state.days[pe.forDate]||{done:{}},miss=tl.filter(t=>!d.done[t.id]).length;
       reason='Не выполнено за '+prettyKey(pe.forDate)+': '+miss+' из '+tl.length+'.'+(pe.missed>1?' Пропущено дней: '+pe.missed+'.':'');}
   }else reason='Это предпросмотр. Он ничего не меняет в прогрессе.';
   $('#pzIn').innerHTML=
     '<div class="pz-stripe"></div><div class="pz-title">PENALTY ZONE</div>'+
     '<p class="pz-sub">Ежедневный квест провален. Вход в систему закрыт, пока штраф не выполнен.<br>'+esc(reason)+'</p>'+
-    '<article class="sys danger"><div class="sys-h">Penalty quest<span class="r">'+n+'/'+PENALTY_ITEMS.length+'</span></div><ul class="tasks">'+
-    PENALTY_ITEMS.map(p=>{const d=!!items[p.id];
-      return '<li class="task'+(d?' done':'')+'"><div class="t-main"><div class="t-name">'+esc(p.name)+'</div><div class="t-meta">'+(p.doubled?'×2 от обычных '+p.base:'как обычно')+'</div></div><div class="reps">'+p.reps+'</div>'+
+    '<article class="sys danger"><div class="sys-h">Penalty quest<span class="r">'+n+'/'+list.length+'</span></div><ul class="tasks">'+
+    list.map(p=>{const d=!!items[p.id];
+      return '<li class="task'+(d?' done':'')+'"><div class="t-main"><div class="t-name">'+esc(p.name)+'</div><div class="t-meta">'+(p.note||(p.doubled?'×2 от обычных '+p.base:'как обычно'))+'</div></div><div class="reps">'+p.reps+'</div>'+
         '<button class="chk" data-act="pchk" data-id="'+p.id+'" role="checkbox" aria-checked="'+d+'" aria-label="Штраф: '+esc(p.name)+' '+p.reps+'">'+ICON.check+'</button></li>';}).join('')+'</ul></article>'+
-    barHTML(n/PENALTY_ITEMS.length,'red')+
+    barHTML(list.length?n/list.length:0,'red')+
     '<div class="btnrow">'+(preview?'<button class="btn" data-act="pz-close">Закрыть предпросмотр</button>':'<button class="btn solid" data-act="pz-enter"'+(all?'':' disabled')+'>Войти в систему</button>')+'</div>'+
     '<div class="pz-stripe"></div>';
   const wasHidden=pz.hidden;
@@ -3746,7 +4028,7 @@ function pauseAllExcept(id){const now=Date.now();Object.keys(state.timers).forEa
 function openTimer(id){
   ensureTimer(id);
   timerUi.open=true;timerUi.id=id;lastTickSec=-1;lastMark=-1;modesSig='';
-  const t=tasksFor(currentKey).find(x=>x.id===id);
+  const t=tasksFor(state,currentKey).find(x=>x.id===id);
   $('#tmName').textContent=t?(t.name+(t.block?' — Блок '+t.block:'')):'';
   $('#timer').hidden=false;$('#timer').classList.remove('done');
   lockScroll();
@@ -3831,11 +4113,92 @@ function penaltyToggle(id){
   const el=$('[data-act="pchk"][data-id="'+id+'"]');if(el)el.focus({preventScroll:true});
 }
 function enterSystem(){
-  if(!PENALTY_ITEMS.every(p=>state.penalty.items[p.id]))return;
+  if(!penaltyItems(state).every(p=>state.penalty.items[p.id]))return;
   clearPenalty(state);touch();Snd.play('relief');toast('CLEARED','Штраф выполнен. Доступ к системе восстановлен.','gold');renderAll();
   if(state.intro&&(state.seenV||0)<2)setTimeout(()=>showNotice('update'),900);
 }
-function activatePenaltyUi(){Snd.play('penalty');buzz([300,120,300]);if(timerUi.open)closeTimer();if(study)closeStudy();closeSheet();renderAll();}
+function activatePenaltyUi(){Snd.play('penalty');buzz([300,120,300]);if(timerUi.open)closeTimer();if(study)closeStudy();closeSheet();closePlan();renderAll();}
+
+/* ---------- plan editor ---------- */
+const WD_ORDER=[1,2,3,4,5,6,0];
+function planIds(p){const u=new Set();p.workout.forEach(w=>u.add(w.id));for(let wd=0;wd<7;wd++)(p.study[wd]||[]).forEach(e=>u.add(e.id));return u;}
+function newPlanId(prefix,used){let id;do{id=prefix+Math.random().toString(36).slice(2,9);}while(id.length<5||used.has(id));used.add(id);return id;}
+function openPlan(){
+  if(state.penalty.active)return;
+  planDraft={plan:clonePlan(planFor(state,currentKey)),wd:keyWeekday(currentKey)};
+  renderPlan();
+  $('#plan').hidden=false;lockScroll();Snd.play('open');
+  const win=$('#plan .sheet-win');if(win)win.scrollTop=0;
+  setTimeout(()=>{const f=$('#plan .sys-h .ib');if(f)f.focus({preventScroll:true});},30);
+}
+function closePlan(){if($('#plan').hidden)return;$('#plan').hidden=true;planDraft=null;lockScroll();}
+function renderPlan(focusSel){
+  if(!planDraft)return;
+  const P=planDraft.plan,wd=planDraft.wd;if(!P.study[wd])P.study[wd]=[];
+  const day=P.study[wd];
+  const tpl=PLAN_TEMPLATES.map(t=>'<button class="tpl" data-act="plan-tpl" data-id="'+t.id+'"><b>'+esc(t.name)+'</b><small>'+esc(t.hint)+'</small></button>').join('');
+  const wrows=P.workout.map((w,i)=>'<div class="prow"><input type="text" class="pin" data-k="wn" data-i="'+i+'" maxlength="'+PLAN_NAME_MAX+'" value="'+esc(w.name)+'" placeholder="Упражнение" autocomplete="off" aria-label="Упражнение '+(i+1)+'">'+
+    '<input type="number" class="pin" data-k="wr" data-i="'+i+'" min="1" max="'+PLAN_REPS_MAX+'" inputmode="numeric" value="'+esc(w.reps)+'" aria-label="Сколько раз: '+esc(w.name||'упражнение '+(i+1))+'">'+
+    '<button class="ib" data-act="plan-del" data-k="w" data-i="'+i+'" aria-label="Убрать: '+esc(w.name||'упражнение '+(i+1))+'">'+ICON.trash+'</button></div>').join('');
+  const days=WD_ORDER.map(d=>'<button class="wday" data-act="plan-wd" data-id="'+d+'" aria-pressed="'+(d===wd)+'" aria-label="'+WEEKDAYS[d]+': блоков '+(P.study[d]||[]).length+'">'+WEEKDAYS_SHORT[d]+'<small>'+(P.study[d]||[]).length+'</small></button>').join('');
+  const srows=day.map((e,i)=>'<div class="prow"><input type="text" class="pin" data-k="sn" data-i="'+i+'" maxlength="'+PLAN_NAME_MAX+'" value="'+esc(e.name)+'" placeholder="Предмет или дело" autocomplete="off" aria-label="Блок '+(i+1)+'">'+
+    '<div class="pstep" role="group" aria-label="Номер блока"><button data-act="plan-blk" data-i="'+i+'" data-d="-1" aria-label="Номер блока меньше"'+(e.block<=0?' disabled':'')+'>−</button><span>'+(e.block?'№ '+e.block:'без №')+'</span><button data-act="plan-blk" data-i="'+i+'" data-d="1" aria-label="Номер блока больше"'+(e.block>=20?' disabled':'')+'>+</button></div>'+
+    '<button class="ib" data-act="plan-del" data-k="s" data-i="'+i+'" aria-label="Убрать блок '+(i+1)+'">'+ICON.trash+'</button></div>').join('');
+  $('#planBody').innerHTML=
+    '<p class="note">Свой план: тренировка на каждый день и учебные блоки по дням недели. Изменения начнут действовать сегодня, прошлые дни останутся как были.</p>'+
+    '<div class="fld"><span class="lb">Начать с шаблона</span><div class="tpls">'+tpl+'</div></div>'+
+    '<div class="sep"></div>'+
+    '<div class="fld"><span class="lb">Тренировка · каждый день</span><div class="plist">'+(wrows||'<p class="note">Упражнений нет: тренировки в плане не будет.</p>')+'</div>'+
+      '<div class="row"><button class="btn sm" data-act="plan-add" data-k="w"'+(P.workout.length>=PLAN_MAX_WORKOUT?' disabled':'')+'>'+ICON.plus+'Упражнение</button></div></div>'+
+    '<div class="sep"></div>'+
+    '<div class="fld"><span class="lb">Учёба · '+WEEKDAYS[wd]+'</span><div class="wdays" role="group" aria-label="День недели">'+days+'</div>'+
+      '<div class="plist">'+(srows||'<p class="note">На этот день блоков нет: это будет день без учёбы.</p>')+'</div>'+
+      '<div class="row"><button class="btn sm" data-act="plan-add" data-k="s"'+(day.length>=PLAN_MAX_STUDY?' disabled':'')+'>'+ICON.plus+'Блок</button>'+
+      '<button class="btn sm" data-act="plan-copy" data-id="wk">На все будни</button>'+
+      '<button class="btn sm" data-act="plan-copy" data-id="all">На все дни</button></div>'+
+      '<span class="note">Один блок — один сеанс фокуса на таймере, +'+STUDY_XP+' XP. Номер нужен, если предмет идёт несколько блоков подряд. Строки без названия не сохраняются.</span></div>'+
+    '<div class="msg" id="planMsg"></div>';
+  if(focusSel){const el=$(focusSel);if(el)el.focus({preventScroll:true});}
+}
+function planAct(act,b){
+  if(!planDraft)return;
+  const P=planDraft.plan,wd=planDraft.wd,day=P.study[wd]||(P.study[wd]=[]),i=+b.dataset.i,k=b.dataset.k;
+  switch(act){
+    case 'plan-wd':planDraft.wd=+b.dataset.id;Snd.play('click');renderPlan('[data-act="plan-wd"][data-id="'+b.dataset.id+'"]');break;
+    case 'plan-add':{
+      const used=planIds(P);
+      if(k==='w'){if(P.workout.length>=PLAN_MAX_WORKOUT)return;P.workout.push({id:newPlanId('w',used),name:'',reps:20,xp:WORKOUT_XP});renderPlan('.pin[data-k="wn"][data-i="'+(P.workout.length-1)+'"]');}
+      else{if(day.length>=PLAN_MAX_STUDY)return;day.push({id:newPlanId('s',used),name:'',block:0});renderPlan('.pin[data-k="sn"][data-i="'+(day.length-1)+'"]');}
+      Snd.play('click');break;}
+    case 'plan-del':{
+      const list=k==='w'?P.workout:day;list.splice(i,1);Snd.play('uncheck');
+      renderPlan(list.length?'[data-act="plan-del"][data-k="'+k+'"][data-i="'+Math.min(i,list.length-1)+'"]':'[data-act="plan-add"][data-k="'+k+'"]');break;}
+    case 'plan-blk':{const e=day[i];if(!e)return;e.block=Math.max(0,Math.min(20,e.block+(+b.dataset.d)));Snd.play('click');renderPlan('[data-act="plan-blk"][data-i="'+i+'"][data-d="'+b.dataset.d+'"]');break;}
+    case 'plan-copy':{
+      const targets=(b.dataset.id==='wk'?[1,2,3,4,5]:[0,1,2,3,4,5,6]).filter(d=>d!==wd);
+      targets.forEach(d=>{P.study[d]=day.map(e=>({id:e.id,name:e.name,block:e.block}));});
+      Snd.play('equip');renderPlan('[data-act="plan-copy"][data-id="'+b.dataset.id+'"]');
+      setMsg('#planMsg',(day.length?'Блоки дня «'+WEEKDAYS[wd]+'» скопированы':'День «'+WEEKDAYS[wd]+'» без учёбы скопирован')+' на '+targets.length+' '+plural(targets.length,'день','дня','дней')+'. Не забудь сохранить.','good');break;}
+    case 'plan-tpl':{
+      const t=PLAN_TEMPLATES.find(x=>x.id===b.dataset.id);if(!t)return;
+      planDraft.plan=clonePlan(t.plan);Snd.play('equip');renderPlan('[data-act="plan-tpl"][data-id="'+t.id+'"]');
+      setMsg('#planMsg','Шаблон «'+t.name+'» подставлен. Поправь под себя и нажми «Сохранить».','good');break;}
+  }
+}
+function savePlan(){
+  if(!planDraft)return;
+  const P=planDraft.plan;
+  const bad=P.workout.find(w=>String(w.name).trim()&&!(Math.round(Number(w.reps))>=1));
+  if(bad){setMsg('#planMsg','Укажи, сколько раз делать «'+String(bad.name).trim()+'».','bad');Snd.play('error');
+    const el=$('.pin[data-k="wr"][data-i="'+P.workout.indexOf(bad)+'"]');if(el)el.focus();return;}
+  const r=applyPlan(state,currentKey,P);
+  if(!r){setMsg('#planMsg','Не получилось сохранить: сегодняшний день уже закрыт.','bad');Snd.play('error');return;}
+  if(state.gates.day===currentKey&&!state.gates.list.some(g=>g.done)){state.gates.list=genDailyGates(state,currentKey);gateSel=null;}
+  touch();closePlan();Snd.play('equip');
+  const n=tasksFor(state,currentKey).length;
+  toast('PLAN','План сохранён: сегодня '+n+' '+plural(n,'задание','задания','заданий')+(r.xp?' · '+(r.xp>0?'+':'')+r.xp+' XP':''),r.xp<0?'bad':'');
+  celebrate(r.before,r.after);checkBoss();renderAll();
+}
 
 /* ---------- menu sheet ---------- */
 function refreshSheetAudio(){
@@ -3862,7 +4225,7 @@ function openSheet(){
       '<div class="row"><input type="file" id="imFile" accept=".json,.txt,application/json,text/plain" aria-label="Файл прогресса"><button class="btn" data-act="im-check">Проверить</button></div>'+
       '<div class="msg" id="imMsg"></div><div class="row" id="imConfirm" hidden></div></div>'+
     '<div class="sep"></div>'+
-    '<div class="fld"><span class="lb">Сброс</span><div class="row"><button class="btn warn" data-act="reset" id="resetBtn">Сбросить весь прогресс</button></div></div>'+
+    '<div class="fld"><span class="lb">Сброс</span><div class="row"><button class="btn warn" data-act="reset" id="resetBtn">Сбросить весь прогресс</button></div><span class="note">Опыт, уровни, история и повторения обнулятся. Твой план, свои колоды и карточки останутся.</span></div>'+
     '<div class="msg" id="syncMsg"></div>';
   refreshSheetAudio();
   $('#volSfx').addEventListener('input',e=>{state.vol.sfx=e.target.value/100;Snd.refresh();});
@@ -3926,7 +4289,10 @@ function resetProgress(){
   if(!resetArm||Date.now()-resetArm>4000){resetArm=Date.now();b.textContent='Нажми ещё раз для сброса';return;}
   resetArm=0;
   const keep={name:state.name,sound:state.sound,ambient:state.ambient,vol:state.vol,timerMode:state.timerMode};
+  const plan=state.plans.length?clonePlan(planFor(state,currentKey)):null,cards=state.cards;
   state=defaultState(currentKey);Object.assign(state,keep);state.intro=true;state.seenV=2;
+  if(plan)state.plans=[{from:currentKey,plan}];
+  state.cards.decks=cards.decks;state.cards.hidden=cards.hidden;state.cards.custom=cards.custom;state.cards.newPerDay=cards.newPerDay;
   ensureGates(state,currentKey);gateSel=null;
   state.updatedAt=Date.now();saveLocal();schedulePush();
   closeSheet();renderAll();toast('RESET','Прогресс сброшен','bad');
@@ -3938,27 +4304,32 @@ function showNotice(kind){
   $('#lvStack').innerHTML='<div class="lv-line" style="font-size:clamp(26px,8vw,40px)">'+(kind==='intro'?'Daily Quest has arrived':'The System has evolved')+'</div>';
   $('#lvInfo').innerHTML=kind==='intro'?
     '<div>Ты выбран Игроком. Каждый день система выдаёт задания: тренировка и учебные блоки по расписанию.</div>'+
+    '<div>Сейчас откроется настройка плана: выбери шаблон или впиши своё. Поменять план можно когда угодно: Tasks → «Настроить план».</div>'+
     '<div>Отмечай галочки, получай опыт, повышай уровень и ранг от E до S.</div>'+
     '<div>Карточки в Cards, врата и рейд-босс в Dungeon, статистика на Home.</div>'+
     '<div class="gold">Не выполнишь всё до полуночи — откроется Penalty Zone.</div>'
     :
-    '<div>Cards: интервальное повторение и квизы по 6 предметам.</div>'+
+    '<div>Свой план дня (Tasks → «Настроить план») и свои колоды карточек.</div>'+
     '<div>Таймер: режимы 30, 25 + 5 и 50 + 10 с перерывами.</div>'+
     '<div>Dungeon: еженедельный рейд-босс. Home: серии, график опыта, карта активности.</div>'+
     '<div class="gold">Новая музыка у каждого экрана. Громкость в меню.</div>';
-  $('#lvOk').textContent='Принять';$('#lvOk').dataset.mode='notice';
+  $('#lvOk').textContent='Принять';$('#lvOk').dataset.mode='notice';$('#lvOk').dataset.kind=kind;
   $('#lv').hidden=false;lockScroll();
 }
 function lvOk(){
   const btn=$('#lvOk');
-  if(btn.dataset.mode==='notice'){btn.dataset.mode='';state.intro=true;state.seenV=2;touch();$('#lv').hidden=true;lockScroll();Snd.play('notif');return;}
+  if(btn.dataset.mode==='notice'){
+    const first=btn.dataset.kind==='intro'&&!state.plans.length&&!state.penalty.active;
+    btn.dataset.mode='';btn.dataset.kind='';state.intro=true;state.seenV=2;touch();$('#lv').hidden=true;lockScroll();Snd.play('notif');
+    if(first)setTimeout(openPlan,250);
+    return;}
   $('#lv').hidden=true;lockScroll();
   if(lvQueue.length)setTimeout(showLv,150);
 }
 
 /* ---------- cloud mirror ---------- */
 const cloud={ref:null,ok:false,busy:false,again:false,t:0,ready:false};
-function pristine(st){return !st.xp&&!Object.keys(st.cards.prog).length&&!st.cards.custom.length&&!Object.keys(st.days).some(k=>Object.keys(st.days[k].done).length);}
+function pristine(st){return !st.xp&&!Object.keys(st.cards.prog).length&&!st.cards.custom.length&&!st.cards.decks.length&&!st.plans.length&&!Object.keys(st.days).some(k=>Object.keys(st.days[k].done).length);}
 function syncText(){return 'Сохранение: этот браузер ✓'+(cloud.ok?' · облако ✓':' · облако недоступно')+'.';}
 function schedulePush(){if(!cloud.ref||!cloud.ready)return;clearTimeout(cloud.t);cloud.t=setTimeout(doPush,1500);}
 async function doPush(){
@@ -4036,6 +4407,7 @@ function tick(){
     touch();
     if(timerUi.open)closeTimer();
     if(study)closeStudy();
+    closePlan();cardEdit=null;deckEdit=null;
     renderAll();
     if(gNew)toast('GATE','Новые врата открылись вместе с новым днём','gold');
     if(r.activated)activatePenaltyUi();
@@ -4115,6 +4487,21 @@ document.addEventListener('click',e=>{
     case 'card-add':addOneCard();break;
     case 'card-bulk':addBulk();break;
     case 'card-del':deleteCard(id,b);break;
+    case 'card-edit':cardEdit=id;deckEdit=null;Snd.play('open');renderCards();{const f=$('#eFront');if(f)f.focus({preventScroll:true});}break;
+    case 'card-cancel':{const was=cardEdit;cardEdit=null;Snd.play('close');renderCards();const e=$('[data-act="card-edit"][data-id="'+was+'"]');if(e)e.focus({preventScroll:true});break;}
+    case 'card-save':cardSaveNow(id);break;
+    case 'deck-add':deckAddNow();break;
+    case 'decks-manage':{openDetails('cDecks');Snd.play('open');const m=$('#cDecks');if(m)m.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});setTimeout(()=>{const f=$('#dName');if(f)f.focus({preventScroll:true});},reduce?0:400);break;}
+    case 'deck-color':deckColor=id;Snd.play('click');$$('[data-act="deck-color"]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.id===id?'true':'false'));break;
+    case 'deck-hide':{const on=!deckHidden(state,id);if(setDeckHidden(state,id,on)){touch();Snd.play(on?'uncheck':'check');renderCards();const x=$('[data-act="deck-hide"][data-id="'+id+'"]');if(x)x.focus({preventScroll:true});}break;}
+    case 'deck-ren':deckEdit=id;cardEdit=null;Snd.play('open');renderCards();{const f=$('#dRen');if(f){f.focus({preventScroll:true});f.select();}}break;
+    case 'deck-ren-ok':deckRenameNow(id);break;
+    case 'deck-ren-no':{const was=deckEdit;deckEdit=null;Snd.play('close');renderCards();const e=$('[data-act="deck-ren"][data-id="'+was+'"]');if(e)e.focus({preventScroll:true});break;}
+    case 'deck-del':deckDeleteNow(id,b);break;
+    case 'plan-open':openPlan();break;
+    case 'plan-close':Snd.play('close');closePlan();break;
+    case 'plan-save':savePlan();break;
+    case 'plan-wd':case 'plan-add':case 'plan-del':case 'plan-blk':case 'plan-copy':case 'plan-tpl':planAct(act,b);break;
     case 'menu':Snd.play('open');openSheet();break;
     case 'sheet-close':Snd.play('close');closeSheet();break;
     case 'snd':{
@@ -4153,13 +4540,32 @@ document.addEventListener('keydown',e=>{
     }
   }
   if(e.key==='Enter'&&e.target&&e.target.id==='priText'){e.preventDefault();priAddNow();return;}
+  if(e.key==='Enter'&&e.target){
+    const t=e.target.id;
+    if(t==='dName'){e.preventDefault();deckAddNow();return;}
+    if(t==='dRen'&&deckEdit){e.preventDefault();deckRenameNow(deckEdit);return;}
+    if((t==='eFront'||t==='eBack')&&cardEdit){e.preventDefault();cardSaveNow(cardEdit);return;}
+    if(e.target.classList&&e.target.classList.contains('pin')){e.preventDefault();return;}
+  }
   if(e.key!=='Escape')return;
   if(timerUi.open)closeTimer();
   else if(study||!$('#study').hidden)closeStudy();
+  else if(!$('#plan').hidden){Snd.play('close');closePlan();}
   else if(!$('#sheet').hidden)closeSheet();
+  else if(cardEdit||deckEdit){cardEdit=null;deckEdit=null;renderCards();}
   else if(pzPreview){pzPreview=null;renderPenaltyOverlay();refreshMood();}
 });
 window.addEventListener('hashchange',()=>setTab((location.hash||'').replace('#',''),true));
+/* typing in the plan editor goes straight into the draft, so re-rendering never loses it */
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(!planDraft||!el.classList||!el.classList.contains('pin'))return;
+  const i=+el.dataset.i,k=el.dataset.k,P=planDraft.plan;
+  if(k==='wn'&&P.workout[i])P.workout[i].name=el.value;
+  else if(k==='wr'&&P.workout[i])P.workout[i].reps=el.value===''?'':Number(el.value);
+  else if(k==='sn'){const d=P.study[planDraft.wd];if(d&&d[i])d[i].name=el.value;}
+});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='cDeck')cardDeckSel=e.target.value;});
 
 /* ---------- boot ---------- */
 (function boot(){

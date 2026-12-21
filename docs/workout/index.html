@@ -83,6 +83,8 @@ nav.bn button.on{color:var(--ln);text-shadow:0 0 8px var(--ln)}nav.bn button.loc
 nav.bn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #ov .mb{position:fixed;inset:0;z-index:20;background:rgba(2,4,10,.78);display:grid;place-items:center;padding:16px;backdrop-filter:blur(3px)}
 #ov .md{width:min(460px,100%);max-height:88vh;overflow:auto;animation:pop .25s ease-out}
+@supports(height:100dvh){#ov .md{max-height:calc(100dvh - 32px)}}
+@media(max-height:820px){#ov .artbox .art{max-height:32vh;object-fit:cover;object-position:50% 22%}}
 @keyframes pop{from{transform:scale(.9);opacity:0}}
 .mbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.mbtn .btn{flex:1}
 .bigt{font-size:clamp(40px,12vw,60px);font-weight:900;text-align:center;line-height:1;color:var(--ln);text-shadow:0 0 22px var(--ln);margin:6px 0}

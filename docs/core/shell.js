@@ -121,6 +121,45 @@
      .catch(function(e){ lockAuth(false); setMsg('aMsg', errText(e && e.code), 'bad'); });
   }
 
+  /* ---------- a new language reloads the page: keep where the person was and what they typed ---------- */
+  var KEY_KEEP = NS + '-keep', AUTH_FIELDS = ['eName', 'eMail', 'ePass', 'ePass2'];
+  function changeLang(code){
+    if (code === HS.lang || !HS.setLang(code)) return;
+    var k = {at: Date.now(), uid: user ? user.id : null}, onScreen = !$('#screen').hidden;
+    if (onScreen && !user){
+      k.auth = {mode: authMode, tab: emailTab, f: {}};
+      AUTH_FIELDS.forEach(function(id){ var el = $('#' + id); if (el && el.value) k.auth.f[id] = el.value; });
+    } else if (onScreen && user && draft){
+      var d = Object.assign({}, draft); delete d._res;
+      k.q = {draft: d, steps: steps, stepI: stepI, editing: editing};
+    } else if (user && !$('#settings').hidden){
+      k.settings = {top: $('#settings .sheet-win').scrollTop};
+    }
+    /* sessionStorage lives only in this tab, and the copy is read back and deleted right after the reload */
+    try{ sessionStorage.setItem(KEY_KEEP, JSON.stringify(k)); }catch(e){}
+    var url = new URL(location.href);
+    if (url.searchParams.has('lang')){ url.searchParams.set('lang', code); location.replace(url.href); }   /* ?lang= in the address wins over the saved choice */
+    else location.reload();
+  }
+  var kept = (function(){
+    try{ var k = JSON.parse(sessionStorage.getItem(KEY_KEEP)); sessionStorage.removeItem(KEY_KEEP); return k && Date.now() - k.at < 120000 ? k : null; }catch(e){ return null; }
+  })();
+  function keptFor(part, u){ var k = kept; if (!k || !k[part] || (k.uid || null) !== (u ? u.id : null)) return null; kept = null; return k[part]; }
+  function resumeQuestions(q){
+    draft = q.draft; editing = !!q.editing && !!(profile && profile.done);
+    if (!draft.fitness || !draft.study || !Array.isArray(draft.goals)) return false;
+    buildSteps();
+    if (Array.isArray(q.steps) && q.steps.length) steps = q.steps;   /* goals picked but not yet confirmed keep the old steps */
+    stepI = Math.max(0, Math.min(steps.length - 1, q.stepI | 0));
+    renderStep(); return true;
+  }
+  function startAuth(){
+    var a = keptFor('auth', null);
+    if (a){ authMode = a.mode === 'email' ? 'email' : 'home'; emailTab = a.tab === 'login' ? 'login' : 'register'; }
+    renderAuth();
+    if (a && a.f) AUTH_FIELDS.forEach(function(id){ var el = $('#' + id); if (el && a.f[id]) el.value = a.f[id]; });
+  }
+
   /* ---------- after sign-in ---------- */
   function claimLegacy(uid){
     /* data saved before accounts existed goes to the first account on this device */
@@ -139,7 +178,12 @@
     claimLegacy(u.id);
     return syncDown(u).then(function(){
       profile = get(pKey(u.id));
-      if (profile && profile.done) showApp();
+      var q = keptFor('q', u), st = keptFor('settings', u);
+      if (q && resumeQuestions(q)) return;
+      if (profile && profile.done){
+        showApp();
+        if (st){ openSettings(); var w = $('#settings .sheet-win'); if (w) w.scrollTop = st.top || 0; }
+      }
       else startQuestions(false, nameHint || u.name || '');
     });
   }
@@ -515,7 +559,7 @@
         break;
       case 's-goal': closeSettings(); startQuestions(true, '', 'goal'); break;
       case 's-test': closeSettings(); startQuestions(true, '', 'fitness'); break;
-      case 's-lang': if (id !== HS.lang && HS.setLang(id)) location.reload(); break;
+      case 's-lang': changeLang(id); break;
       case 'pref': {
         var on = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', on ? 'true' : 'false');
         setPref(id === 'sound' ? {sound: on} : {music: on}); break; }
@@ -532,7 +576,7 @@
     else if (k === 'deadline'){ if (P.isKey(el.value)){ draft.deadline = el.value; var w = Math.max(1, Math.ceil(P.daysBetween(today(), el.value) / 7)); var dn = $('#dlNote'); if (dn) dn.textContent = T('Срок: {0} · {1} {2}', HS.fullDate(el.value), w, HS.plural(w, 'неделя', 'недели', 'недель')); $$('[data-act="dl"]').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); }); } }
     else setPath(k, el.value);
   });
-  document.addEventListener('change', function(e){ if (e.target.id === 'langSel' && HS.setLang(e.target.value)) location.reload(); });
+  document.addEventListener('change', function(e){ if (e.target.id === 'langSel') changeLang(e.target.value); });
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && !$('#settings').hidden){ closeSettings(); return; }
     if (e.key === 'Enter' && draft && !$('#screen').hidden && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox'){ e.preventDefault(); nextStep(); }
@@ -558,7 +602,7 @@
   /* ---------- start ---------- */
   HS.tStatic(document.body);
   busy();
-  A.current().then(function(u){ if (u) enter(u, u.name); else renderAuth(); }).catch(function(){ renderAuth(); });
+  A.current().then(function(u){ if (u) enter(u, u.name); else startAuth(); }).catch(function(){ startAuth(); });
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }

@@ -441,6 +441,49 @@ def test_language_choice(browser):
     assert errors == []
 
 
+def test_changing_language_keeps_what_was_entered(browser):
+    """Switching the language reloads the page: nothing typed or chosen may be lost."""
+    page, errors = open_page(browser, "index.html")
+    # sign-in form: the typed fields survive
+    page.locator("[data-act='email']").click()
+    page.fill("#eName", "Вика"); page.fill("#eMail", "v@example.com")
+    page.select_option("#langSel", "es"); page.wait_for_selector("#eMail")
+    assert page.evaluate("() => document.documentElement.lang") == "es"
+    assert page.input_value("#eName") == "Вика" and page.input_value("#eMail") == "v@example.com"
+    page.locator("[data-act='auth-home']").click()
+    # questions: name, fitness, goals and the step stay
+    page.locator("[data-act='guest']").click()
+    page.wait_for_selector("#qName"); page.fill("#qName", "Вика")
+    page.locator("[data-act='q-next']").click()
+    page.locator("input[data-k='f.push']").fill("37")
+    page.locator("[data-act='q-next']").click()
+    page.locator("[data-act='goal'][data-id='strength']").click()
+    page.locator("[data-act='goal'][data-id='language']").click()
+    page.fill("#qText", "15 подтягиваний")
+    page.select_option("#langSel", "hi"); page.wait_for_selector(".goals")
+    assert page.evaluate("() => document.documentElement.lang") == "hi"
+    assert page.locator("[data-act='goal'][aria-pressed='true']").count() == 2
+    assert page.input_value("#qText") == "15 подтягиваний"
+    page.locator("[data-act='q-back']").click()
+    assert page.input_value("input[data-k='f.push']") == "37"
+    page.locator("[data-act='q-back']").click()
+    assert page.input_value("#qName") == "Вика"
+    page.locator("[data-act='q-next']").click(); page.locator("[data-act='q-next']").click()
+    page.locator("[data-act='q-next']").click()             # goals -> details: the language goal asks which language
+    assert page.locator("#qLang").count() == 1
+    # Settings stay open after a language change there
+    for _ in range(4):
+        if page.locator("#bar").is_visible(): break
+        page.locator("[data-act='q-next']").click(); page.wait_for_timeout(200)
+    page.wait_for_selector("#bar", state="visible")
+    settings(page)
+    page.locator("[data-act='s-lang'][data-id='en']").click()
+    page.wait_for_selector("#settings", state="visible")
+    assert page.evaluate("() => document.documentElement.lang") == "en"
+    assert store(page, f"hs-profile-{uid(page)}")["fitness"]["push"] == 37
+    assert errors == []
+
+
 def test_language_follows_the_browser(browser):
     page, errors = open_page(browser, "index.html", locale="hi-IN")
     assert page.evaluate("() => document.documentElement.lang") == "hi"

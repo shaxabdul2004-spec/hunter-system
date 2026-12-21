@@ -17,7 +17,7 @@ def browser():
 
 
 def open_page(browser, rel):
-    page = browser.new_page(viewport=PHONE)
+    page = browser.new_context(viewport=PHONE).new_page()  # fresh storage for every test
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto((DOCS / rel).as_uri())
@@ -35,12 +35,24 @@ def close_popups(page):
         page.wait_for_timeout(300)
 
 
-def test_landing_links_to_both_apps(browser):
+def test_one_app_switches_between_study_and_workouts(browser):
     page, errors = open_page(browser, "index.html")
-    hrefs = page.eval_on_selector_all("a.card", "els => els.map(e => e.getAttribute('href'))")
-    assert hrefs == ["study/", "workout/"]
-    for h in hrefs:
-        assert (DOCS / h / "index.html").exists()
+    study, workout = page.locator("#f-study"), page.locator("#f-workout")
+    # Study opens first; Workouts is not even loaded yet
+    assert study.is_visible() and not workout.is_visible()
+    assert workout.get_attribute("src") is None
+    page.get_by_role("tab", name="Тренировки").click()
+    page.wait_for_timeout(1500)
+    assert workout.is_visible() and not study.is_visible()
+    assert page.frame_locator("#f-workout").locator("nav.bn button").count() == 5
+    # Switching back keeps the Study app loaded (timers keep running)
+    page.get_by_role("tab", name="Учёба").click()
+    assert study.is_visible()
+    assert page.frame_locator("#f-study").locator(".bnav .tab").count() == 5
+    # The last choice is remembered on the next visit
+    page.get_by_role("tab", name="Тренировки").click()
+    page.reload(); page.wait_for_timeout(800)
+    assert workout.is_visible()
     assert errors == []
 
 

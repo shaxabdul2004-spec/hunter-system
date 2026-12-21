@@ -1,10 +1,10 @@
 # Hunter System
 
-Two self-improvement apps in the style of the *Solo Leveling* "System": you get daily quests, earn XP, level up from rank E to S, and face a Penalty Zone if you skip a day. Both run entirely in the browser. There's no account and no server, and your progress stays on your device.
+A self-improvement app in the style of the *Solo Leveling* "System": you get daily quests, earn XP, level up from rank E to S, and face a Penalty Zone if you skip a day. It has two parts, **Учёба** (Study) and **Тренировки** (Workouts), and a switch at the top moves between them. Each part keeps its own level and progress. It runs entirely in the browser. There's no account and no server, and your progress stays on your device.
 
-**Live:** https://shaxabdul2004-spec.github.io/hunter-system/
+**Live:** https://shaxabdul2004-spec.github.io/hunter-system/ (add `#study` or `#workout` to open a part directly)
 
-| App | What it does |
+| Part | What it does |
 |---|---|
 | **Study** (`docs/study/`) | Daily study tasks with a focus timer, flashcards with spaced repetition and quiz mode, gates and a weekly raid boss, a Penalty Zone for missed days, and activity stats (bar chart and heatmap). |
 | **Workouts** (`docs/workout/`), "Система" | Daily workout quests with sets and reps, XP, levels and hunter ranks, gates, pets you look after, skins and a shop, and a penalty zone. |
@@ -49,9 +49,9 @@ The tests open every page in a real browser (Chromium, phone-sized), click throu
 
 ```
 docs/                 the website (GitHub Pages serves this folder)
-  index.html          start page linking both apps
-  study/              Study app + its pictures in assets/
-  workout/            Workouts app (one self-contained file)
+  index.html          the app: top switch + both parts (each loads the first time you open it)
+  study/              Study part + its pictures in assets/
+  workout/            Workouts part (one self-contained file)
 tests/                browser tests
 ```
 

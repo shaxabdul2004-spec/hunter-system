@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hunter System</title>
+<meta name="description" content="Two Solo Leveling–style self-improvement apps: a study system with flashcards and a workout tracker. Runs in the browser, no account needed.">
+<style>
+:root{color-scheme:dark;--bg:#04060d;--ln:#39c2ff;--lnd:rgba(57,194,255,.35);--ink:#e8f3ff;--dim:#8ea3c4;--vio:#a580ff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:radial-gradient(900px 520px at 85% -10%,rgba(120,80,255,.22),transparent 60%),radial-gradient(800px 480px at 0% 110%,rgba(57,194,255,.14),transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:grid;place-items:center;padding:32px 16px}
+main{width:min(760px,100%);display:grid;gap:22px}
+h1{margin:0;font-size:clamp(34px,8vw,54px);letter-spacing:.14em;font-weight:900;color:var(--ln);text-shadow:0 0 18px var(--ln)}
+.lead{margin:0;color:var(--dim);max-width:56ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+a.card{position:relative;display:grid;gap:8px;padding:20px;border:1px solid var(--lnd);border-radius:8px;background:rgba(8,18,38,.8);color:inherit;text-decoration:none;box-shadow:0 0 24px rgba(57,194,255,.12);transition:box-shadow .2s,transform .2s}
+a.card:hover,a.card:focus-visible{box-shadow:0 0 30px rgba(57,194,255,.4);transform:translateY(-2px);outline:none}
+a.card.vio{--ln:var(--vio);border-color:rgba(165,128,255,.45)}
+a.card b{font-size:22px;color:var(--ln);letter-spacing:.06em}
+a.card span{color:var(--dim);font-size:15px}
+a.card em{font-style:normal;font-weight:700;color:var(--ln);margin-top:4px}
+footer{color:var(--dim);font-size:13px}
+footer a{color:var(--ln)}
+</style>
+</head>
+<body>
+<main>
+  <h1>HUNTER SYSTEM</h1>
+  <p class="lead">Две игры для самодисциплины в стиле Solo Leveling. Работают прямо в браузере, без регистрации; прогресс хранится на твоём устройстве.<br>
+  <small>Two Solo Leveling–style self-improvement apps. They run in the browser with no account; progress stays on your device.</small></p>
+  <div class="grid">
+    <a class="card" href="study/">
+      <b>Учёба · Study</b>
+      <span>Ежедневные задания, учебные блоки с таймером, карточки (латынь, анатомия, химия, физика, биология), врата и рейд-босс, штрафная зона.</span>
+      <em>Открыть →</em>
+    </a>
+    <a class="card vio" href="workout/">
+      <b>Тренировки · Workouts</b>
+      <span>Ежедневные квесты с подходами и повторениями, опыт, уровни и ранги, врата, питомцы, скины и лавка.</span>
+      <em>Открыть →</em>
+    </a>
+  </div>
+  <footer>Fan-made project, not affiliated with Solo Leveling or its publishers. · <a href="https://github.com/shaxabdul2004-spec/hunter-system">Source on GitHub</a></footer>
+</main>
+</body>
+</html>

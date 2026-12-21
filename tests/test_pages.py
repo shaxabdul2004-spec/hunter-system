@@ -1,15 +1,27 @@
-"""Smoke tests: every page opens in a real browser and every tab works without errors."""
+"""Smoke tests: every page opens in a real browser and every tab works without errors.
+
+The platform (index.html) starts with sign-in and the first-run questions; the two parts (Study,
+Workouts) still open on their own too, which the older tests use. Tests run in Russian (the source
+language) unless they test the other languages on purpose.
+"""
+import datetime
+import importlib.util
 import json
 import pathlib
+import re
 import struct
 
 import pytest
 from playwright.sync_api import sync_playwright
 
-DOCS = pathlib.Path(__file__).resolve().parent.parent / "docs"
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
 PHONE = {"width": 412, "height": 860}
 SMALL_PHONE = {"width": 360, "height": 740}
 STUDY_KEY = "hunter-system-v1"
+WORKOUT_KEY = "sys-train-v1"
+CYRILLIC = re.compile("[А-Яа-яЁё]")
+FITS = "() => document.documentElement.scrollWidth <= window.innerWidth"
 
 
 @pytest.fixture(scope="module")
@@ -20,17 +32,34 @@ def browser():
         b.close()
 
 
-def open_page(browser, rel, viewport=PHONE):
-    page = browser.new_context(viewport=viewport, has_touch=True).new_page()  # fresh storage for every test
+_contexts = []
+
+
+@pytest.fixture(autouse=True)
+def _close_windows():
+    """Each test gets fresh browser windows; close them afterwards so the browser does not slow down."""
+    yield
+    while _contexts:
+        try:
+            _contexts.pop().close()
+        except Exception:
+            pass
+
+
+def open_page(browser, rel, viewport=PHONE, locale="ru-RU", query=""):
+    ctx = browser.new_context(viewport=viewport, has_touch=True, locale=locale)  # fresh storage
+    _contexts.append(ctx)
+    page = ctx.new_page()
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.goto((DOCS / rel).as_uri())
+    page.goto((DOCS / rel).as_uri() + query)
     page.wait_for_timeout(1500)
     return page, errors
 
 
 def close_popups(page):
-    """Dismiss welcome / level-up windows and the first-run plan editor so tabs can be clicked."""
+    """Dismiss welcome / level-up windows and the first-run plan editor so tabs can be clicked.
+    Works on a page or on a frame of the platform."""
     for _ in range(6):
         btn = page.locator("#lvOk:visible, #ov .mbtn .btn:visible, #plan .pfoot [data-act='plan-close']:visible").first
         if btn.count() == 0:
@@ -51,9 +80,133 @@ def go(page, tab):
     page.wait_for_timeout(300)
 
 
+# ---------- platform helpers ----------
+def answer_questions(page, name="Тест", goals=("strength",), push=None, subjects="Математика, Физика", deadline_days=None):
+    """Walk the first-run questions with sensible answers and land in the app."""
+    page.wait_for_selector("#qName")
+    if name is not None:
+        page.fill("#qName", name)
+    nxt = page.locator("[data-act='q-next']")
+    nxt.click()                                            # -> fitness
+    page.wait_for_selector("input[data-k='f.push']")
+    if push is not None:
+        page.fill("input[data-k='f.push']", str(push))
+    nxt.click()                                            # -> goal
+    for g in goals:
+        page.locator(f"[data-act='goal'][data-id='{g}']").click()
+    nxt.click()
+    for _ in range(4):                                     # details (only for some goals) -> deadline -> plan
+        page.wait_for_timeout(150)
+        if page.locator("#qSubj").count() and not page.input_value("#qSubj"):
+            page.fill("#qSubj", subjects)
+        if page.locator("#qLang").count() and not page.input_value("#qLang"):
+            page.fill("#qLang", "английский")
+        if deadline_days and page.locator(f"[data-act='dl'][data-id='{deadline_days}']").count():
+            page.locator(f"[data-act='dl'][data-id='{deadline_days}']").click()
+            page.wait_for_timeout(150)
+        if page.locator(".plist").count():
+            break
+        nxt.click()
+    assert page.locator(".plist .pl").count() > 0          # the plan preview
+    nxt.click()                                            # "Начать путь"
+    page.wait_for_selector("#bar", state="visible")
+    page.wait_for_timeout(1500)
+
+
+def as_guest(page, **kw):
+    page.locator("[data-act='guest']").click()
+    answer_questions(page, **kw)
+
+
+def email_form(page, tab):
+    if page.locator("[data-act='email']").count():
+        page.locator("[data-act='email']").click()
+    page.locator(f"[data-act='etab'][data-id='{tab}']").click()
+    page.wait_for_timeout(100)
+
+
+def register(page, mail, password="secret1", name="Алиса", questions=True):
+    email_form(page, "register")
+    page.fill("#eName", name)
+    page.fill("#eMail", mail)
+    page.fill("#ePass", password)
+    page.fill("#ePass2", password)
+    page.locator("#eGo").click()
+    if questions:
+        answer_questions(page, name=None)
+
+
+def login(page, mail, password="secret1"):
+    email_form(page, "login")
+    page.fill("#eMail", mail)
+    page.fill("#ePass", password)
+    page.locator("#eGo").click()
+    page.wait_for_timeout(1500)
+
+
+def settings(page):
+    page.locator("#meBtn").click()
+    page.wait_for_selector("#settings", state="visible")
+
+
+def logout(page):
+    settings(page)
+    page.locator("[data-act='s-logout']").click()
+    page.wait_for_timeout(300)
+    if page.locator("#settings").is_visible():            # guests tap twice
+        page.locator("[data-act='s-logout']").click()
+    page.wait_for_selector("#authCard")
+
+
+def uid(page):
+    return page.evaluate("() => HS.shell.user.id")
+
+
+def store(page, key):
+    return page.evaluate("k => JSON.parse(localStorage.getItem(k))", key)
+
+
+def frame(page, app):
+    """The frame of one part, once its page has loaded and its app is running."""
+    f = None
+    for _ in range(40):
+        f = page.frame(url=lambda u: f"{app}/index.html" in u)
+        if f:
+            break
+        page.wait_for_timeout(250)
+    assert f is not None, app
+    f.wait_for_load_state("load")
+    key = (STUDY_KEY if app == "study" else WORKOUT_KEY) + ":" + uid(page)
+    f.wait_for_function("k => !!localStorage.getItem(k)", arg=key)    # the app has started and saved once
+    return f
+
+
+def part(page, app):
+    """What a part has saved for the signed-in account (the apps keep their state private)."""
+    page.wait_for_timeout(300)
+    return store(page, (STUDY_KEY if app == "study" else WORKOUT_KEY) + ":" + uid(page))
+
+
+def open_part(page, app):
+    page.locator(f".seg [data-app='{app}']").click()
+    page.wait_for_timeout(2000)
+    f = frame(page, app)
+    close_popups(f)
+    return f
+
+
+def msg(page):
+    page.wait_for_timeout(1200)
+    return page.locator("#aMsg").inner_text()
+
+
+# ---------- the platform ----------
 def test_one_app_switches_between_study_and_workouts(browser):
     page, errors = open_page(browser, "index.html")
     study, workout = page.locator("#f-study"), page.locator("#f-workout")
+    # nothing opens before sign-in
+    assert page.locator("#authCard").is_visible() and page.locator("#bar").is_hidden()
+    as_guest(page)
     # Study opens first; Workouts is not even loaded yet
     assert study.is_visible() and not workout.is_visible()
     assert workout.get_attribute("src") is None
@@ -65,13 +218,277 @@ def test_one_app_switches_between_study_and_workouts(browser):
     page.get_by_role("tab", name="Учёба").click()
     assert study.is_visible()
     assert page.frame_locator("#f-study").locator(".bnav .tab").count() == 5
-    # The last choice is remembered on the next visit
+    # The session and the last choice are remembered on the next visit
     page.get_by_role("tab", name="Тренировки").click()
-    page.reload(); page.wait_for_timeout(800)
-    assert workout.is_visible()
+    page.reload(); page.wait_for_timeout(1500)
+    assert workout.is_visible() and page.locator("#authCard").count() == 0
     assert errors == []
 
 
+def test_sign_in_screen_offers_every_way_in(browser):
+    page, errors = open_page(browser, "index.html")
+    for k in ["google", "apple", "github"]:
+        btn = page.locator(f"[data-act='oauth'][data-id='{k}']")
+        assert btn.is_visible()
+        assert "онлайн" in btn.inner_text().lower()               # without Firebase they explain instead of failing
+    assert page.locator("[data-act='email']").is_visible() and page.locator("[data-act='guest']").is_visible()
+    page.locator("[data-act='oauth'][data-id='google']").click()
+    text = msg(page)
+    assert "Google" in text and "гость" in text
+    assert errors == []
+
+
+def test_email_register_login_and_wrong_password(browser):
+    page, errors = open_page(browser, "index.html")
+    email_form(page, "register")
+    page.fill("#eName", "Алиса"); page.fill("#eMail", "alice@example.com")
+    page.fill("#ePass", "secret1"); page.fill("#ePass2", "secret2")
+    page.locator("#eGo").click()
+    assert "не совпадают" in msg(page)
+    page.fill("#ePass", "123"); page.fill("#ePass2", "123")
+    page.locator("#eGo").click()
+    assert "не короче 6" in msg(page)
+    page.fill("#ePass", "secret1"); page.fill("#ePass2", "secret1")
+    page.locator("#eGo").click()
+    page.wait_for_selector("#qName")
+    assert page.input_value("#qName") == "Алиса"           # the name from sign-up is already filled in
+    answer_questions(page, name=None)
+    assert page.locator("#meBtn").inner_text() == "А"
+    # the password itself is never stored, only a salted hash
+    raw = page.evaluate("() => localStorage.getItem('hs-accounts')")
+    acc = json.loads(raw)
+    assert len(acc) == 1 and acc[0]["email"] == "alice@example.com" and len(acc[0]["hash"]) == 64
+    assert "secret1" not in raw
+
+    logout(page)
+    assert page.evaluate("() => localStorage.getItem('hs-session')") is None
+    register(page, "Alice@Example.com", questions=False)
+    assert "уже зарегистрирована" in msg(page)
+    login(page, "alice@example.com", "wrong-pass")
+    assert "Неверная почта или пароль" in page.locator("#aMsg").inner_text()
+    login(page, "nobody@example.com")
+    assert "не найден" in page.locator("#aMsg").inner_text()
+    login(page, "alice@example.com")
+    # a known account goes straight to the app: no questions again
+    assert page.locator("#bar").is_visible() and page.locator("#qName").count() == 0
+    assert errors == []
+
+
+def test_questions_make_a_daily_plan(browser):
+    page, errors = open_page(browser, "index.html")
+    page.locator("[data-act='guest']").click()
+    page.wait_for_selector("#qName")
+    page.locator("[data-act='q-next']").click()
+    assert "Впиши имя" in page.locator("#qMsg").inner_text()  # a name is required
+    answer_questions(page, name="Борис", goals=("strength", "study"), push=12, deadline_days=30)
+    me = uid(page)
+    prof = store(page, f"hs-profile-{me}")
+    assert prof["done"] and prof["name"] == "Борис"
+    assert prof["goals"] == ["strength", "study"] and prof["fitness"]["push"] == 12
+    assert prof["deadline"] == (datetime.date.today() + datetime.timedelta(days=30)).isoformat()
+    assert prof["targets"]["push"] > 12                     # the goal is above today's level
+
+    sf = frame(page, "study")
+    close_popups(sf)
+    st = part(page, "study")
+    assert st["name"] == "Борис"
+    today = datetime.date.today().isoformat()
+    plans = sorted(st["plans"], key=lambda e: e["from"])
+    now = [e for e in plans if e["from"] <= today][-1]["plan"]
+    assert len(plans) >= 4                                  # one step per week up to the deadline
+    first = {w["name"]: w["reps"] for w in now["workout"]}
+    last = {w["name"]: w["reps"] for w in plans[-1]["plan"]["workout"]}
+    assert "Отжимания" in first
+    assert last["Отжимания"] > first["Отжимания"]          # the load grows towards the goal
+    blocks = [b["name"] for day in now["study"].values() for b in day]
+    assert "Математика" in blocks and "Физика" in blocks
+    # Tasks shows today's plan and Home shows the goal with its deadline
+    go(sf, "tasks")
+    assert "Отжимания" in sf.locator("#p-tasks").inner_text()
+    go(sf, "home")
+    assert sf.locator(".goalc").is_visible()
+    # Settings sum up the goal; "change goal" reopens the questions at the goal step
+    settings(page)
+    assert "Сила · Учёба и экзамены" in page.locator(".goalbox").inner_text()
+    page.locator("[data-act='s-goal']").click()
+    assert page.locator("[data-act='goal'][data-id='strength']").get_attribute("aria-pressed") == "true"
+    for _ in range(3):                                      # goal -> fitness -> name -> back past the first step = cancel
+        page.locator("[data-act='q-back']").click()
+    assert page.locator("#bar").is_visible()
+    assert errors == []
+
+
+def test_settings_reach_both_apps(browser):
+    page, errors = open_page(browser, "index.html")
+    as_guest(page, name="Альфа")
+    sf = frame(page, "study")
+    close_popups(sf)
+    wf = open_part(page, "workout")
+    assert part(page, "workout")["name"] == "Альфа"
+    # a new name reaches both parts at once
+    settings(page)
+    page.fill("#sName", "Бета")
+    page.locator("[data-act='s-name']").click()
+    page.wait_for_timeout(500)
+    assert page.locator("#meBtn").inner_text() == "Б"
+    assert part(page, "study")["name"] == "Бета" and part(page, "workout")["name"] == "Бета"
+    # sound off in Settings: both parts go quiet
+    page.locator("[data-act='pref'][data-id='sound']").click()
+    page.wait_for_timeout(400)
+    assert part(page, "study")["sound"] is False and part(page, "workout")["sound"] is False
+    page.locator("[data-act='s-close']").click()
+    # the parts open the same Settings from inside
+    page.locator(".seg [data-app='study']").click(); page.wait_for_timeout(300)
+    sf.locator("[data-act='menu']").first.click(); page.wait_for_timeout(300)
+    sf.get_by_role("button", name="Профиль, цель и все настройки").click()
+    page.wait_for_selector("#settings", state="visible")
+    assert sf.locator("#sheet").is_hidden()                 # the menu closes behind Settings
+    page.locator("[data-act='s-close']").click()
+    go(sf, "home")                                          # the goal card on Home opens them too
+    sf.get_by_role("button", name="Изменить цель").click()
+    page.wait_for_selector("#settings", state="visible")
+    assert errors == []
+
+
+def test_accounts_keep_separate_progress(browser):
+    page, errors = open_page(browser, "index.html")
+    register(page, "a@example.com", name="Аня")
+    sf = frame(page, "study")
+    close_popups(sf)
+    go(sf, "tasks")
+    sf.locator("#p-tasks [data-act='chk']").first.click(); page.wait_for_timeout(300)
+    close_popups(sf)
+    xp_a = part(page, "study")["xp"]
+    assert xp_a > 0
+    logout(page)
+    register(page, "b@example.com", name="Боря")
+    sf = frame(page, "study")
+    close_popups(sf)
+    assert part(page, "study")["xp"] == 0 and part(page, "study")["name"] == "Боря"
+    logout(page)
+    login(page, "a@example.com")
+    sf = frame(page, "study")
+    close_popups(sf)
+    assert part(page, "study")["xp"] == xp_a and part(page, "study")["name"] == "Аня"
+    # each account has its own saves
+    keys = page.evaluate("() => Object.keys(localStorage)")
+    assert sum(k.startswith(STUDY_KEY + ":") for k in keys) == 2
+    assert STUDY_KEY not in keys
+    assert errors == []
+
+
+def test_reset_logout_and_delete_account(browser):
+    page, errors = open_page(browser, "index.html")
+    as_guest(page, name="Гость")
+    sf = frame(page, "study")
+    close_popups(sf)
+    go(sf, "tasks")
+    sf.locator("#p-tasks [data-act='chk']").first.click(); page.wait_for_timeout(300)
+    close_popups(sf)
+    assert part(page, "study")["xp"] > 0
+    me = uid(page)
+    # reset (two taps) wipes progress but keeps the profile and the plan
+    settings(page)
+    page.locator("[data-act='s-reset']").click(); page.locator("[data-act='s-reset']").click()
+    page.wait_for_timeout(2000)
+    sf = frame(page, "study")
+    close_popups(sf)
+    assert part(page, "study")["xp"] == 0 and part(page, "study")["name"] == "Гость"
+    assert store(page, f"hs-profile-{me}")["done"]
+    # a guest is warned before logging out: one tap is not enough
+    settings(page)
+    assert "вернуться в этот аккаунт будет нельзя" in page.locator("#settings").inner_text()
+    page.locator("[data-act='s-logout']").click(); page.wait_for_timeout(300)
+    assert page.locator("#bar").is_visible() or page.locator("#settings").is_visible()
+    assert page.locator("#authCard").count() == 0
+    page.locator("[data-act='s-close']").click()
+    # delete (two taps): the account and every save of it are gone
+    settings(page)
+    page.locator("[data-act='s-delete']").click(); page.locator("[data-act='s-delete']").click()
+    page.wait_for_selector("#authCard")
+    keys = page.evaluate("() => Object.keys(localStorage)")
+    assert not [k for k in keys if me in k]
+    assert store(page, "hs-accounts") == []
+    assert errors == []
+
+
+# ---------- languages ----------
+def test_language_choice(browser):
+    page, errors = open_page(browser, "index.html")
+    page.select_option("#langSel", "en")
+    page.wait_for_timeout(1500)
+    assert page.evaluate("() => document.documentElement.lang") == "en"
+    assert not CYRILLIC.search(page.locator("#authCard").inner_text())
+    page.locator("[data-act='guest']").click()
+    page.wait_for_selector("#qName")
+    assert not CYRILLIC.search(page.locator("#screen").inner_text().replace("Русский", ""))  # the list shows each language in itself
+    answer_questions(page, name="Tester", goals=("strength", "language"))
+    assert not CYRILLIC.search(page.locator("#bar").inner_text())
+    sf = frame(page, "study")
+    assert sf.evaluate("() => document.documentElement.lang") == "en"
+    # the plan made from the goal speaks the chosen language too
+    close_popups(sf)
+    go(sf, "tasks")
+    assert "Push-ups" in sf.locator("#p-tasks").inner_text()
+    # another language from Settings: the page reloads in it and the parts follow
+    settings(page)
+    assert not CYRILLIC.search(page.locator("#settings").inner_text().replace("Русский", ""))
+    page.locator("[data-act='s-lang'][data-id='es']").click()
+    page.wait_for_timeout(2500)
+    assert page.evaluate("() => document.documentElement.lang") == "es"
+    assert page.title().startswith("Estudio")
+    assert frame(page, "study").evaluate("() => document.documentElement.lang") == "es"
+    assert errors == []
+
+
+def test_language_follows_the_browser(browser):
+    page, errors = open_page(browser, "index.html", locale="hi-IN")
+    assert page.evaluate("() => document.documentElement.lang") == "hi"
+    page, errors2 = open_page(browser, "index.html", locale="de-DE")   # not offered: English, not Russian
+    assert page.evaluate("() => document.documentElement.lang") == "en"
+    assert errors == [] and errors2 == []
+
+
+@pytest.mark.parametrize("lang", ["en", "es", "zh", "hi"])
+def test_apps_show_no_russian(browser, lang):
+    """Every tab of both parts is fully translated (the ready-made Russian card decks are content, not UI)."""
+    left = []
+    page, errors = open_page(browser, "study/index.html", query=f"?lang={lang}")
+    close_popups(page)
+    for tab in ["home", "tasks", "dungeon", "penalty"]:
+        go(page, tab)
+        close_popups(page)
+        left += [f"study/{tab}: {t}" for t in page.locator(f"#p-{tab}").inner_text().split("\n") if CYRILLIC.search(t)]
+    page, errors2 = open_page(browser, "workout/index.html", query=f"?lang={lang}")
+    close_popups(page)
+    for v in ["status", "quest", "gates", "shop", "log"]:
+        page.locator(f"nav.bn button[data-x='{v}']").click(); page.wait_for_timeout(400)
+        close_popups(page)
+        left += [f"workout/{v}: {t}" for t in page.locator("body").inner_text().split("\n") if CYRILLIC.search(t)]
+    assert left == []
+    assert errors == [] and errors2 == []
+
+
+def load_i18n_tool():
+    spec = importlib.util.spec_from_file_location("i18n_tool", ROOT / "tools" / "i18n.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_every_phrase_has_every_translation():
+    """Run tools/i18n.py extract + build after changing Russian text; this fails until that is done."""
+    tool = load_i18n_tool()
+    phrases = {k for _, k, _ in tool.collect()}
+    assert phrases == set(tool.source()), "tools/i18n/source.tsv is out of date: run tools/i18n.py extract"
+    for code in tool.LANGS:
+        js = (DOCS / "core" / "lang" / f"{code}.js").read_text(encoding="utf-8")
+        built = json.loads(js[js.index("HS.dict(") + 8: js.rindex(");")])
+        missing = sorted(phrases - set(built))
+        assert not missing, f"{code}: {len(missing)} phrases without translation, e.g. {missing[:5]}"
+
+
+# ---------- the parts on their own ----------
 def test_study_app_tabs(browser):
     page, errors = open_page(browser, "study/index.html")
     assert page.title() == "Hunter System"
@@ -194,17 +611,16 @@ def test_own_decks_hide_edit_delete(browser):
     assert errors == []
 
 
-@pytest.mark.parametrize("rel", ["index.html", "study/index.html", "workout/index.html"])
+@pytest.mark.parametrize("rel", ["study/index.html", "workout/index.html"])
 def test_phone_screens_fit_without_sideways_scroll(browser, rel):
     page, errors = open_page(browser, rel, SMALL_PHONE)
     close_popups(page)
-    fits = "() => document.documentElement.scrollWidth <= window.innerWidth"
-    assert page.evaluate(fits)
+    assert page.evaluate(FITS)
     if rel == "study/index.html":
         for tab in ["home", "tasks", "cards", "dungeon", "penalty"]:
             go(page, tab)
             close_popups(page)
-            assert page.evaluate(fits), tab
+            assert page.evaluate(FITS), tab
         go(page, "tasks")
         page.locator("#p-tasks [data-act='plan-open']").first.click()
         page.wait_for_timeout(300)
@@ -218,6 +634,42 @@ def test_phone_screens_fit_without_sideways_scroll(browser, rel):
     assert errors == []
 
 
+@pytest.mark.parametrize("lang", ["ru", "es", "hi"])
+def test_sign_in_questions_and_settings_fit_small_phones(browser, lang):
+    """Spanish and Hindi words are long: no screen of the platform may scroll sideways on a 360 px phone."""
+    page, errors = open_page(browser, "index.html", SMALL_PHONE, query=f"?lang={lang}")
+    assert page.evaluate(FITS)
+    page.locator("[data-act='email']").click()
+    assert page.evaluate(FITS)
+    page.locator("[data-act='auth-home']").click()
+    page.locator("[data-act='guest']").click()
+    page.wait_for_selector("#qName")
+    page.fill("#qName", "Tester")
+    nxt = page.locator("[data-act='q-next']")
+    for _ in range(6):
+        assert page.evaluate(FITS)
+        if page.locator(".goals").count():
+            for g in ["strength", "study", "language"]:
+                page.locator(f"[data-act='goal'][data-id='{g}']").click()
+        if page.locator("#qSubj").count():
+            page.fill("#qSubj", "Math, Physics")
+        if page.locator("#qLang").count():
+            page.fill("#qLang", "English")
+        nxt.click(); page.wait_for_timeout(200)
+        if page.locator("#bar").is_visible():
+            break
+    page.wait_for_timeout(1500)
+    assert page.evaluate(FITS)
+    settings(page)
+    sheet = page.locator("#settings .sheet-win, #settings > div").first
+    assert sheet.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+    small = page.evaluate("""() => [...document.querySelectorAll('#settings button')]
+        .filter(b => b.offsetParent && b.getBoundingClientRect().height < 32).length""")
+    assert small == 0
+    assert errors == []
+
+
+# ---------- files ----------
 def png_size(path):
     with open(path, "rb") as f:
         head = f.read(24)
@@ -229,7 +681,8 @@ def test_phone_install_files():
     """The start page can be added to a phone's home screen and opens offline."""
     shell = (DOCS / "index.html").read_text(encoding="utf-8")
     assert 'rel="manifest" href="manifest.webmanifest"' in shell
-    assert 'rel="apple-touch-icon"' in shell and "serviceWorker" in shell
+    assert 'rel="apple-touch-icon"' in shell
+    assert "serviceWorker" in (DOCS / "core" / "shell.js").read_text(encoding="utf-8")
     man = json.loads((DOCS / "manifest.webmanifest").read_text(encoding="utf-8"))
     assert man["display"] == "standalone" and man["start_url"] == "./"
     for icon in man["icons"]:
@@ -238,9 +691,14 @@ def test_phone_install_files():
     assert png_size(DOCS / "icons" / "apple-touch-icon.png") == (180, 180)
     sw = (DOCS / "sw.js").read_text(encoding="utf-8")
     core = sw.split("const CORE = [")[1].split("];")[0]
-    for name in [x.strip().strip("'") for x in core.replace("\n", " ").split(",") if x.strip()]:
+    cached = [x.strip().strip("'") for x in core.replace("\n", " ").split(",") if x.strip()]
+    for name in cached:
         if name != "./":
             assert (DOCS / name).exists(), name
+    # every script and language file the platform needs is cached for offline use
+    for f in sorted((DOCS / "core").rglob("*")):
+        if f.is_file():
+            assert f.relative_to(DOCS).as_posix() in cached, f.name
 
 
 def test_study_images_load(browser):

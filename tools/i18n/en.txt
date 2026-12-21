@@ -1,0 +1,1458 @@
+# English. One phrase per line: hash|translation (see tools/i18n.py). Source: tools/i18n/source.tsv
+b9bp7k|Check the email address.
+egl6le|The password must be at least 6 characters.
+15zc123|This email is already registered. Sign in on the “Sign in” tab.
+7hf2aq|No account with this email.
+ap76mn|Wrong email or password.
+7yzduz|The passwords don't match.
+skhio8|Sign-in cancelled.
+1ocrfdi|No connection to the server. Check the internet.
+kgx8p7|Too many attempts. Wait a little.
+18it81n|This sign-in method isn't enabled in Firebase yet.
+145aab1|The site address isn't added in Firebase (Authorized domains).
+4fnrdq|This browser can't store a password safely. Continue as a guest.
+3w40ok|To delete the account, sign in again and repeat.
+5i5w56|That didn't work. Try again.
+rgj735|Guest
+hd647z|Email
+18nep1q|Language
+13lysw9|Loading
+1dcw4cp|Back
+grikvd|Sign up
+3mo60q|Sign in
+xths0s|Name or nickname
+1l0wi4n|Password
+1awddtg|Repeat the password
+1tq5jtz|Create account
+1h4dl4y|Sign in
+ab92wg|The password is kept by Firebase (Google); we never see it.
+1fuscs8|The account is stored on this device. The password is saved only as a protected hash.
+nfmnk8|Sign in to the System
+rhegco|Choose how to sign in. Your goal, plan and progress will be tied to the account.
+o4be9s|Continue with {0}
+s3db11|online
+1gumlq7|Email and password
+e3h4o4|or
+b5x8vx|Continue as a guest
+6tqdn6|With an account, progress is saved online and available on all your devices.
+q17r1e|Accounts and progress are stored on this device. Google, Apple and GitHub sign-in works once online accounts are connected to the site.
+7ko8cw|Study and workouts like a game: quests, XP, ranks
+1g2n3gc|Checking…
+x4owtv|Study
+f2jt1r|Workouts
+l9yjn3|Strength
+170jk3z|More push-ups and pull-ups in a row
+dxro1y|Weight loss and definition
+1bbx6nz|More movement every day
+a7s3x8|Endurance
+1otv0xv|Run longer, get tired less
+1nhmdj6|Study and exams
+1rz7hfn|Focus blocks by subject
+23x9g|Foreign language
+sgtxk1|A little every day
+10rdqxq|Discipline and routine
+v7jn78|Reading, stretching, habits
+f2hlo4|Less
+ee8hai|More
+3aecjc|What should we call you?
+117ce2y|You'll see your name or nickname in your hunter profile.
+p23tsj|For example: Shadow
+j7iyjd|Your shape right now
+1y26w7m|How many you can do in one set with good form. Not sure? Pick a level and the numbers fill in.
+10pul2h|Beginner
+ulfk63|Intermediate
+1wsz6f4|Advanced
+nt5cs3|Push-ups
+1h4s6p7|max in a row
+1clt4gs|Pull-ups
+1m266c1|No pull-up bar
+1h29q9u|Squats
+1s4lz7u|Plank
+fg20ah|seconds
+15tv08o|Your goal
+1ck8fhk|Pick up to three directions.
+h4n0jt|Your goal in your own words (optional)
+12xeyb3|For example: 15 pull-ups by summer and pass my exams
+16pif6y|More about the goal
+13ov0zy|The numbers are filled in for you. Change them if you want something else.
+dislze|I want to do in a row
+met4si|now {0}
+1nbbqpr|Goal: push-ups
+e5n1aw|Goal: pull-ups
+pjn6dy|Goal: squats
+1cgody6|Plank, seconds
+fv5ll2|Goal: plank
+klp5kx|Study per day
+177y8s4|{0} h
+ihm44b|Subjects, separated by commas
+1drzvys|For example: Math, Physics, History
+11kyj0k|Which language are you learning?
+ataq6q|For example: Spanish
+1xyylpn|By when?
+19d7qgs|The plan will grow step by step and reach the goal by this date.
+1chqk77|1 month
+8qydxf|3 months
+sv964x|6 months
+12mcahb|1 year
+1kszkul|Custom date
+b060nm|Deadline: {0} · {1} {2}
+10sw33q|week
+162oja7|weeks
+10iwher|weeks
+1wy0pvc|Your plan is ready
+6yk2ma|The load grows a little every week. You can change the plan any time: Tasks → “Edit plan”.
+z4wnhs|“{0}”: the goal of {1} by the deadline is too steep. The plan grows safely, up to {2} a day. Extend the deadline if you want more.
+9cmbos|Daily workout: now → by the deadline
+1e7xl4u|Study blocks per day (30 minutes each)
+110xdga|Deadline: {0} · weeks: {1}
+1d0cpfv|Cancel
+1g85lvz|Save plan
+w0hhlf|Start the journey
+1s86pj9|Next
+1b4v2n1|Enter a name or nickname.
+1pysqju|Pick at least one goal.
+1h37a9e|Pick a date in the future.
+1yx9ajd|Welcome, {0}! Today's plan is ready.
+zjz5si|The plan is updated starting today.
+14mi62b|Deadline: {0} · {1} {2} left
+lkuklv|day
+vsqnzj|days
+gh11ik|days
+zvk765|The deadline {0} has passed. Set a new goal.
+hm0lkx|30 min
+ez1von|Profile
+fmkgm2|No name
+hjhxwq|on this device
+4njbq2|Save
+pf7fi8|Link an email so you don't lose your progress
+1j2mkxg|Password (at least 6 characters)
+c1295k|Link
+1dk0uc4|Goal and plan
+bbhplb|Change goal and plan
+itt2gv|Retake the test
+ysslmc|The new plan starts today. Past days and XP stay.
+etm0zp|Sound
+99ssi|Sound effects
+1heakwo|Music
+1pf3rxw|Default timer
+1d06rb4|New cards per day
+1if3l47|Data
+1pdo1b4|Download a copy
+u3ve4g|Load a copy
+66vqf|Reset progress
+18dtf7s|A reset clears XP and history in both parts. Profile, goal and plan stay.
+fvnk2d|Account
+c80x6j|Sign out
+n5y7ih|Delete account
+xtfh8v|About
+qu73h8|On your phone, open the site and choose “Add to Home Screen”: the app opens full screen and works offline.
+pw84kc|Saved
+xrz4xo|The file is saved to Downloads.
+1tq6z3t|This is not a Hunter System file.
+118rj9k|Copy loaded.
+shbye8|Progress reset.
+1xd6il7|Account deleted.
+1g3xp8u|Sign-in with {0} will appear once online accounts are connected to the site. For now, use email or continue as a guest: everything is saved on this device.
+9uywhs|Opening the sign-in window…
+11rrvu0|You can pick up to three goals.
+vc3ia6|Email linked. You can now sign in with it.
+2tvt72|Tap again to reset
+1ryc7rs|Tap again: delete forever
+1wd5wqc|Negative pull-ups
+muaj76|Burpees
+i9whff|Walking or running, minutes
+1wlhdi5|Stretching, minutes
+sefzq6|Language: {0}
+tukga3|words
+1kgc3m9|Reading
+1n7fn4l|Rest and a walk
+1xs7fy|Settings
+1y0og3i|Section
+lh4cry|Profile and settings
+9wpu9j|Close
+1io565h|Sunday
+bib1or|Monday
+d5k2ms|Tuesday
+7fwvtr|Wednesday
+pkney5|Thursday
+wdd8ts|Friday
+10mwbeh|Saturday
+vtoycc|Sun
+2znn55|Mon
+wnnrf9|Tue
+r5mt38|Wed
+5htt58|Thu
+roo9vo|Fri
+14r3c2v|Sat
+h814j6|January
+jdpuii|February
+7dyu3d|March
+f5doqh|April
+1c2arne|May
+1a2thjr|June
+1ixvn59|July
+1tjv1gm|August
+r5h0kp|September
+516jfw|October
+1b85fdn|November
+kr5rre|December
+f1hzgx|Jan
+1lypfa8|Feb
+18gfxmr|Mar
+6dc3ww|Apr
+e1uvtu|Jun
+cdx9o0|Jul
+1dec0os|Aug
+ga6tv6|Sep
+k59mgp|Oct
+qsj6qf|Nov
+ytd66g|Dec
+ng9gcl|one block, no break
+n3fmda|Pomodoro: 25 min focus, 5 min rest
+1yxbqss|Long focus: 50 min, 10 min rest
+efphkf|Anatomy (review)
+tsp939|Surgery
+1f3dhys|Latin
+1b8dza1|Chemistry
+fdnj77|Anatomy
+jozw2c|Physics
+1ghod0b|Introduction to the profession
+ojmux0|Biology/Genetics
+20vrh8|Computer science
+1yrf532|Physics (review)
+19i7dl5|Biology (review)
+15s6e86|Computer science (review)
+1nup5bs|History/Bioethics
+ips4b1|Biology
+88xoxc|Rest and mana-restoring meditation
+wv764g|Crunches
+17bp1ph|Medical student
+1mbc2vv|workout + first-year subjects
+17594h7|Universal
+n4b7xv|light workout + 2 study blocks
+1lgfdyx|Empty
+18yd8bm|start from scratch
+1arzkge|(?:^|\W)rest\b|meditat
+hzvhlk|Focus blocks, 30 minutes each
+1xpbsbl|instead of the workout
+1wf2m26|Rookie Hunter
+zn1ddz|Awakened
+1e2oe0r|Daily Grinder
+1nae0l2|Gate Raider
+jo87v9|Mana Scholar
+c4fe3c|Shadow Knight
+1ta7cf6|Shadow Commander
+6df7bp|Iron Will
+1qphx1j|Sovereign of Shadows
+1dl7mxg|Raid Conqueror
+1usq7p7|Defeat the weekly boss
+1j5o2b|Unbroken
+1fir87a|7 full days in a row
+1fobtc9|Keeper of the Grimoire
+e3wvn4|300 card reviews
+43q240|Deep Focus
+36ph46|50 hours of focus on the timer
+gzdoz7|Iron Body
+10ltz72|15,000 reps in total
+1lglc7z|Cave
+1dl5yrz|Crypt
+1cepe4h|Citadel
+xzagdx|Abyss
+w4ptzr|Spire
+1i2zvpn|Catacombs
+vxaccc|Bastion
+a5jqjs|Tomb
+jmr3v8|Hall
+dgkzvg|Labyrinth
+j0nbp5|of Ash
+1k65c69|of Whispers
+1e0rsa3|of Rusted Blades
+nq73tc|of the Pale Moon
+1g6tfbl|of Forgotten Kings
+123r4zb|of Silent Shadows
+h0o8zw|of Black Ice
+1hu6mdx|of Echoes
+1likdai|of the Crimson Night
+1nw4duh|of Dead Stars
+ks3x9k|Burpees: 
+ya2vg0| times
+ftlits|Plank: 
+adokaz| seconds
+bjvt62|Lunges: 
+1341o6o|Star jumps: 
+14c4uf|Mountain climbers: 
+1m378l9|Wall sit: 
+1wts5eg|Close-grip push-ups: 
+jw56ru|Review 
+zuv5d| terms on «
+mlht24|» without hints
+1dg98a2|Solve 
+wsqv79| test questions on «
+as1qji|Explain the topic «
+1hm6fxy|» out loud as if you were teaching: 
+rz2re3| minutes
+1plejj1|Make 
+1bdqsbb| flashcards on «
+1w25v2e|» and test yourself
+tt50vd|Write a one-page summary on «
+156tctx|Draw a diagram or table on «
+aedyze|Crimson Knight
+86zop1|Frost Giant
+1axwta0|Bone Lord
+colzlh|Abyss Serpent
+132z8c|Mana Devourer
+4n23bm|Spire Warden
+1ihuvnt|Archive Demon
+n6qxiu|Lord of Ash
+8t16nl|Hunter
+yb62ow|current topic
+15vfdni|My cards
+gaioqt|This is not a progress file.
+1iyqo0d|Couldn't read the JSON. Check that the whole text is pasted.
+2klk6u|today
+df80vi|1 day
+nntjw7|Sound: 
+x6qwjt|effects and music
+1awy5al|effects only
+1dcanmc|off
+b3dh0m|. Tap to switch
+pk9a57|<div class="chart" role="img" aria-label="XP per day for 14 days, total 
+12wdyoy| of 
+1y12eeq|<div class="heatwrap"><div class="hdays"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span></div><div class="heat" role="img" aria-label="Tasks done per day over 12 weeks">
+189vtzp|<div class="hlegend">Less <i class="hc"></i><i class="hc l1"></i><i class="hc l2"></i><i class="hc l3"></i><i class="hc l4"></i> full day</div>
+1l0nuzg|</span><span>to LV 
+14zmi5c|<p class="hdesc">Total XP: 
+1growy7| XP. Full days in a row: 
+njuclf|Next rank: 
+1m7ejrd| at level 
+18t3xd8|Highest rank reached.
+1df4fk9|" title="Level 
+1fbq7gn|</b><span>strength level</span></div>
+193ai18| XP</span><span>workouts and gates</span></div></div></article>
+1ajgcpd|</b><span>intelligence level</span></div>
+1b3yrth| XP</span><span>study and cards</span></div></div></article>
+xmxf33|Done 
+cw84lk|No tasks for today
+jtxkjm| XP for a full day</span></div>
+hh2s4b|<div class="note">Until midnight: <b data-cd>--:--:--</b></div></div>
+17ce8wd|<button class="btn solid" data-act="tab" data-tab="tasks">Open Tasks</button>
+1xr7vd|<button class="btn solid" data-act="plan-open">Edit plan</button>
+1ck1fyv|<article class="sys"><div class="sys-h">Status<span class="r">since 
+jz5yvu|days in a row
+slf2pm|best streak
+1a51imh|full days
+1cgx56s|study blocks
+18fpzp7|hours of focus
+ax4ekb|reps
+3lkr75|card reviews
+1qdzhdz|gates cleared
+1ay3r9v|main quests done 
+bqjqtz| · bosses 
+131djey| · penalties 
+8fxh0p|<article class="sys"><div class="sys-h">XP for 14 days<span class="r">
+11ojuff|<article class="sys"><div class="sys-h">Activity<span class="r">12 weeks</span></div><div class="sys-b" style="display:flex;flex-direction:column;gap:10px">
+1xpzq6r|target
+g1ohu7|{0} {1} left
+1xqevql|deadline passed
+1pfzmes|Start: {0}
+uetf54|Deadline: {0}
+143jgi|Change goal
+1g7lr4n|</div><div class="t-meta">Custom task</div></div>
+10siczv|" aria-label="Mark done: 
+gvdd77|block 
+1twz6kz|study
+y8zoeq| aria-label="Remove: 
+8sxq90|done
+1mt79of|remove
+13vpqhx|<p class="note">Pick 1–
+17oj50i| things that matter most today. They go to the top; the rest can wait. Finish all the main ones to get +
+k452re|<div class="pri-lbrow"><span class="pri-lb">From today's plan</span><button class="lnk" data-act="plan-open">Change plan</button></div>
+5d5ipe|<p class="note">Today's plan is empty. Write your own task below or set up the plan.</p>
+f7s62n|<label class="pri-lb" for="priText">Custom task</label>
+zv6ns3|" autocomplete="off" placeholder="For example: read a chapter"
+1v7x741|>Add</button></div>
+scrjxw|<div class="pri-bot"><span class="muted small">Selected 
+1k8tmov|>Done</button></div>
+1tomyi0|Main quest done: +
+1113xsh| XP earned
+eagwg8|Finish all the main ones: +
+184eoaz|<button class="lnk" data-act="pri-edit">Change</button></div></div>
+92j56i|Main quest · priorities<span class="r">
+1ebkkhy|not chosen
+u0lc4n|<span>Done</span>
+e46mio|reps · STR +
+1y4zz7m|" aria-label="Timer: 
+1nchz1v|Block 
+1psg01b|, block 
+ev71ks|<li class="task moved"><span class="note">Everything from here is in the “main quest” at the top.</span></li>
+g08gqx|Quests refresh by themselves every day
+1qxfpzt|Today's plan is empty
+116jbjn| done
+x2wrrf|No tasks: the streak won't break and there's no penalty
+il2y8s|Bonus +
+1bres39| XP received
+1vupcn0|Full-day bonus +
+wpbaki|Edit plan</button></div></div></article>
+yri5qy|<li class="task moved"><span class="note">There's no workout in the plan. You can add exercises in “Edit plan”.</span></li>
+18go819|<div class="rest"><b>No study today</b><span class="note">There are no study blocks for this day. You can add them in “Edit plan”.</span></div>
+abqnn|<div class="rest"><b>Rest day</b><span class="note">No study blocks.
+1b9ab6f| The workout stays.
+nr1kll| You can time your rest with the timer.</span></div>
+1u4ccf5|<p class="note">Timer mode: 
+1l1adsv|). You can change it in the timer or in the menu. When the focus ends, the block is checked off by itself.</p>
+2m977c|card
+ecdnk|cards
+3pmrn1|cards
+31zigv|</b>to review</span><span class="new"><b>
+14zuptb|</b>new</span><span class="lrn"><b>
+14ophmh|</b>learned</span></div>
+1ujyust|<p class="note">The deck is empty. Add cards below, in “Add your own cards”.</p>
+1q4q56u|Study · 
+1o6ctp1|All done for today
+m3t9k5|No cards
+2neyzh|>Quiz</button></div></div>
+m4re0d|" autocomplete="off" aria-label="New deck name"><button class="btn sm solid" data-act="deck-ren-ok" data-id="
+d8r15r|">OK</button><button class="btn sm" data-act="deck-ren-no">Cancel</button></div>
+iagh8b|Show
+1una8k9|Hide
+ypl5h2| deck «
+1vpvbf4|" aria-label="Rename deck «
+lx3fvj|" aria-label="Delete deck «
+1ipf4l0| · built-in
+1r8qzwz| · yours
+1retj8k| · hidden
+dtfk8h|" aria-label="Deck color 
+1spj6bv|<details class="more" id="cDecks"><summary>Decks · create and hide
+1l04ble| · hidden 
+1wiq7vv|<div class="fld"><label for="dName">New deck</label><div class="pri-add"><input type="text" id="dName" maxlength="
+1lc3f5r|" autocomplete="off" placeholder="For example: English"><button class="btn" data-act="deck-add">Create</button></div>
+ppfatl|<div class="swatches" role="group" aria-label="Deck color">
+1lbo8gs|<div class="fld"><span class="lb">All decks</span><div class="dmlist">
+s62og|<span class="note">The eye hides a deck: it disappears from the list, from “Review all” and from the mixed quiz, and its progress is kept. Only your own decks can be deleted, together with their cards.</span></div>
+sykucg|" autocomplete="off" aria-label="Question">
+1rmmwlv|" autocomplete="off" aria-label="Answer">
+116rsit|<select id="eDeck" aria-label="Deck">
+y0l39m|">Save</button><button class="btn sm" data-act="card-cancel">Cancel</button></div></div></div>
+aqhoop|" aria-label="Edit card">
+16ezdsm|" aria-label="Delete card">
+1tio1be|<article class="sys"><div class="sys-h">Grimoire · review<span class="r">today 
+1xoxzyi|answer
+1qvzkzy|answers
+2p48a2|answers
+y9wyiq|<small>to review now</small></div>
+wicly2|<div class="grow"><div class="barmeta"><span>XP from cards today</span><span>
+69vsl|<div class="note">New cards left today: 
+4ewrh1|. Quiz today: 
+14p8dwz|Review all · 
+1bx352a|All reviewed
+17rfs6l|</button><button class="btn" data-act="quiz" data-id="">Mixed quiz</button></div>
+1yb8cil|<div class="deckbar"><span class="lb">Decks · 
+17dcyuk|</span><button class="lnk" data-act="decks-manage">Create or hide</button></div>
+113rfrc|<article class="sys"><div class="sys-b"><p class="note">All decks are hidden. You can bring them back or create your own below, in “Decks”.</p></div></article>
+atjo5h|<article class="sys"><details class="more" id="cAdd"><summary>Add your own cards</summary><div class="form">
+1sihqv5|<div class="fld"><label for="cDeck">Deck</label><select id="cDeck">
+11b2ak9|<div class="fld"><label for="cFront">Question</label><input type="text" id="cFront" maxlength="400" autocomplete="off" placeholder="For example: os sacrum"></div>
+mgcl6v|<div class="fld"><label for="cBack">Answer</label><input type="text" id="cBack" maxlength="400" autocomplete="off" placeholder="sacrum"></div>
+f7ovrd|<div class="row"><button class="btn solid" data-act="card-add">Add</button></div>
+1gpadqu|<div class="fld"><label for="cBulk">Many cards at once</label><textarea id="cBulk" spellcheck="false" placeholder="One line is one card:\nos ilium — hip bone\nscapula — shoulder blade"></textarea></div>
+1keyzdi|<div class="row"><button class="btn" data-act="card-bulk">Add lines</button></div>
+1uoz0xh|<details class="more" id="cMine"><summary>My cards · 
+1ksd1z1|<p class="note">Spaced repetition: “Again” brings a card back in this session, “Good” and “Easy” push the next showing days and weeks ahead. The built-in decks follow the first-year medical school program: hide the ones you don't need and create your own in “Decks”.</p>
+xb6grw|Enter a deck name.
+1bttkqs|Limit reached: 
+xm3ad0| decks.
+1prese5|A deck with this name already exists.
+iib6j1|Deck «
+1wmwz3a|» created. Add cards to it above.
+10iqe27|The name is empty or already taken.
+113x5ed|<span style="font-size:11px;font-weight:800;color:#ff9aa8">Sure?</span>
+jialz6|» deleted
+hhz8a2|No more cards for today
+kfh1nl|A quiz needs at least 4 cards with different answers
+fea21z|Quiz · 
+16qshcx|All decks
+nlw99u| · new
+17ncewt|Answer shown
+u93xhq|Show answer
+rqqb9g|</div><div class="hint">Recall the answer and tap the card</div></div>
+14a7op8|<button class="btn solid wide" data-act="flip">Show answer <span class="kbd">space</span></button>
+1n522kt|Again
+1q6tpiz|Hard
+1i5agzm|Good
+t17vuy|Easy
+1dbp7iv|once more
+1vpg33h|All of today's cards reviewed: +
+c5uqa2| · question 
+1zooso|Results
+71jnys|<p class="note" style="text-align:center">Choose an answer: tap it or press 1–4</p>
+bhztyd|Hard / good
+6tunnf|Correct
+6a4giw|Mistakes
+ngco8m|Accuracy
+6gdda8|cards reviewed
+alkj6n|correct answers
+113dlol| XP to intelligence</div>
+1min2ji|<div class="row" style="justify-content:center"><button class="btn solid" data-act="study-close">Done</button>
+97j5g9|Quiz on this deck
+10uwdk7|Another quiz
+1o4xsfe|Fill in the question and the answer.
+128o5pt|Couldn't add it: the card limit is reached.
+1eukuwp|Card added to deck «
+14dedxl|No lines like “question — answer” found.
+2za2r|Cards added: 
+3fhv76| Lines without a separator were skipped: 
+js46tx|Gate 
+5g0s18|-rank
+d013xq|Gates closed
+1ysodvi| damage · 
+dld8q4| · gates 
+2k5m8h|Defeated
+zaa07f|last day
+1nliomy|left: 
+br8ppe|<div class="boss-top"><button class="ib" data-act="boss-poke" aria-label="Hit the boss" style="width:auto;height:auto">
+1w8kz6w|" aria-label="Boss health"><i style="width:
+e9ff01|<p class="note">This week's plan has no tasks, so there's nothing to hit the boss with. Add tasks in “Edit plan” on the Tasks tab.</p>
+z514q|<p class="note">The boss of the week is defeated. Reward received: +
+1ypqiyu| XP. A new boss comes on Monday.</p>
+11s4v8d|<p class="note">Every completed task deals 
+pe5spc| damage, every cleared gate another 
+5xnbve|. Win before the end of Sunday: +
+whstf| STR and +
+x0ed4q| INT XP and the title “Raid Conqueror”.</p>
+1fpfsjy|" aria-label="Gate 
+102uxzz|, cleared
+1m179ar|Cleared
+2nyiuo|<article class="sys"><div class="sys-h">Instance dungeon<span class="r">cleared 
+1b3g6pm|<div class="gpick" role="group" aria-label="Today's gates">
+leuxq9|</span><span class="rw">boss −
+3fico3|Gate cleared
+hvb1bb|<p class="note">Complete the task and tap “Gate cleared” to collect the reward.</p></div></article>
+1tetvz6|<article class="sys"><div class="sys-h">Reset<span class="r">midnight</span></div><div class="sys-b">
+1ypugk5|<p class="note">New gates and the penalty check arrive together when the counter hits zero. Gates you didn't clear burn out.</p>
+1iulg15|All tasks done
+5wrxc9|Tasks left: 
+ufxwa4|</span><span>until midnight</span></div>
+13bwy4a|<article class="sys danger"><div class="sys-h">If you don't make it</div><div class="sys-b"><ul class="rules">
+xtqayb|<li>At midnight all of the day's tasks are checked: the workout and the study blocks.</li>
+leq5mq|<li>If even one isn't checked off, the Penalty Zone opens and the System locks.</li>
+1o4cp7h|In the penalty, the workout exercises are doubled.
+bg7405|There's no workout in the plan, so the penalty is two extra focus blocks.
+1mt8il4|<li>A day whose plan has no tasks isn't checked.</li>
+1mzty3v|<li>Until every penalty item is checked off, the other sections are locked.</li></ul></div></article>
+h8bjld|<article class="sys danger"><div class="sys-h">The penalty, if it triggers</div><div class="sys-b"><div class="pcards">
+cvq9qr|<p class="note" style="margin-top:12px">Do it in sets with rest and watch your form. Penalties completed: 
+yazc5a|<div class="btnrow" style="justify-content:flex-start"><button class="btn warn" data-act="pz-preview">Show the penalty screen (test)</button></div></div></article>
+1g840h4|Not done on 
+1j82t1o| Days missed: 
+lsm1pl|This is a preview. It doesn't change your progress.
+1srii18|<p class="pz-sub">Daily quest failed. The System is locked until the penalty is done.<br>
+1inu0ai|×2 of the usual 
+470fzt|as usual
+1g79vuq|" aria-label="Penalty: 
+16yly2c|<button class="btn" data-act="pz-close">Close preview</button>
+1trluud|>Enter the System</button>
+1juvkun|Strength rose to level 
+1khmz3r|Intelligence rose to level 
+1n1slj1|</div><div>New rank: 
+10mq3td| defeated</div><div>+
+arb8y8| INT XP</div>
+zft9tl|<div>New title: <b>
+a66uqo| · block 
+u036ec|All of today's tasks done: +
+1e9357a|All of today's main quests done: +
+1u6wgpy|Left: 
+dcqx8e| min 
+1csb0ed| sec
+n338s9| — Block 
+1tc60un|Break
+1e0jmys|Done
+1sncr73|REST. STAND UP AND STRETCH
+pu1x0s|BREAK PAUSED
+1njp7s3|FOCUS...
+3lbwos|PAUSED
+x2ymrs| · block closed by the timer
+1rwdo5y|Focus over. Break: 
+1ks3huy| min
+1p03y78|Break over. Time for the next block
+j34h0h|Gate cleared: 
+1djspv6|Penalty done. Access to the System restored.
+1ljktwo|" placeholder="Exercise" autocomplete="off" aria-label="Exercise 
+10q7ckp|" aria-label="How many: 
+rls4cd|exercise 
+8oqv02|" aria-label="Remove: 
+mz6n3t|: blocks 
+18co6tw|" placeholder="Subject or task" autocomplete="off" aria-label="Block 
+nfq0jk|<div class="pstep" role="group" aria-label="Block number"><button data-act="plan-blk" data-i="
+va5c8d|" data-d="-1" aria-label="Lower block number"
+1l2zpge|no №
+e70iti|" data-d="1" aria-label="Higher block number"
+1q1l0qo|" aria-label="Remove block 
+k4le8a|<p class="note">Your own plan: a workout for every day and study blocks by weekday. Changes take effect today; past days stay as they were.</p>
+fwiu80|Right now the plan grows week by week toward your goal. If you save changes, the growth stops and the plan stays as it is here. To bring the growth back: Settings → “Change goal and plan”.
+1f6s33y|<div class="fld"><span class="lb">Start from a template</span><div class="tpls">
+1vws0kk|<div class="fld"><span class="lb">Workout · every day</span><div class="plist">
+1peeegk|<p class="note">No exercises: the plan will have no workout.</p>
+1co2at0|Exercise</button></div></div>
+1fb3hix|<div class="fld"><span class="lb">Study · 
+znzsih|</span><div class="wdays" role="group" aria-label="Day of the week">
+1v9htd3|<p class="note">No blocks on this day: it will be a day without study.</p>
+1v0vely|Block</button>
+1let1id|<button class="btn sm" data-act="plan-copy" data-id="wk">To all weekdays</button>
+2pvfow|<button class="btn sm" data-act="plan-copy" data-id="all">To all days</button></div>
+17pcau9|<span class="note">One block is one focus session on the timer, +
+txl4ff| XP. The number helps when a subject takes several blocks in a row. Rows without a name aren't saved.</span></div>
+1aqxzge|Blocks of «
+1t0nr0u|» copied
+18fjvc6|Day «
+3pdltr|» without study copied
+im8y92| to 
+b3giap|. Don't forget to save.
+dl6cnp|Template «
+1r6mo8u|» filled in. Adjust it to yourself and tap “Save”.
+17ry9km|Set how many times to do «
+1ob866d|Couldn't save: today is already closed.
+12sysaa|Plan saved: today 
+73hbre|task
+1ywvpp8|tasks
+3rm3fq|tasks
+173brj5|Sound: on
+y1ba9a|Sound: off
+11bzmae|Music: on
+h1i0j9|Music: off
+1ovil84|Profile, goal and all settings
+1loimq6|<div class="fld"><label for="nameIn">Hunter name</label><input type="text" id="nameIn" maxlength="24" value="
+18780w4|<div class="fld"><span class="lb">Sound</span><div class="row"><button class="btn" data-act="snd-master" id="sndM"></button><button class="btn" data-act="amb-toggle" id="ambT"></button></div>
+6vggad|<label for="volSfx">Effects volume</label><input type="range" id="volSfx" min="0" max="100" step="1" value="
+1falm2|<label for="volAmb">Music volume</label><input type="range" id="volAmb" min="0" max="100" step="1" value="
+6i9hfn|<span class="note">Every screen has its own music: Home, Tasks, Cards, Dungeon, Penalty, plus focus and break in the timer.</span></div>
+19987un|<div class="fld"><span class="lb">Default timer mode</span><div class="row">
+y7ej6p|<div class="fld"><label for="npd">New cards per day</label><select id="npd">
+1eutm6v|<div class="fld"><label for="exOut">Export progress</label><textarea id="exOut" readonly spellcheck="false"></textarea>
+vu0jez|<div class="row"><button class="btn solid" data-act="ex-copy">Copy</button><button class="btn" data-act="ex-save" id="exSave" hidden>Save file</button></div>
+6hr93o|<div class="msg" id="exMsg"></div><span class="note">Progress is stored in this browser and copied to the page's cloud storage. The copied text is a backup.</span></div>
+15u80wa|<div class="fld"><label for="imIn">Import progress</label><textarea id="imIn" spellcheck="false" placeholder="Paste the copied progress text here"></textarea>
+1stcv7p|<div class="row"><input type="file" id="imFile" accept=".json,.txt,application/json,text/plain" aria-label="Progress file"><button class="btn" data-act="im-check">Check</button></div>
+qouuto|<div class="fld"><span class="lb">Reset</span><div class="row"><button class="btn warn" data-act="reset" id="resetBtn">Reset all progress</button></div><span class="note">XP, levels, history and reviews go back to zero. Your plan, your decks and cards stay.</span></div>
+n83mrk|Couldn't read the file.
+4z99ey|Copied.
+1kw0zyi|The text is selected. Copy it by hand.
+w4x836|File saved.
+1w3tbw5|Saving cancelled.
+1ux7y12|Couldn't save a file here. Use text copying instead.
+1uwimyd|Paste the progress text or choose a file.
+kbdi7d|Found: 
+ldwo2s|, level 
+1k2in4r| XP, days in history: 
+63ney7|, cards learned: 
+4sdze0|. Your current progress will be replaced.
+1blze18|<button class="btn solid" data-act="im-go">Replace progress</button><button class="btn" data-act="im-cancel">Cancel</button>
+gt6puh|Couldn't import.
+a0qicn|Progress loaded
+1ohhydd|Tap again to reset
+10sq1zi|Progress reset
+11w0bot|<div>You have been chosen as a Player. Every day the System gives you quests: a workout and study blocks on a schedule.</div>
+1bnd4ou|Your goal-based plan is ready: it's in the Tasks tab. You can change it in “Edit plan”.
+dc5fjr|<div>The plan setup opens now: pick a template or write your own. You can change the plan any time: Tasks → “Edit plan”.</div>
+1wh7z0n|<div>Check things off, earn XP, raise your level and rank from E to S.</div>
+xrzkjq|<div>Flashcards in Cards, gates and the raid boss in Dungeon, stats on Home.</div>
+1kdm7qa|<div class="gold">Don't finish everything by midnight and the Penalty Zone opens.</div>
+210drc|<div>Your own daily plan (Tasks → “Edit plan”) and your own card decks.</div>
+zal0ee|<div>Timer: 30, 25 + 5 and 50 + 10 modes with breaks.</div>
+h7s7vp|<div>Dungeon: a weekly raid boss. Home: streaks, an XP chart, an activity map.</div>
+191ybnm|<div class="gold">Every screen has new music. Volume is in the menu.</div>
+1jmimmk|Accept
+7z1m49|Saved: this browser ✓
+1yocn4v| · cloud ✓
+iec5g| · cloud unavailable
+1wh5xm0|Progress loaded from the cloud
+962yxd|New gates opened with the new day
+rwa387|Yesterday wasn't fully completed
+fcv52h|Effects and music
+km5izx|Effects only
+1s3c92|Sound off
+1wgyrbu|Plan updated to match your goal
+1phh4qd|Skip the break
+19u3cv9|Daily plan · setup
+11ggefh|Menu: sound, timer, saving
+x13f5b|Sections
+1hgwxxv|A shadow knight with a red plume
+1wlbrhf|Block timer
+hejl5j|Close the timer
+173rl8q|Timer mode
+1qmx0n9|Time left
+smuz11|Card review
+1p67aqk|Finish and exit
+3ufco1|Menu
+adr755|Plan setup
+u9egqu|Close without saving
+vjoq6l|System notice
+u5uzh5|Mountain climbers
+11dd8at|Bulgarian split squats
+11zntdd|Pike push-ups
+va5qwu|Running in place
+1fz34tb|Storm in Human Form
+1ihkh0d|Non-stop burpees
+sklu2m|Bar hang
+197erhv|Dawn Greeter
+pmjan5|Survivor
+yn012y|Lunges (each leg)
+11lwk2h|Goblet squats
+1b3q5ap|Holder of the Sky
+p2dexd|Chosen by the System
+1t3xigb|Emperor of Bottomless Mana
+4x7ui1|Blade That Cleaves the Dawn
+813kan|King Without a Crown
+19p88hh|King of the Red Moon
+zp87ro|Legend
+1sicn0w|Legend of Samarkand
+1bsjbf3|Lateral raises
+1l2fxvl|Heavenly Blade
+1j7wvkd|Indestructible
+1e65vuy|Unquenchable
+16ql9lw|Tireless
+u1o1vg|Chair dips
+qimj0x|Push-ups in one set
+1hs6blr|Decline push-ups
+1cmpngs|Gate Hunter
+xjikzs|S-Rank Hunter
+3jfu7k|First Blood
+1c0zxua|Plank hold
+uwq8if|Lord of Adaptation
+11ko5je|Lord of Beasts
+1jb6g9c|Lord of Mana
+27wq8a|Lord of the Bar
+1atmkle|Pull-ups in sets
+13cbyvu|Chin-ups
+3vfjka|Lying leg raises
+g946b4|Gate Devourer
+13ugu7m|Conqueror of Red Gates
+l5z42v|Midnight Hunter
+sm2yrn|The Last One Standing
+anffrx|Jump squats
+8dqyj|Star jumps
+1ku6mmh|Squat jumps
+pio49u|Overhead extensions
+1b9icmq|One-arm overhead extensions
+19xhb0e|Single-leg Romanian deadlift
+16tgf0c|Dumbbell Romanian deadlift
+4nsczu|Dumbbell curls
+7nlucf|Hammer curls
+ei2w03|Dragon Heart
+166ujkn|Radiant
+1bovkau|Seal Breaker
+1ktds0b|Steel Spine
+1gxxgfk|Hundred Gates
+1xbovn8|Wanderer Between Worlds
+2pncpk|Wall sit
+njo95c|Wall sit hold
+1328x47|Superman
+1mpolzz|Lightning Dancer
+kruwqh|Mana Trader
+1ypmtru|The One Gates Fear
+1mq1cbb|A Thousand Push-ups
+1pftv89|Bent-over dumbbell row
+1drgz1h|Bent-over two-dumbbell row
+6hqvaw|Slayer of Heaven's Will
+14suine|Raid Slayer
+cvkld4|Close-grip push-ups
+1rdofu|Phoenix
+kb3f8c|Master of the Forbidden
+zx3mr3|Beast Master
+ctmcfg|Wide push-ups
+10k5gj4|Glute bridge
+720vum|reps
+ew8teb|sec
+1ej8szr|Chest
+q05y72|Back
+1x42lfp|Quads
+ypsrb3|Hamstrings
+1xyo8o9|Shoulders
+zvqr1t|Biceps
+e1ivsw|Triceps
+1xkn73i|Grip slightly wider than the shoulders, chin above the bar. Can't do 8? Finish with slow negatives.
+1ce0dwy|Hand and knee on a support, back straight, pull the elbow to the waist.
+wx8d4x|each arm
+1yii292|Body in one line, chest almost touches the floor. 12 is easy? Lower yourself over 3 seconds.
+yx3rnj|Feet on a chair or sofa: the load shifts to the upper chest.
+heajbc|Hands wider than the shoulders, elbows at 45°, go deep.
+2pwcml|Back foot on a chair, long step, down to 90°. Too easy? Take dumbbells.
+4nxbse|each leg
+1odgxl8|Dumbbell at the chest, go deep, knees over the toes, back straight.
+12ksyim|Knees slightly bent, hips back, back straight: you feel the back of the thigh stretch.
+usjvqz|Body and free leg in one line, dumbbell in the hand opposite the standing leg.
+1kk3ux7|Hips up in a “V”, head goes down between the palms. Too easy? Raise your feet.
+fxhwpx|Light dumbbells, elbows slightly bent, raise to shoulder height without jerking.
+12fn2pc|Elbows pressed to the body, no swinging, lower slowly.
+1boc69e|Dumbbell in both hands behind the head, elbows point up and don't flare.
+1wnkptf|Palms facing you, shoulder-width grip, pull your chest to the bar. Works the biceps too.
+1cu3qbb|Lean almost parallel to the floor, back straight, squeeze the shoulder blades and pull the elbows back.
+z49abj|The elbow points up and doesn't drift sideways; lower the dumbbell behind the head slowly.
+1rb2uta|Palms face each other, elbows tucked, no swinging.
+q5sv2c|Back + triceps
+vdef42|Legs + shoulders
+bekkn5|Legs
+1capaqr|Back + chest
+64xn9m|Chest + biceps
+nflod0|Biceps + abs
+15p8nrj|Agility
+ixn4ar|Will
+16mclyi|+1 per 100 points: chest, back, arms, pike push-ups (reps ×3, pull-ups ×4)
+188fkj1|+1 per 100: abs, lateral raises (×3), plank, jumps
+11yucty|+1 per 100: legs (reps ×4), burpees, running in place
+r4d534|+1 for every completed quest
+1tbbw4t|Lair
+3nxsp8|Fortress
+1na3fj8|Temple
+1psws5e|Mine
+1fxlbz0|Tower
+1lfue9c|Ruins
+1dt1kx9|of stone golems
+10p0mgc|of frost giants
+1r6ebb4|of giant spiders
+jy5v00|of high orcs
+8r4dgq|of death knights
+1nv4f4o|of lizardmen
+gehamn|of demons
+hsi8xk|of the serpent folk
+e0iz75|of werewolves
+t2u953|of skeleton warriors
+1jczpfc|Gate Warden
+1v2aab5|Lord of the Lair
+15y0t5f|Guardian Knight
+nsjgf2|Swarm Queen
+1s1ihrh|Ancient Giant
+sv6i4o|Demon Baron
+ytcjqt|Starting title
+hl9ihp|Every legend began with this word.
+1ee0svq|Complete your first daily quest
+1dczv0n|The System has noticed you. There's no way back.
+143mp00|Clear your first gate
+1yns4y9|The first gate fell. You tasted victory, and you liked it.
+1ev76x3|Get out of the penalty zone
+g3ec1z|The sands wanted to bury you. You walked out on your own.
+1fzx32y|Do the daily self-care for 7 days
+7fbot5|Strength isn't only muscle. A hunter who takes care of themselves shines even without armor.
+aawbxd|Complete the quest before 9:00 five times
+nrdcyp|While the city sleeps, you're already stronger than yesterday.
+1711j17|Complete the quest after 23:00 three times
+o46z5q|The last minute is still a minute. You always make it.
+1iliw1b|1000 push-ups in total
+1sqw9tv|A thousand times you pushed the earth away. It remembers.
+12jw65l|Clear 10 gates
+h25nyl|The guilds begin to say your name in a whisper.
+p95opc|Earn 500 mana stones
+1mwc3lc|The crystals find their own way into your hands.
+nrvh42|A 7-day streak
+1wuhkxu|Seven days, and not one step back.
+fbmxba|Clear a red gate
+180bsdo|You walked in where no one comes back from. And came back.
+1w09fl0|Defeat the raid boss of the week
+1od9zjx|The giant fell at your feet, and the earth shook.
+1qt1yqy|3000 squats in total
+1gdw9cv|The weight of the world no longer crushes you. You carry it on your shoulders.
+1g9a73r|30 minutes of plank in total
+t53xp6|The sky was falling. You simply didn't let it fall.
+1vqx117|Collect 5 pets
+1jb92wh|Creatures sense strength and are drawn to it.
+pgy2oq|500 pull-ups in total
+1dozrc1|Again and again you lift yourself toward the sky.
+pbb2is|A 30-day streak
+1tgtqtq|Thirty dawns in a row. Steel bends; you don't.
+1a9hkdv|10,000 reps in total
+qkzqt4|Something ancient and fiery beats inside you.
+294tb|Reach level 30 (rank B)
+1qu4ote|The System no longer tests you. It bets on you.
+v5hn5n|Clear 100 gates
+1njldi4|A hundred worlds collapsed trying to stop you.
+r247fd|Clear 10 red gates
+lf7tl5|The blood-red light no longer frightens you. It bows before you.
+pc5th7|Collect all the pets
+7vuw0g|Every creature of this world has accepted you as its master.
+1lxmpej|Summon General Mahoraga
+40ngqk|The wheel turned one last time and stopped, acknowledging you. The strongest summon now stands behind you.
+iifbj7|Free a forbidden pet
+srxlsv|The System warned you. You didn't listen, and you were right.
+k9n3di|Free all the forbidden pets
+11ag9on|Four seals lie at your feet. The abyss no longer hides its children from you.
+lmt3j7|Reach rank S (level 60)
+bi3ae6|There are only a handful like you in the world. Doors open on their own.
+12zbmk|A 100-day streak
+1e6a8wl|For a hundred days the fire burned without a break. Nothing can put it out now.
+158s8mh|Defeat 3 raid bosses
+1oqjfgs|The heavens decided you would stay weak. You disagreed, and the heavens fell silent.
+sxoeju|Reach level 100
+18nsqh1|You no longer need an introduction.
+rjiojw|Status
+ab7wln|Quest
+3vzxg7|Gates
+1c8ghj0|Log
+kyk5ry|Shop
+1tjnafz|<div class="wh">PROGRESS PROTECTION</div><p>The cloud has more progress saved (XP 
+vtqbwj|), compared with this device (XP 
+l8ri0t|).</p><p class="sub">To avoid overwriting anything, the System has paused saving to the cloud.</p>
+1j0urtc|Load from the cloud
+1rmzp8b|Keep this device
+1mnzzdk|The cloud is full. Progress is saved on the device; make an export.
+1qkyt6v|<div><b>SYSTEM</b><small>
+xcao59|syncing…
+awfhu9|updating…
+w4ngk|on this device only
+cku8co|in the cloud
+qo0fer|offline · on the device
+1tk4b59|saving…
+1qihmmg|not in the cloud
+1179bp8|saved
+1lwy1mu|tomorrow
+1gs5l73|on Sunday
+8g14bt|on Monday
+1pz62vi|on Tuesday
+kx8cic|on Wednesday
+ik96kj|on Thursday
+c515hn|on Friday
+g5nd9y|on Saturday
+1t7syu7|abs
+pfg0j2|<div class="qx"><div class="qh"><b>Crunches</b><span class="
+13xqdlk|<span>last time: 
+1h83e0y|<span class="upc">↑ all at 12: make it harder</span>
+zcfyoe| aria-label="Set 
+1cealro|"><small>set 
+aj2iai|<section class="win"><div class="wh">WEEKLY VOLUME<span>
+nmvo7i| sets</span></div>
+1pfo5v1|<p class="sub" style="margin:10px 0 0">Mon: back and triceps, Wed: legs and shoulders, Thu: back and chest, Fri: chest and biceps, Sat: biceps and abs. Each set is 8–12 reps: a yellow cell means fewer than 8, a purple one means more than 12 and it's time to make it harder.</p></section>
+160aw0g|Stat increased: 
+1llmdfl|<div class="wh">NOTICE</div><div class="ctr"><div class="sub">Level up</div><div class="lvup">
+v25gfd|<p class="rew">New hunter rank: <b>
+3k8xy5|</b> (+5 points)</p>
+ly82vk|<p class="sub">Stat points received: 
+1aowwgv|Title received
+1jr6k3h|Equip
+ag4g8k|Later
+30xnq|Title received: «
+6otk4d|<div class="ovt"><span class="chip">Daily login</span><span class="chip">Day 
+17w5xle| in a row</span></div></div><div class="wh">SYSTEM NOTICE</div><p style="margin:0 0 6px">Welcome, hunter <b>
+qeluj1|sets
+l825c8| + abs
+aa4zqf|crunches · rest
+kkjasj|</b><small>gates
+69w3ih| red
+17yywhq|</b><small>XP and +
+1srxxh7| mana</small></div></div><p class="sub" style="margin:12px 0 0">Every day you log in in a row raises the reward (up to +55).</p>
+mp2o3z|Claim the reward
+1n1mlfh|<div class="wh" style="--ln:#ff7a1a">REBIRTH</div><div class="ctr"><div class="lvup">
+drhsg|</div></div></div><p>Yesterday's quest wasn't done, but you rose from the ashes.</p><p class="rew">Streak saved. The next rebirth comes next week.</p></div>
+1aaevrf|Keep burning
+nui5nx|<div class="wh">SEAL OF PROTECTION</div><div class="ctr">
+10z72fm|</div><p>Yesterday's quest wasn't done, but the Seal of Protection triggered.</p><p class="rew">Streak saved. Seals left: 
+kpnyn9|Got it
+1x6oxjf|<div class="wh">SYSTEM NOTICE</div><div class="ctr"><div class="bigt">
+9eisnq|You missed one day
+1vr8395|You missed 
+5zb7xt|</b></p></div><p>The daily quest wasn't completed before midnight.</p><p class="rew" style="color:#ff8a99">
+1fis5a2|Ichor shared the blow: streak 
+y4ojzy|Streak broken: 
+mqja5b|The streak is at zero. Start a new one today.
+x2fjdq|</p><p class="sub" style="margin:8px 0 0">No penalties: just come back and complete today's quest.</p>
+12bdo68|Back to the hunt
+1b2vgd8|<div class="wh">RED GATES</div><p>The red gate closed and you didn't clear it.</p><p class="rew">XP lost: 
+vvzg60| h 
+1ziaco|Error: 
+wmzeto|</div><div class="row"><button class="btn" id="tmp">Pause</button><button class="btn" id="tmx">Stop</button></div>
+1kpmy5f|Resume
+1umh6v0|Pause
+6he3cu|<svg class="ring" width="84" height="84" viewBox="0 0 64 64" aria-label="Progress 
+d68b0l|" viewBox="0 0 40 44" aria-label="Rank 
+2h56xi|Every S rank was once an E rank.
+1ucrlr3|The System sees every rep.
+1ac4a63|Today you're stronger than yesterday. Prove it.
+1hllcrw|A hunter who doesn't train becomes prey.
+1yhpfxc|Gates don't wait. Levels don't grow by themselves.
+1uj7o6e|One set at a time. One level at a time.
+9prtom|Pain fades. The level stays.
+1bsn29y|Weakness is only the starting point.
+1wy0dav|Whoever shows up every day overtakes the talented.
+1yin7dw|Your main rival is yesterday's you.
+1gcg7x5|A small win today is a big rank tomorrow.
+9t0sh3|Strength builds up quietly. Then everyone sees it.
+zcdc4g|Power Elixir
+1r3l56f|XP ×1.5 for 60 minutes. Effects stack in time.
+1f49yt1|Stat Crystal
+ska4w7|+1 free stat point.
+1i1d0lr|Dungeon Key
+19uejwy|Opens an extra gate one rank above yours. It disappears at midnight.
+cdcp5w|Reroll Scroll
+1pp4k2f|Changes the trials of any closed gate. Use it on a gate card.
+12hqmt9|Seal of Protection
+1yq0gx9|If you miss a quest, it triggers by itself and the streak is saved. No more than 2.
+1ikw5zr|King of the Frost Giants
+v0vao9|Archdemon of the Abyss
+1n1ia8m|Lord of the Dragon's Nest
+13tsc39|Queen of the Giant Ants
+1hgyylm|Lord of the Undead
+1x0f207|Stone Titan
+1y0looo|Master of the Crimson Tower
+weu27x|Raid boss defeated! Collect the reward in Gates
+1oi9jpn| mana
+8i7unr|<svg class="radar" viewBox="-40 0 300 210" aria-label="Stats chart">
+194p7mx| XP"></i>
+1qw3rzc|</div><div class="gfx-t">ENTERING A GATE OF RANK 
+19xs1j5|Common
+wd0ygv|Rare
+1sm9g4z|Epic
+di9ieb|Legendary
+cleztd|Mythic
+wtsu4z|Immortal
+556fgl|Forbidden
+1o4wo4w|Deity
+tr2hka|Penguin chick Sundae
+by94wt|Hat on, scarf tied: let's train!
+8lz5vz|Little slime Minty
+36fph1|Drip-drip! Under the leaf, mana gathers by itself.
+lmbvtk|Fox cub Frost
+dcfg02|Hear the ice crackle? That's your strength growing.
+x36o3p|Owlet Luna
+mee7x3|Hoo! Under the moon I can see every gate.
+b98kz5|Ghost kitten Smoky
+1wgko5s|Purr… I'm a shadow. The raid boss won't notice me.
+vb65w|Hedgehog Spark
+7bljfz|Bzzt! Every quill is charged with power!
+b6xmww|Bunny Glint
+8e6fgj|My crystal smells mana!
+151udkp|Baby dragon Ember
+14e3r22|Rrr! My tail is on fire, so it's time to train!
+1oa5mn8|Phoenix Dawn
+eol7s1|Every day I'm reborn stronger. And so are you.
+yzoqp2|Kaira, Fox of Nine Eclipses
+pakjnl|Nine Eclipses
+1bxhpcm|+3% XP for each day of the current streak, up to +27% on the ninth day.
+118l7y8|Build a 14-day streak
+mkkrcm|Every day you don't give up, one more sun goes out. I like the dark.
+9vh6rm|Nine times she swallowed the sun, and nine times the world begged for mercy. Only someone who doesn't give up for two weeks straight can break the seal.
+1anvluj|Ichor, Serpent of the Blood Oath
+1ezemv4|Blood Oath
+19x0bdg|Ichor splits the punishment in half: for a missed day the streak is halved (halved again for each further missed day) instead of dropping to zero, and unclosed red gates take half as much XP.
+1afwl1s|Hsss… The oath is sworn. Your pain is now half mine.
+c6ri7e|The serpent hunters swore oaths to in blood. It doesn't forgive weakness, but it shares any punishment with its master.
+ac46jd|Echo, Moth of the Mirror Moon
+16m94hk|Reflection
+159ai0g|Every logged set gives +12 XP on top: the moon reflects your effort.
+ioz7bf|Complete the full weekly volume: all 76 sets
+gw5sn|I saw you in the moon's reflection. There you're already stronger.
+gubk0g|She lives on the other side of the mirror and only comes to those who went a whole week without missing a single set.
+v58xd6|Az-Zarat, Child of the Abyss
+1qvg1xa|Eye of the Abyss
+u97wo0|A second free wheel spin every day and +30% XP for everything done after 21:00.
+16s8c7i|Free the other three forbidden pets
+a03ta5|Mother Abyss says you're interesting. Can I watch you with all my eyes?
+1ur1tgj|The oldest of the sealed creatures, and the smallest. The Abyss looks out through its eyes. It answers only to someone who already holds three broken seals.
+il2awg|General Mahoraga
+9kj0tp|Wheel of Adaptation
+h64x4v|Every completed quest turns the wheel by one spoke. A full turn (8 quests) permanently strengthens the General: +5% XP and mana, up to +50%.
+1f8fix7|Reach level 20 (rank C)
+7s34ia|A 30-day streak
+jngbt7|Complete the full weekly volume 4 times
+17zlp4p|…………… (the wheel above his head turns quietly. He has already adapted to you)
+vnphy4|The strongest of all summons. He cannot be bought, and he cannot be tamed by trickery. Every blow that failed to kill him makes him stronger. The wheel above his head turns, and what wounded him yesterday is useless today. He obeys only someone who has been through it all themselves.
+2edb5z|" viewBox="0 0 100 100" aria-label="Wheel of Adaptation"><g style="transform:rotate(
+y4iqmh|<div><b>Turns: 
+xsem4e| · spoke 
+1812nyh| / 8</b><small>Adaptation: +
+2upz3a|% XP and mana
+1ug8ou6| (max)
+6yn7q3|<span class="rar r7">DEITY · FINAL BOSS</span>
+iqnj2s|<span class="rar r6">FORBIDDEN</span>
+3fa8zh|"><div class="bossbg"></div><div class="phx-in"><div class="ctr"><span class="rar r7">FINAL SEAL</span><div class="ftitle gold" data-t="GENERAL MAHORAGA">GENERAL MAHORAGA</div><p class="sub" style="margin:0 0 12px">The boss of all bosses. Not for sale. Only for those who put in the work.</p></div><div style="position:relative;max-width:300px;margin:0 auto"
+aqgmbl|<span class="own-b">WITH YOU</span>
+1c89ftf|<span class="own-b">SUMMONED</span>
+18djp8t|The wheel is ready for the summoning
+1oycyb5|The General's five trials
+1f5eom4|<button class="btn" data-a="setPet" data-x="">Release</button>
+8344e8|">Summon</button>
+1kzv5ix|>Summon the General</button>
+indp68|"><b>Gift · 
+pakrfn|</g><path d="M28 28L72 72M72 28L28 72" stroke="currentColor" stroke-width="3" opacity=".55"/><text x="50" y="55" text-anchor="middle" font-family="Exo 2,sans-serif" font-weight="900" font-size="13" fill="#fff" letter-spacing="1">SEAL</text></svg></div>
+kfzite|<span class="own-b">FREED</span>
+144ri6l|</p><span class="rar r6">FORBIDDEN</span><div class="bf">
+1netky2|The seal has weakened
+b3f76q|Seal condition
+sneodx|<button class="btn" data-a="setPet" data-x="">Put away</button>
+1b9zmfu|">Take along</button>
+12nnfqz|>Break the seal
+rr0q46|<div class="phx-in"><span class="rar r6">FORBIDDEN · 
+e7epoe|</span><div class="ftitle" data-t="FORBIDDEN ZONE">FORBIDDEN ZONE</div><p class="lore" style="max-width:46ch;margin-inline:auto">Creatures the System sealed away and struck from its catalog. Some can be bought back with mana; others are freed only by great deeds. Each has a Gift, and it changes the very rules of the System.</p></div></section>
+42ce72|The General hasn't acknowledged you yet
+nycqbq|The seal still holds: 
+1bfru9a|Not enough mana stones
+1gsylrr|GENERAL SUMMONED
+fcspn6|SEAL BROKEN
+1c0sswf|Bow your head
+nvwkqj|Accept the power
+14dsw8h|One more set!
+10yxr0f|You've got this!
+1e4skuz|I believe in you!
+1ez0t0b|Go, hunter!
+1t6lgod|You're stronger today!
+1b7oiz0|Don't give up!
+1w1qj03|The quest won't do itself!
+1omn7h3|Rested? Let's go!
+1rdrmop|Walk through the ashes: build a 7-day streak
+j8e827|You were burned to the ground, and every time you rose from the ashes brighter than before. Fire no longer kills you. You are the fire.
+1azm304|Gates open before you, and they never close again.
+9ao8f1|You've seen more worlds than streets in your own city.
+zbhs0q|Thunder is just music for your workout.
+pc6qm|They hit you with everything they had. You didn't even flinch.
+6uhf3t|Wherever you pass, the air keeps trembling long after.
+1e2ri7j|One move, and the clouds part.
+1ihnc9c|Mana runs through your veins instead of blood.
+10n1tgb|The sun rises when you allow it to.
+ty845l|When the dust settled, you were the only one standing.
+16ywm7v|A crown is for those nobody believes without one.
+l64gv9|Ancient walls tell stories about you. In whispers.
+7xmwrx|Gates tremble as you approach. Some never dare to open.
+1t10lkk|An ocean of mana is just a drop in your palm.
+bsn13i|Ice Light
+r8h7q9|The cold glow of the System. Every hunter started with it.
+19sjgoo|Emerald Venom
+1kcxeps|The poisonous light of D-rank dungeons. It doesn't burn; it seeps inside.
+9v8mur|Sakura
+1j29oby|The petals fall slowly. The punches don't.
+1uq37uh|Crimson Moon
+skfg9i|The light of the red gates you walked out of alive. Now it shines for you.
+1vgz2xk|S-Rank Gold
+19kviik|This is how the world's rarest hunters glow. The System's lettering shimmers gold.
+uk5ccv|Shadow Monarch
+ong5r0|«Arise». Darkness no longer frightens you; it obeys you. The windows breathe shadow, and the System's lettering shimmers violet.
+zbm0su|<span class="own-b">EQUIPPED</span>
+3rzmw0|<span class="own-b">PREVIEW</span>
+gffljx|<span class="own-b">OWNED</span>
+470dpq|">SYSTEM</b><div class="bar sm" style="border-color:
+elzewm|<span class="tt ctr">equipped</span>
+jxmdsu|">Equip</button>
+ujhuwg|<button class="btn" data-a="trySkin" data-x="">End preview</button>
+1qo2n3c|">Preview</button>
+14irdbm|Rebirth: once a week, saves your streak from a missed day
+17jcl15|XP
+12d92xp|mana
+1601v34|gate XP
+13wqt09|raid damage
+z82azu|stat growth
+1b78vk8|No bonus, just honor
+4rsreg|×2 login reward
+1i0p5a8|+20 mana
+1bx8kxw|Scroll
+qkllj2|+40 mana
+11zhomu|Elixir
+1q4ynus|Crystal
+o7t9vp|JACKPOT
+1k4d1ne|<div class="wheel"><svg viewBox="0 0 200 200" aria-label="Wheel of fortune"><circle cx="100" cy="100" r="99" fill="#05070f" stroke="#ffd36b" stroke-width="2"/><g id="whl" style="transform:rotate(
+objvjq|</div><div class="bl"><b>Bond lv. 
+u2drzw|/10</b><span>pet bonus ×
+1pjexsp| ♥ to lv. 
+1cejlpw|<small>Maximum bond</small>
+1v1x4wq|Pet your companion: <b>+
+rei30r| ♥</b> · remaining: 
+1k58usw| today
+63hspw|Your pet has had enough cuddles today. Come back tomorrow
+1imwopd|</div><small>Plus +1 ♥ for every 10 XP. Each heart boosts the pet bonus by 5%.</small></div>
+15lms2n|Bond grows: 
+1l302ny| — lv. 
+19hqg0c|Brush your teeth
+1ry3x61|Calmly, every side, for at least two minutes
+7198qc|Face exercises
+1a53nzj|«Smile and pucker», puff your cheeks, chin up, cheekbone massage
+fceqad|Complete the care ritual on 
+3tvqhq| days
+1evd2qa|Clear 
+1wa4k1z| gates
+d4lke|Complete the daily quest on 
+10zpm73|Do 
+kqgkux| reps
+pcinkh|Complete the secret task 
+1ycm4jk| times
+19jmoo7|Spin the wheel of fortune 
+p271od|Log in to the System on 
+7iz80f|Mana pouch (+30)
+1wecl8y|S Y S T E M
+tpy57q|HUNTER CARD
+xluct4|LEVEL
+7jegll|RANK
+1tbhnwv|COMBAT POWER
+1u2pen0|STREAK
+msq6f1|GATES
+fulizz|RAIDS
+gn4461| · total XP 
+1bmohzp|"><span class="brand">SYSTEM</span><span class="hdr-l">
+x1wjag|m</span>
+skf69z| aria-label="Enter a number">±</button><button class="btn" data-a="
+hoihee|>All</button></div>
+1utihx2|Streak: 
+12axkdq|No streak yet
+xs4t7f|</div><div class="ovl"><div class="lvo"><small>LEVEL</small><b>
+blucil|</div><div class="tt">Title: 
+hkk1dd|</div><div class="rk">Hunter rank: <b style="--rc:
+5c6zvm|%"></i></div><div class="xpn"><span>XP 
+1molh5a|</span><span>to LV.
+16mb3ne|</b><small>day streak</small></div><div><b>
+1ctytn5|</b><small>XP today</small></div><div><b>
+1641lvk|</b><small>total XP</small></div></div><button class="btn full" style="margin-top:12px" data-a="card">Hunter card</button></section>
+1g434jo|<span>Elixir ×1.5 · 
+1xl9bp3| min</span>
+18qqpks|<section class="win"><div class="wh">COMPANION<span>none</span></div><div class="comp"><div class="stage" style="--rc:#4a5a78" data-a="stab" data-x="pets"><div class="pimg pi-fox lockpet" style="background-position:48% 38%"></div><div class="lockq">?</div></div><div><p class="pname">No companion yet</p><p class="sub" style="margin:6px 0 12px">Pets decorate your profile and give bonuses: more XP, mana and raid damage.</p><button class="btn pri" data-a="stab" data-x="pets">Choose in the Shop</button></div></div>
+no1590|59"><div class="wh">COMPANION<span>
+c7ro5m|pet me ♥
+1wjtjq2|petted
+gii1tq|<section class="win" style="--ln:#ffd36b;--lnd:rgba(255,211,107,.4)"><div class="wh">WHEEL OF FORTUNE<span>
+1l3abgg|free today
+1oztfa3|again: 40 mana
+8tlexr|<div class="wtx"><p class="sub" style="margin:0 0 10px">One free spin every day. Mana, XP, elixirs, scrolls and a rare +250 mana jackpot.</p><button class="btn pri full" data-a="spin" id="spinb" 
+14z0sba|Spin for free
+1h60wnh|Spin for 
+w9tgik|<section class="win"><div class="wh">COMBAT POWER<span>
+1c9yzqx| mana</span></div><div class="pw"><b>
+ox28o8|</b><small>level, stats, gates and raids</small></div>
+stxsgm|<p class="rew ctr" style="margin:6px 0 0">Power Elixir active: XP ×1.5 for another 
+3lgpk1| min</p>
+d6qpn7|<section class="win"><div class="wh">STATS<span>
+1glb09s|Free: 
+12nbz1x|" aria-label="Raise 
+4cr5fp|<section class="win"><div class="wh">TODAY<span class="cd">
+z5oi8y|Workout · 
+197hxy4|Abs · rest day
+rhbcxl|done
+slfsa1| sets
+1rxn6ms|%"></i></div><div class="qh" style="margin-top:14px"><b>Gates cleared</b><span>
+1j1ka11|</span></div><div class="qh" style="margin-top:14px"><b>Daily care</b><span class="
+z5igs3| / 2</span></div><div class="row" style="margin-top:12px"><button class="btn pri" data-a="go" data-x="quest">To the quest</button><button class="btn" data-a="go" data-x="gates">To the gates</button><button class="btn" data-a="settings">Settings</button></div></section>
+ftkhf0| sets + abs
+1ckzskl|Rest day
+xsr55s|</span><span class="chip">Left: 
+3kxo02|WORKOUT · 
+gujije|RECOVERY DAY
+cu79ey| sets of 8–12 reps. Tap a set cell and enter how many you did. Rest 1.5–2 minutes between sets. Every rep gives XP: ×3, pull-ups ×4.</p>
+6t3v7s|<p class="sub">Muscles grow while you rest. Today is just abs and care. Your abs target is in Settings.</p><div class="qx"><div class="qh"><b>Crunches</b><span class="
+m9f5qe|</div><p class="sub" style="margin:12px 0 0">Next workout: <b style="color:var(--ink)">
+ydrksr|<p class="rew ctr" style="margin-top:16px">Quest complete. Reward claimed. Streak: 
+aa8eq6|<div class="soft">The first day of the new System: no penalty today. Complete it and the reward is yours.</div>
+zjqid9|<div class="warn">Warning: if the quest isn't completed by midnight, the day counts as missed and your streak breaks.</div>
+1m7vlg1|<p class="rew">Reward: +
+1ukh8qg| XP, +
+1k72dtd| mana, Will +1, streak +1</p><button class="btn pri full" data-a="claim" 
+1hs4qdd|>Claim reward</button>
+1o1c0dp|<section class="win care"><div class="wh">DAILY CARE<span>bonus</span></div><p class="sub">Small hunter rituals. No penalty, only nice rewards.</p>
+1rkk45b| mana</small></div><div class="ca">
+k8t12z|<span class="stamp">DONE</span>
+10jy7to|" aria-label="2-minute timer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>2:00</button>
+yzhagp|">Done</button>
+hkzq9p|Today's ritual is complete
+2zv98t|Both checks for the day
+oiwit4|</span><b>+20 XP · +25 mana</b></div><p class="rew" style="margin:10px 0 0">Care streak: 
+1pm245j| days · every 7 days in a row: a Power Elixir</p></section>
+17vk7io|"><div class="wh">SECRET TASK<span>+60 XP · +40 mana</span></div>
+1ci92w6|<div class="seclk"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>??? ??? ???</b><small>Unlocks after you complete the daily quest</small></div></div>
+1vort7y|<button class="btn" data-a="secretTime">Start</button>
+7gqj7n|<button class="btn pri" data-a="secret">Done</button></div>
+1ouonog|<section class="win" style="--ln:#4be39a;--lnd:rgba(75,227,154,.4)"><div class="wh">WEEKLY CHALLENGES<span>left: 
+1asrmvh| days</span></div>
+lp48w7| mana · +
+nfallr|<span class="stamp" style="font-size:12px">DONE</span>
+wnlpiw|>Claim</button>
+1n6ti2f|Weekly bonus received: Dungeon Key
+1hds8bp|Complete all three to get a Dungeon Key
+z3wk7g|<section class="win"><div class="wh">REST TIMER</div><div class="row"><button class="btn" data-a="rest" data-x="60">1 min</button><button class="btn" data-a="rest" data-x="90">1:30</button><button class="btn" data-a="rest" data-x="120">2 min</button><button class="btn" data-a="rest" data-x="180">3 min</button></div></section>
+t0f63e|<div class="ovt"><span class="chip">Open gates: 
+84dfe1|</span></div></div><div class="cdbig"><div><p class="sub" style="margin:0">Gates close and new ones appear in</p><div class="cdv cd">
+4jk56k|</div></div></div><p class="sub" style="margin:10px 0 0">Clear gates to earn XP and mana stones. Gates above your rank give +50%, red ones ×2.</p></section>
+134kgmx|<div class="ovt"><span class="tag">RAID OF THE WEEK</span><span class="chip">
+1s3gh2p|defeated
+1sh7a5g|</span></div></div></div></div><p class="sub" style="margin:0">Every rep in quests and gates deals damage (workout ×3–4, burpees ×2). Damage dealt: <b style="color:var(--ink)">
+1wnectp|</b>.</p><p class="rew" style="margin:8px 0 12px">Reward: +500 XP, 300 mana, 2 stat points</p>
+y4agz4|<span class="stamp">DEFEATED</span>
+1l6u7y2|Claim the raid reward
+1lunmcp|The boss is still alive
+hir0s|Key · 
+hq3afc| mana</span></div><div class="ovl"><div>
+1875nr1|<span class="tag">RED GATE</span>
+1xb8sqf|<span class="stamp">CLEARED</span>
+1uoexh7|<span class="chip" style="color:#fff">Inside · 
+1jyko9l|</p><div class="gmeta">Rank <b style="color:
+zvww7n| trials, the last one is a boss</div></div><div>
+9mz199|Boss «
+9wswcl|">Start</button>
+5508bh|" aria-label="Mark as done">
+14bcra9|>Clear the gate</button>
+1r7rd3t|<span class="sub" style="align-self:center;margin:0">There is no way out</span>
+741dkp|">Leave</button>
+3hofkn|">Enter the gate</button>
+1se3v6v| Reroll (
+niye93|Items
+1b7xv79|Pets
+1s91z4y|Titles
+1yrlhc6|Skins
+uztbnz|<div class="ovt"><span class="chip">System Shop</span></div><div class="ovl"><div class="bal">
+1jsqjgs|</b><small>mana stones</small></div></div></div><p class="sub" style="margin:0">Mana is spent on items, pets, titles and skins. You earn it from: workouts +40…150 (by number of sets), abs on a rest day +20, gates +15…200 by rank (red ×2), login +10, care +15…55, the secret task +40, weekly challenges +160…300, the wheel of fortune, trophies and raids +300.</p></section>
+18p9wv1|<section class="win sktry"><div><b>Preview: 
+8itinb|</b><small>The whole System is in this skin right now</small></div><div class="row"><button class="btn" data-a="trySkin" data-x="">Revert</button><button class="btn pri" data-a="buySkin" data-x="
+5a30pq|<section class="win"><div class="wh">INTERFACE SKINS<span>
+lilwx9|</span></div><p class="sub" style="margin:0">A skin changes the glow of the whole System: windows, buttons, XP bars, particles, background, timer and hunter card. Tap «Preview» to see it before you buy.</p></section><div class="skgrid">
+1x25zy6|<section class="win"><div class="wh">PETS<span>
+1h2geao|</span></div><p class="sub" style="margin:0">Only one companion can be active. It lives in your Status and gives its bonus.</p></section><div class="pgrid">
+1wlndjv|<div class="phx-in"><span class="rar r5">IMMORTAL · ONE OF A KIND</span><div class="treveal big">
+ghopiw|Trial passed
+1buck6e|Trial by ash
+k17o0g|">Streak 
+1m951mm|<span class="tt">burning on you</span>
+tqholi|<section class="win"><div class="wh">TITLES FOR MANA<span>the equipped one gives a bonus</span></div><p class="sub" style="margin:0">Free titles are unlocked by achievements: see the Log.</p></section>
+jm7ct1|<span class="tt">equipped</span>
+17tr5g9|</span><span class="own">In inventory: 
+1x7edju|">Use</button>
+b5ocby|>Buy</button></div></div></section>
+q1614k|<section class="win"><div class="wh">HUNTER'S PATH<span>LV 
+h3begb|<p class="sub" style="margin:12px 0 0">Rank 
+17dpk2c| in 
+1pnfvdh| levels</p>
+aazgm2|</section><section class="win"><div class="wh">ACTIVITY MAP<span>12 weeks</span></div>
+ce3kth|<div class="hleg"><span>less</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>more</span><span style="margin-left:auto">frame = quest done</span></div><div class="kv"><div><b>
+ze8uxk|</b><small>best XP in a day</small></div><div><b>
+cws3fl|</b><small>best streak</small></div><div><b>
+c2bof4|</b><small>raids completed</small></div></div></section><section class="win"><div class="wh">XP OVER 14 DAYS<span>streak record: 
+9ki4ou| XP"><div><i class="
+17yj3os|</div><p class="sub" style="margin:10px 0 0">Green bars are days with a completed quest.</p></section>
+1ec7gdt|<section class="win"><div class="wh">TOTAL DONE<span>gates: 
+145u3kq| s
+1fh5x07|<p class="sub">Nothing here yet: start with the daily quest.</p>
+c2eoim|Bought in the Shop
+121hzbq|Unlocked
+oo918m|<section class="win"><div class="wh">HALL OF TITLES<span>
+1wwv7ki|</span></div><p class="sub" style="margin:0 0 12px">Your equipped title shines on your profile and gives its bonus. Free titles are unlocked by achievements; paid ones are in the Shop.</p><div class="tlist">
+fyujwq|<div class="wh" style="margin-top:18px">NOT YET UNLOCKED<span>
+dg1dhw|<button class="btn full" style="margin-top:14px" data-a="stab" data-x="titles">Titles in the Shop</button></section>
+1bpesp2|<section class="win"><div class="wh">DATA<span>
+182xkiy|cloud ✓
+1ea7oso|offline
+vdnzux|syncing
+1jeoo3h|device
+1nhvobr|</span></div><p class="sub">Progress is stored in the System cloud and on this device, and once a week inside the page itself too. Backups are made automatically every day. Export is your personal copy, just in case.</p><div class="row"><button class="btn pri" data-a="backups">Backups</button><button class="btn" data-a="export">Export</button><button class="btn" data-a="import">Import</button><button class="btn" data-a="settings">Settings</button><button class="btn" data-a="repair">Check</button><button class="btn" data-a="reset">Reset</button></div></section>
+3yniru|<section class="win red"><div class="wh">DISPLAY ERROR</div><p>This section couldn't open. Your progress is safe.</p><div class="row"><button class="btn pri" data-a="repair">Repair</button><button class="btn" data-a="export">Export</button>
+2aoo0k|<button class="btn" data-a="go" data-x="status">To Status</button>
+1slglrd|Entry closed. Complete the penalty task first.
+1fj82zq|<div class="wh">SET 
+tyarn1|</p><p class="sub" style="margin:0 0 12px">How many reps did you do?
+1i3k866| Count 
+1clba44| Last time: 
+oq6ttr|</div><input type="number" id="rin" inputmode="numeric" min="1" max="100" placeholder="Another number" style="margin-top:10px;text-align:center;font-size:20px">
+1p1q8du|Save
+at84wl|Tap a number or enter your own
+9zo128|Clear
+okqmoo|CRIT ×3!
+1370it6|Full weekly volume: all 76 sets!
+162wfhq|All sets logged: claim your reward!
+1f5qb6m|REST · 
+le8g0r|Workout complete
+10lq0xp|Daily quest complete
+1rckl0b|. Will +1
+2n1s0p|<div class="wh" style="--ln:#f3e7c4">ADAPTATION</div><div class="ctr"><div class="lvup">
+12u2cy3|</div></div><p class="rew">The wheel has made a full turn. The General has adapted: now +
+19g28f5|% XP and mana.</p></div>
+lweuk7|The Wheel of Adaptation turned: 
+1bej5er|REST
+k6n6bk|<div class="wh">RED GATE</div><p>XP ×2, but there will be no way out.</p><p class="rew">If you don't clear it by midnight, you lose 10% of your level XP.</p>
+mpcj0d|BOSS «
+10ls7vc|<div class="wh">GATE CLEARED</div><div class="artbox">
+ntbhds|</div></div></div><p class="sub">XP and 
+gct0xx| mana stones</p></div>
+1v6s2f3|The gate dropped a trophy: 
+8gpd5t|</div><p class="sub">Done so far: 
+1vejeoo|. How many reps to add? A negative number fixes a mistake.</p><input type="number" id="nin" inputmode="numeric" placeholder="For example, 17" style="font-size:22px;text-align:center">
+ceuyrm|Add
+1vutizf|Enter a number
+1mltd81|Maximum: 
+p6jq66|Bought: 
+mbi0ps|Elixir drunk: XP ×1.5 for another 
+1ql0wkh|+1 stat point
+zr1z01|Extra gate opened, rank 
+1i8z14c|Gate trials changed
+1ogpynf|Secret task complete
+jigczc| — done ✦
+1rqj2d9|<p class="rew">A week of care with no misses! Reward: Power Elixir</p>
+41zs5e|<div class="wh" style="--ln:#7ee8fa">RITUAL COMPLETE</div><div class="ctr"><div class="careglow">
+4ewnmc|</div><p>The body is a hunter's weapon too. You took care of it today.</p><p class="rew">+20 XP · +25 mana · care streak: 
+12o16dp| days</p>
+72pkb4|Great
+i98vdn|SECRET TASK — 
+sosc08|<div class="wh">RAID COMPLETE</div><div class="artbox">
+7nl3bh| defeated</div><div class="bigt" style="color:#ff9ab0;text-shadow:0 0 22px #ff4d6d">+500</div></div></div><p class="sub">XP, 300 mana stones and 2 stat points</p></div>
+1i9zzj1|<div class="wh">NEW COMPANION</div><div class="lvup" style="padding:0">
+11aouq1|Hooray!
+1vouu6n| is with you now
+cf8m03|Your pet has had its cuddles today. Tomorrow you get +
+364kj0| ♥ per tap again
+131vvn|Preview: 
+175o0u8|Skin «
+48r1qm|» equipped
+k72qav|<div class="wh">NEW SKIN</div><div class="ctr"><div class="lvup">
+aylplz|Shine
+80ca3o|Pass the trial first
+fx2mm|You rose from the ashes
+9spt6u|New title
+sj6nvg|Burn forever
+9gm0ua|Wear it with pride
+8lq2vh|Not enough mana
+14z2l6r|">WHEEL OF FORTUNE</div><div class="ctr"><div class="lvup">
+btukw7|<div><div class="sub">You got</div><div class="bigt" style="color:#fff;text-shadow:0 0 22px 
+s4k9k1|<p class="rew">Jackpot! The System favors you.</p>
+15u6ygd|<p class="sub">Come back tomorrow for another spin.</p>
+1dqc28v|Claim
+1rcjizn|<div class="wh" style="--ln:#4be39a">ALL WEEKLY CHALLENGES</div><div class="ctr">
+a06ljw|<p class="rew">Reward: Dungeon Key</p><p class="sub">Use it to open an extra gate in Shop → Items.</p></div>
+3svlnf|Drawing the card…
+1bnuvob|<div class="wh">HUNTER CARD</div><img src="
+w71rq2|" alt="Hunter card" class="cardimg"><p class="sub" style="margin:10px 0 0">
+1c46kwr|Save it and show your progress to your friends.
+7ea79g|Press and hold the image to save it.
+10m8jb0|Download PNG
+frhxwf|Cancelled
+ny8bib|Couldn't save
+992wtj|Couldn't draw the card
+1yn3wyv|1 min
+mw0efu|2 min
+9mwab1|3 min
+btex7p|<div class="wh">SETTINGS</div><label class="f">Hunter name<input type="text" id="s-name" maxlength="24" value="
+14m169h|"></label><p class="sub" style="margin:0 0 10px">Workouts: Mon: back + triceps, Wed: legs + shoulders, Thu: back + chest, Fri: chest + biceps, Sat: biceps + abs. Tue and Sun: abs and care. Missing any quest breaks your streak; there are no penalties.</p><label class="f">Abs target: Tue, Sat, Sun (crunches, at least 10)<input type="number" min="10" max="2000" inputmode="numeric" id="s-crunch" value="
+1cl1kvv|"></label><label class="f">Auto rest timer after a set<select id="s-rest">
+xnjs5|>System sounds</label><label class="chk"><input type="checkbox" id="s-amb" 
+lix3km|>Background ambience</label>
+13oxla7|Abs target: at least 10 reps
+1e3m01d|<div class="wh">EXPORT</div><p class="sub">Copy this text and keep it. You can paste it on another device with «Import».</p><textarea id="ex" readonly>
+bphsuw|Copy
+1jxwio0|Copied
+uw4ou0|Select it and copy it manually
+uqld35|Download file
+1jozzxt|Download cancelled
+11ka33v|<div class="wh">IMPORT</div><p class="sub">Paste the export text or choose a file. Your current progress will be replaced.</p><textarea id="im" placeholder="{...}"></textarea><input type="file" id="imf" accept=".json,application/json,text/plain" style="margin-top:10px;max-width:100%">
+13g4m87|Load
+o9hr9t|Couldn't read the data
+y8ft5r|System re-checked
+12ptu79|Couldn't repair: 
+1q35rti| · XP 
+12moeex|">Restore</button></div>
+1vgy6b|<p class="sub">No backups yet: they'll appear tomorrow.</p>
+wh8d6d|<div class="wh">BACKUPS</div><p class="sub">Storage: 
+140c5qn|System cloud (
+1co5bxl|synced
+4jso5n|page and device
+4oahle|. Backups are made automatically every day: 7 daily and 4 weekly in the cloud, 7 days on the device.</p><div id="bkl">
+3kir2n|cloud
+67xg27|The backup is damaged
+1ljwcbi|<div class="wh">RESTORE BACKUP?</div><p>Your current progress will be replaced by the backup from <b>
+l8nsnx|, XP 
+tnaxk3|).</p><p class="sub">Before that, your current state will be saved to the device backups.</p>
+1f1p2lu|Restore
+1u2icgp|Backup restored
+16i3eyc|<div class="wh">RESET</div><p>All progress will be deleted permanently. Export first if you might need it.</p>
+obfpkj|Delete everything
+1ipv91u|System: Workouts
+1wijmm6|back
+tdr68x|legs
+1pmiew7|chest
+olxuj5|biceps
+1g5apa7|Guest: after you log out, you can't get back into this account. Link an email in your profile first.
+wh90g3|Tap again to log out

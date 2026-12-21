@@ -1,25 +1,59 @@
 # Hunter System
 
-A self-improvement app in the style of the *Solo Leveling* "System": you get daily quests, earn XP, level up from rank E to S, and face a Penalty Zone if you skip a day. It has two parts, **Учёба** (Study) and **Тренировки** (Workouts), and a switch at the top moves between them. Each part keeps its own level and progress. It runs entirely in the browser. There's no account and no server, and your progress stays on your device.
+A self-improvement app in the style of the *Solo Leveling* "System": you get daily quests, earn XP, level up from rank E to S, and face a Penalty Zone if you skip a day. It has two parts, **Study** and **Workouts**, and a switch at the top moves between them. Each part keeps its own level and progress. It runs entirely in the browser.
 
 **Live:** https://shaxabdul2004-spec.github.io/hunter-system/ (add `#study` or `#workout` to open a part directly)
 
 | Part | What it does |
 |---|---|
 | **Study** (`docs/study/`) | Your own daily plan (workout + study blocks per weekday) with a focus timer, a "main quest" of the 1–3 things that matter most today, flashcards with spaced repetition and quiz mode, your own decks, gates and a weekly raid boss, a Penalty Zone for missed days, and activity stats (bar chart and heatmap). |
-| **Workouts** (`docs/workout/`), "Система" | Daily workout quests with sets and reps, XP, levels and hunter ranks, gates, pets you look after, skins and a shop, and a penalty zone. |
+| **Workouts** (`docs/workout/`), "System" | Daily workout quests with sets and reps, XP, levels and hunter ranks, gates, pets you look after, skins and a shop, and a penalty zone. |
 
-The interface is in Russian.
+## Languages
+
+Русский, English, Español, 中文 (Chinese) and हिन्दी (Hindi). The app picks your browser's language the first time (English if your language isn't one of these). Change it any time with 🌐 on the sign-in screen or in **Settings → Language**.
+
+The ready-made flashcard decks are in Russian (see below). In the other languages they start hidden; show them in Cards → **Create or hide**.
+
+## Getting started
+
+1. **Sign in.** Choose one way:
+   - **Email and password.** Works everywhere. Without online accounts (see below) the account lives on this device and the password is stored only as a salted hash (PBKDF2).
+   - **Guest.** No email needed. You can link an email later in Settings so you don't lose your progress. A guest who logs out can't get back into that guest account, so the app warns first.
+   - **Google, Apple, GitHub.** These work once online accounts are switched on. Until then the buttons explain this instead of failing.
+2. **Answer a few questions:**
+   - your name or nickname;
+   - your current form (push-ups, pull-ups, squats, plank), or pick a level and the numbers fill in;
+   - up to three goals (strength, weight loss, endurance, study, a foreign language, discipline), plus an optional goal in your own words;
+   - details: target numbers, study hours per day, subjects, the language you're learning;
+   - a deadline.
+3. **Get your daily plan.** It starts near your current level and grows a little every week until it reaches the goal by the deadline. It won't ramp up faster than is safe; if the goal is too steep for the deadline, it says so.
+
+Each account has its own progress, profile and plan. Several people can use the same device.
+
+## Settings
+
+Tap the round button with your initial (top right). Settings has:
+
+- **Profile.** Change your name in both parts at once, and link an email to a guest account.
+- **Goal and plan.** See your goal and deadline, change the goal and plan, or retake the fitness test. A new plan starts today; past days and XP stay.
+- **Language.**
+- **Sound.** Sound effects and music for both parts.
+- **Study.** The default focus timer and new flashcards per day.
+- **Data.** Download or load a backup file, or reset progress (the profile and plan stay).
+- **Account.** Log out, or delete the account and all its data.
+
+Both parts also open these Settings from their own menus.
 
 ## Make it yours (Study app)
 
-- **Daily plan.** Tasks → **Настроить план**. Start from a template (medical student, universal, or empty), then add or remove exercises and their reps, and study blocks for each weekday. A new user is asked to choose a plan right after the welcome screen. A change starts today; past days keep the plan they had, so your history and streaks stay correct. Ticks on a task you remove give their XP back.
+- **Daily plan.** Tasks → **Edit plan**. Start from the plan made from your goal, a template (medical student, universal, or empty), or build your own: exercises with reps, and study blocks for each weekday. A change starts today; past days keep the plan they had, so your history and streaks stay correct. Ticks on a task you remove give their XP back.
 - **Main quest.** Pick the 1–3 most important things for today from your plan, or type your own.
-- **Decks.** Cards → **Создать или скрыть**. Create your own decks (name and colour), rename or delete them, and hide any ready-made deck you don't need. Your own cards can be edited.
+- **Decks.** Cards → **Create or hide**. Create your own decks (name and colour), rename or delete them, and hide any ready-made deck you don't need. Your own cards can be edited.
 
 ## Flashcard decks (Study app)
 
-The decks are written for a first-year medical student:
+The ready-made decks are in Russian and written for a first-year medical student:
 
 - Латынь (Latin)
 - Анатомия (Anatomy)
@@ -30,7 +64,7 @@ The decks are written for a first-year medical student:
 - Биология (Biology)
 - Хирургия и уход (Surgery and patient care)
 
-You can hide any of them and make your own decks and cards.
+You can hide any of them and make your own decks and cards in any language.
 
 ## Run it
 
@@ -40,7 +74,73 @@ You can hide any of them and make your own decks and cards.
 
 ## Your progress
 
-Progress is saved in the browser's `localStorage`, so it belongs to that browser on that device. To move it to another device, use the menu (⋮ in Study; the menu in Workouts) to **export** a save file, then **import** it on the other device.
+Without online accounts, everything (accounts, profiles, progress) is saved in the browser's `localStorage`, so it belongs to that browser on that device. To move it, use **Settings → Data → Download a copy** and load the file on the other device.
+
+With online accounts switched on, progress is also saved in the cloud and follows you to every device you sign in on. The newest copy wins.
+
+## Online accounts (optional)
+
+Sign-in with Google, Apple or GitHub, and syncing between devices, need a free [Firebase](https://firebase.google.com/) project. The app works without one. You only need these steps if you want those features.
+
+1. Go to the [Firebase console](https://console.firebase.google.com/) and click **Add project**. Google Analytics isn't needed.
+2. Open **Build → Authentication → Get started → Sign-in method** and turn on what you want to offer:
+   - **Email/Password** and **Anonymous** (this is "guest").
+   - **Google:** one switch.
+   - **GitHub:** create an OAuth app on GitHub (Settings → Developer settings → OAuth Apps), use the callback URL that Firebase shows, and paste the app's Client ID and Client secret into Firebase.
+   - **Apple:** needs a paid Apple Developer account. Follow Firebase's instructions on that page.
+3. Open **Authentication → Settings → Authorized domains** and add the site's domain, for example `shaxabdul2004-spec.github.io`.
+4. Open **Build → Firestore Database → Create database** (production mode). Then, in **Rules**, replace everything with the rules below and click **Publish**. They let each person read and write only their own data:
+
+   ```
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       match /users/{uid}/data/{doc} {
+         allow read, delete: if request.auth != null && request.auth.uid == uid;
+         allow create, update: if request.auth != null && request.auth.uid == uid
+           && doc in ['profile', 'study', 'workout']
+           && request.resource.data.keys().hasOnly(['json', 'at'])
+           && request.resource.data.json is string
+           && request.resource.data.json.size() < 900000;
+       }
+     }
+   }
+   ```
+
+5. Open **Project settings** (⚙) → **Your apps** → the web icon `</>`, register the app, and copy the values from `firebaseConfig`.
+6. Paste them into `docs/core/firebase-config.js` in place of `null`:
+
+   ```js
+   window.HS_FIREBASE = {
+     apiKey: "…",
+     authDomain: "your-project.firebaseapp.com",
+     projectId: "your-project",
+     appId: "…",
+     providers: ["google", "github", "email", "guest"]   // the buttons to show
+   };
+   ```
+
+   These web keys are not secret: anyone can see them in the page. The rules from step 4 are what protect the data.
+7. Publish the site. Online accounts only work on the website (`https://`), not when you open the file from your disk.
+
+## Translations
+
+Russian is the source language. In the code, text to translate is written in Russian inside `$t('…')` (in the two parts) or `T('…')` (in `docs/core/`). Each language has a file `tools/i18n/<code>.txt` with one line per phrase: `hash|translation`.
+
+After you change or add Russian text:
+
+```
+python tools/i18n.py extract      # collect every phrase into tools/i18n/source.tsv
+python tools/i18n.py todo en      # list what English is missing (also es, zh, hi)
+# add the missing lines to tools/i18n/<code>.txt
+python tools/i18n.py build        # check them and write docs/core/lang/<code>.js
+```
+
+The build refuses a translation if its HTML tags, `{0}` placeholders or punctuation at the start or end differ from the Russian. A test fails while any phrase is missing in any language.
+
+`tools/i18n_wrap.py FILE START END` puts `$t()` around new Russian text in a range of lines. It leaves anything that looks like data alone and lists what it skipped. Check its changes before you keep them. Names that stay Russian inside the Workouts save, such as exercises and titles, are listed in `tools/workout-ids.txt`. They are translated where they are shown.
+
+To add a language: add it to `LANGS` in `docs/core/i18n.js` and `tools/i18n.py`, create `tools/i18n/<code>.txt`, run the commands above, and add `core/lang/<code>.js` to the list in `docs/sw.js`.
 
 ## Tests
 
@@ -50,16 +150,28 @@ python -m playwright install chromium
 python -m pytest -v
 ```
 
-The tests open every page in a real browser (Chromium, phone-sized), click through every tab and fail on any JavaScript error. They also build a custom plan, check that past days and old saves keep their plan, create, edit, hide and delete decks, check that nothing scrolls sideways on a 360 px phone, and check the phone-install files. GitHub Actions runs them on every push.
+The tests open every page in a real browser (Chromium, phone-sized) and fail on any JavaScript error. They cover:
+
+- **Accounts:** email sign-up and log-in (wrong password, an unknown email, an email used twice), guest log-in, and two accounts on one device keeping separate progress. Also reset, logout (with the guest warning), and deleting an account with all its data.
+- **First run:** the questions build a plan that grows towards the goal and shows up in Tasks and on Home.
+- **Settings:** a new name and the sound setting reach both parts.
+- **Languages:** switching language, following the browser's language, and no Russian left in any tab in English, Spanish, Chinese and Hindi. Every phrase must have every translation.
+- **The two parts:** every tab, a custom plan, past days and old saves keeping their plan, and decks (create, edit, hide, delete).
+- **Phones and files:** nothing scrolls sideways on a 360 px phone (also in Spanish and Hindi), and the phone-install and offline files are complete.
+
+GitHub Actions runs them on every push.
 
 ## Project layout
 
 ```
 docs/                 the website (GitHub Pages serves this folder)
-  index.html          the app: top switch + both parts (each loads the first time you open it)
+  index.html          the platform: sign-in, first-run questions, top switch, settings
+  core/               shared code: shell.js (screens, settings), auth.js (accounts), plan.js (goal → daily plan),
+                      i18n.js (languages), lang/*.js (dictionaries, generated), firebase-config.js
   manifest.webmanifest, sw.js, icons/   phone install and offline support
   study/              Study part + its pictures in assets/
   workout/            Workouts part (one self-contained file)
+tools/                i18n.py, i18n_wrap.py and the translation files in i18n/
 tests/                browser tests
 ```
 

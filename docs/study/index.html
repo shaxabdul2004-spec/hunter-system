@@ -1,6 +1,12 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Hunter System</title>
+<script src="../core/i18n.js"></script>
+<script>
+/* $t('Русский текст') -> the chosen language (core/i18n.js); plain Russian when the file is opened on its own */
+const $t=window.HS&&HS.T?HS.T:function(s){const a=arguments;return String(s).replace(/\{(\d)\}/g,(m,i)=>a[+i+1]!=null?a[+i+1]:m);};
+const LANG=window.HS&&HS.lang||'ru';
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&family=Poppins:ital,wght@1,700;1,800&display=swap">
 <style>
 /* Concept: one System window UI. Sticky tab bar on top, one scrolling panel below.
@@ -519,6 +525,11 @@ details.more>.form{padding-top:0}
 .lnk{color:var(--gold);font-weight:700;font-size:12px;padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
 .lnk:hover{color:#ffe3a3}
 .task.moved{min-height:48px}
+.goalc .sys-b{display:flex;flex-direction:column;gap:10px}
+.goalc .gtxt{font-weight:700;font-size:15px;color:#ffe3a3}
+.glist{display:flex;flex-direction:column}
+.gl{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid rgba(88,170,255,.14);font-size:13.5px}
+.gl b{font-variant-numeric:tabular-nums;color:#ffc7ad}.gl small{color:var(--soft)}
 .pri-lbrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
 .pri-lbrow .pri-lb{margin-top:0}
 
@@ -1831,16 +1842,16 @@ const BOSS_HP_PER_TASK = 10, BOSS_GATE_DMG = 10, BOSS_XP_STR = 150, BOSS_XP_INT 
 const QUIZ_BACK_MAX = 160;
 const PRI_MAX = 3, PRI_BONUS = 30, PRI_TEXT_MAX = 60;
 const CARD_XP_CAP = 80, CARD_REVIEW_BONUS = 20, QUIZ_XP = 4, QUIZ_XP_CAP = 40, NEW_PER_DAY_DEFAULT = 10;
-const WEEKDAYS = ['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
-const WEEKDAYS_SHORT = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
-const MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-const MONTHS_SHORT = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const WEEKDAYS = [$t('Воскресенье'),$t('Понедельник'),$t('Вторник'),$t('Среда'),$t('Четверг'),$t('Пятница'),$t('Суббота')];
+const WEEKDAYS_SHORT = [$t('Вс'),$t('Пн'),$t('Вт'),$t('Ср'),$t('Чт'),$t('Пт'),$t('Сб')];
+const MONTHS = [$t('января'),$t('февраля'),$t('марта'),$t('апреля'),$t('мая'),$t('июня'),$t('июля'),$t('августа'),$t('сентября'),$t('октября'),$t('ноября'),$t('декабря')];
+const MONTHS_SHORT = [$t('янв'),$t('фев'),$t('мар'),$t('апр'),$t('мая'),$t('июн'),$t('июл'),$t('авг'),$t('сен'),$t('окт'),$t('ноя'),$t('дек')];
 
 /* timer modes: focus and break length in minutes */
 const TIMER_MODES = {
-  '30': {focus:30, brk:0,  label:'30 мин',   hint:'один блок без перерыва'},
-  '25': {focus:25, brk:5,  label:'25 + 5',   hint:'Помодоро: 25 мин фокус, 5 мин отдых'},
-  '50': {focus:50, brk:10, label:'50 + 10',  hint:'Длинный фокус: 50 мин, 10 мин отдых'}
+  '30': {focus:30, brk:0,  label:$t('30 мин'),   hint:$t('один блок без перерыва')},
+  '25': {focus:25, brk:5,  label:'25 + 5',   hint:$t('Помодоро: 25 мин фокус, 5 мин отдых')},
+  '50': {focus:50, brk:10, label:'50 + 10',  hint:$t('Длинный фокус: 50 мин, 10 мин отдых')}
 };
 
 /* ---------- the daily plan: each user can change it (Tasks → «Настроить план») ----------
@@ -1850,39 +1861,39 @@ const TIMER_MODES = {
 const PLAN_MAX_WORKOUT=12, PLAN_MAX_STUDY=16, PLAN_NAME_MAX=40, PLAN_REPS_MAX=9999, PLAN_HISTORY_MAX=400, WORKOUT_XP=30;
 /* [subject, block]; block 0 means "no block number" */
 const SCHEDULE = {
-  1:[['Анатомия (повтор)',1],['Анатомия (повтор)',2],['Хирургия',1],['Хирургия',2],['Латынь',1],['Химия',1]],
-  2:[['Латынь',1],['Латынь',2],['Химия',1],['Химия',2],['Язык',1],['Анатомия',1],['Физика',1]],
-  3:[['Хирургия',1],['Хирургия',2],['Хирургия',3],['Хирургия',4],['Анатомия',1],['Физика',1],['Введение в профессию',0]],
-  4:[['Физика',1],['Физика',2],['Физика',3],['Биология/Генетика',1],['Биология/Генетика',2],['Информатика',1],['Анатомия',1],['Анатомия',2]],
-  5:[['Физика (повтор)',1],['Биология (повтор)',1],['Информатика (повтор)',1],['Анатомия',1],['Анатомия',2],['История/Биоэтика',1]],
-  6:[['Анатомия',1],['Анатомия',2],['Физика',1],['Биология',1],['Латынь',1],['Химия',1]],
-  0:[['Отдых и медитация восстанавливающей маны',0]]
+  1:[[$t('Анатомия (повтор)'),1],[$t('Анатомия (повтор)'),2],[$t('Хирургия'),1],[$t('Хирургия'),2],[$t('Латынь'),1],[$t('Химия'),1]],
+  2:[[$t('Латынь'),1],[$t('Латынь'),2],[$t('Химия'),1],[$t('Химия'),2],[$t('Язык'),1],[$t('Анатомия'),1],[$t('Физика'),1]],
+  3:[[$t('Хирургия'),1],[$t('Хирургия'),2],[$t('Хирургия'),3],[$t('Хирургия'),4],[$t('Анатомия'),1],[$t('Физика'),1],[$t('Введение в профессию'),0]],
+  4:[[$t('Физика'),1],[$t('Физика'),2],[$t('Физика'),3],[$t('Биология/Генетика'),1],[$t('Биология/Генетика'),2],[$t('Информатика'),1],[$t('Анатомия'),1],[$t('Анатомия'),2]],
+  5:[[$t('Физика (повтор)'),1],[$t('Биология (повтор)'),1],[$t('Информатика (повтор)'),1],[$t('Анатомия'),1],[$t('Анатомия'),2],[$t('История/Биоэтика'),1]],
+  6:[[$t('Анатомия'),1],[$t('Анатомия'),2],[$t('Физика'),1],[$t('Биология'),1],[$t('Латынь'),1],[$t('Химия'),1]],
+  0:[[$t('Отдых и медитация восстанавливающей маны'),0]]
 };
 function schedToStudy(sched){const o={};for(let wd=0;wd<7;wd++)o[wd]=(sched[wd]||[]).map((e,i)=>({id:'s'+i,name:e[0],block:e[1]}));return o;}
 /* ids w-push… and s0, s1… are the ones old saves already use */
 const PLAN_MEDIC = {
   workout:[
-    {id:'w-push',  name:'Отжимания',    reps:150, xp:30},
-    {id:'w-squat', name:'Приседания',   reps:150, xp:30},
-    {id:'w-crunch',name:'Скручивания',  reps:100, xp:25},
-    {id:'w-pull',  name:'Подтягивания', reps:50,  xp:40}
+    {id:'w-push',  name:$t('Отжимания'),    reps:150, xp:30},
+    {id:'w-squat', name:$t('Приседания'),   reps:150, xp:30},
+    {id:'w-crunch',name:$t('Скручивания'),  reps:100, xp:25},
+    {id:'w-pull',  name:$t('Подтягивания'), reps:50,  xp:40}
   ],
   study:schedToStudy(SCHEDULE)
 };
 const PLAN_UNIVERSAL = {
   workout:[
-    {id:'w-push',  name:'Отжимания',          reps:50, xp:30},
-    {id:'w-squat', name:'Приседания',         reps:50, xp:30},
-    {id:'w-plank', name:'Планка, секунд',     reps:60, xp:25}
+    {id:'w-push',  name:$t('Отжимания'),          reps:50, xp:30},
+    {id:'w-squat', name:$t('Приседания'),         reps:50, xp:30},
+    {id:'w-plank', name:$t('Планка, секунд'),     reps:60, xp:25}
   ],
-  study:schedToStudy({1:[['Учёба',1],['Учёба',2],['Чтение',0]],2:[['Учёба',1],['Учёба',2],['Чтение',0]],3:[['Учёба',1],['Учёба',2],['Чтение',0]],
-    4:[['Учёба',1],['Учёба',2],['Чтение',0]],5:[['Учёба',1],['Учёба',2],['Чтение',0]],6:[['Учёба',1],['Чтение',0]],0:[['Отдых и прогулка',0]]})
+  study:schedToStudy({1:[[$t('Учёба'),1],[$t('Учёба'),2],[$t('Чтение'),0]],2:[[$t('Учёба'),1],[$t('Учёба'),2],[$t('Чтение'),0]],3:[[$t('Учёба'),1],[$t('Учёба'),2],[$t('Чтение'),0]],
+    4:[[$t('Учёба'),1],[$t('Учёба'),2],[$t('Чтение'),0]],5:[[$t('Учёба'),1],[$t('Учёба'),2],[$t('Чтение'),0]],6:[[$t('Учёба'),1],[$t('Чтение'),0]],0:[[$t('Отдых и прогулка'),0]]})
 };
 const PLAN_EMPTY = {workout:[],study:{0:[],1:[],2:[],3:[],4:[],5:[],6:[]}};
 const PLAN_TEMPLATES = [
-  {id:'medic',     name:'Студент-медик', hint:'тренировка + предметы 1 курса', plan:PLAN_MEDIC},
-  {id:'universal', name:'Универсальный', hint:'лёгкая тренировка + 2 блока учёбы', plan:PLAN_UNIVERSAL},
-  {id:'empty',     name:'Пустой',        hint:'всё с нуля', plan:PLAN_EMPTY}
+  {id:'medic',     name:$t('Студент-медик'), hint:$t('тренировка + предметы 1 курса'), plan:PLAN_MEDIC},
+  {id:'universal', name:$t('Универсальный'), hint:$t('лёгкая тренировка + 2 блока учёбы'), plan:PLAN_UNIVERSAL},
+  {id:'empty',     name:$t('Пустой'),        hint:$t('всё с нуля'), plan:PLAN_EMPTY}
 ];
 function clonePlan(p){return JSON.parse(JSON.stringify(p));}
 function planFor(state,key){
@@ -1890,7 +1901,9 @@ function planFor(state,key){
   if(L)for(const e of L){if(e.from<=key)p=e.plan;else break;}
   return p;
 }
-function isRestName(n){return /отдых|медитац/i.test(n);}
+/* the translated pattern is a regex too, e.g. English: \brest\b|meditat */
+const REST_RX=(()=>{try{return new RegExp($t('отдых|медитац'),'i');}catch(e){return /отдых|медитац/i;}})();
+function isRestName(n){return /отдых|медитац/i.test(n)||REST_RX.test(n);}
 /* makes any plan-like object safe: trims names, drops bad rows, keeps ids unique */
 function cleanPlan(raw){
   const p={workout:[],study:{}},used=new Set();
@@ -1924,7 +1937,7 @@ function tasksFor(state,key){
 function penaltyItems(state,key){
   const k=(state.penalty&&state.penalty.active&&state.penalty.forDate)||key||localKey(new Date());
   const w=planFor(state,k).workout;
-  if(!w.length)return [{id:'p-focus',name:'Фокус-блоки по 30 минут',reps:2,base:2,doubled:false,note:'вместо тренировки'}];
+  if(!w.length)return [{id:'p-focus',name:$t('Фокус-блоки по 30 минут'),reps:2,base:2,doubled:false,note:$t('вместо тренировки')}];
   return w.map(x=>({id:'p-'+(x.id.indexOf('w-')===0?x.id.slice(2):x.id),name:x.name,reps:x.reps*2,base:x.reps,doubled:true}));
 }
 const RANKS = [
@@ -1937,53 +1950,53 @@ const RANKS = [
 ];
 /* level titles + achievement titles (need: function of stats) */
 const TITLES = [
-  {id:'t1',min:1, en:'Rookie Hunter',       ru:'Новичок-охотник'},
-  {id:'t2',min:3, en:'Awakened',            ru:'Пробуждённый'},
-  {id:'t3',min:6, en:'Daily Grinder',       ru:'Закалённый ежедневкой'},
-  {id:'t4',min:10,en:'Gate Raider',         ru:'Рейдер врат'},
-  {id:'t5',min:15,en:'Mana Scholar',        ru:'Хранитель маны'},
-  {id:'t6',min:20,en:'Shadow Knight',       ru:'Теневой рыцарь'},
-  {id:'t7',min:30,en:'Shadow Commander',    ru:'Командир теней'},
-  {id:'t8',min:40,en:'Iron Will',           ru:'Железная воля'},
-  {id:'t9',min:50,en:'Sovereign of Shadows',ru:'Владыка теней'},
-  {id:'a1',ach:'boss',   en:'Raid Conqueror',      ru:'Покоритель рейда',  need:'Победи еженедельного босса'},
-  {id:'a2',ach:'streak7',en:'Unbroken',            ru:'Несломленный',      need:'7 полных дней подряд'},
-  {id:'a3',ach:'cards',  en:'Keeper of the Grimoire',ru:'Хранитель гримуара',need:'300 повторений карточек'},
-  {id:'a4',ach:'focus',  en:'Deep Focus',          ru:'Глубокий фокус',    need:'50 часов фокуса на таймере'},
-  {id:'a5',ach:'iron',   en:'Iron Body',           ru:'Железное тело',     need:'15 000 повторений за всё время'}
+  {id:'t1',min:1, en:'Rookie Hunter',       ru:$t('Новичок-охотник')},
+  {id:'t2',min:3, en:'Awakened',            ru:$t('Пробуждённый')},
+  {id:'t3',min:6, en:'Daily Grinder',       ru:$t('Закалённый ежедневкой')},
+  {id:'t4',min:10,en:'Gate Raider',         ru:$t('Рейдер врат')},
+  {id:'t5',min:15,en:'Mana Scholar',        ru:$t('Хранитель маны')},
+  {id:'t6',min:20,en:'Shadow Knight',       ru:$t('Теневой рыцарь')},
+  {id:'t7',min:30,en:'Shadow Commander',    ru:$t('Командир теней')},
+  {id:'t8',min:40,en:'Iron Will',           ru:$t('Железная воля')},
+  {id:'t9',min:50,en:'Sovereign of Shadows',ru:$t('Владыка теней')},
+  {id:'a1',ach:'boss',   en:'Raid Conqueror',      ru:$t('Покоритель рейда'),  need:$t('Победи еженедельного босса')},
+  {id:'a2',ach:'streak7',en:'Unbroken',            ru:$t('Несломленный'),      need:$t('7 полных дней подряд')},
+  {id:'a3',ach:'cards',  en:'Keeper of the Grimoire',ru:$t('Хранитель гримуара'),need:$t('300 повторений карточек')},
+  {id:'a4',ach:'focus',  en:'Deep Focus',          ru:$t('Глубокий фокус'),    need:$t('50 часов фокуса на таймере')},
+  {id:'a5',ach:'iron',   en:'Iron Body',           ru:$t('Железное тело'),     need:$t('15 000 повторений за всё время')}
 ];
 const IRON_REPS=15000;
 const GATE_XP   = [30,45,65,90,125,180];
 const GATE_MULT = [1,1.25,1.5,1.75,2,2.5];
-const GATE_NOUN = ['Пещера','Склеп','Цитадель','Бездна','Шпиль','Катакомбы','Бастион','Гробница','Чертог','Лабиринт'];
-const GATE_OF   = ['Пепла','Шёпота','Ржавых клинков','Бледной луны','Забытых королей','Тихих теней','Чёрного льда','Эха','Багровой ночи','Мёртвых звёзд'];
+const GATE_NOUN = [$t('Пещера'),$t('Склеп'),$t('Цитадель'),$t('Бездна'),$t('Шпиль'),$t('Катакомбы'),$t('Бастион'),$t('Гробница'),$t('Чертог'),$t('Лабиринт')];
+const GATE_OF   = [$t('Пепла'),$t('Шёпота'),$t('Ржавых клинков'),$t('Бледной луны'),$t('Забытых королей'),$t('Тихих теней'),$t('Чёрного льда'),$t('Эха'),$t('Багровой ночи'),$t('Мёртвых звёзд')];
 function r5(x){return Math.max(5,Math.round(x/5)*5);}
 const GATE_STR = [
-  m=>'Бёрпи: '+r5(10*m)+' раз',
-  m=>'Планка: '+r5(60*m)+' секунд',
-  m=>'Выпады: '+r5(30*m)+' раз',
-  m=>'Прыжки «звезда»: '+r5(50*m)+' раз',
-  m=>'Скалолаз: '+r5(40*m)+' раз',
-  m=>'Присед у стены: '+r5(45*m)+' секунд',
-  m=>'Отжимания узким хватом: '+r5(15*m)+' раз'
+  m=>$t('Бёрпи: ')+r5(10*m)+$t(' раз'),
+  m=>$t('Планка: ')+r5(60*m)+$t(' секунд'),
+  m=>$t('Выпады: ')+r5(30*m)+$t(' раз'),
+  m=>$t('Прыжки «звезда»: ')+r5(50*m)+$t(' раз'),
+  m=>$t('Скалолаз: ')+r5(40*m)+$t(' раз'),
+  m=>$t('Присед у стены: ')+r5(45*m)+$t(' секунд'),
+  m=>$t('Отжимания узким хватом: ')+r5(15*m)+$t(' раз')
 ];
 const GATE_INT = [
-  (m,s)=>'Повтори '+r5(15*m)+' терминов по теме «'+s+'» без подсказок',
-  (m,s)=>'Реши '+r5(10*m)+' тестов по теме «'+s+'»',
-  (m,s)=>'Объясни вслух тему «'+s+'», как будто преподаёшь: '+Math.max(3,Math.round(5*m))+' минут',
-  (m,s)=>'Сделай '+r5(20*m)+' карточек по теме «'+s+'» и проверь себя',
-  (m,s)=>'Составь конспект на одну страницу по теме «'+s+'»',
-  (m,s)=>'Нарисуй схему или таблицу по теме «'+s+'»'
+  (m,s)=>$t('Повтори ')+r5(15*m)+$t(' терминов по теме «')+s+$t('» без подсказок'),
+  (m,s)=>$t('Реши ')+r5(10*m)+$t(' тестов по теме «')+s+'»',
+  (m,s)=>$t('Объясни вслух тему «')+s+$t('», как будто преподаёшь: ')+Math.max(3,Math.round(5*m))+$t(' минут'),
+  (m,s)=>$t('Сделай ')+r5(20*m)+$t(' карточек по теме «')+s+$t('» и проверь себя'),
+  (m,s)=>$t('Составь конспект на одну страницу по теме «')+s+'»',
+  (m,s)=>$t('Нарисуй схему или таблицу по теме «')+s+'»'
 ];
 const BOSSES = [
-  {name:'Багровый рыцарь',     en:'Crimson Knight',   color:'#ff4f6a'},
-  {name:'Ледяной великан',     en:'Frost Giant',      color:'#7fd9ff'},
-  {name:'Костяной лорд',       en:'Bone Lord',        color:'#d8d2c0'},
-  {name:'Змей Бездны',         en:'Abyss Serpent',    color:'#3be3a5'},
-  {name:'Пожиратель маны',     en:'Mana Devourer',    color:'#c46bff'},
-  {name:'Хранитель Шпиля',     en:'Spire Warden',     color:'#ffbf3c'},
-  {name:'Демон-архивариус',    en:'Archive Demon',    color:'#ff7a45'},
-  {name:'Повелитель пепла',    en:'Lord of Ash',      color:'#a9b4cc'}
+  {name:$t('Багровый рыцарь'),     en:'Crimson Knight',   color:'#ff4f6a'},
+  {name:$t('Ледяной великан'),     en:'Frost Giant',      color:'#7fd9ff'},
+  {name:$t('Костяной лорд'),       en:'Bone Lord',        color:'#d8d2c0'},
+  {name:$t('Змей Бездны'),         en:'Abyss Serpent',    color:'#3be3a5'},
+  {name:$t('Пожиратель маны'),     en:'Mana Devourer',    color:'#c46bff'},
+  {name:$t('Хранитель Шпиля'),     en:'Spire Warden',     color:'#ffbf3c'},
+  {name:$t('Демон-архивариус'),    en:'Archive Demon',    color:'#ff7a45'},
+  {name:$t('Повелитель пепла'),    en:'Lord of Ash',      color:'#a9b4cc'}
 ];
 
 /* ---------- dates (day keys are local YYYY-MM-DD) ---------- */
@@ -1994,8 +2007,8 @@ function keyDate(k){const p=keyParts(k);return new Date(Date.UTC(p[0],p[1]-1,p[2
 function keyWeekday(k){return keyDate(k).getUTCDay();}
 function addDays(k,n){const d=keyDate(k);d.setUTCDate(d.getUTCDate()+n);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());}
 function daysBetween(a,b){return Math.round((keyDate(b)-keyDate(a))/86400000);}
-function prettyKey(k){const p=keyParts(k);return p[2]+' '+MONTHS[p[1]-1];}
-function shortKey(k){const p=keyParts(k);return p[2]+' '+MONTHS_SHORT[p[1]-1];}
+function prettyKey(k){if(LANG!=='ru'&&window.HS&&HS.dayMonth)return HS.dayMonth(k,'long');const p=keyParts(k);return p[2]+' '+MONTHS[p[1]-1];}
+function shortKey(k){if(LANG!=='ru'&&window.HS&&HS.dayMonth)return HS.dayMonth(k,'short');const p=keyParts(k);return p[2]+' '+MONTHS_SHORT[p[1]-1];}
 function isKey(k){
   if(typeof k!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(k))return false;
   const p=keyParts(k);if(p[0]<2000||p[0]>2200)return false;
@@ -2020,12 +2033,12 @@ function rankIndex(level){return RANKS.indexOf(rankFor(level));}
 
 /* ---------- state ---------- */
 function defaultState(today){
-  return {v:STATE_VERSION,name:'ШОКА',startDate:today,xp:0,strXp:0,intXp:0,title:null,intro:false,seenV:0,
+  return {v:STATE_VERSION,name:$t('Охотник'),startDate:today,xp:0,strXp:0,intXp:0,title:null,intro:false,seenV:0,
     sound:true,ambient:true,vol:{sfx:.8,amb:.5},timerMode:'30',
     days:{},penalty:{active:false,forDate:null,missed:0,items:{},served:0},
     gates:{day:null,list:[],total:0,hist:{}},timers:{},xpLog:{},
     stats:{focusMin:0,breaks:0},boss:{claimed:{},defeated:0},
-    cards:{custom:[],decks:[],hidden:{},prog:{},daily:{},newPerDay:NEW_PER_DAY_DEFAULT},
+    cards:{custom:[],decks:[],hidden:LANG==='ru'?{}:Object.fromEntries(STARTER_DECK_LIST.map(d=>[d.id,true])),prog:{},daily:{},newPerDay:NEW_PER_DAY_DEFAULT},
     plans:[],updatedAt:0};
 }
 function ensureDay(state,key){
@@ -2248,6 +2261,17 @@ function applyPlan(state,key,raw){
   xp+=syncPri(state,key);
   return {plan,xp,complete,before,after:snap(state,key)};
 }
+/* a plan made from the user's goal: one entry per week. The first starts today, the rest follow. */
+function applyPlanEntries(state,key,entries){
+  const list=(Array.isArray(entries)?entries:[]).filter(e=>isObj(e)&&isKey(e.from)&&isObj(e.plan)).sort((a,b)=>a.from<b.from?-1:1);
+  if(!list.length)return null;
+  const r=applyPlan(state,key,list[0].plan);
+  if(!r)return null;
+  list.slice(1).forEach(e=>{if(e.from>key)state.plans.push({from:e.from,plan:cleanPlan(e.plan)});});
+  if(state.plans.length>PLAN_HISTORY_MAX)state.plans=state.plans.slice(-PLAN_HISTORY_MAX);
+  return r;
+}
+function futurePlans(state,key){return (state.plans||[]).filter(e=>e.from>key).length;}
 function clearPenalty(state){
   const served=(state.penalty.served||0)+1;
   state.penalty={active:false,forDate:null,missed:0,items:{},served};
@@ -2262,7 +2286,7 @@ function genDailyGates(state,key,rng){
   const subs=tasksFor(state,key).filter(t=>t.kind==='study'&&!t.rest).map(t=>t.name.replace(/\s*\(повтор\)/,''));
   let pool=subs;
   if(!pool.length){const p=planFor(state,key);for(let wd=0;wd<7;wd++)(p.study[wd]||[]).forEach(e=>{if(!isRestName(e.name))pool.push(e.name.replace(/\s*\(повтор\)/,''));});}
-  if(!pool.length)pool=['текущая тема'];
+  if(!pool.length)pool=[$t('текущая тема')];
   const usedName={},usedText={};
   return ranks.map((rank,i)=>{
     const kind=kinds[i],m=GATE_MULT[rank],bank=kind==='str'?GATE_STR:GATE_INT;
@@ -2351,7 +2375,7 @@ function timerAdvance(rec,now){
 /* decks = ready-made (STARTER_DECKS) + the user's own (state.cards.decks) + «Мои карточки».
    Any deck can be hidden (state.cards.hidden): hidden decks drop out of «Повторить всё», mixed quiz and counters. */
 const STARTER_DECK_LIST = (typeof STARTER_DECKS!=='undefined'?STARTER_DECKS:[]).map(d=>({id:d.id,name:d.name,color:d.color,starter:true}));
-const MY_DECK = {id:'my',name:'Мои карточки',color:'#e8edf7'};
+const MY_DECK = {id:'my',name:$t('Мои карточки'),color:'#e8edf7'};
 const DECK_COLORS = ['#3987e5','#e66767','#199e70','#c98500','#d55181','#9085e9','#4cc9ff','#ff7a45','#3be3a5','#ffbf3c'];
 const DECK_MAX=60, DECK_NAME_MAX=40;
 const STARTER_CARDS = [];
@@ -2523,7 +2547,7 @@ const HISTORY_MAX=3000;
 /* valid day keys of an object, oldest first, keeping only the newest `max` */
 function newest(o,max){return Object.keys(o).filter(isKey).sort().slice(-max);}
 function normalizeState(raw){
-  if(!isObj(raw))throw new Error('Это не файл прогресса.');
+  if(!isObj(raw))throw new Error($t('Это не файл прогресса.'));
   const s=defaultState(isKey(raw.startDate)?raw.startDate:localKey(new Date()));
   if(typeof raw.name==='string'&&raw.name.trim())s.name=raw.name.trim().slice(0,24);
   s.xp=Math.floor(num(raw.xp));s.strXp=Math.floor(num(raw.strXp));s.intXp=Math.floor(num(raw.intXp));
@@ -2628,7 +2652,7 @@ function exportText(state){
 }
 function parseImport(text){
   let obj;
-  try{obj=JSON.parse(text);}catch(e){throw new Error('Не удалось прочитать JSON. Проверь, что вставлен весь текст.');}
+  try{obj=JSON.parse(text);}catch(e){throw new Error($t('Не удалось прочитать JSON. Проверь, что вставлен весь текст.'));}
   const st=(obj&&isObj(obj.state))?obj.state:obj;
   return normalizeState(st);
 }
@@ -3157,12 +3181,20 @@ function createAudioEngine(ctx, destination){
 <script>
 (function(){
 'use strict';
-const LS_KEY='hunter-system-v1';
+if(window.HS&&HS.tStatic){HS.tStatic(document.body);HS.observe(document.body);}
+const LS_BASE='hunter-system-v1';
+/* inside the platform every account has its own save: ?u=<account id> */
+const HS_USER=((window.HS&&HS.params&&HS.params.get('u'))||'').replace(/[^\w-]/g,'').slice(0,64);
+const LS_KEY=LS_BASE+(HS_USER?':'+HS_USER:'');
+const EMBED=window.parent!==window&&!!HS_USER;
+const HSNS=(window.HS&&HS.NS)||'hs';
+function hsGet(k){try{return JSON.parse(localStorage.getItem(HSNS+'-'+k+'-'+HS_USER));}catch(e){return null;}}
+function hsPut(k,v){try{localStorage.setItem(HSNS+'-'+k+'-'+HS_USER,JSON.stringify(v));}catch(e){}}
 const TABS=['home','tasks','cards','dungeon','penalty'];
 const $=(s,r)=>(r||document).querySelector(s);
 const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>Number(n).toLocaleString('ru-RU');
+const fmt=n=>Number(n).toLocaleString((window.HS&&HS.locale)||'ru-RU');
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const X='<svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>';
 const ICON={
@@ -3272,8 +3304,8 @@ function floatText(anchor,text){
   document.body.appendChild(el);setTimeout(()=>el.remove(),1000);
 }
 function barHTML(pct,cls){return '<div class="bar '+(cls||'')+'"><i style="width:'+Math.round(Math.max(0,Math.min(1,pct))*100)+'%"></i></div>';}
-function plural(n,a,b,c){const m10=n%10,m100=n%100;return m10===1&&m100!==11?a:(m10>=2&&m10<=4&&(m100<12||m100>14)?b:c);}
-function ivlText(d){return d<=0?'сегодня':d===1?'1 день':d+' '+plural(d,'день','дня','дней');}
+function plural(n,a,b,c){if(window.HS&&HS.plural)return HS.plural(n,a,b,c);const m10=n%10,m100=n%100;return m10===1&&m100!==11?a:(m10>=2&&m10<=4&&(m100<12||m100>14)?b:c);}
+function ivlText(d){return d<=0?$t('сегодня'):d===1?$t('1 день'):d+' '+plural(d,$t('день'),$t('дня'),$t('дней'));}
 function setMsg(sel,text,cls){const el=$(sel);if(!el)return;el.textContent=text;el.className='msg'+(cls?' '+cls:'');}
 
 /* ---------- 7-segment clock ---------- */
@@ -3333,7 +3365,7 @@ function renderHeader(){
   $$('[data-due]').forEach(e=>e.hidden=due===0);
   const sm=soundMode();
   $('#sndBtn').innerHTML=sm==='all'?ICON.on:(sm==='sfx'?ICON.sfx:ICON.off);
-  $('#sndBtn').setAttribute('aria-label','Звук: '+({all:'эффекты и музыка',sfx:'только эффекты',off:'выключен'})[sm]+'. Нажми, чтобы переключить');
+  $('#sndBtn').setAttribute('aria-label',$t('Звук: ')+({all:$t('эффекты и музыка'),sfx:$t('только эффекты'),off:$t('выключен')})[sm]+$t('. Нажми, чтобы переключить'));
 }
 
 /* ---------- home ---------- */
@@ -3346,7 +3378,7 @@ function xpChartHTML(){
     return '<div class="cbar'+(today?' today':'')+(d.xp?'':' zero')+'" data-tip="'+esc(WEEKDAYS_SHORT[keyWeekday(d.key)]+', '+shortKey(d.key)+'|'+fmt(d.xp)+' XP')+'"><i style="height:'+(d.xp?h:1.5)+'%"></i></div>';
   }).join('');
   const xs=s.map(d=>'<span>'+keyParts(d.key)[2]+'</span>').join('');
-  return '<div class="chart" role="img" aria-label="Опыт по дням за 14 дней, всего '+fmt(total)+' XP"><div class="cplot">'+grid+'<div class="cbars">'+bars+'</div></div><div class="cx">'+xs+'</div></div>';
+  return $t('<div class="chart" role="img" aria-label="Опыт по дням за 14 дней, всего ')+fmt(total)+' XP"><div class="cplot">'+grid+'<div class="cbars">'+bars+'</div></div><div class="cx">'+xs+'</div></div>';
 }
 function heatHTML(){
   const cols=heatGrid(state,currentKey,12);
@@ -3356,12 +3388,12 @@ function heatHTML(){
     const m=keyParts(col[0].key)[1];
     cells+='<div class="hm">'+(m!==prevM?MONTHS_SHORT[m-1]:'')+'</div>';prevM=m;
     col.forEach(c=>{
-      const tip=c.future||c.before?'':shortKey(c.key)+'|'+c.done+' из '+c.total;
+      const tip=c.future||c.before?'':shortKey(c.key)+'|'+c.done+$t(' из ')+c.total;
       cells+='<div class="hc '+lvl(c)+(c.key===currentKey?' today':'')+'"'+(tip?' data-tip="'+esc(tip)+'"':'')+'></div>';
     });
   });
-  return '<div class="heatwrap"><div class="hdays"><span>Пн</span><span></span><span>Ср</span><span></span><span>Пт</span><span></span><span>Вс</span></div><div class="heat" role="img" aria-label="Выполнение заданий по дням за 12 недель">'+cells+'</div></div>'+
-    '<div class="hlegend">Меньше <i class="hc"></i><i class="hc l1"></i><i class="hc l2"></i><i class="hc l3"></i><i class="hc l4"></i> полный день</div>';
+  return $t('<div class="heatwrap"><div class="hdays"><span>Пн</span><span></span><span>Ср</span><span></span><span>Пт</span><span></span><span>Вс</span></div><div class="heat" role="img" aria-label="Выполнение заданий по дням за 12 недель">')+cells+'</div></div>'+
+    $t('<div class="hlegend">Меньше <i class="hc"></i><i class="hc l1"></i><i class="hc l2"></i><i class="hc l3"></i><i class="hc l4"></i> полный день</div>');
 }
 function renderHome(){
   const L=levelInfo(state.xp),R=rankFor(L.level),T=equippedTitle(state,currentKey);
@@ -3375,49 +3407,65 @@ function renderHome(){
     '<div class="rk"><span class="rk-l">'+R.k+'</span><span class="rk-t">RANK</span></div>'+
     '<div class="aka">'+esc(T.en)+' A.K.A</div>'+
     '<h1 class="hname">'+esc(state.name)+'</h1>'+
-    '<p class="hsub">'+R.k+'-Rank Hunter · Level '+L.level+' · '+esc(T.ru)+'</p>'+
+    '<p class="hsub">'+R.k+'-Rank Hunter · Level '+L.level+(LANG==='en'?'':' · '+esc(T.ru))+'</p>'+
     barHTML(L.pct)+
-    '<div class="barmeta"><span>EXP '+fmt(L.cur)+' / '+fmt(L.need)+'</span><span>до LV '+(L.level+1)+'</span></div>'+
-    '<p class="hdesc">Всего опыта: '+fmt(state.xp)+' XP. Полных дней подряд: '+tot.streak+'. '+
-    (nextR?'Следующий ранг — '+nextR.k+' на уровне '+nextR.min+'.':'Высший ранг достигнут.')+'</p>';
+    '<div class="barmeta"><span>EXP '+fmt(L.cur)+' / '+fmt(L.need)+$t('</span><span>до LV ')+(L.level+1)+'</span></div>'+
+    $t('<p class="hdesc">Всего опыта: ')+fmt(state.xp)+$t(' XP. Полных дней подряд: ')+tot.streak+'. '+
+    (nextR?$t('Следующий ранг — ')+nextR.k+$t(' на уровне ')+nextR.min+'.':$t('Высший ранг достигнут.'))+'</p>';
   const open=titlesOpen(state,currentKey),openIds=new Set(open.map(t=>t.id));
-  const ladder=RANKS.map(r=>'<div class="lad '+(r.k===R.k?'now':(r.min<R.min?'past':''))+'" style="--c:'+r.color+'" title="Уровень '+r.min+'+">'+r.k+'</div>').join('');
+  const ladder=RANKS.map(r=>'<div class="lad '+(r.k===R.k?'now':(r.min<R.min?'past':''))+'" style="--c:'+r.color+$t('" title="Уровень ')+r.min+'+">'+r.k+'</div>').join('');
   const chips=TITLES.map(t=>{
     const o=openIds.has(t.id),on=o&&t.id===T.id;
-    return '<button class="chip'+(t.ach?' ach':'')+(on?' on':'')+(o?'':' lock')+'" data-act="equip" data-id="'+t.id+'" aria-pressed="'+on+'">'+esc(t.en)+' <small>'+(o?esc(t.ru):(t.ach?esc(t.need):'LV '+t.min))+'</small></button>';
+    return '<button class="chip'+(t.ach?' ach':'')+(on?' on':'')+(o?'':' lock')+'" data-act="equip" data-id="'+t.id+'" aria-pressed="'+on+'">'+esc(t.en)+' <small>'+(o?(LANG==='en'?'':esc(t.ru)):(t.ach?esc(t.need):'LV '+t.min))+'</small></button>';
   }).join('');
   const kp=(v,l,hot)=>'<div class="kpi'+(hot?' hot':'')+'"><b>'+v+'</b><span>'+l+'</span></div>';
   const focusH=(tot.focusMin/60);
   const topEx=Object.keys(tot.reps).sort((a,b)=>tot.reps[b]-tot.reps[a]).slice(0,4).map(n=>esc(n)+' '+fmt(tot.reps[n])+' · ').join('');
-  $('#homeRest').innerHTML=priCardHTML()+
+  $('#homeRest').innerHTML=priCardHTML()+goalCardHTML()+
     '<div class="grid2">'+
       '<article class="sys stat str"><div class="sys-h">Strength · STR<span class="r">LV '+str.level+'</span></div><div class="sys-b">'+
-        '<div class="big"><b>'+str.level+'</b><span>уровень силы</span></div>'+barHTML(str.pct,'str')+
-        '<div class="barmeta"><span>'+fmt(str.cur)+' / '+fmt(str.need)+' XP</span><span>тренировки и врата</span></div></div></article>'+
+        '<div class="big"><b>'+str.level+$t('</b><span>уровень силы</span></div>')+barHTML(str.pct,'str')+
+        '<div class="barmeta"><span>'+fmt(str.cur)+' / '+fmt(str.need)+$t(' XP</span><span>тренировки и врата</span></div></div></article>')+
       '<article class="sys stat int"><div class="sys-h">Intelligence · INT<span class="r">LV '+int.level+'</span></div><div class="sys-b">'+
-        '<div class="big"><b>'+int.level+'</b><span>уровень интеллекта</span></div>'+barHTML(int.pct,'int')+
-        '<div class="barmeta"><span>'+fmt(int.cur)+' / '+fmt(int.need)+' XP</span><span>учёба и карточки</span></div></div></article>'+
+        '<div class="big"><b>'+int.level+$t('</b><span>уровень интеллекта</span></div>')+barHTML(int.pct,'int')+
+        '<div class="barmeta"><span>'+fmt(int.cur)+' / '+fmt(int.need)+$t(' XP</span><span>учёба и карточки</span></div></div></article>')+
     '</div>'+
     '<article class="sys"><div class="sys-h">Daily quest<span class="r">'+WEEKDAYS[keyWeekday(currentKey)]+'</span></div><div class="sys-b today">'+
-      '<div class="grow"><div class="barmeta"><span>'+(tasks.length?'Выполнено '+done+' из '+tasks.length:'На сегодня заданий нет')+'</span><span>+'+DAILY_BONUS+' XP за полный день</span></div>'+barHTML(tasks.length?done/tasks.length:0,tasks.length&&done===tasks.length?'ok':'')+
-      '<div class="note">До полуночи: <b data-cd>--:--:--</b></div></div>'+
-      (tasks.length?'<button class="btn solid" data-act="tab" data-tab="tasks">Открыть Tasks</button>':'<button class="btn solid" data-act="plan-open">Настроить план</button>')+'</div></article>'+
-    '<article class="sys"><div class="sys-h">Status<span class="r">с '+esc(shortKey(state.startDate))+'</span></div><div class="sys-b"><div class="kpis">'+
-      kp(tot.streak,'дней подряд',tot.streak>=3)+kp(tot.best,'лучшая серия')+kp(tot.fullDays,'полных дней')+kp(tot.blocks,'учебных блоков')+
-      kp((focusH>=10?Math.round(focusH):focusH.toFixed(1)).toString().replace('.',','),'часов фокуса')+kp(fmt(tot.repsAll),'повторений')+
-      kp(fmt(tot.cards),'повторений карточек')+kp(tot.gates,'врат закрыто')+
-    '</div><p class="note" style="margin-top:10px">'+topEx+'главное сделано '+tot.priDays+' '+plural(tot.priDays,'день','дня','дней')+' · боссов '+tot.bosses+' · штрафов '+tot.penalties+'</p></div></article>'+
-    '<article class="sys"><div class="sys-h">Опыт за 14 дней<span class="r">'+fmt(xpSeries(state,currentKey,14).reduce((a,d)=>a+d.xp,0))+' XP</span></div><div class="sys-b">'+xpChartHTML()+'</div></article>'+
-    '<article class="sys"><div class="sys-h">Активность<span class="r">12 недель</span></div><div class="sys-b" style="display:flex;flex-direction:column;gap:10px">'+heatHTML()+'</div></article>'+
+      '<div class="grow"><div class="barmeta"><span>'+(tasks.length?$t('Выполнено ')+done+$t(' из ')+tasks.length:$t('На сегодня заданий нет'))+'</span><span>+'+DAILY_BONUS+$t(' XP за полный день</span></div>')+barHTML(tasks.length?done/tasks.length:0,tasks.length&&done===tasks.length?'ok':'')+
+      $t('<div class="note">До полуночи: <b data-cd>--:--:--</b></div></div>')+
+      (tasks.length?$t('<button class="btn solid" data-act="tab" data-tab="tasks">Открыть Tasks</button>'):$t('<button class="btn solid" data-act="plan-open">Настроить план</button>'))+'</div></article>'+
+    $t('<article class="sys"><div class="sys-h">Status<span class="r">с ')+esc(shortKey(state.startDate))+'</span></div><div class="sys-b"><div class="kpis">'+
+      kp(tot.streak,$t('дней подряд'),tot.streak>=3)+kp(tot.best,$t('лучшая серия'))+kp(tot.fullDays,$t('полных дней'))+kp(tot.blocks,$t('учебных блоков'))+
+      kp((focusH>=10?Math.round(focusH):focusH.toFixed(1)).toString().replace('.',','),$t('часов фокуса'))+kp(fmt(tot.repsAll),$t('повторений'))+
+      kp(fmt(tot.cards),$t('повторений карточек'))+kp(tot.gates,$t('врат закрыто'))+
+    '</div><p class="note" style="margin-top:10px">'+topEx+$t('главное сделано ')+tot.priDays+' '+plural(tot.priDays,$t('день'),$t('дня'),$t('дней'))+$t(' · боссов ')+tot.bosses+$t(' · штрафов ')+tot.penalties+'</p></div></article>'+
+    $t('<article class="sys"><div class="sys-h">Опыт за 14 дней<span class="r">')+fmt(xpSeries(state,currentKey,14).reduce((a,d)=>a+d.xp,0))+' XP</span></div><div class="sys-b">'+xpChartHTML()+'</div></article>'+
+    $t('<article class="sys"><div class="sys-h">Активность<span class="r">12 недель</span></div><div class="sys-b" style="display:flex;flex-direction:column;gap:10px">')+heatHTML()+'</div></article>'+
     '<article class="sys"><div class="sys-h">Rank</div><div class="sys-b"><div class="ladder">'+ladder+'</div></div></article>'+
     '<article class="sys"><div class="sys-h">Titles<span class="r">'+open.length+' / '+TITLES.length+'</span></div><div class="sys-b"><div class="chips">'+chips+'</div></div></article>';
+}
+
+/* ---------- goal from the platform: deadline and where the daily load is heading ---------- */
+function goalCardHTML(){
+  const p=hsProfile();if(!p||!p.done||!p.deadline)return '';
+  const left=daysBetween(currentKey,p.deadline),span=Math.max(1,daysBetween(p.planStart||state.startDate,p.deadline));
+  const now=planFor(state,currentKey),fin=state.plans.length?state.plans[state.plans.length-1].plan:now;
+  const rows=now.workout.map(w=>{const f=fin.workout.find(x=>x.id===w.id);
+    return '<div class="gl"><span>'+esc(w.name)+'</span><b>'+fmt(w.reps)+(f&&f.reps!==w.reps?' <small>→ '+fmt(f.reps)+'</small>':'')+'</b></div>';}).join('');
+  return '<article class="sys goalc"><div class="sys-h">Goal · '+esc($t('цель'))+'<span class="r">'+esc(left>0?$t('осталось {0} {1}',left,plural(left,$t('день'),$t('дня'),$t('дней'))):$t('срок прошёл'))+'</span></div><div class="sys-b">'+
+    (p.goalText?'<p class="gtxt">'+esc(p.goalText)+'</p>':'')+
+    barHTML(Math.min(1,Math.max(0,1-left/span)),'gold')+
+    '<div class="barmeta"><span>'+esc($t('Старт: {0}',shortKey(p.planStart||state.startDate)))+'</span><span>'+esc($t('Срок: {0}',shortKey(p.deadline)))+'</span></div>'+
+    (rows?'<div class="glist"><div class="note">'+esc($t('Тренировка в день: сейчас → к сроку'))+'</div>'+rows+'</div>':'')+
+    (EMBED?'<div class="btnrow" style="justify-content:flex-start"><button class="btn sm" data-act="hs-settings">'+esc($t('Изменить цель'))+'</button></div>':'')+
+  '</div></article>';
 }
 
 /* ---------- main quest: priorities of the day ---------- */
 function priRow(p,day){
   if(p.task)return taskRow(p.task,day);
-  return '<li class="task'+(p.done?' done':'')+'"><div class="t-main"><div class="t-name">'+esc(p.name)+'</div><div class="t-meta">Своя задача</div></div>'+
-    '<button class="chk" data-act="pri-chk" data-id="'+p.id+'" role="checkbox" aria-checked="'+p.done+'" aria-label="Отметить: '+esc(p.name)+'">'+ICON.check+'</button></li>';
+  return '<li class="task'+(p.done?' done':'')+'"><div class="t-main"><div class="t-name">'+esc(p.name)+$t('</div><div class="t-meta">Своя задача</div></div>')+
+    '<button class="chk" data-act="pri-chk" data-id="'+p.id+'" role="checkbox" aria-checked="'+p.done+$t('" aria-label="Отметить: ')+esc(p.name)+'">'+ICON.check+'</button></li>';
 }
 function priCardHTML(){
   const day=ensureDay(state,currentKey),list=priList(state,currentKey),n=list.length,dn=list.filter(p=>p.done).length;
@@ -3427,92 +3475,92 @@ function priCardHTML(){
     const chosen=new Set(list.map(p=>p.id)),planTasks=tasksFor(state,currentKey);
     const chips=planTasks.map(t=>{
       const on=chosen.has(t.id),off=(on&&day.done[t.id])||(!on&&full);
-      return '<button class="chip pri-chip'+(on?' on':'')+'" data-act="pri-pick" data-id="'+t.id+'" aria-pressed="'+on+'"'+(off?' disabled':'')+'>'+esc(t.name)+' <small>'+(t.kind==='workout'?t.reps:(t.block?'блок '+t.block:'учёба'))+'</small></button>';
+      return '<button class="chip pri-chip'+(on?' on':'')+'" data-act="pri-pick" data-id="'+t.id+'" aria-pressed="'+on+'"'+(off?' disabled':'')+'>'+esc(t.name)+' <small>'+(t.kind==='workout'?t.reps:(t.block?$t('блок ')+t.block:$t('учёба')))+'</small></button>';
     }).join('');
-    const own=list.filter(p=>p.kind==='custom').map(p=>'<button class="chip pri-chip on" data-act="pri-del" data-id="'+p.id+'"'+(p.done?' disabled':'')+' aria-label="Убрать: '+esc(p.name)+'">'+esc(p.name)+' <small>'+(p.done?'готово':'убрать')+'</small></button>').join('');
+    const own=list.filter(p=>p.kind==='custom').map(p=>'<button class="chip pri-chip on" data-act="pri-del" data-id="'+p.id+'"'+(p.done?' disabled':'')+$t(' aria-label="Убрать: ')+esc(p.name)+'">'+esc(p.name)+' <small>'+(p.done?$t('готово'):$t('убрать'))+'</small></button>').join('');
     body='<div class="sys-b pri-edit">'+
-      '<p class="note">Выбери 1–'+PRI_MAX+' дела, которые сегодня важнее всего. Они встанут наверх, остальное подождёт. Сделаешь всё главное, получишь +'+PRI_BONUS+' XP.</p>'+
+      $t('<p class="note">Выбери 1–')+PRI_MAX+$t(' дела, которые сегодня важнее всего. Они встанут наверх, остальное подождёт. Сделаешь всё главное, получишь +')+PRI_BONUS+' XP.</p>'+
       (own?'<div class="chips">'+own+'</div>':'')+
-      '<div class="pri-lbrow"><span class="pri-lb">Из плана на сегодня</span><button class="lnk" data-act="plan-open">Изменить план</button></div>'+
-      (planTasks.length?'<div class="chips">'+chips+'</div>':'<p class="note">В плане на сегодня пусто. Впиши своё дело ниже или настрой план.</p>')+
-      '<label class="pri-lb" for="priText">Своя задача</label>'+
-      '<div class="pri-add"><input type="text" id="priText" maxlength="'+PRI_TEXT_MAX+'" autocomplete="off" placeholder="Например: прочитать главу"'+(full?' disabled':'')+'><button class="btn" data-act="pri-add"'+(full?' disabled':'')+'>Добавить</button></div>'+
-      '<div class="pri-bot"><span class="muted small">Выбрано '+n+' из '+PRI_MAX+'</span><button class="btn solid" data-act="pri-done"'+(n?'':' disabled')+'>Готово</button></div>'+
+      $t('<div class="pri-lbrow"><span class="pri-lb">Из плана на сегодня</span><button class="lnk" data-act="plan-open">Изменить план</button></div>')+
+      (planTasks.length?'<div class="chips">'+chips+'</div>':$t('<p class="note">В плане на сегодня пусто. Впиши своё дело ниже или настрой план.</p>'))+
+      $t('<label class="pri-lb" for="priText">Своя задача</label>')+
+      '<div class="pri-add"><input type="text" id="priText" maxlength="'+PRI_TEXT_MAX+$t('" autocomplete="off" placeholder="Например: прочитать главу"')+(full?' disabled':'')+'><button class="btn" data-act="pri-add"'+(full?' disabled':'')+$t('>Добавить</button></div>')+
+      $t('<div class="pri-bot"><span class="muted small">Выбрано ')+n+$t(' из ')+PRI_MAX+'</span><button class="btn solid" data-act="pri-done"'+(n?'':' disabled')+$t('>Готово</button></div>')+
       '</div>';
   }else{
     body='<ul class="tasks">'+list.map(p=>priRow(p,day)).join('')+'</ul>'+
       '<div class="sys-b pri-foot">'+barHTML(dn/n,'gold')+
-      '<div class="barmeta"><span>'+(all?'Главное сделано: +'+PRI_BONUS+' XP получено':'Сделай всё главное: +'+PRI_BONUS+' XP')+'</span>'+
-      '<button class="lnk" data-act="pri-edit">Изменить</button></div></div>';
+      '<div class="barmeta"><span>'+(all?$t('Главное сделано: +')+PRI_BONUS+$t(' XP получено'):$t('Сделай всё главное: +')+PRI_BONUS+' XP')+'</span>'+
+      $t('<button class="lnk" data-act="pri-edit">Изменить</button></div></div>');
   }
-  return '<article class="sys pri'+(all?' clear':'')+'" id="priCard"><div class="sys-h">'+ICON.star+'Main quest · главное<span class="r">'+(n?dn+'/'+n:'не выбрано')+'</span></div>'+body+'</article>';
+  return '<article class="sys pri'+(all?' clear':'')+'" id="priCard"><div class="sys-h">'+ICON.star+$t('Main quest · главное<span class="r">')+(n?dn+'/'+n:$t('не выбрано'))+'</span></div>'+body+'</article>';
 }
 
 /* ---------- tasks ---------- */
 function timerLabel(id){
   const rec=state.timers[tKey(id)];
-  if(rec&&rec.done)return {cls:'fin',html:ICON.check+'<span>Готово</span>'};
+  if(rec&&rec.done)return {cls:'fin',html:ICON.check+$t('<span>Готово</span>')};
   if(rec&&rec.phase==='break')return {cls:rec.running?'run':'',html:ICON.cup+'<span data-tmtxt>'+mmss(timerRemaining(rec,Date.now()))+'</span>'};
   const ms=rec?timerRemaining(rec,Date.now()):timerFull(state.timerMode,'focus');
   return {cls:rec&&rec.running?'run':'',html:(rec&&rec.running?ICON.pause:ICON.play)+'<span data-tmtxt>'+mmss(ms)+'</span>'};
 }
 function taskRow(t,day){
   const done=!!day.done[t.id];let meta,mid='';
-  if(t.kind==='workout'){mid='<div class="reps">'+t.reps+'</div>';meta='повторений · STR +'+t.xp+' XP';}
+  if(t.kind==='workout'){mid='<div class="reps">'+t.reps+'</div>';meta=$t('повторений · STR +')+t.xp+' XP';}
   else{
     const tl=timerLabel(t.id),rec=state.timers[tKey(t.id)],mode=TIMER_MODES[rec?rec.mode:state.timerMode];
-    mid='<button class="tbtn '+tl.cls+'" data-act="timer" data-id="'+t.id+'" aria-label="Таймер: '+esc(t.name)+'">'+tl.html+'</button>';
-    meta=(t.block?'Блок '+t.block+' · ':'')+mode.label+' · INT +'+t.xp+' XP';
+    mid='<button class="tbtn '+tl.cls+'" data-act="timer" data-id="'+t.id+$t('" aria-label="Таймер: ')+esc(t.name)+'">'+tl.html+'</button>';
+    meta=(t.block?$t('Блок ')+t.block+' · ':'')+mode.label+' · INT +'+t.xp+' XP';
   }
   return '<li class="task'+(done?' done':'')+'"><div class="t-main"><div class="t-name">'+esc(t.name)+'</div><div class="t-meta">'+meta+'</div></div>'+mid+
-    '<button class="chk" data-act="chk" data-id="'+t.id+'" role="checkbox" aria-checked="'+done+'" aria-label="Отметить: '+esc(t.name)+(t.block?', блок '+t.block:'')+'">'+ICON.check+'</button></li>';
+    '<button class="chk" data-act="chk" data-id="'+t.id+'" role="checkbox" aria-checked="'+done+$t('" aria-label="Отметить: ')+esc(t.name)+(t.block?$t(', блок ')+t.block:'')+'">'+ICON.check+'</button></li>';
 }
 function renderTasks(){
   const tasks=tasksFor(state,currentKey),day=ensureDay(state,currentKey),wd=keyWeekday(currentKey);
   const w=tasks.filter(t=>t.kind==='workout'),s=tasks.filter(t=>t.kind==='study');
-  const top=t=>priHas(state,currentKey,t.id),rest=a=>{const r=a.filter(t=>!top(t));return r.length?r.map(t=>taskRow(t,day)).join(''):'<li class="task moved"><span class="note">Всё отсюда стоит в «главном» наверху.</span></li>';};
+  const top=t=>priHas(state,currentKey,t.id),rest=a=>{const r=a.filter(t=>!top(t));return r.length?r.map(t=>taskRow(t,day)).join(''):$t('<li class="task moved"><span class="note">Всё отсюда стоит в «главном» наверху.</span></li>');};
   const done=tasks.filter(t=>day.done[t.id]).length,wdn=w.filter(t=>day.done[t.id]).length,sd=s.filter(t=>day.done[t.id]).length;
   const p=keyParts(currentKey),n=tasks.length,full=n>0&&done===n,restDay=!s.length||s.every(t=>t.rest);
   $('#p-tasks').innerHTML=
-    '<article class="sys artcard"><div class="art-bg" aria-hidden="true"></div><div class="art-scrim" aria-hidden="true"></div><div class="sys-b daybar"><div class="dayhead"><h2>'+WEEKDAYS[wd]+', '+p[2]+' '+MONTHS[p[1]-1]+'</h2><span class="muted small">'+(n?'Квесты обновляются сами каждый день':'План на сегодня пуст')+'</span></div>'+
+    '<article class="sys artcard"><div class="art-bg" aria-hidden="true"></div><div class="art-scrim" aria-hidden="true"></div><div class="sys-b daybar"><div class="dayhead"><h2>'+WEEKDAYS[wd]+', '+p[2]+' '+MONTHS[p[1]-1]+'</h2><span class="muted small">'+(n?$t('Квесты обновляются сами каждый день'):$t('План на сегодня пуст'))+'</span></div>'+
     barHTML(n?done/n:0,full?'ok':'')+
-    '<div class="barmeta"><span>'+(n?done+' из '+n+' выполнено':'Нет заданий: серия не прервётся, штрафа не будет')+'</span><span>'+(full?'Бонус +'+DAILY_BONUS+' XP получен':'Бонус за полный день +'+DAILY_BONUS+' XP')+'</span></div>'+
-    '<div class="row"><button class="btn sm" data-act="plan-open">'+ICON.pen+'Настроить план</button></div></div></article>'+
+    '<div class="barmeta"><span>'+(n?done+$t(' из ')+n+$t(' выполнено'):$t('Нет заданий: серия не прервётся, штрафа не будет'))+'</span><span>'+(full?$t('Бонус +')+DAILY_BONUS+$t(' XP получен'):$t('Бонус за полный день +')+DAILY_BONUS+' XP')+'</span></div>'+
+    '<div class="row"><button class="btn sm" data-act="plan-open">'+ICON.pen+$t('Настроить план</button></div></div></article>')+
     priCardHTML()+
     '<article class="sys"><div class="sys-h">Daily quest · Training<span class="r">'+wdn+'/'+w.length+'</span></div><ul class="tasks">'+
-      (w.length?rest(w):'<li class="task moved"><span class="note">Тренировки в плане нет. Добавить упражнения можно в «Настроить план».</span></li>')+'</ul></article>'+
+      (w.length?rest(w):$t('<li class="task moved"><span class="note">Тренировки в плане нет. Добавить упражнения можно в «Настроить план».</span></li>'))+'</ul></article>'+
     '<article class="sys"><div class="sys-h">'+(restDay?'Rest day · Mana recovery':'Study quest · '+WEEKDAYS[wd])+'<span class="r">'+sd+'/'+s.length+'</span></div>'+
-      (!s.length?'<div class="rest"><b>День без учёбы</b><span class="note">Учебных блоков на этот день нет. Добавить их можно в «Настроить план».</span></div>':
-        restDay?'<div class="rest"><b>День отдыха</b><span class="note">Без учебных блоков.'+(w.length?' Тренировка остаётся.':'')+' Отдых можно засечь таймером.</span></div>':'')+
+      (!s.length?$t('<div class="rest"><b>День без учёбы</b><span class="note">Учебных блоков на этот день нет. Добавить их можно в «Настроить план».</span></div>'):
+        restDay?$t('<div class="rest"><b>День отдыха</b><span class="note">Без учебных блоков.')+(w.length?$t(' Тренировка остаётся.'):'')+$t(' Отдых можно засечь таймером.</span></div>'):'')+
       '<ul class="tasks">'+(s.length?rest(s):'')+'</ul></article>'+
-    '<p class="note">Режим таймера: '+TIMER_MODES[state.timerMode].label+' ('+TIMER_MODES[state.timerMode].hint+'). Сменить можно в таймере или в меню. Когда фокус закончится, блок отметится сам.</p>';
+    $t('<p class="note">Режим таймера: ')+TIMER_MODES[state.timerMode].label+' ('+TIMER_MODES[state.timerMode].hint+$t('). Сменить можно в таймере или в меню. Когда фокус закончится, блок отметится сам.</p>');
 }
 
 /* ---------- cards ---------- */
 function deckCardHTML(dk){
   const st=deckStats(state,currentKey,dk.id),q=sessionQueue(state,currentKey,dk.id).length;
-  return '<div class="deck" style="--dc:'+dk.color+'"><div class="deck-top"><i></i><div class="deck-name">'+esc(dk.name)+'</div><div class="deck-total">'+st.total+' '+plural(st.total,'карточка','карточки','карточек')+'</div></div>'+
-    (st.total?'<div class="dcount"><span class="due"><b>'+st.due+'</b>к повторению</span><span class="new"><b>'+st.fresh+'</b>новых</span><span class="lrn"><b>'+st.learned+'</b>в памяти</span></div>'+barHTML((st.learned+st.due)/st.total,'int')
-      :'<p class="note">Пустая колода. Добавь карточки ниже, в «Добавить свои карточки».</p>')+
-    '<div class="row"><button class="btn solid" data-act="study" data-id="'+dk.id+'"'+(q?'':' disabled')+'>'+(q?'Учить · '+q:(st.total?'На сегодня всё':'Нет карточек'))+'</button><button class="btn" data-act="quiz" data-id="'+dk.id+'"'+(makeQuiz(state,dk.id,1).length?'':' disabled')+'>Квиз</button></div></div>';
+  return '<div class="deck" style="--dc:'+dk.color+'"><div class="deck-top"><i></i><div class="deck-name">'+esc(dk.name)+'</div><div class="deck-total">'+st.total+' '+plural(st.total,$t('карточка'),$t('карточки'),$t('карточек'))+'</div></div>'+
+    (st.total?'<div class="dcount"><span class="due"><b>'+st.due+$t('</b>к повторению</span><span class="new"><b>')+st.fresh+$t('</b>новых</span><span class="lrn"><b>')+st.learned+$t('</b>в памяти</span></div>')+barHTML((st.learned+st.due)/st.total,'int')
+      :$t('<p class="note">Пустая колода. Добавь карточки ниже, в «Добавить свои карточки».</p>'))+
+    '<div class="row"><button class="btn solid" data-act="study" data-id="'+dk.id+'"'+(q?'':' disabled')+'>'+(q?$t('Учить · ')+q:(st.total?$t('На сегодня всё'):$t('Нет карточек')))+'</button><button class="btn" data-act="quiz" data-id="'+dk.id+'"'+(makeQuiz(state,dk.id,1).length?'':' disabled')+$t('>Квиз</button></div></div>');
 }
 function deckMgrHTML(hiddenN){
   const counts={};allCards(state).forEach(c=>{counts[c.deck]=(counts[c.deck]||0)+1;});
   const rows=decksOf(state).map(dk=>{
     const own=!dk.starter&&dk.id!=='my',hid=deckHidden(state,dk.id),n=counts[dk.id]||0;
-    if(deckEdit===dk.id)return '<div class="dmrow" style="--dc:'+dk.color+'"><i></i><input type="text" id="dRen" maxlength="'+DECK_NAME_MAX+'" value="'+esc(dk.name)+'" autocomplete="off" aria-label="Новое название колоды"><button class="btn sm solid" data-act="deck-ren-ok" data-id="'+dk.id+'">OK</button><button class="btn sm" data-act="deck-ren-no">Отмена</button></div>';
-    const tools=(dk.id==='my'?'':'<button class="ib" data-act="deck-hide" data-id="'+dk.id+'" aria-pressed="'+hid+'" aria-label="'+(hid?'Показать':'Скрыть')+' колоду «'+esc(dk.name)+'»">'+(hid?ICON.eyeOff:ICON.eye)+'</button>')+
-      (own?'<button class="ib" data-act="deck-ren" data-id="'+dk.id+'" aria-label="Переименовать колоду «'+esc(dk.name)+'»">'+ICON.pen+'</button><button class="ib" data-act="deck-del" data-id="'+dk.id+'" aria-label="Удалить колоду «'+esc(dk.name)+'»">'+ICON.trash+'</button>':'');
-    return '<div class="dmrow'+(hid?' off':'')+'" style="--dc:'+dk.color+'"><i></i><div class="nm">'+esc(dk.name)+'<small>'+n+' '+plural(n,'карточка','карточки','карточек')+(dk.starter?' · готовая':own?' · твоя':'')+(hid?' · скрыта':'')+'</small></div>'+tools+'</div>';
+    if(deckEdit===dk.id)return '<div class="dmrow" style="--dc:'+dk.color+'"><i></i><input type="text" id="dRen" maxlength="'+DECK_NAME_MAX+'" value="'+esc(dk.name)+$t('" autocomplete="off" aria-label="Новое название колоды"><button class="btn sm solid" data-act="deck-ren-ok" data-id="')+dk.id+$t('">OK</button><button class="btn sm" data-act="deck-ren-no">Отмена</button></div>');
+    const tools=(dk.id==='my'?'':'<button class="ib" data-act="deck-hide" data-id="'+dk.id+'" aria-pressed="'+hid+'" aria-label="'+(hid?$t('Показать'):$t('Скрыть'))+$t(' колоду «')+esc(dk.name)+'»">'+(hid?ICON.eyeOff:ICON.eye)+'</button>')+
+      (own?'<button class="ib" data-act="deck-ren" data-id="'+dk.id+$t('" aria-label="Переименовать колоду «')+esc(dk.name)+'»">'+ICON.pen+'</button><button class="ib" data-act="deck-del" data-id="'+dk.id+$t('" aria-label="Удалить колоду «')+esc(dk.name)+'»">'+ICON.trash+'</button>':'');
+    return '<div class="dmrow'+(hid?' off':'')+'" style="--dc:'+dk.color+'"><i></i><div class="nm">'+esc(dk.name)+'<small>'+n+' '+plural(n,$t('карточка'),$t('карточки'),$t('карточек'))+(dk.starter?$t(' · готовая'):own?$t(' · твоя'):'')+(hid?$t(' · скрыта'):'')+'</small></div>'+tools+'</div>';
   }).join('');
   const col=deckColor||DECK_COLORS[(state.cards.decks||[]).length%DECK_COLORS.length];
-  const sw=DECK_COLORS.map(c=>'<button class="sw" style="--dc:'+c+'" data-act="deck-color" data-id="'+c+'" aria-pressed="'+(c===col)+'" aria-label="Цвет колоды '+c+'"></button>').join('');
-  return '<details class="more" id="cDecks"><summary>Колоды · создать и скрыть'+(hiddenN?' · скрыто '+hiddenN:'')+'</summary><div class="form">'+
-    '<div class="fld"><label for="dName">Новая колода</label><div class="pri-add"><input type="text" id="dName" maxlength="'+DECK_NAME_MAX+'" autocomplete="off" placeholder="Например: Английский"><button class="btn" data-act="deck-add">Создать</button></div>'+
-    '<div class="swatches" role="group" aria-label="Цвет колоды">'+sw+'</div></div>'+
+  const sw=DECK_COLORS.map(c=>'<button class="sw" style="--dc:'+c+'" data-act="deck-color" data-id="'+c+'" aria-pressed="'+(c===col)+$t('" aria-label="Цвет колоды ')+c+'"></button>').join('');
+  return $t('<details class="more" id="cDecks"><summary>Колоды · создать и скрыть')+(hiddenN?$t(' · скрыто ')+hiddenN:'')+'</summary><div class="form">'+
+    $t('<div class="fld"><label for="dName">Новая колода</label><div class="pri-add"><input type="text" id="dName" maxlength="')+DECK_NAME_MAX+$t('" autocomplete="off" placeholder="Например: Английский"><button class="btn" data-act="deck-add">Создать</button></div>')+
+    $t('<div class="swatches" role="group" aria-label="Цвет колоды">')+sw+'</div></div>'+
     '<div class="msg" id="dMsg"></div>'+
-    '<div class="fld"><span class="lb">Все колоды</span><div class="dmlist">'+rows+'</div>'+
-    '<span class="note">Глаз прячет колоду: она пропадает из списка, из «Повторить всё» и из смешанного квиза, а прогресс по ней сохраняется. Удалить можно только свои колоды, вместе с их карточками.</span></div>'+
+    $t('<div class="fld"><span class="lb">Все колоды</span><div class="dmlist">')+rows+'</div>'+
+    $t('<span class="note">Глаз прячет колоду: она пропадает из списка, из «Повторить всё» и из смешанного квиза, а прогресс по ней сохраняется. Удалить можно только свои колоды, вместе с их карточками.</span></div>')+
     '</div></details>';
 }
 function renderCards(){
@@ -3527,61 +3575,61 @@ function renderCards(){
   const mine=state.cards.custom.slice().reverse().map(c=>{
     const dk=deckById(state,c.deck);
     if(cardEdit===c.id)return '<div class="mycard edit"><div>'+
-      '<input type="text" id="eFront" maxlength="400" value="'+esc(c.front)+'" autocomplete="off" aria-label="Вопрос">'+
-      '<input type="text" id="eBack" maxlength="400" value="'+esc(c.back)+'" autocomplete="off" aria-label="Ответ">'+
-      '<select id="eDeck" aria-label="Колода">'+decksOf(state).map(x=>'<option value="'+x.id+'"'+(x.id===c.deck?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>'+
-      '<div class="row"><button class="btn sm solid" data-act="card-save" data-id="'+c.id+'">Сохранить</button><button class="btn sm" data-act="card-cancel">Отмена</button></div></div></div>';
-    return '<div class="mycard"><div>'+esc(c.front)+'<small>'+esc(c.back)+' · '+esc(dk?dk.name:'')+'</small></div><button class="ib" data-act="card-edit" data-id="'+c.id+'" aria-label="Изменить карточку">'+ICON.pen+'</button><button class="ib" data-act="card-del" data-id="'+c.id+'" aria-label="Удалить карточку">'+ICON.trash+'</button></div>';
+      '<input type="text" id="eFront" maxlength="400" value="'+esc(c.front)+$t('" autocomplete="off" aria-label="Вопрос">')+
+      '<input type="text" id="eBack" maxlength="400" value="'+esc(c.back)+$t('" autocomplete="off" aria-label="Ответ">')+
+      $t('<select id="eDeck" aria-label="Колода">')+decksOf(state).map(x=>'<option value="'+x.id+'"'+(x.id===c.deck?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>'+
+      '<div class="row"><button class="btn sm solid" data-act="card-save" data-id="'+c.id+$t('">Сохранить</button><button class="btn sm" data-act="card-cancel">Отмена</button></div></div></div>');
+    return '<div class="mycard"><div>'+esc(c.front)+'<small>'+esc(c.back)+' · '+esc(dk?dk.name:'')+'</small></div><button class="ib" data-act="card-edit" data-id="'+c.id+$t('" aria-label="Изменить карточку">')+ICON.pen+'</button><button class="ib" data-act="card-del" data-id="'+c.id+$t('" aria-label="Удалить карточку">')+ICON.trash+'</button></div>';
   }).join('');
   $('#p-cards').innerHTML=
-    '<article class="sys"><div class="sys-h">Grimoire · повторение<span class="r">сегодня '+d.rev+' '+plural(d.rev,'ответ','ответа','ответов')+'</span></div><div class="sys-b gsum">'+
-      '<div class="gnum">'+all.due+'<small>к повторению сейчас</small></div>'+
-      '<div class="grow"><div class="barmeta"><span>Опыт за карточки сегодня</span><span>'+d.xp+' / '+CARD_XP_CAP+' XP</span></div>'+barHTML(d.xp/CARD_XP_CAP,'int')+
-      '<div class="note">Новых на сегодня осталось: '+newLeftToday(state,currentKey)+'. Квиз сегодня: '+(d.qxp||0)+' / '+QUIZ_XP_CAP+' XP.</div></div>'+
-      '<div class="row"><button class="btn solid" data-act="study" data-id=""'+(queueAll?'':' disabled')+'>'+(queueAll?'Повторить всё · '+queueAll:'Всё повторено')+'</button><button class="btn" data-act="quiz" data-id="">Смешанный квиз</button></div>'+
+    $t('<article class="sys"><div class="sys-h">Grimoire · повторение<span class="r">сегодня ')+d.rev+' '+plural(d.rev,$t('ответ'),$t('ответа'),$t('ответов'))+'</span></div><div class="sys-b gsum">'+
+      '<div class="gnum">'+all.due+$t('<small>к повторению сейчас</small></div>')+
+      $t('<div class="grow"><div class="barmeta"><span>Опыт за карточки сегодня</span><span>')+d.xp+' / '+CARD_XP_CAP+' XP</span></div>'+barHTML(d.xp/CARD_XP_CAP,'int')+
+      $t('<div class="note">Новых на сегодня осталось: ')+newLeftToday(state,currentKey)+$t('. Квиз сегодня: ')+(d.qxp||0)+' / '+QUIZ_XP_CAP+' XP.</div></div>'+
+      '<div class="row"><button class="btn solid" data-act="study" data-id=""'+(queueAll?'':' disabled')+'>'+(queueAll?$t('Повторить всё · ')+queueAll:$t('Всё повторено'))+$t('</button><button class="btn" data-act="quiz" data-id="">Смешанный квиз</button></div>')+
     '</div></article>'+
-    '<div class="deckbar"><span class="lb">Колоды · '+visible.length+'</span><button class="lnk" data-act="decks-manage">Создать или скрыть</button></div>'+
-    (decks?'<div class="decks">'+decks+'</div>':'<article class="sys"><div class="sys-b"><p class="note">Все колоды скрыты. Вернуть их или создать свою можно ниже, в разделе «Колоды».</p></div></article>')+
-    '<article class="sys"><details class="more" id="cAdd"><summary>Добавить свои карточки</summary><div class="form">'+
-      '<div class="fld"><label for="cDeck">Колода</label><select id="cDeck">'+deckOpts+'</select></div>'+
-      '<div class="fld"><label for="cFront">Вопрос</label><input type="text" id="cFront" maxlength="400" autocomplete="off" placeholder="Например: os sacrum"></div>'+
-      '<div class="fld"><label for="cBack">Ответ</label><input type="text" id="cBack" maxlength="400" autocomplete="off" placeholder="крестец"></div>'+
-      '<div class="row"><button class="btn solid" data-act="card-add">Добавить</button></div>'+
+    $t('<div class="deckbar"><span class="lb">Колоды · ')+visible.length+$t('</span><button class="lnk" data-act="decks-manage">Создать или скрыть</button></div>')+
+    (decks?'<div class="decks">'+decks+'</div>':$t('<article class="sys"><div class="sys-b"><p class="note">Все колоды скрыты. Вернуть их или создать свою можно ниже, в разделе «Колоды».</p></div></article>'))+
+    $t('<article class="sys"><details class="more" id="cAdd"><summary>Добавить свои карточки</summary><div class="form">')+
+      $t('<div class="fld"><label for="cDeck">Колода</label><select id="cDeck">')+deckOpts+'</select></div>'+
+      $t('<div class="fld"><label for="cFront">Вопрос</label><input type="text" id="cFront" maxlength="400" autocomplete="off" placeholder="Например: os sacrum"></div>')+
+      $t('<div class="fld"><label for="cBack">Ответ</label><input type="text" id="cBack" maxlength="400" autocomplete="off" placeholder="крестец"></div>')+
+      $t('<div class="row"><button class="btn solid" data-act="card-add">Добавить</button></div>')+
       '<div class="sep"></div>'+
-      '<div class="fld"><label for="cBulk">Много карточек сразу</label><textarea id="cBulk" spellcheck="false" placeholder="Одна строка — одна карточка:\nos ilium — подвздошная кость\nscapula — лопатка"></textarea></div>'+
-      '<div class="row"><button class="btn" data-act="card-bulk">Добавить строки</button></div>'+
+      $t('<div class="fld"><label for="cBulk">Много карточек сразу</label><textarea id="cBulk" spellcheck="false" placeholder="Одна строка — одна карточка:\nos ilium — подвздошная кость\nscapula — лопатка"></textarea></div>')+
+      $t('<div class="row"><button class="btn" data-act="card-bulk">Добавить строки</button></div>')+
       '<div class="msg" id="cMsg"></div>'+
     '</div></details>'+
-    (mine?'<details class="more" id="cMine"><summary>Мои карточки · '+state.cards.custom.length+'</summary><div class="form"><div class="mycards">'+mine+'</div></div></details>':'')+
+    (mine?$t('<details class="more" id="cMine"><summary>Мои карточки · ')+state.cards.custom.length+'</summary><div class="form"><div class="mycards">'+mine+'</div></div></details>':'')+
     deckMgrHTML(hiddenN)+
     '</article>'+
-    '<p class="note">Интервальное повторение: «Снова» вернёт карточку в эту же сессию, «Хорошо» и «Легко» отодвигают следующий показ на дни и недели. Готовые колоды составлены по программе 1 курса медвуза: ненужные можно скрыть, свои — создать в «Колоды».</p>';
+    $t('<p class="note">Интервальное повторение: «Снова» вернёт карточку в эту же сессию, «Хорошо» и «Легко» отодвигают следующий показ на дни и недели. Готовые колоды составлены по программе 1 курса медвуза: ненужные можно скрыть, свои — создать в «Колоды».</p>');
   openDet.forEach(id=>{const el=document.getElementById(id);if(el)el.open=true;});
 }
 function openDetails(id){const el=document.getElementById(id);if(el)el.open=true;}
 function deckAddNow(){
   const inp=$('#dName');if(!inp)return;
   const name=inp.value;
-  if(!name.trim()){setMsg('#dMsg','Впиши название колоды.','bad');Snd.play('error');inp.focus();return;}
+  if(!name.trim()){setMsg('#dMsg',$t('Впиши название колоды.'),'bad');Snd.play('error');inp.focus();return;}
   const dk=addDeck(state,name,deckColor);
-  if(!dk){setMsg('#dMsg',(state.cards.decks||[]).length>=DECK_MAX?'Достигнут лимит: '+DECK_MAX+' колод.':'Колода с таким названием уже есть.','bad');Snd.play('error');return;}
+  if(!dk){setMsg('#dMsg',(state.cards.decks||[]).length>=DECK_MAX?$t('Достигнут лимит: ')+DECK_MAX+$t(' колод.'):$t('Колода с таким названием уже есть.'),'bad');Snd.play('error');return;}
   touch();Snd.play('equip');deckColor=null;cardDeckSel=dk.id;
   renderCards();openDetails('cAdd');openDetails('cDecks');
-  setMsg('#dMsg','Колода «'+dk.name+'» создана. Добавь в неё карточки выше.','good');
+  setMsg('#dMsg',$t('Колода «')+dk.name+$t('» создана. Добавь в неё карточки выше.'),'good');
   const f=$('#cFront');if(f)f.focus({preventScroll:true});
 }
 function deckRenameNow(id){
   const inp=$('#dRen');if(!inp)return;
-  if(!renameDeck(state,id,inp.value)){setMsg('#dMsg','Название пустое или уже занято.','bad');Snd.play('error');inp.focus();return;}
+  if(!renameDeck(state,id,inp.value)){setMsg('#dMsg',$t('Название пустое или уже занято.'),'bad');Snd.play('error');inp.focus();return;}
   deckEdit=null;touch();Snd.play('equip');renderCards();
   const b=$('[data-act="deck-ren"][data-id="'+id+'"]');if(b)b.focus({preventScroll:true});
 }
 function deckDeleteNow(id,btn){
   const key='deck:'+id;
-  if(delArm!==key){delArm=key;btn.innerHTML='<span style="font-size:11px;font-weight:800;color:#ff9aa8">Да?</span>';setTimeout(()=>{if(delArm===key)delArm=null;},3000);return;}
+  if(delArm!==key){delArm=key;btn.innerHTML=$t('<span style="font-size:11px;font-weight:800;color:#ff9aa8">Да?</span>');setTimeout(()=>{if(delArm===key)delArm=null;},3000);return;}
   delArm=null;
   const dk=deckById(state,id);
-  if(deleteDeck(state,id)){touch();Snd.play('uncheck');renderCards();toast('GRIMOIRE','Колода «'+(dk?dk.name:'')+'» удалена','bad');}
+  if(deleteDeck(state,id)){touch();Snd.play('uncheck');renderCards();toast('GRIMOIRE',$t('Колода «')+(dk?dk.name:'')+$t('» удалена'),'bad');}
 }
 function cardSaveNow(id){
   const f=$('#eFront'),b=$('#eBack'),dk=$('#eDeck');if(!f||!b)return;
@@ -3593,13 +3641,13 @@ function cardSaveNow(id){
 /* study & quiz overlay */
 function openStudy(deck){
   const queue=sessionQueue(state,currentKey,deck||null);
-  if(!queue.length){toast('GRIMOIRE','На сегодня карточек больше нет');return;}
+  if(!queue.length){toast('GRIMOIRE',$t('На сегодня карточек больше нет'));return;}
   study={mode:'review',deck:deck||null,queue,idx:0,flipped:false,res:[0,0,0,0],xp:0,done:0};
   showStudy();
 }
 function openQuiz(deck){
   const q=makeQuiz(state,deck||null,8);
-  if(!q.length){toast('QUIZ','Для квиза нужно минимум 4 карточки с разными ответами');Snd.play('error');return;}
+  if(!q.length){toast('QUIZ',$t('Для квиза нужно минимум 4 карточки с разными ответами'));Snd.play('error');return;}
   study={mode:'quiz',deck:deck||null,quiz:q,qi:0,ok:0,answered:-1,xp:0};
   showStudy();
 }
@@ -3612,7 +3660,7 @@ function closeStudy(){
   lockScroll();
   Snd.play('close');refreshMood();renderAll();
 }
-function studyTitle(){const dk=study.deck?deckById(state,study.deck):null;return (study.mode==='quiz'?'Квиз · ':'')+(dk?dk.name:'Все колоды');}
+function studyTitle(){const dk=study.deck?deckById(state,study.deck):null;return (study.mode==='quiz'?$t('Квиз · '):'')+(dk?dk.name:$t('Все колоды'));}
 function renderStudy(fresh){
   if(!study)return;
   $('#stTitle').textContent=studyTitle();
@@ -3626,17 +3674,17 @@ function renderReview(fresh){
   const card=allCards(state).find(c=>c.id===s.queue[s.idx]);
   if(!card){s.idx++;return renderReview(fresh);}
   const dk=deckById(state,card.deck)||{name:'',color:'#888'},isNew=!state.cards.prog[card.id],long=card.back.length>220;
-  const tag='<span class="tag" style="--dc:'+dk.color+'"><i></i>'+esc(dk.name)+(isNew?' · новая':'')+'</span>';
-  $('#stStage').innerHTML='<div class="fcard'+(long?' tall':'')+(fresh?' enter':'')+(s.flipped?' flipped':'')+'" data-act="flip" role="button" tabindex="0" aria-label="'+(s.flipped?'Ответ показан':'Показать ответ')+'">'+
-    '<div class="face front">'+tag+'<div class="q">'+esc(card.front)+'</div><div class="hint">Вспомни ответ и нажми на карточку</div></div>'+
+  const tag='<span class="tag" style="--dc:'+dk.color+'"><i></i>'+esc(dk.name)+(isNew?$t(' · новая'):'')+'</span>';
+  $('#stStage').innerHTML='<div class="fcard'+(long?' tall':'')+(fresh?' enter':'')+(s.flipped?' flipped':'')+'" data-act="flip" role="button" tabindex="0" aria-label="'+(s.flipped?$t('Ответ показан'):$t('Показать ответ'))+'">'+
+    '<div class="face front">'+tag+'<div class="q">'+esc(card.front)+$t('</div><div class="hint">Вспомни ответ и нажми на карточку</div></div>')+
     '<div class="face back'+(long?' long':'')+'">'+tag+'<div class="qsmall">'+esc(card.front)+'</div><div class="a">'+esc(card.back)+'</div></div></div>';
   setTimeout(focusStudy,0);
   if(!s.flipped){
-    $('#stFoot').innerHTML='<button class="btn solid wide" data-act="flip">Показать ответ <span class="kbd">пробел</span></button>';
+    $('#stFoot').innerHTML=$t('<button class="btn solid wide" data-act="flip">Показать ответ <span class="kbd">пробел</span></button>');
   }else{
     const iv=previewIntervals(state,card.id,currentKey);
-    const G=[['Снова','g0',iv[0]],['Трудно','g1',iv[1]],['Хорошо','g2',iv[2]],['Легко','g3',iv[3]]];
-    $('#stFoot').innerHTML='<div class="grades">'+G.map((g,i)=>'<button class="grade '+g[1]+'" data-act="grade" data-id="'+i+'">'+g[0]+'<small>'+(i===0?'ещё раз':ivlText(g[2]))+'</small></button>').join('')+'</div>';
+    const G=[[$t('Снова'),'g0',iv[0]],[$t('Трудно'),'g1',iv[1]],[$t('Хорошо'),'g2',iv[2]],[$t('Легко'),'g3',iv[3]]];
+    $('#stFoot').innerHTML='<div class="grades">'+G.map((g,i)=>'<button class="grade '+g[1]+'" data-act="grade" data-id="'+i+'">'+g[0]+'<small>'+(i===0?$t('ещё раз'):ivlText(g[2]))+'</small></button>').join('')+'</div>';
   }
 }
 function flipCard(){
@@ -3654,7 +3702,7 @@ function gradeNow(g){
   Snd.play(['gAgain','gHard','gGood','gEasy'][g]);
   if(r.again)s.queue.push(id);
   if(r.gain)floatText($('.grade.g'+g),'+'+r.gain+' INT');
-  if(r.bonus){setTimeout(()=>{toast('GRIMOIRE','Все карточки дня повторены: +'+r.bonus+' XP','gold');Snd.play('reviewDone');},300);}
+  if(r.bonus){setTimeout(()=>{toast('GRIMOIRE',$t('Все карточки дня повторены: +')+r.bonus+' XP','gold');Snd.play('reviewDone');},300);}
   celebrate(r.before,r.after);
   renderHeader();
   renderReview(true);
@@ -3669,8 +3717,8 @@ function renderQuizView(fresh){
     let cls='';if(s.answered>=0){if(i===q.answer)cls=' right';else if(i===s.answered)cls=' wrong';}
     return '<button class="qopt'+cls+'" data-act="qans" data-id="'+i+'"'+(s.answered>=0?' disabled':'')+'><em>'+(i+1)+'</em><span>'+esc(o)+'</span></button>';
   }).join('');
-  $('#stStage').innerHTML='<div style="width:100%"><div class="face static'+(fresh?' pop':'')+'"><span class="tag" style="--dc:'+dk.color+'"><i></i>'+esc(dk.name)+' · вопрос '+(s.qi+1)+'</span><div class="q">'+esc(q.front)+'</div></div><div class="qopts">'+opts+'</div></div>';
-  $('#stFoot').innerHTML=s.answered>=0?'<button class="btn solid wide" data-act="qnext">'+(s.qi+1<total?'Дальше':'Итоги')+' <span class="kbd">enter</span></button>':'<p class="note" style="text-align:center">Выбери ответ: нажми или клавиши 1–4</p>';
+  $('#stStage').innerHTML='<div style="width:100%"><div class="face static'+(fresh?' pop':'')+'"><span class="tag" style="--dc:'+dk.color+'"><i></i>'+esc(dk.name)+$t(' · вопрос ')+(s.qi+1)+'</span><div class="q">'+esc(q.front)+'</div></div><div class="qopts">'+opts+'</div></div>';
+  $('#stFoot').innerHTML=s.answered>=0?'<button class="btn solid wide" data-act="qnext">'+(s.qi+1<total?$t('Дальше'):$t('Итоги'))+' <span class="kbd">enter</span></button>':$t('<p class="note" style="text-align:center">Выбери ответ: нажми или клавиши 1–4</p>');
 }
 function answerNow(i){
   const s=study;if(!s||s.mode!=='quiz'||s.answered>=0||s.qi>=s.quiz.length)return;
@@ -3687,37 +3735,37 @@ function renderResult(){
   let big,cells;
   if(s.mode==='review'){
     big=s.done;
-    cells=[['Снова',s.res[0]],['Трудно / хорошо',s.res[1]+s.res[2]],['Легко',s.res[3]]];
+    cells=[[$t('Снова'),s.res[0]],[$t('Трудно / хорошо'),s.res[1]+s.res[2]],[$t('Легко'),s.res[3]]];
   }else{
     big=s.ok+' / '+s.quiz.length;
-    cells=[['Верно',s.ok],['Ошибок',s.quiz.length-s.ok],['Точность',Math.round(s.ok/s.quiz.length*100)+'%']];
+    cells=[[$t('Верно'),s.ok],[$t('Ошибок'),s.quiz.length-s.ok],[$t('Точность'),Math.round(s.ok/s.quiz.length*100)+'%']];
   }
-  $('#stStage').innerHTML='<div class="result"><div class="lv-head" style="width:100%">'+(s.mode==='review'?'SESSION CLEARED':'QUIZ CLEARED')+'</div><div class="gnum">'+big+'</div><div class="note">'+(s.mode==='review'?'карточек повторено':'правильных ответов')+' · +'+s.xp+' XP к интеллекту</div>'+
+  $('#stStage').innerHTML='<div class="result"><div class="lv-head" style="width:100%">'+(s.mode==='review'?'SESSION CLEARED':'QUIZ CLEARED')+'</div><div class="gnum">'+big+'</div><div class="note">'+(s.mode==='review'?$t('карточек повторено'):$t('правильных ответов'))+' · +'+s.xp+$t(' XP к интеллекту</div>')+
     '<div class="rgrid">'+cells.map(c=>'<div class="kpi"><b>'+c[1]+'</b><span>'+c[0]+'</span></div>').join('')+'</div></div>';
   const canQuiz=makeQuiz(state,s.deck||null,1).length>0;
-  $('#stFoot').innerHTML='<div class="row" style="justify-content:center"><button class="btn solid" data-act="study-close">Готово</button>'+(canQuiz?'<button class="btn" data-act="quiz" data-id="'+(s.deck||'')+'">'+(s.mode==='review'?'Квиз по этой колоде':'Ещё квиз')+'</button>':'')+'</div>';
+  $('#stFoot').innerHTML=$t('<div class="row" style="justify-content:center"><button class="btn solid" data-act="study-close">Готово</button>')+(canQuiz?'<button class="btn" data-act="quiz" data-id="'+(s.deck||'')+'">'+(s.mode==='review'?$t('Квиз по этой колоде'):$t('Ещё квиз'))+'</button>':'')+'</div>';
   if(!s.endSound){s.endSound=true;Snd.play(s.mode==='quiz'&&s.ok===s.quiz.length?'daily':'reviewDone');}
 }
 function addOneCard(){
   const f=$('#cFront').value,b=$('#cBack').value,deck=$('#cDeck').value;
-  if(!f.trim()||!b.trim()){setMsg('#cMsg','Заполни вопрос и ответ.','bad');Snd.play('error');return;}
+  if(!f.trim()||!b.trim()){setMsg('#cMsg',$t('Заполни вопрос и ответ.'),'bad');Snd.play('error');return;}
   const added=addCustomCards(state,deck,[[f,b]]);
-  if(!added.length){setMsg('#cMsg','Не получилось добавить: достигнут лимит карточек.','bad');return;}
+  if(!added.length){setMsg('#cMsg',$t('Не получилось добавить: достигнут лимит карточек.'),'bad');return;}
   cardDeckSel=added[0].deck;touch();Snd.play('equip');renderCards();openDetails('cAdd');
-  setMsg('#cMsg','Карточка добавлена в колоду «'+(deckById(state,added[0].deck)||{}).name+'».','good');
+  setMsg('#cMsg',$t('Карточка добавлена в колоду «')+(deckById(state,added[0].deck)||{}).name+'».','good');
   const ff=$('#cFront');if(ff)ff.focus();
 }
 function addBulk(){
   const deck=$('#cDeck').value,res=parseBulk($('#cBulk').value);
-  if(!res.pairs.length){setMsg('#cMsg','Не нашёл ни одной строки вида «вопрос — ответ».','bad');Snd.play('error');return;}
+  if(!res.pairs.length){setMsg('#cMsg',$t('Не нашёл ни одной строки вида «вопрос — ответ».'),'bad');Snd.play('error');return;}
   const added=addCustomCards(state,deck,res.pairs);
   if(added.length)cardDeckSel=added[0].deck;
   touch();Snd.play('equip');renderCards();openDetails('cAdd');
-  setMsg('#cMsg','Добавлено карточек: '+added.length+'.'+(res.bad.length?' Пропущены строки без разделителя: '+res.bad.slice(0,8).join(', ')+(res.bad.length>8?'…':'')+'.':''),res.bad.length?'':'good');
+  setMsg('#cMsg',$t('Добавлено карточек: ')+added.length+'.'+(res.bad.length?$t(' Пропущены строки без разделителя: ')+res.bad.slice(0,8).join(', ')+(res.bad.length>8?'…':'')+'.':''),res.bad.length?'':'good');
 }
 let delArm=null;
 function deleteCard(id,btn){
-  if(delArm!==id){delArm=id;btn.innerHTML='<span style="font-size:11px;font-weight:800;color:#ff9aa8">Да?</span>';setTimeout(()=>{if(delArm===id)delArm=null;},3000);return;}
+  if(delArm!==id){delArm=id;btn.innerHTML=$t('<span style="font-size:11px;font-weight:800;color:#ff9aa8">Да?</span>');setTimeout(()=>{if(delArm===id)delArm=null;},3000);return;}
   delArm=null;
   if(deleteCustomCard(state,id)){if(cardEdit===id)cardEdit=null;touch();Snd.play('uncheck');renderCards();}
 }
@@ -3725,7 +3773,7 @@ function deleteCard(id,btn){
 /* ---------- dungeon ---------- */
 function portalSVG(rank,has,letter){
   const c=has?RANKS[rank].color:'#3b4670';
-  return '<div class="vstage'+(has?'':' off')+'" style="--gc:'+c+'" role="img" aria-label="'+(has?'Врата '+RANKS[rank].k+'-ранга':'Врата закрыты')+'"><div class="vimg"></div>'+
+  return '<div class="vstage'+(has?'':' off')+'" style="--gc:'+c+'" role="img" aria-label="'+(has?$t('Врата ')+RANKS[rank].k+$t('-ранга'):$t('Врата закрыты'))+'"><div class="vimg"></div>'+
     '<svg class="vrings" viewBox="0 0 200 200" aria-hidden="true">'+
     '<circle class="p-ring p-r1" cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="4 11" stroke-linecap="round"/>'+
     '<circle class="p-ring p-r2" cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="46 16" stroke-linecap="round" opacity=".8"/>'+
@@ -3737,16 +3785,16 @@ function bossHTML(){
     const wd=WEEKDAYS_SHORT[keyWeekday(d.key)];
     if(d.skip)return '<div class="bday skip"><i></i>'+wd+'</div>';
     const pct=d.total?Math.min(1,d.dmg/(d.total*BOSS_HP_PER_TASK)):0;
-    return '<div class="bday'+(d.key===currentKey?' today':'')+'" data-tip="'+esc(shortKey(d.key)+'|'+d.dmg+' урона · '+d.done+'/'+d.total+(d.gates?' · врат '+d.gates:''))+'"><i><b style="height:'+Math.round(pct*100)+'%"></b></i>'+wd+'</div>';
+    return '<div class="bday'+(d.key===currentKey?' today':'')+'" data-tip="'+esc(shortKey(d.key)+'|'+d.dmg+$t(' урона · ')+d.done+'/'+d.total+(d.gates?$t(' · врат ')+d.gates:''))+'"><i><b style="height:'+Math.round(pct*100)+'%"></b></i>'+wd+'</div>';
   }).join('');
-  const status=b.defeated?'Повержен':(b.daysLeft===0?'последний день':'ещё '+b.daysLeft+' '+plural(b.daysLeft,'день','дня','дней'));
+  const status=b.defeated?$t('Повержен'):(b.daysLeft===0?$t('последний день'):$t('ещё ')+b.daysLeft+' '+plural(b.daysLeft,$t('день'),$t('дня'),$t('дней')));
   return '<article class="sys boss'+(b.defeated?' down':'')+'" style="--bc:'+b.boss.color+'"><div class="sys-h">Weekly raid<span class="r">'+esc(shortKey(b.week))+' – '+esc(shortKey(b.end))+'</span></div><div class="sys-b">'+
-    '<div class="boss-top"><button class="ib" data-act="boss-poke" aria-label="Ударить босса" style="width:auto;height:auto">'+SIGIL+'</button><div><div class="boss-name">'+esc(b.boss.name)+'</div><div class="boss-sub">'+esc(b.boss.en)+' · '+status+'</div></div></div>'+
-    '<div class="hp" role="meter" aria-valuemin="0" aria-valuemax="'+b.hp+'" aria-valuenow="'+left+'" aria-label="Здоровье босса"><i style="width:'+(b.hp?left/b.hp*100:0)+'%"></i><span>'+fmt(left)+' / '+fmt(b.hp)+' HP</span></div>'+
+    $t('<div class="boss-top"><button class="ib" data-act="boss-poke" aria-label="Ударить босса" style="width:auto;height:auto">')+SIGIL+'</button><div><div class="boss-name">'+esc(b.boss.name)+'</div><div class="boss-sub">'+esc(b.boss.en)+' · '+status+'</div></div></div>'+
+    '<div class="hp" role="meter" aria-valuemin="0" aria-valuemax="'+b.hp+'" aria-valuenow="'+left+$t('" aria-label="Здоровье босса"><i style="width:')+(b.hp?left/b.hp*100:0)+'%"></i><span>'+fmt(left)+' / '+fmt(b.hp)+' HP</span></div>'+
     '<div class="bdays">'+days+'</div>'+
-    (!b.hp?'<p class="note">В плане этой недели нет заданий, поэтому бить босса нечем. Добавь задания в «Настроить план» на вкладке Tasks.</p>':
-     b.defeated?'<p class="note">Босс недели повержен. Награда получена: +'+b.xp+' XP. Новый босс придёт в понедельник.</p>':
-      '<p class="note">Каждое выполненное задание наносит '+BOSS_HP_PER_TASK+' урона, каждые зачищенные врата ещё '+BOSS_GATE_DMG+'. Победи до конца воскресенья: +'+BOSS_XP_STR+' STR и +'+BOSS_XP_INT+' INT опыта и титул «Покоритель рейда».</p>')+
+    (!b.hp?$t('<p class="note">В плане этой недели нет заданий, поэтому бить босса нечем. Добавь задания в «Настроить план» на вкладке Tasks.</p>'):
+     b.defeated?$t('<p class="note">Босс недели повержен. Награда получена: +')+b.xp+$t(' XP. Новый босс придёт в понедельник.</p>'):
+      $t('<p class="note">Каждое выполненное задание наносит ')+BOSS_HP_PER_TASK+$t(' урона, каждые зачищенные врата ещё ')+BOSS_GATE_DMG+$t('. Победи до конца воскресенья: +')+BOSS_XP_STR+$t(' STR и +')+BOSS_XP_INT+$t(' INT опыта и титул «Покоритель рейда».</p>'))+
   '</div></article>';
 }
 function renderDungeon(){
@@ -3756,20 +3804,20 @@ function renderDungeon(){
     const sel=list.find(g=>g.id===gateSel)||list.find(g=>!g.done)||list[0];
     gateSel=sel.id;
     const cl=list.filter(g=>g.done).length,R=RANKS[sel.rank];
-    const pick=list.map(g=>'<button class="gp'+(g.done?' done':'')+'" style="--c:'+RANKS[g.rank].color+'" data-act="gate-pick" data-id="'+g.id+'" aria-pressed="'+(g.id===sel.id)+'" aria-label="Врата '+RANKS[g.rank].k+'-ранга'+(g.done?', зачищены':'')+'"><b>'+RANKS[g.rank].k+'</b><span>'+(g.done?'Зачищены':(g.kind==='str'?'STR':'INT')+' +'+g.xp)+'</span></button>').join('');
-    gates='<article class="sys"><div class="sys-h">Instance dungeon<span class="r">зачищено '+cl+' / '+list.length+'</span></div><div class="gatebox">'+
+    const pick=list.map(g=>'<button class="gp'+(g.done?' done':'')+'" style="--c:'+RANKS[g.rank].color+'" data-act="gate-pick" data-id="'+g.id+'" aria-pressed="'+(g.id===sel.id)+$t('" aria-label="Врата ')+RANKS[g.rank].k+$t('-ранга')+(g.done?$t(', зачищены'):'')+'"><b>'+RANKS[g.rank].k+'</b><span>'+(g.done?$t('Зачищены'):(g.kind==='str'?'STR':'INT')+' +'+g.xp)+'</span></button>').join('');
+    gates=$t('<article class="sys"><div class="sys-h">Instance dungeon<span class="r">зачищено ')+cl+' / '+list.length+'</span></div><div class="gatebox">'+
       portalSVG(sel.rank,!sel.done,sel.done?'✓':'')+
-      '<div class="gpick" role="group" aria-label="Врата дня">'+pick+'</div>'+
+      $t('<div class="gpick" role="group" aria-label="Врата дня">')+pick+'</div>'+
       '<div class="gname">'+R.k+'-Rank Gate · '+esc(sel.name)+'</div>'+
       '<div class="gtext">'+esc(sel.text)+'</div>'+
-      '<div class="rewards"><span class="rw xp">+'+sel.xp+' XP</span><span class="rw '+(sel.kind==='str'?'s':'i')+'">'+(sel.kind==='str'?'STR':'INT')+' +'+sel.xp+'</span><span class="rw">босс −'+BOSS_GATE_DMG+' HP</span></div>'+
-      '<div class="btnrow"><button class="btn solid" data-act="gate-clear" data-id="'+sel.id+'"'+(sel.done?' disabled':'')+'>'+(sel.done?'Врата зачищены':'Gate cleared')+'</button></div>'+
-      '<p class="note">Выполни задание и нажми «Gate cleared», чтобы забрать награду.</p></div></article>';
+      '<div class="rewards"><span class="rw xp">+'+sel.xp+' XP</span><span class="rw '+(sel.kind==='str'?'s':'i')+'">'+(sel.kind==='str'?'STR':'INT')+' +'+sel.xp+$t('</span><span class="rw">босс −')+BOSS_GATE_DMG+' HP</span></div>'+
+      '<div class="btnrow"><button class="btn solid" data-act="gate-clear" data-id="'+sel.id+'"'+(sel.done?' disabled':'')+'>'+(sel.done?$t('Врата зачищены'):'Gate cleared')+'</button></div>'+
+      $t('<p class="note">Выполни задание и нажми «Gate cleared», чтобы забрать награду.</p></div></article>');
   }
   $('#p-dungeon').innerHTML=gates+bossHTML()+
-    '<article class="sys"><div class="sys-h">Reset<span class="r">полночь</span></div><div class="sys-b">'+
+    $t('<article class="sys"><div class="sys-h">Reset<span class="r">полночь</span></div><div class="sys-b">')+
       '<div class="dclock"><div id="dClock"></div></div>'+
-      '<p class="note">Новые врата и штрафная проверка приходят одновременно, когда счётчик дойдёт до нуля. Не зачищенные врата сгорают.</p>'+
+      $t('<p class="note">Новые врата и штрафная проверка приходят одновременно, когда счётчик дойдёт до нуля. Не зачищенные врата сгорают.</p>')+
       '<div class="btnrow" style="justify-content:flex-start"><button class="btn" data-act="tab" data-tab="penalty">Penalty</button></div></div></article>';
   dClock=buildClock($('#dClock'),'sm glowy');
   updateCountdowns(true);
@@ -3783,17 +3831,17 @@ function renderPenalty(){
   $('#p-penalty').innerHTML=
     '<article class="sys danger"><div class="sys-h">Penalty zone<span class="r">'+(state.penalty.active?'ACTIVE':left===0?'SAFE':'ARMED')+'</span></div>'+
       '<div class="pclock"><div id="pClock"></div></div>'+
-      '<div class="sys-b"><div class="barmeta"><span>'+(!tasks.length?'На сегодня заданий нет':left===0?'Все задания выполнены':'Осталось заданий: '+left+' из '+tasks.length)+'</span><span>до полуночи</span></div>'+
+      '<div class="sys-b"><div class="barmeta"><span>'+(!tasks.length?$t('На сегодня заданий нет'):left===0?$t('Все задания выполнены'):$t('Осталось заданий: ')+left+$t(' из ')+tasks.length)+$t('</span><span>до полуночи</span></div>')+
       barHTML(tasks.length?(tasks.length-left)/tasks.length:1,left===0?'ok':'red')+'</div></article>'+
-    '<article class="sys danger"><div class="sys-h">Если не успеть</div><div class="sys-b"><ul class="rules">'+
-      '<li>В полночь проверяются все задания дня: тренировка и учебные блоки.</li>'+
-      '<li>Если хоть одно не отмечено, откроется Penalty Zone, а вход в систему закроется.</li>'+
-      '<li>'+(hasW?'В штрафе упражнения тренировки удваиваются.':'Тренировки в плане нет, поэтому штраф — два дополнительных фокус-блока.')+'</li>'+
-      '<li>День, в плане которого нет заданий, не проверяется.</li>'+
-      '<li>Пока все пункты штрафа не отмечены, остальные разделы недоступны.</li></ul></div></article>'+
-    '<article class="sys danger"><div class="sys-h">Штраф, если сработает</div><div class="sys-b"><div class="pcards">'+cards+'</div>'+
-      '<p class="note" style="margin-top:12px">Делай подходами с отдыхом и следи за техникой. Штрафов выполнено: '+(state.penalty.served||0)+'.</p>'+
-      '<div class="btnrow" style="justify-content:flex-start"><button class="btn warn" data-act="pz-preview">Показать экран штрафа (тест)</button></div></div></article>';
+    $t('<article class="sys danger"><div class="sys-h">Если не успеть</div><div class="sys-b"><ul class="rules">')+
+      $t('<li>В полночь проверяются все задания дня: тренировка и учебные блоки.</li>')+
+      $t('<li>Если хоть одно не отмечено, откроется Penalty Zone, а вход в систему закроется.</li>')+
+      '<li>'+(hasW?$t('В штрафе упражнения тренировки удваиваются.'):$t('Тренировки в плане нет, поэтому штраф — два дополнительных фокус-блока.'))+'</li>'+
+      $t('<li>День, в плане которого нет заданий, не проверяется.</li>')+
+      $t('<li>Пока все пункты штрафа не отмечены, остальные разделы недоступны.</li></ul></div></article>')+
+    $t('<article class="sys danger"><div class="sys-h">Штраф, если сработает</div><div class="sys-b"><div class="pcards">')+cards+'</div>'+
+      $t('<p class="note" style="margin-top:12px">Делай подходами с отдыхом и следи за техникой. Штрафов выполнено: ')+(state.penalty.served||0)+'.</p>'+
+      $t('<div class="btnrow" style="justify-content:flex-start"><button class="btn warn" data-act="pz-preview">Показать экран штрафа (тест)</button></div></div></article>');
   pClock=buildClock($('#pClock'),'sm red glowy');
   updateCountdowns(true);
 }
@@ -3806,17 +3854,17 @@ function renderPenaltyOverlay(){
   if(!preview){
     const pe=state.penalty;
     if(pe.forDate){const tl=tasksFor(state,pe.forDate),d=state.days[pe.forDate]||{done:{}},miss=tl.filter(t=>!d.done[t.id]).length;
-      reason='Не выполнено за '+prettyKey(pe.forDate)+': '+miss+' из '+tl.length+'.'+(pe.missed>1?' Пропущено дней: '+pe.missed+'.':'');}
-  }else reason='Это предпросмотр. Он ничего не меняет в прогрессе.';
+      reason=$t('Не выполнено за ')+prettyKey(pe.forDate)+': '+miss+$t(' из ')+tl.length+'.'+(pe.missed>1?$t(' Пропущено дней: ')+pe.missed+'.':'');}
+  }else reason=$t('Это предпросмотр. Он ничего не меняет в прогрессе.');
   $('#pzIn').innerHTML=
     '<div class="pz-stripe"></div><div class="pz-title">PENALTY ZONE</div>'+
-    '<p class="pz-sub">Ежедневный квест провален. Вход в систему закрыт, пока штраф не выполнен.<br>'+esc(reason)+'</p>'+
+    $t('<p class="pz-sub">Ежедневный квест провален. Вход в систему закрыт, пока штраф не выполнен.<br>')+esc(reason)+'</p>'+
     '<article class="sys danger"><div class="sys-h">Penalty quest<span class="r">'+n+'/'+list.length+'</span></div><ul class="tasks">'+
     list.map(p=>{const d=!!items[p.id];
-      return '<li class="task'+(d?' done':'')+'"><div class="t-main"><div class="t-name">'+esc(p.name)+'</div><div class="t-meta">'+(p.note||(p.doubled?'×2 от обычных '+p.base:'как обычно'))+'</div></div><div class="reps">'+p.reps+'</div>'+
-        '<button class="chk" data-act="pchk" data-id="'+p.id+'" role="checkbox" aria-checked="'+d+'" aria-label="Штраф: '+esc(p.name)+' '+p.reps+'">'+ICON.check+'</button></li>';}).join('')+'</ul></article>'+
+      return '<li class="task'+(d?' done':'')+'"><div class="t-main"><div class="t-name">'+esc(p.name)+'</div><div class="t-meta">'+(p.note||(p.doubled?$t('×2 от обычных ')+p.base:$t('как обычно')))+'</div></div><div class="reps">'+p.reps+'</div>'+
+        '<button class="chk" data-act="pchk" data-id="'+p.id+'" role="checkbox" aria-checked="'+d+$t('" aria-label="Штраф: ')+esc(p.name)+' '+p.reps+'">'+ICON.check+'</button></li>';}).join('')+'</ul></article>'+
     barHTML(list.length?n/list.length:0,'red')+
-    '<div class="btnrow">'+(preview?'<button class="btn" data-act="pz-close">Закрыть предпросмотр</button>':'<button class="btn solid" data-act="pz-enter"'+(all?'':' disabled')+'>Войти в систему</button>')+'</div>'+
+    '<div class="btnrow">'+(preview?$t('<button class="btn" data-act="pz-close">Закрыть предпросмотр</button>'):'<button class="btn solid" data-act="pz-enter"'+(all?'':' disabled')+$t('>Войти в систему</button>'))+'</div>'+
     '<div class="pz-stripe"></div>';
   const wasHidden=pz.hidden;
   pz.hidden=false;lockScroll();
@@ -3855,8 +3903,8 @@ function celebrate(before,after){
   if(lvlUp)lvQueue.push({type:'level',before,after,rankUp,titles:fresh});
   else if(fresh.length)lvQueue.push({type:'title',titles:fresh});
   if(lvQueue.length&&$('#lv').hidden)showLv();
-  if(strUp)toast('STR','Сила выросла до уровня '+after.str,'gold');
-  if(intUp)toast('INT','Интеллект вырос до уровня '+after.int,'gold');
+  if(strUp)toast('STR',$t('Сила выросла до уровня ')+after.str,'gold');
+  if(intUp)toast('INT',$t('Интеллект вырос до уровня ')+after.int,'gold');
   if((strUp||intUp)&&!lvlUp&&!fresh.length)Snd.play('stat');
 }
 function lines(text,n){let h='';for(let i=0;i<n;i++)h+='<div class="lv-line"'+(i?' aria-hidden="true"':'')+'>'+text+'</div>';return h;}
@@ -3866,14 +3914,14 @@ function showLv(){
   if(q.type==='level'){
     stack=lines('Leveled up!',4);
     info='<div class="big">LV '+q.before.level+' → LV '+q.after.level+'</div>';
-    if(q.rankUp){info+='<div class="big gold">RANK UP: '+q.before.rank+' → '+q.after.rank+'</div><div>Новый ранг: '+q.after.rank+'-Rank Hunter</div>';head='NOTIFICATION · RANK UP';snd='rank';}
+    if(q.rankUp){info+='<div class="big gold">RANK UP: '+q.before.rank+' → '+q.after.rank+$t('</div><div>Новый ранг: ')+q.after.rank+'-Rank Hunter</div>';head='NOTIFICATION · RANK UP';snd='rank';}
   }else if(q.type==='title'){
     stack=lines('Title acquired',2).replace(/lv-line/g,'lv-line" style="font-size:clamp(26px,8vw,40px)');snd='equip';
   }else if(q.type==='boss'){
     stack=lines('Raid cleared!',3);head='NOTIFICATION · WEEKLY RAID';snd='bossDefeat';
-    info='<div class="big gold">'+esc(q.info.boss.name)+' повержен</div><div>+'+BOSS_XP_STR+' STR и +'+BOSS_XP_INT+' INT опыта</div>';
+    info='<div class="big gold">'+esc(q.info.boss.name)+$t(' повержен</div><div>+')+BOSS_XP_STR+$t(' STR и +')+BOSS_XP_INT+$t(' INT опыта</div>');
   }
-  (q.titles||[]).forEach(t=>{info+='<div>Новый титул: <b>'+esc(t.en)+'</b> · '+esc(t.ru)+'</div>';});
+  (q.titles||[]).forEach(t=>{info+=$t('<div>Новый титул: <b>')+esc(t.en)+'</b>'+(LANG==='en'?'':' · '+esc(t.ru))+'</div>';});
   $('#lvStack').innerHTML=stack;$('#lvInfo').innerHTML=info;$('#lvHead').textContent=head;
   $('#lvOk').textContent='Confirm';$('#lvOk').dataset.mode='';
   $('#lv').hidden=false;lockScroll();
@@ -3895,14 +3943,14 @@ function doToggle(id,on,anchor){
   if(!r)return;
   touch();
   Snd.play(on?'check':'uncheck',r.done);
-  if(on){floatText(anchor,'+'+r.task.xp+' XP');toast('EXP +'+r.task.xp,r.task.name+(r.task.block?' · блок '+r.task.block:''));}
-  if(r.bonus>0)setTimeout(()=>{toast('DAILY CLEAR','Все задания дня выполнены: +'+DAILY_BONUS+' XP','gold');Snd.play('daily');},350);
+  if(on){floatText(anchor,'+'+r.task.xp+' XP');toast('EXP +'+r.task.xp,r.task.name+(r.task.block?$t(' · блок ')+r.task.block:''));}
+  if(r.bonus>0)setTimeout(()=>{toast('DAILY CLEAR',$t('Все задания дня выполнены: +')+DAILY_BONUS+' XP','gold');Snd.play('daily');},350);
   if(r.pri>0)priClearFx(r.bonus>0?1300:350);
   if(on)celebrate(r.before,r.after);
   checkBoss();
   renderAll('[data-act="chk"][data-id="'+id+'"]');
 }
-function priClearFx(delay){setTimeout(()=>{toast('MAIN QUEST','Всё главное на сегодня сделано: +'+PRI_BONUS+' XP','gold');Snd.play('daily');buzz([40,30,80]);},delay);}
+function priClearFx(delay){setTimeout(()=>{toast('MAIN QUEST',$t('Всё главное на сегодня сделано: +')+PRI_BONUS+' XP','gold');Snd.play('daily');buzz([40,30,80]);},delay);}
 function priApply(r,focusSel,sound,keepEdit){
   if(!r){Snd.play('error');return;}
   if(keepEdit)priEdit=true;
@@ -4010,7 +4058,7 @@ function setBig(ms){
   const el=$('#tmBig');
   if(el.children.length!==str.length)el.innerHTML=str.split('').map(ch=>'<span class="'+(ch===':'?'bc':'bd')+'">'+ch+'</span>').join('');
   else str.split('').forEach((ch,i)=>{if(el.children[i].textContent!==ch)el.children[i].textContent=ch;});
-  el.setAttribute('aria-label','Осталось '+mm+' мин '+p[2]+' сек');
+  el.setAttribute('aria-label',$t('Осталось ')+mm+$t(' мин ')+p[2]+$t(' сек'));
 }
 /* the widest digit of the loaded font decides the slot width, so the numbers never jitter */
 function measureDigits(){
@@ -4029,7 +4077,7 @@ function openTimer(id){
   ensureTimer(id);
   timerUi.open=true;timerUi.id=id;lastTickSec=-1;lastMark=-1;modesSig='';
   const t=tasksFor(state,currentKey).find(x=>x.id===id);
-  $('#tmName').textContent=t?(t.name+(t.block?' — Блок '+t.block:'')):'';
+  $('#tmName').textContent=t?(t.name+(t.block?$t(' — Блок ')+t.block:'')):'';
   $('#timer').hidden=false;$('#timer').classList.remove('done');
   lockScroll();
   bigLast='';Sky.start();
@@ -4052,16 +4100,16 @@ function renderTimerUi(){
   const brk=rec.phase==='break'&&!rec.done;
   $('#timer').classList.toggle('brk',brk);
   $('#timer').classList.toggle('paused',!rec.running&&!rec.done&&!timerFresh(rec));
-  $('#tmPhase').textContent=brk?'Перерыв':'Focus block · '+TIMER_MODES[rec.mode].label;
+  $('#tmPhase').textContent=brk?$t('Перерыв'):'Focus block · '+TIMER_MODES[rec.mode].label;
   $('#tmProg').style.width=(rec.done?100:Math.round((1-rem/full)*1000)/10)+'%';
   const fresh=timerFresh(rec);
   const sig=rec.mode+'|'+fresh;
   if(sig!==modesSig){modesSig=sig;$('#tmModes').innerHTML=Object.keys(TIMER_MODES).map(m=>'<button class="tm-mode" data-act="tm-mode" data-id="'+m+'" aria-pressed="'+(rec.mode===m)+'"'+(fresh?'':' disabled')+'>'+TIMER_MODES[m].label+'</button>').join('');}
   const tg=$('#tmToggle');
-  if(rec.done){tg.textContent='Готово';tg.disabled=true;$('#tmState').textContent='BLOCK CLEARED';}
+  if(rec.done){tg.textContent=$t('Готово');tg.disabled=true;$('#tmState').textContent='BLOCK CLEARED';}
   else{
     tg.disabled=false;tg.textContent=rec.running?'Pause':(fresh?'Start':'Resume');
-    $('#tmState').textContent=brk?(rec.running?'ОТДЫХАЙ. ВСТАНЬ, РАЗОМНИСЬ':'ПЕРЕРЫВ НА ПАУЗЕ'):(rec.running?'ФОКУС...':(fresh?TIMER_MODES[rec.mode].hint.toUpperCase():'ПАУЗА'));
+    $('#tmState').textContent=brk?(rec.running?$t('ОТДЫХАЙ. ВСТАНЬ, РАЗОМНИСЬ'):$t('ПЕРЕРЫВ НА ПАУЗЕ')):(rec.running?$t('ФОКУС...'):(fresh?TIMER_MODES[rec.mode].hint.toUpperCase():$t('ПАУЗА')));
   }
   $('#tmSkip').hidden=!brk;
 }
@@ -4073,7 +4121,7 @@ function timerToggle(){
   lastTickSec=-1;touch();renderTimerUi();refreshMood();
 }
 function timerResetNow(){const rec=ensureTimer(timerUi.id);timerReset(rec);$('#timer').classList.remove('done');touch();renderTimerUi();Snd.play('reset');lastTickSec=-1;lastMark=-1;refreshMood();}
-function timerMode(m){const rec=ensureTimer(timerUi.id);if(timerSetMode(rec,m)){state.timerMode=m;touch();Snd.play('click');renderTimerUi();}}
+function timerMode(m){const rec=ensureTimer(timerUi.id);if(timerSetMode(rec,m)){state.timerMode=m;touch();writePrefs();Snd.play('click');renderTimerUi();}}
 function timerSkip(){const rec=ensureTimer(timerUi.id);if(timerSkipBreak(rec)){touch();Snd.play('phaseFocus');renderTimerUi();refreshMood();}}
 function onTimerEvents(k,ev,rec){
   const parts=k.split('|'),dk=parts[0],id=parts[1];
@@ -4082,14 +4130,14 @@ function onTimerEvents(k,ev,rec){
       state.stats.focusMin=(state.stats.focusMin||0)+TIMER_MODES[rec.mode].focus;
       let r=null;
       if(!(state.days[dk]&&(state.days[dk].done[id]||state.days[dk].closed)))r=toggleTask(state,dk,id,true);
-      if(r){toast('EXP +'+r.task.xp,r.task.name+' · блок закрыт таймером');if(r.bonus>0)setTimeout(()=>toast('DAILY CLEAR','Все задания дня выполнены: +'+DAILY_BONUS+' XP','gold'),350);}
+      if(r){toast('EXP +'+r.task.xp,r.task.name+$t(' · блок закрыт таймером'));if(r.bonus>0)setTimeout(()=>toast('DAILY CLEAR',$t('Все задания дня выполнены: +')+DAILY_BONUS+' XP','gold'),350);}
       Snd.play(TIMER_MODES[rec.mode].brk>0&&!rec.done?'phaseBreak':'alarm');
-      if(TIMER_MODES[rec.mode].brk>0)toast('BREAK','Фокус закончен. Перерыв '+TIMER_MODES[rec.mode].brk+' мин','gold');
+      if(TIMER_MODES[rec.mode].brk>0)toast('BREAK',$t('Фокус закончен. Перерыв ')+TIMER_MODES[rec.mode].brk+$t(' мин'),'gold');
       buzz([200,100,200]);
       if(r)celebrate(r.before,r.after);
     }else if(e==='breakDone'){
       state.stats.breaks=(state.stats.breaks||0)+1;
-      Snd.play('phaseFocus');toast('FOCUS','Перерыв окончен. Можно браться за следующий блок');buzz([120,60,120]);
+      Snd.play('phaseFocus');toast('FOCUS',$t('Перерыв окончен. Можно браться за следующий блок'));buzz([120,60,120]);
     }
   });
   if(timerUi.open&&k===tKey(timerUi.id)&&rec.done)$('#timer').classList.add('done');
@@ -4100,7 +4148,7 @@ function pickGate(id){if(gateSel===id)return;gateSel=id;Snd.play('gatePick');ren
 function clearGate(id){
   const r=claimGate(state,id);if(!r)return;
   touch();Snd.play('gateClear');buzz(60);
-  toast('EXP +'+r.gate.xp,'Врата зачищены: '+r.gate.name,'gold');
+  toast('EXP +'+r.gate.xp,$t('Врата зачищены: ')+r.gate.name,'gold');
   celebrate(r.before,r.after);checkBoss();
   gateSel=null;renderAll();
 }
@@ -4114,7 +4162,7 @@ function penaltyToggle(id){
 }
 function enterSystem(){
   if(!penaltyItems(state).every(p=>state.penalty.items[p.id]))return;
-  clearPenalty(state);touch();Snd.play('relief');toast('CLEARED','Штраф выполнен. Доступ к системе восстановлен.','gold');renderAll();
+  clearPenalty(state);touch();Snd.play('relief');toast('CLEARED',$t('Штраф выполнен. Доступ к системе восстановлен.'),'gold');renderAll();
   if(state.intro&&(state.seenV||0)<2)setTimeout(()=>showNotice('update'),900);
 }
 function activatePenaltyUi(){Snd.play('penalty');buzz([300,120,300]);if(timerUi.open)closeTimer();if(study)closeStudy();closeSheet();closePlan();renderAll();}
@@ -4137,26 +4185,27 @@ function renderPlan(focusSel){
   const P=planDraft.plan,wd=planDraft.wd;if(!P.study[wd])P.study[wd]=[];
   const day=P.study[wd];
   const tpl=PLAN_TEMPLATES.map(t=>'<button class="tpl" data-act="plan-tpl" data-id="'+t.id+'"><b>'+esc(t.name)+'</b><small>'+esc(t.hint)+'</small></button>').join('');
-  const wrows=P.workout.map((w,i)=>'<div class="prow"><input type="text" class="pin" data-k="wn" data-i="'+i+'" maxlength="'+PLAN_NAME_MAX+'" value="'+esc(w.name)+'" placeholder="Упражнение" autocomplete="off" aria-label="Упражнение '+(i+1)+'">'+
-    '<input type="number" class="pin" data-k="wr" data-i="'+i+'" min="1" max="'+PLAN_REPS_MAX+'" inputmode="numeric" value="'+esc(w.reps)+'" aria-label="Сколько раз: '+esc(w.name||'упражнение '+(i+1))+'">'+
-    '<button class="ib" data-act="plan-del" data-k="w" data-i="'+i+'" aria-label="Убрать: '+esc(w.name||'упражнение '+(i+1))+'">'+ICON.trash+'</button></div>').join('');
-  const days=WD_ORDER.map(d=>'<button class="wday" data-act="plan-wd" data-id="'+d+'" aria-pressed="'+(d===wd)+'" aria-label="'+WEEKDAYS[d]+': блоков '+(P.study[d]||[]).length+'">'+WEEKDAYS_SHORT[d]+'<small>'+(P.study[d]||[]).length+'</small></button>').join('');
-  const srows=day.map((e,i)=>'<div class="prow"><input type="text" class="pin" data-k="sn" data-i="'+i+'" maxlength="'+PLAN_NAME_MAX+'" value="'+esc(e.name)+'" placeholder="Предмет или дело" autocomplete="off" aria-label="Блок '+(i+1)+'">'+
-    '<div class="pstep" role="group" aria-label="Номер блока"><button data-act="plan-blk" data-i="'+i+'" data-d="-1" aria-label="Номер блока меньше"'+(e.block<=0?' disabled':'')+'>−</button><span>'+(e.block?'№ '+e.block:'без №')+'</span><button data-act="plan-blk" data-i="'+i+'" data-d="1" aria-label="Номер блока больше"'+(e.block>=20?' disabled':'')+'>+</button></div>'+
-    '<button class="ib" data-act="plan-del" data-k="s" data-i="'+i+'" aria-label="Убрать блок '+(i+1)+'">'+ICON.trash+'</button></div>').join('');
+  const wrows=P.workout.map((w,i)=>'<div class="prow"><input type="text" class="pin" data-k="wn" data-i="'+i+'" maxlength="'+PLAN_NAME_MAX+'" value="'+esc(w.name)+$t('" placeholder="Упражнение" autocomplete="off" aria-label="Упражнение ')+(i+1)+'">'+
+    '<input type="number" class="pin" data-k="wr" data-i="'+i+'" min="1" max="'+PLAN_REPS_MAX+'" inputmode="numeric" value="'+esc(w.reps)+$t('" aria-label="Сколько раз: ')+esc(w.name||$t('упражнение ')+(i+1))+'">'+
+    '<button class="ib" data-act="plan-del" data-k="w" data-i="'+i+$t('" aria-label="Убрать: ')+esc(w.name||$t('упражнение ')+(i+1))+'">'+ICON.trash+'</button></div>').join('');
+  const days=WD_ORDER.map(d=>'<button class="wday" data-act="plan-wd" data-id="'+d+'" aria-pressed="'+(d===wd)+'" aria-label="'+WEEKDAYS[d]+$t(': блоков ')+(P.study[d]||[]).length+'">'+WEEKDAYS_SHORT[d]+'<small>'+(P.study[d]||[]).length+'</small></button>').join('');
+  const srows=day.map((e,i)=>'<div class="prow"><input type="text" class="pin" data-k="sn" data-i="'+i+'" maxlength="'+PLAN_NAME_MAX+'" value="'+esc(e.name)+$t('" placeholder="Предмет или дело" autocomplete="off" aria-label="Блок ')+(i+1)+'">'+
+    $t('<div class="pstep" role="group" aria-label="Номер блока"><button data-act="plan-blk" data-i="')+i+$t('" data-d="-1" aria-label="Номер блока меньше"')+(e.block<=0?' disabled':'')+'>−</button><span>'+(e.block?'№ '+e.block:$t('без №'))+'</span><button data-act="plan-blk" data-i="'+i+$t('" data-d="1" aria-label="Номер блока больше"')+(e.block>=20?' disabled':'')+'>+</button></div>'+
+    '<button class="ib" data-act="plan-del" data-k="s" data-i="'+i+$t('" aria-label="Убрать блок ')+(i+1)+'">'+ICON.trash+'</button></div>').join('');
   $('#planBody').innerHTML=
-    '<p class="note">Свой план: тренировка на каждый день и учебные блоки по дням недели. Изменения начнут действовать сегодня, прошлые дни останутся как были.</p>'+
-    '<div class="fld"><span class="lb">Начать с шаблона</span><div class="tpls">'+tpl+'</div></div>'+
+    $t('<p class="note">Свой план: тренировка на каждый день и учебные блоки по дням недели. Изменения начнут действовать сегодня, прошлые дни останутся как были.</p>')+
+    (futurePlans(state,currentKey)?'<p class="note" style="color:#ffe3a3">'+$t('Сейчас план растёт по неделям к твоей цели. Если сохранить изменения, рост остановится и план останется таким, как здесь. Вернуть рост: Настройки → «Изменить цель и план».')+'</p>':'')+
+    $t('<div class="fld"><span class="lb">Начать с шаблона</span><div class="tpls">')+tpl+'</div></div>'+
     '<div class="sep"></div>'+
-    '<div class="fld"><span class="lb">Тренировка · каждый день</span><div class="plist">'+(wrows||'<p class="note">Упражнений нет: тренировки в плане не будет.</p>')+'</div>'+
-      '<div class="row"><button class="btn sm" data-act="plan-add" data-k="w"'+(P.workout.length>=PLAN_MAX_WORKOUT?' disabled':'')+'>'+ICON.plus+'Упражнение</button></div></div>'+
+    $t('<div class="fld"><span class="lb">Тренировка · каждый день</span><div class="plist">')+(wrows||$t('<p class="note">Упражнений нет: тренировки в плане не будет.</p>'))+'</div>'+
+      '<div class="row"><button class="btn sm" data-act="plan-add" data-k="w"'+(P.workout.length>=PLAN_MAX_WORKOUT?' disabled':'')+'>'+ICON.plus+$t('Упражнение</button></div></div>')+
     '<div class="sep"></div>'+
-    '<div class="fld"><span class="lb">Учёба · '+WEEKDAYS[wd]+'</span><div class="wdays" role="group" aria-label="День недели">'+days+'</div>'+
-      '<div class="plist">'+(srows||'<p class="note">На этот день блоков нет: это будет день без учёбы.</p>')+'</div>'+
-      '<div class="row"><button class="btn sm" data-act="plan-add" data-k="s"'+(day.length>=PLAN_MAX_STUDY?' disabled':'')+'>'+ICON.plus+'Блок</button>'+
-      '<button class="btn sm" data-act="plan-copy" data-id="wk">На все будни</button>'+
-      '<button class="btn sm" data-act="plan-copy" data-id="all">На все дни</button></div>'+
-      '<span class="note">Один блок — один сеанс фокуса на таймере, +'+STUDY_XP+' XP. Номер нужен, если предмет идёт несколько блоков подряд. Строки без названия не сохраняются.</span></div>'+
+    $t('<div class="fld"><span class="lb">Учёба · ')+WEEKDAYS[wd]+$t('</span><div class="wdays" role="group" aria-label="День недели">')+days+'</div>'+
+      '<div class="plist">'+(srows||$t('<p class="note">На этот день блоков нет: это будет день без учёбы.</p>'))+'</div>'+
+      '<div class="row"><button class="btn sm" data-act="plan-add" data-k="s"'+(day.length>=PLAN_MAX_STUDY?' disabled':'')+'>'+ICON.plus+$t('Блок</button>')+
+      $t('<button class="btn sm" data-act="plan-copy" data-id="wk">На все будни</button>')+
+      $t('<button class="btn sm" data-act="plan-copy" data-id="all">На все дни</button></div>')+
+      $t('<span class="note">Один блок — один сеанс фокуса на таймере, +')+STUDY_XP+$t(' XP. Номер нужен, если предмет идёт несколько блоков подряд. Строки без названия не сохраняются.</span></div>')+
     '<div class="msg" id="planMsg"></div>';
   if(focusSel){const el=$(focusSel);if(el)el.focus({preventScroll:true});}
 }
@@ -4178,95 +4227,96 @@ function planAct(act,b){
       const targets=(b.dataset.id==='wk'?[1,2,3,4,5]:[0,1,2,3,4,5,6]).filter(d=>d!==wd);
       targets.forEach(d=>{P.study[d]=day.map(e=>({id:e.id,name:e.name,block:e.block}));});
       Snd.play('equip');renderPlan('[data-act="plan-copy"][data-id="'+b.dataset.id+'"]');
-      setMsg('#planMsg',(day.length?'Блоки дня «'+WEEKDAYS[wd]+'» скопированы':'День «'+WEEKDAYS[wd]+'» без учёбы скопирован')+' на '+targets.length+' '+plural(targets.length,'день','дня','дней')+'. Не забудь сохранить.','good');break;}
+      setMsg('#planMsg',(day.length?$t('Блоки дня «')+WEEKDAYS[wd]+$t('» скопированы'):$t('День «')+WEEKDAYS[wd]+$t('» без учёбы скопирован'))+$t(' на ')+targets.length+' '+plural(targets.length,$t('день'),$t('дня'),$t('дней'))+$t('. Не забудь сохранить.'),'good');break;}
     case 'plan-tpl':{
       const t=PLAN_TEMPLATES.find(x=>x.id===b.dataset.id);if(!t)return;
       planDraft.plan=clonePlan(t.plan);Snd.play('equip');renderPlan('[data-act="plan-tpl"][data-id="'+t.id+'"]');
-      setMsg('#planMsg','Шаблон «'+t.name+'» подставлен. Поправь под себя и нажми «Сохранить».','good');break;}
+      setMsg('#planMsg',$t('Шаблон «')+t.name+$t('» подставлен. Поправь под себя и нажми «Сохранить».'),'good');break;}
   }
 }
 function savePlan(){
   if(!planDraft)return;
   const P=planDraft.plan;
   const bad=P.workout.find(w=>String(w.name).trim()&&!(Math.round(Number(w.reps))>=1));
-  if(bad){setMsg('#planMsg','Укажи, сколько раз делать «'+String(bad.name).trim()+'».','bad');Snd.play('error');
+  if(bad){setMsg('#planMsg',$t('Укажи, сколько раз делать «')+String(bad.name).trim()+'».','bad');Snd.play('error');
     const el=$('.pin[data-k="wr"][data-i="'+P.workout.indexOf(bad)+'"]');if(el)el.focus();return;}
   const r=applyPlan(state,currentKey,P);
-  if(!r){setMsg('#planMsg','Не получилось сохранить: сегодняшний день уже закрыт.','bad');Snd.play('error');return;}
+  if(!r){setMsg('#planMsg',$t('Не получилось сохранить: сегодняшний день уже закрыт.'),'bad');Snd.play('error');return;}
   if(state.gates.day===currentKey&&!state.gates.list.some(g=>g.done)){state.gates.list=genDailyGates(state,currentKey);gateSel=null;}
   touch();closePlan();Snd.play('equip');
   const n=tasksFor(state,currentKey).length;
-  toast('PLAN','План сохранён: сегодня '+n+' '+plural(n,'задание','задания','заданий')+(r.xp?' · '+(r.xp>0?'+':'')+r.xp+' XP':''),r.xp<0?'bad':'');
+  toast('PLAN',$t('План сохранён: сегодня ')+n+' '+plural(n,$t('задание'),$t('задания'),$t('заданий'))+(r.xp?' · '+(r.xp>0?'+':'')+r.xp+' XP':''),r.xp<0?'bad':'');
   celebrate(r.before,r.after);checkBoss();renderAll();
 }
 
 /* ---------- menu sheet ---------- */
 function refreshSheetAudio(){
   const a=$('#sndM'),b=$('#ambT');
-  if(a)a.textContent=state.sound?'Звук: включён':'Звук: выключен';
-  if(b)b.textContent=state.ambient?'Музыка: включена':'Музыка: выключена';
+  if(a)a.textContent=state.sound?$t('Звук: включён'):$t('Звук: выключен');
+  if(b)b.textContent=state.ambient?$t('Музыка: включена'):$t('Музыка: выключена');
 }
 function openSheet(){
   const npd=[5,10,15,20,30,50,100].map(n=>'<option value="'+n+'"'+(state.cards.newPerDay===n?' selected':'')+'>'+n+'</option>').join('');
   $('#sheetBody').innerHTML=
-    '<div class="fld"><label for="nameIn">Имя охотника</label><input type="text" id="nameIn" maxlength="24" value="'+esc(state.name)+'" autocomplete="off"></div>'+
-    '<div class="fld"><span class="lb">Звук</span><div class="row"><button class="btn" data-act="snd-master" id="sndM"></button><button class="btn" data-act="amb-toggle" id="ambT"></button></div>'+
-      '<label for="volSfx">Громкость эффектов</label><input type="range" id="volSfx" min="0" max="100" step="1" value="'+Math.round(state.vol.sfx*100)+'">'+
-      '<label for="volAmb">Громкость музыки</label><input type="range" id="volAmb" min="0" max="100" step="1" value="'+Math.round(state.vol.amb*100)+'">'+
-      '<span class="note">Своя музыка у каждого экрана: Home, Tasks, Cards, Dungeon, Penalty, а ещё фокус и перерыв в таймере.</span></div>'+
-    '<div class="fld"><span class="lb">Режим таймера по умолчанию</span><div class="row">'+Object.keys(TIMER_MODES).map(m=>'<button class="btn sm'+(state.timerMode===m?' solid':'')+'" data-act="def-mode" data-id="'+m+'">'+TIMER_MODES[m].label+'</button>').join('')+'</div></div>'+
-    '<div class="fld"><label for="npd">Новых карточек в день</label><select id="npd">'+npd+'</select></div>'+
+    (EMBED?'<div class="fld"><button class="btn solid" data-act="hs-settings">'+$t('Профиль, цель и все настройки')+'</button></div>':'')+
+    (EMBED?'':$t('<div class="fld"><label for="nameIn">Имя охотника</label><input type="text" id="nameIn" maxlength="24" value="')+esc(state.name)+'" autocomplete="off"></div>')+
+    $t('<div class="fld"><span class="lb">Звук</span><div class="row"><button class="btn" data-act="snd-master" id="sndM"></button><button class="btn" data-act="amb-toggle" id="ambT"></button></div>')+
+      $t('<label for="volSfx">Громкость эффектов</label><input type="range" id="volSfx" min="0" max="100" step="1" value="')+Math.round(state.vol.sfx*100)+'">'+
+      $t('<label for="volAmb">Громкость музыки</label><input type="range" id="volAmb" min="0" max="100" step="1" value="')+Math.round(state.vol.amb*100)+'">'+
+      $t('<span class="note">Своя музыка у каждого экрана: Home, Tasks, Cards, Dungeon, Penalty, а ещё фокус и перерыв в таймере.</span></div>')+
+    $t('<div class="fld"><span class="lb">Режим таймера по умолчанию</span><div class="row">')+Object.keys(TIMER_MODES).map(m=>'<button class="btn sm'+(state.timerMode===m?' solid':'')+'" data-act="def-mode" data-id="'+m+'">'+TIMER_MODES[m].label+'</button>').join('')+'</div></div>'+
+    $t('<div class="fld"><label for="npd">Новых карточек в день</label><select id="npd">')+npd+'</select></div>'+
     '<div class="sep"></div>'+
-    '<div class="fld"><label for="exOut">Экспорт прогресса</label><textarea id="exOut" readonly spellcheck="false"></textarea>'+
-      '<div class="row"><button class="btn solid" data-act="ex-copy">Скопировать</button><button class="btn" data-act="ex-save" id="exSave" hidden>Сохранить файл</button></div>'+
-      '<div class="msg" id="exMsg"></div><span class="note">Прогресс хранится в этом браузере и дублируется в твоём облачном хранилище страницы. Скопированный текст — резервная копия.</span></div>'+
+    $t('<div class="fld"><label for="exOut">Экспорт прогресса</label><textarea id="exOut" readonly spellcheck="false"></textarea>')+
+      $t('<div class="row"><button class="btn solid" data-act="ex-copy">Скопировать</button><button class="btn" data-act="ex-save" id="exSave" hidden>Сохранить файл</button></div>')+
+      $t('<div class="msg" id="exMsg"></div><span class="note">Прогресс хранится в этом браузере и дублируется в твоём облачном хранилище страницы. Скопированный текст — резервная копия.</span></div>')+
     '<div class="sep"></div>'+
-    '<div class="fld"><label for="imIn">Импорт прогресса</label><textarea id="imIn" spellcheck="false" placeholder="Вставь сюда скопированный текст прогресса"></textarea>'+
-      '<div class="row"><input type="file" id="imFile" accept=".json,.txt,application/json,text/plain" aria-label="Файл прогресса"><button class="btn" data-act="im-check">Проверить</button></div>'+
+    $t('<div class="fld"><label for="imIn">Импорт прогресса</label><textarea id="imIn" spellcheck="false" placeholder="Вставь сюда скопированный текст прогресса"></textarea>')+
+      $t('<div class="row"><input type="file" id="imFile" accept=".json,.txt,application/json,text/plain" aria-label="Файл прогресса"><button class="btn" data-act="im-check">Проверить</button></div>')+
       '<div class="msg" id="imMsg"></div><div class="row" id="imConfirm" hidden></div></div>'+
     '<div class="sep"></div>'+
-    '<div class="fld"><span class="lb">Сброс</span><div class="row"><button class="btn warn" data-act="reset" id="resetBtn">Сбросить весь прогресс</button></div><span class="note">Опыт, уровни, история и повторения обнулятся. Твой план, свои колоды и карточки останутся.</span></div>'+
+    $t('<div class="fld"><span class="lb">Сброс</span><div class="row"><button class="btn warn" data-act="reset" id="resetBtn">Сбросить весь прогресс</button></div><span class="note">Опыт, уровни, история и повторения обнулятся. Твой план, свои колоды и карточки останутся.</span></div>')+
     '<div class="msg" id="syncMsg"></div>';
   refreshSheetAudio();
   $('#volSfx').addEventListener('input',e=>{state.vol.sfx=e.target.value/100;Snd.refresh();});
   $('#volSfx').addEventListener('change',()=>{touch();Snd.play('check',3);});
   $('#volAmb').addEventListener('input',e=>{state.vol.amb=e.target.value/100;Snd.refresh();});
   $('#volAmb').addEventListener('change',()=>touch());
-  $('#npd').addEventListener('change',e=>{state.cards.newPerDay=+e.target.value;touch();Snd.play('click');if(tab==='cards')renderCards();});
+  $('#npd').addEventListener('change',e=>{state.cards.newPerDay=+e.target.value;touch();writePrefs();Snd.play('click');if(tab==='cards')renderCards();});
   $('#exOut').value=exportText(state);
   $('#syncMsg').textContent=syncText();
   $('#sheet').hidden=false;lockScroll();
   importDraft=null;
   (async()=>{try{const d=window.claude&&claude.use?await claude.use('downloads'):null;if(d&&!$('#sheet').hidden){window._dl=d;const b=$('#exSave');if(b)b.hidden=false;}}catch(e){}})();
-  $('#nameIn').addEventListener('change',e=>{const v=e.target.value.trim().slice(0,24);if(v&&v!==state.name){state.name=v;touch();renderAll();}});
+  if($('#nameIn'))$('#nameIn').addEventListener('change',e=>{const v=e.target.value.trim().slice(0,24);if(v&&v!==state.name){state.name=v;touch();renderAll();}});
   $('#imFile').addEventListener('change',e=>{
     const f=e.target.files&&e.target.files[0];if(!f)return;
     const rd=new FileReader();
     rd.onload=()=>{$('#imIn').value=String(rd.result||'');checkImport();};
-    rd.onerror=()=>setMsg('#imMsg','Не удалось прочитать файл.','bad');
+    rd.onerror=()=>setMsg('#imMsg',$t('Не удалось прочитать файл.'),'bad');
     rd.readAsText(f);
   });
 }
 function closeSheet(){if($('#sheet').hidden)return;$('#sheet').hidden=true;lockScroll();}
 async function copyExport(){
   const ta=$('#exOut');ta.value=exportText(state);
-  try{await navigator.clipboard.writeText(ta.value);setMsg('#exMsg','Скопировано.','good');}
-  catch(e){ta.focus();ta.select();setMsg('#exMsg','Текст выделен. Скопируй его вручную.','');}
+  try{await navigator.clipboard.writeText(ta.value);setMsg('#exMsg',$t('Скопировано.'),'good');}
+  catch(e){ta.focus();ta.select();setMsg('#exMsg',$t('Текст выделен. Скопируй его вручную.'),'');}
 }
 async function saveExport(){
-  try{await window._dl.save({filename:'hunter-system-progress.json',data:exportText(state)});setMsg('#exMsg','Файл сохранён.','good');}
-  catch(e){if(e&&e.code==='declined')setMsg('#exMsg','Сохранение отменено.','');else setMsg('#exMsg','Сохранить файл здесь не вышло. Используй копирование текста.','bad');}
+  try{await window._dl.save({filename:'hunter-system-progress.json',data:exportText(state)});setMsg('#exMsg',$t('Файл сохранён.'),'good');}
+  catch(e){if(e&&e.code==='declined')setMsg('#exMsg',$t('Сохранение отменено.'),'');else setMsg('#exMsg',$t('Сохранить файл здесь не вышло. Используй копирование текста.'),'bad');}
 }
 function checkImport(){
   const txt=$('#imIn').value.trim();
-  if(!txt){setMsg('#imMsg','Вставь текст прогресса или выбери файл.','bad');return;}
+  if(!txt){setMsg('#imMsg',$t('Вставь текст прогресса или выбери файл.'),'bad');return;}
   try{
     importDraft=parseImport(txt);
     const L=levelOf(importDraft.xp,xpTotalFor),days=Object.keys(importDraft.days).length,cards=Object.keys(importDraft.cards.prog).length;
-    setMsg('#imMsg','Найдено: '+importDraft.name+', уровень '+L+', '+fmt(importDraft.xp)+' XP, дней в истории: '+days+', изученных карточек: '+cards+'. Текущий прогресс будет заменён.','good');
+    setMsg('#imMsg',$t('Найдено: ')+importDraft.name+$t(', уровень ')+L+', '+fmt(importDraft.xp)+$t(' XP, дней в истории: ')+days+$t(', изученных карточек: ')+cards+$t('. Текущий прогресс будет заменён.'),'good');
     const c=$('#imConfirm');c.hidden=false;
-    c.innerHTML='<button class="btn solid" data-act="im-go">Заменить прогресс</button><button class="btn" data-act="im-cancel">Отмена</button>';
-  }catch(e){importDraft=null;$('#imConfirm').hidden=true;setMsg('#imMsg',e.message||'Не удалось импортировать.','bad');}
+    c.innerHTML=$t('<button class="btn solid" data-act="im-go">Заменить прогресс</button><button class="btn" data-act="im-cancel">Отмена</button>');
+  }catch(e){importDraft=null;$('#imConfirm').hidden=true;setMsg('#imMsg',e.message||$t('Не удалось импортировать.'),'bad');}
 }
 function afterStateSwap(){
   currentKey=localKey(new Date());priEdit=false;
@@ -4280,13 +4330,13 @@ function applyImport(){
   const r=afterStateSwap();
   saveLocal();schedulePush();Snd.refresh();
   closeSheet();renderAll();
-  toast('IMPORT','Прогресс загружен','gold');Snd.play('ding');
+  toast('IMPORT',$t('Прогресс загружен'),'gold');Snd.play('ding');
   if(state.penalty.active||r.activated)activatePenaltyUi();
 }
 let resetArm=0;
 function resetProgress(){
   const b=$('#resetBtn');
-  if(!resetArm||Date.now()-resetArm>4000){resetArm=Date.now();b.textContent='Нажми ещё раз для сброса';return;}
+  if(!resetArm||Date.now()-resetArm>4000){resetArm=Date.now();b.textContent=$t('Нажми ещё раз для сброса');return;}
   resetArm=0;
   const keep={name:state.name,sound:state.sound,ambient:state.ambient,vol:state.vol,timerMode:state.timerMode};
   const plan=state.plans.length?clonePlan(planFor(state,currentKey)):null,cards=state.cards;
@@ -4295,7 +4345,7 @@ function resetProgress(){
   state.cards.decks=cards.decks;state.cards.hidden=cards.hidden;state.cards.custom=cards.custom;state.cards.newPerDay=cards.newPerDay;
   ensureGates(state,currentKey);gateSel=null;
   state.updatedAt=Date.now();saveLocal();schedulePush();
-  closeSheet();renderAll();toast('RESET','Прогресс сброшен','bad');
+  closeSheet();renderAll();toast('RESET',$t('Прогресс сброшен'),'bad');
 }
 
 /* ---------- intro & update notice ---------- */
@@ -4303,17 +4353,18 @@ function showNotice(kind){
   $('#lvHead').textContent=kind==='intro'?'NOTIFICATION':'SYSTEM UPDATE';
   $('#lvStack').innerHTML='<div class="lv-line" style="font-size:clamp(26px,8vw,40px)">'+(kind==='intro'?'Daily Quest has arrived':'The System has evolved')+'</div>';
   $('#lvInfo').innerHTML=kind==='intro'?
-    '<div>Ты выбран Игроком. Каждый день система выдаёт задания: тренировка и учебные блоки по расписанию.</div>'+
-    '<div>Сейчас откроется настройка плана: выбери шаблон или впиши своё. Поменять план можно когда угодно: Tasks → «Настроить план».</div>'+
-    '<div>Отмечай галочки, получай опыт, повышай уровень и ранг от E до S.</div>'+
-    '<div>Карточки в Cards, врата и рейд-босс в Dungeon, статистика на Home.</div>'+
-    '<div class="gold">Не выполнишь всё до полуночи — откроется Penalty Zone.</div>'
+    $t('<div>Ты выбран Игроком. Каждый день система выдаёт задания: тренировка и учебные блоки по расписанию.</div>')+
+    (state.plans.length?'<div>'+$t('Твой план по цели уже готов: он во вкладке Tasks. Поменять его можно в «Настроить план».')+'</div>':
+      $t('<div>Сейчас откроется настройка плана: выбери шаблон или впиши своё. Поменять план можно когда угодно: Tasks → «Настроить план».</div>'))+
+    $t('<div>Отмечай галочки, получай опыт, повышай уровень и ранг от E до S.</div>')+
+    $t('<div>Карточки в Cards, врата и рейд-босс в Dungeon, статистика на Home.</div>')+
+    $t('<div class="gold">Не выполнишь всё до полуночи — откроется Penalty Zone.</div>')
     :
-    '<div>Свой план дня (Tasks → «Настроить план») и свои колоды карточек.</div>'+
-    '<div>Таймер: режимы 30, 25 + 5 и 50 + 10 с перерывами.</div>'+
-    '<div>Dungeon: еженедельный рейд-босс. Home: серии, график опыта, карта активности.</div>'+
-    '<div class="gold">Новая музыка у каждого экрана. Громкость в меню.</div>';
-  $('#lvOk').textContent='Принять';$('#lvOk').dataset.mode='notice';$('#lvOk').dataset.kind=kind;
+    $t('<div>Свой план дня (Tasks → «Настроить план») и свои колоды карточек.</div>')+
+    $t('<div>Таймер: режимы 30, 25 + 5 и 50 + 10 с перерывами.</div>')+
+    $t('<div>Dungeon: еженедельный рейд-босс. Home: серии, график опыта, карта активности.</div>')+
+    $t('<div class="gold">Новая музыка у каждого экрана. Громкость в меню.</div>');
+  $('#lvOk').textContent=$t('Принять');$('#lvOk').dataset.mode='notice';$('#lvOk').dataset.kind=kind;
   $('#lv').hidden=false;lockScroll();
 }
 function lvOk(){
@@ -4330,7 +4381,7 @@ function lvOk(){
 /* ---------- cloud mirror ---------- */
 const cloud={ref:null,ok:false,busy:false,again:false,t:0,ready:false};
 function pristine(st){return !st.xp&&!Object.keys(st.cards.prog).length&&!st.cards.custom.length&&!st.cards.decks.length&&!st.plans.length&&!Object.keys(st.days).some(k=>Object.keys(st.days[k].done).length);}
-function syncText(){return 'Сохранение: этот браузер ✓'+(cloud.ok?' · облако ✓':' · облако недоступно')+'.';}
+function syncText(){return $t('Сохранение: этот браузер ✓')+(cloud.ok?$t(' · облако ✓'):$t(' · облако недоступно'))+'.';}
 function schedulePush(){if(!cloud.ref||!cloud.ready)return;clearTimeout(cloud.t);cloud.t=setTimeout(doPush,1500);}
 async function doPush(){
   if(!cloud.ref)return;
@@ -4363,7 +4414,7 @@ async function initCloud(){
           const keepIntro=state.intro;
           state=remote;state.intro=state.intro||keepIntro;const r=afterStateSwap();saveLocal();
           if(!$('#lv').hidden&&$('#lvOk').dataset.mode==='notice'){$('#lv').hidden=true;lockScroll();}
-          renderAll();toast('SYNC','Загружен прогресс из облака');Snd.refresh();
+          renderAll();toast('SYNC',$t('Загружен прогресс из облака'));Snd.refresh();
           if(r.activated||state.penalty.active)activatePenaltyUi();
         }else if(remote.updatedAt<state.updatedAt&&cloud.ready)schedulePush();
       }else if(cloud.ready&&!pristine(state))schedulePush();
@@ -4409,9 +4460,9 @@ function tick(){
     if(study)closeStudy();
     closePlan();cardEdit=null;deckEdit=null;
     renderAll();
-    if(gNew)toast('GATE','Новые врата открылись вместе с новым днём','gold');
+    if(gNew)toast('GATE',$t('Новые врата открылись вместе с новым днём'),'gold');
     if(r.activated)activatePenaltyUi();
-    else{Snd.play(gNew?'gateOpen':'notif');if(r.missed.length)toast('MISSED','Вчерашний день не закрыт полностью','bad');}
+    else{Snd.play(gNew?'gateOpen':'notif');if(r.missed.length)toast('MISSED',$t('Вчерашний день не закрыт полностью'),'bad');}
   }
   advanceTimers();
   updateCountdowns(false);
@@ -4507,11 +4558,12 @@ document.addEventListener('click',e=>{
     case 'snd':{
       const m=soundMode();
       if(m==='all')state.ambient=false;else if(m==='sfx')state.sound=false;else{state.sound=true;state.ambient=true;}
-      touch();Snd.unlock();Snd.refresh();renderHeader();refreshSheetAudio();Snd.play('notif');
-      toast('SOUND',({all:'Эффекты и музыка',sfx:'Только эффекты',off:'Звук выключен'})[soundMode()]);break;}
-    case 'snd-master':state.sound=!state.sound;touch();Snd.unlock();Snd.refresh();renderHeader();refreshSheetAudio();Snd.play('notif');break;
-    case 'amb-toggle':state.ambient=!state.ambient;touch();Snd.unlock();Snd.refresh();renderHeader();refreshSheetAudio();Snd.play('notif');break;
-    case 'def-mode':if(TIMER_MODES[id]){state.timerMode=id;touch();Snd.play('click');$$('[data-act="def-mode"]').forEach(x=>x.classList.toggle('solid',x.dataset.id===id));if(tab==='tasks')renderTasks();}break;
+      touch();writePrefs();Snd.unlock();Snd.refresh();renderHeader();refreshSheetAudio();Snd.play('notif');
+      toast('SOUND',({all:$t('Эффекты и музыка'),sfx:$t('Только эффекты'),off:$t('Звук выключен')})[soundMode()]);break;}
+    case 'snd-master':state.sound=!state.sound;touch();writePrefs();Snd.unlock();Snd.refresh();renderHeader();refreshSheetAudio();Snd.play('notif');break;
+    case 'amb-toggle':state.ambient=!state.ambient;touch();writePrefs();Snd.unlock();Snd.refresh();renderHeader();refreshSheetAudio();Snd.play('notif');break;
+    case 'def-mode':if(TIMER_MODES[id]){state.timerMode=id;touch();writePrefs();Snd.play('click');$$('[data-act="def-mode"]').forEach(x=>x.classList.toggle('solid',x.dataset.id===id));if(tab==='tasks')renderTasks();}break;
+    case 'hs-settings':closeSheet();try{window.parent.postMessage({hs:1,type:'settings'},'*');}catch(e){}break;
     case 'equip':Snd.play('equip');state.title=id;touch();renderHome();break;
     case 'lv-ok':Snd.play('click');lvOk();break;
     case 'pchk':penaltyToggle(id);break;
@@ -4567,10 +4619,44 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='cDeck')cardDeckSel=e.target.value;});
 
+/* ---------- platform bridge ---------- */
+function hsProfile(){return HS_USER?hsGet('profile'):null;}
+function applyPrefs(p){
+  if(!p)return false;let ch=false;
+  if(typeof p.sound==='boolean'&&state.sound!==p.sound){state.sound=p.sound;ch=true;}
+  if(typeof p.music==='boolean'&&state.ambient!==p.music){state.ambient=p.music;ch=true;}
+  if(isMode(p.timerMode)&&state.timerMode!==p.timerMode){state.timerMode=p.timerMode;ch=true;}
+  if(Number.isInteger(p.newPerDay)&&p.newPerDay>=0&&p.newPerDay<=200&&state.cards.newPerDay!==p.newPerDay){state.cards.newPerDay=p.newPerDay;ch=true;}
+  return ch;
+}
+function writePrefs(){
+  if(!HS_USER)return;
+  const p=hsGet('prefs')||{};
+  p.sound=state.sound;p.music=state.ambient;p.timerMode=state.timerMode;p.newPerDay=state.cards.newPerDay;p.at=Date.now();
+  hsPut('prefs',p);
+  if(EMBED)try{window.parent.postMessage({hs:1,type:'prefs-changed'},'*');}catch(e){}
+}
+/* a plan the platform made from the user's goal waits in a "plan box" until the app takes it */
+function takePlanBox(){
+  if(!HS_USER)return null;
+  const box=hsGet('planbox');if(!box||!Array.isArray(box.entries))return null;
+  try{localStorage.removeItem(HSNS+'-planbox-'+HS_USER);}catch(e){}
+  return applyPlanEntries(state,currentKey,box.entries);
+}
+function syncProfileName(){const p=hsProfile();if(p&&p.name&&p.name!==state.name){state.name=String(p.name).slice(0,24);return true;}return false;}
+window.addEventListener('message',e=>{
+  if(e.source!==window.parent||!e.data||e.data.hs!==1)return;
+  const d=e.data;
+  if(d.type==='profile'&&typeof d.name==='string'&&d.name.trim()){state.name=d.name.trim().slice(0,24);touch();renderAll();}
+  else if(d.type==='prefs'){if(applyPrefs(d.prefs)){touch();Snd.refresh();renderAll();}}
+  else if(d.type==='plan'){const r=takePlanBox();if(r){touch();ensureGates(state,currentKey);celebrate(r.before,r.after);renderAll();toast('PLAN',$t('План обновлён по твоей цели'),'gold');}}
+});
+
 /* ---------- boot ---------- */
 (function boot(){
   advanceTimers(true);
   const r=rollover(state,currentKey);
+  syncProfileName();applyPrefs(hsGet('prefs'));takePlanBox();
   ensureGates(state,currentKey);
   pruneTimers();
   saveLocal();

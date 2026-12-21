@@ -1,0 +1,566 @@
+/* Hunter System platform shell: sign-in -> first-run questions -> the app (Study / Workouts), plus Settings.
+   Each part runs in its own frame and gets ?u=<user id>&lang=<code>&ns=<namespace>, so every user has
+   separate saves. The shell talks to the parts with postMessage ({hs:1, type:...}). */
+(function(){
+  'use strict';
+  var HS = window.HS, T = HS.T, P = HS.plan, A = HS.auth, NS = HS.NS;
+  var BASES = {study: 'hunter-system-v1', workout: 'sys-train-v1'};
+  var APPS = ['study', 'workout'];
+  var KEY_APP = NS + '-app', KEY_LEGACY = NS + '-legacy-claimed';
+  var VERSION = '2.0';
+
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function raw(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+  function put(k, v){ try{ localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); return true; }catch(e){ return false; } }
+  function del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function today(){ var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+
+  var user = null, profile = null, draft = null, steps = [], stepI = 0, editing = false;
+  var authMode = 'home', emailTab = 'register';
+
+  function pKey(uid){ return NS + '-profile-' + uid; }
+  function boxKey(uid){ return NS + '-planbox-' + uid; }
+  function prefKey(uid){ return NS + '-prefs-' + uid; }
+  function dataKey(app, uid){ return BASES[app] + ':' + uid; }
+  function extraKeys(app, uid){ return app === 'workout' ? ['-bk', '-snap', '-cbk', '-view'].map(function(s){ return dataKey(app, uid) + s; }) : []; }
+
+  var ICON = {
+    google: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.7-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>',
+    apple: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5.1c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.2 1.2.1 2.3-.6 3-1.5z"/></svg>',
+    github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+    x: '<svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>',
+    back: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  var PROVIDER_NAME = {google: 'Google', apple: 'Apple', github: 'GitHub'};
+
+  function errText(code){
+    var m = {
+      'bad-email': T('Проверь адрес почты.'),
+      'weak-password': T('Пароль должен быть не короче 6 символов.'),
+      'email-taken': T('Эта почта уже зарегистрирована. Войди во вкладке «Вход».'),
+      'no-account': T('Аккаунт с такой почтой не найден.'),
+      'wrong-password': T('Неверная почта или пароль.'),
+      'mismatch': T('Пароли не совпадают.'),
+      'cancelled': T('Вход отменён.'),
+      'network': T('Нет связи с сервером. Проверь интернет.'),
+      'too-many': T('Слишком много попыток. Подожди немного.'),
+      'not-enabled': T('Этот способ входа ещё не включён в Firebase.'),
+      'bad-domain': T('Адрес сайта не добавлен в Firebase (Authorized domains).'),
+      'no-crypto': T('Этот браузер не умеет безопасно хранить пароль. Войди как гость.'),
+      'relogin': T('Для удаления войди в аккаунт заново и повтори.')
+    };
+    return m[code] || T('Не получилось. Попробуй ещё раз.');
+  }
+  function kindLabel(k){
+    return {guest: T('Гость'), email: T('Почта'), google: 'Google', apple: 'Apple', github: 'GitHub'}[k] || k;
+  }
+  var toastT = 0;
+  function toast(text, bad){
+    var el = $('#toast'); el.textContent = text; el.className = 'toast' + (bad ? ' bad' : ''); el.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(function(){ el.hidden = true; }, 2800);
+  }
+  function setMsg(id, text, cls){ var el = $('#' + id); if (el){ el.textContent = text || ''; el.className = 'msg' + (cls ? ' ' + cls : ''); } }
+
+  /* ---------- screens ---------- */
+  function langSelect(){
+    return '<label class="langsel"><span aria-hidden="true">🌐</span><select id="langSel" aria-label="' + esc(T('Язык')) + '">' +
+      HS.LANGS.map(function(l){ return '<option value="' + l.code + '"' + (l.code === HS.lang ? ' selected' : '') + '>' + esc(l.name) + '</option>'; }).join('') +
+      '</select></label>';
+  }
+  function showScreen(html){
+    var s = $('#screen'); s.innerHTML = html; s.hidden = false; s.scrollTop = 0;
+    $('#bar').hidden = true; APPS.forEach(function(a){ $('#f-' + a).hidden = true; });
+  }
+  function busy(){ showScreen('<div class="wrap"><div class="spin" role="status" aria-label="' + esc(T('Загрузка')) + '"></div></div>'); }
+
+  /* ---------- sign-in ---------- */
+  function renderAuth(){
+    var online = A.online, provs = A.providers, body;
+    if (authMode === 'email'){
+      var reg = emailTab === 'register';
+      body = '<button class="back" data-act="auth-home">' + ICON.back + T('Назад') + '</button>' +
+        '<div class="tabs2" role="tablist"><button role="tab" data-act="etab" data-id="register" aria-selected="' + reg + '">' + T('Регистрация') + '</button>' +
+        '<button role="tab" data-act="etab" data-id="login" aria-selected="' + !reg + '">' + T('Вход') + '</button></div>' +
+        '<form id="eForm" class="stack" novalidate>' +
+        (reg ? '<div class="fld"><label for="eName">' + T('Имя или ник') + '</label><input type="text" id="eName" maxlength="24" autocomplete="nickname"></div>' : '') +
+        '<div class="fld"><label for="eMail">' + T('Почта') + '</label><input type="email" id="eMail" maxlength="120" autocomplete="email" inputmode="email"></div>' +
+        '<div class="fld"><label for="ePass">' + T('Пароль') + '</label><input type="password" id="ePass" maxlength="128" autocomplete="' + (reg ? 'new-password' : 'current-password') + '"></div>' +
+        (reg ? '<div class="fld"><label for="ePass2">' + T('Повтори пароль') + '</label><input type="password" id="ePass2" maxlength="128" autocomplete="new-password"></div>' : '') +
+        '<button class="btn solid" type="submit" id="eGo">' + (reg ? T('Создать аккаунт') : T('Войти')) + '</button></form>' +
+        '<p class="note">' + (online ? T('Пароль хранится у Firebase (Google), мы его не видим.') : T('Аккаунт хранится на этом устройстве. Пароль сохраняется только в виде защищённого хеша.')) + '</p>';
+    } else {
+      body = '<h2>' + T('Вход в систему') + '</h2><p class="sub">' + T('Выбери способ входа. Цель, план и прогресс будут привязаны к аккаунту.') + '</p>' +
+        ['google', 'apple', 'github'].filter(function(k){ return !online || provs.indexOf(k) >= 0; }).map(function(k){
+          var on = online && provs.indexOf(k) >= 0;
+          return '<button class="btn prov" data-act="oauth" data-id="' + k + '">' + ICON[k] + '<span class="lbl">' + esc(T('Войти через {0}', PROVIDER_NAME[k])) + '</span>' + (on ? '' : '<span class="tag">' + T('онлайн') + '</span>') + '</button>';
+        }).join('') +
+        (!online || provs.indexOf('email') >= 0 ? '<button class="btn prov" data-act="email">' + ICON.mail + '<span class="lbl">' + T('Почта и пароль') + '</span></button>' : '') +
+        (!online || provs.indexOf('guest') >= 0 ? '<div class="or">' + T('или') + '</div><button class="btn" data-act="guest">' + T('Продолжить как гость') + '</button>' : '') +
+        '<p class="note">' + (online ? T('С аккаунтом прогресс сохраняется онлайн и доступен на всех устройствах.') : T('Аккаунты и прогресс хранятся на этом устройстве. Вход через Google, Apple и GitHub работает, когда к сайту подключены онлайн-аккаунты.')) + '</p>';
+    }
+    showScreen('<div class="wrap"><div class="topline"><span></span>' + langSelect() + '</div>' +
+      '<div class="logo"><b>HUNTER SYSTEM</b><span>' + T('Учёба и тренировки как в игре: квесты, опыт, ранги') + '</span></div>' +
+      '<div class="card stack" id="authCard">' + body + '<div class="msg" id="aMsg" role="alert"></div></div></div>');
+    var f = $('#eForm');
+    if (f){ f.addEventListener('submit', function(e){ e.preventDefault(); emailGo(); }); var first = $('#eName') || $('#eMail'); if (first) first.focus({preventScroll: true}); }
+  }
+  function lockAuth(on){ $$('#authCard button').forEach(function(b){ b.disabled = on; }); }
+  function emailGo(){
+    var reg = emailTab === 'register', mail = $('#eMail').value, pass = $('#ePass').value;
+    if (!A.emailOk(mail)){ setMsg('aMsg', errText('bad-email'), 'bad'); $('#eMail').focus(); return; }
+    if (pass.length < 6){ setMsg('aMsg', errText('weak-password'), 'bad'); $('#ePass').focus(); return; }
+    if (reg && pass !== $('#ePass2').value){ setMsg('aMsg', errText('mismatch'), 'bad'); $('#ePass2').focus(); return; }
+    lockAuth(true); setMsg('aMsg', T('Проверяю…'));
+    var p = reg ? A.register(mail, pass, $('#eName').value) : A.login(mail, pass);
+    p.then(function(u){ enter(u, reg ? A.cleanName($('#eName') ? $('#eName').value : '') : ''); })
+     .catch(function(e){ lockAuth(false); setMsg('aMsg', errText(e && e.code), 'bad'); });
+  }
+
+  /* ---------- after sign-in ---------- */
+  function claimLegacy(uid){
+    /* data saved before accounts existed goes to the first account on this device */
+    if (raw(KEY_LEGACY)) return;
+    APPS.forEach(function(app){
+      var old = raw(BASES[app]);
+      if (old && !raw(dataKey(app, uid))){
+        put(dataKey(app, uid), old);
+        ['-bk', '-snap', '-cbk', '-view'].forEach(function(s){ var v = raw(BASES[app] + s); if (v != null) put(dataKey(app, uid) + s, v); });
+      }
+    });
+    put(KEY_LEGACY, '1');
+  }
+  function enter(u, nameHint){
+    user = u; busy();
+    claimLegacy(u.id);
+    return syncDown(u).then(function(){
+      profile = get(pKey(u.id));
+      if (profile && profile.done) showApp();
+      else startQuestions(false, nameHint || u.name || '');
+    });
+  }
+
+  /* ---------- online sync (Firebase only): newest copy wins, pushes a few seconds after a change ---------- */
+  var DOCS = ['profile', 'study', 'workout'], pending = {}, pushT = 0, watching = false;
+  function docKey(n, uid){ return n === 'profile' ? pKey(uid) : dataKey(n, uid); }
+  function stamp(n, json){ try{ var o = JSON.parse(json); return Number(n === 'workout' ? o.updated : o.updatedAt) || 0; }catch(e){ return 0; } }
+  function syncDown(u){
+    if (!A.online) return Promise.resolve();
+    return Promise.all(DOCS.map(function(n){
+      return A.pull(u.id, n).then(function(d){
+        if (!d || typeof d.json !== 'string') return;
+        var loc = raw(docKey(n, u.id));
+        if (!loc || stamp(n, d.json) > stamp(n, loc)) put(docKey(n, u.id), d.json);
+        else if (stamp(n, loc) > stamp(n, d.json)) queuePush(n);
+      }).catch(function(){});
+    })).then(function(){
+      if (watching) return; watching = true;
+      window.addEventListener('storage', function(e){ if (user) DOCS.forEach(function(n){ if (e.key === docKey(n, user.id)) queuePush(n); }); });
+      document.addEventListener('visibilitychange', function(){ if (document.hidden) flush(); });
+    });
+  }
+  function queuePush(n){ if (!A.online || !user) return; pending[n] = 1; clearTimeout(pushT); pushT = setTimeout(flush, 2500); }
+  function flush(){
+    if (!A.online || !user) return;
+    Object.keys(pending).forEach(function(n){ var j = raw(docKey(n, user.id)); if (j) A.push(user.id, n, j, stamp(n, j) || Date.now()).catch(function(){}); });
+    pending = {};
+  }
+  function saveProfile(){ profile.updatedAt = Date.now(); put(pKey(user.id), profile); queuePush('profile'); }
+
+  /* ---------- the app: bar + two frames ---------- */
+  function frameUrl(app){
+    var f = $('#f-' + app);
+    return f.dataset.src + '?u=' + encodeURIComponent(user.id) + '&lang=' + HS.lang + '&ns=' + NS;
+  }
+  function pickApp(){
+    var h = location.hash.slice(1); if (APPS.indexOf(h) >= 0) return h;
+    var s = raw(KEY_APP); return APPS.indexOf(s) >= 0 ? s : 'study';
+  }
+  function show(app, push){
+    APPS.forEach(function(a){
+      var f = $('#f-' + a), b = $('.seg [data-app="' + a + '"]'), on = a === app;
+      if (on && !f.dataset.loaded){ f.dataset.loaded = '1'; f.src = frameUrl(a); }   /* load each part the first time it is opened */
+      f.hidden = !on; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+    });
+    put(KEY_APP, app);
+    if (push && location.hash !== '#' + app) history.replaceState(null, '', '#' + app);
+    document.title = (app === 'study' ? T('Учёба') : T('Тренировки')) + ' · Hunter System';
+  }
+  function showApp(){
+    $('#screen').hidden = true; $('#screen').innerHTML = '';
+    $('#bar').hidden = false;
+    $('#meBtn').textContent = ((profile && profile.name) || '?').trim().charAt(0).toUpperCase() || '?';
+    show(pickApp(), false);
+  }
+  /* a fresh frame: removing the old one lets it finish saving before we touch its data */
+  function resetFrames(){
+    APPS.forEach(function(a){
+      var f = $('#f-' + a), n = f.cloneNode(false);
+      n.removeAttribute('src'); delete n.dataset.loaded; n.hidden = true;
+      f.parentNode.replaceChild(n, f);
+    });
+  }
+  function tell(app, msg){
+    var f = $('#f-' + app);
+    if (f && f.dataset.loaded && f.contentWindow){ msg.hs = 1; try{ f.contentWindow.postMessage(msg, '*'); }catch(e){} }
+  }
+  function tellAll(msg){ APPS.forEach(function(a){ tell(a, Object.assign({}, msg)); }); }
+
+  /* ---------- first-run questions ---------- */
+  var GOAL_INFO = function(){ return {
+    strength:   {ico: '💪', name: T('Сила'), hint: T('Больше отжиманий и подтягиваний подряд')},
+    fat:        {ico: '🔥', name: T('Похудение и рельеф'), hint: T('Больше движения каждый день')},
+    endurance:  {ico: '🏃', name: T('Выносливость'), hint: T('Дольше бегать, меньше уставать')},
+    study:      {ico: '📚', name: T('Учёба и экзамены'), hint: T('Блоки фокуса по предметам')},
+    language:   {ico: '🗣️', name: T('Иностранный язык'), hint: T('Каждый день понемногу')},
+    discipline: {ico: '🧭', name: T('Дисциплина и режим'), hint: T('Чтение, растяжка, привычки')}
+  }; };
+  function startQuestions(edit, nameHint, at){
+    editing = !!edit;
+    var src = edit && profile ? JSON.parse(JSON.stringify(profile)) : {};
+    var lv = P.LEVELS.beginner;
+    draft = {
+      name: src.name || A.cleanName(nameHint || ''),
+      fitness: src.fitness ? Object.assign({}, src.fitness) : {push: lv.push, pull: lv.pull, squat: lv.squat, plank: lv.plank},
+      goals: src.goals ? src.goals.slice() : [],
+      targets: src.targets ? Object.assign({}, src.targets) : null,
+      study: src.study ? {hours: src.study.hours, subjects: (src.study.subjects || []).join(', '), language: src.study.language || ''} : {hours: 2, subjects: '', language: ''},
+      goalText: src.goalText || '',
+      deadline: src.deadline && src.deadline > today() ? src.deadline : P.addDays(today(), 90)
+    };
+    draft.noBar = draft.fitness.pull == null;
+    if (draft.noBar) draft.fitness.pull = 0;
+    buildSteps();
+    stepI = at ? Math.max(0, steps.indexOf(at)) : 0;
+    renderStep();
+  }
+  function buildSteps(){
+    var g = draft.goals, details = g.indexOf('strength') >= 0 || g.indexOf('study') >= 0 || g.indexOf('language') >= 0;
+    steps = ['name', 'fitness', 'goal'].concat(details ? ['details'] : [], ['deadline', 'plan']);
+  }
+  function stepper(k, val, step, max, label, off){
+    return '<div class="step' + (off ? ' off' : '') + '" role="group" aria-label="' + esc(label) + '">' +
+      '<button type="button" data-act="inc" data-k="' + k + '" data-d="-' + step + '" aria-label="' + esc(T('Меньше')) + '">−</button>' +
+      '<input type="number" inputmode="numeric" min="0" max="' + max + '" data-k="' + k + '" value="' + esc(val) + '" aria-label="' + esc(label) + '">' +
+      '<button type="button" data-act="inc" data-k="' + k + '" data-d="' + step + '" aria-label="' + esc(T('Больше')) + '">+</button></div>';
+  }
+  function fitProfile(){
+    var f = Object.assign({}, draft.fitness); if (draft.noBar) f.pull = null;
+    return {fitness: f, goals: draft.goals, targets: draft.targets, study: draft.study, goalText: draft.goalText, deadline: draft.deadline, name: draft.name};
+  }
+  function renderStep(msg){
+    var s = steps[stepI], body = '', title = '', sub = '';
+    var dots = '<div class="dots" aria-hidden="true">' + steps.map(function(x, i){ return '<i class="' + (i === stepI ? 'on' : i < stepI ? 'done' : '') + '"></i>'; }).join('') + '</div>';
+    if (s === 'name'){
+      title = T('Как тебя называть?'); sub = T('Имя или ник увидишь в профиле охотника.');
+      body = '<div class="fld"><label for="qName">' + T('Имя или ник') + '</label><input type="text" id="qName" data-k="name" maxlength="24" autocomplete="nickname" value="' + esc(draft.name) + '" placeholder="' + esc(T('Например: Шадоу')) + '"></div>';
+    } else if (s === 'fitness'){
+      title = T('Твоя форма сейчас'); sub = T('Сколько получится за один подход с хорошей техникой. Не знаешь — выбери уровень, цифры подставятся.');
+      var lv = '<div class="chips">' + ['beginner', 'intermediate', 'advanced'].map(function(k){
+        return '<button class="chip" data-act="level" data-id="' + k + '" aria-pressed="false">' + ({beginner: T('Новичок'), intermediate: T('Средний'), advanced: T('Продвинутый')})[k] + '</button>'; }).join('') + '</div>';
+      var f = draft.fitness;
+      body = lv + '<div>' +
+        '<div class="qrow"><div class="ql">' + T('Отжимания') + '<small>' + T('максимум подряд') + '</small></div>' + stepper('f.push', f.push, 1, 500, T('Отжимания')) + '</div>' +
+        '<div class="qrow"><div class="ql">' + T('Подтягивания') + '<small>' + T('максимум подряд') + '</small><label class="chk"><input type="checkbox" id="noBar"' + (draft.noBar ? ' checked' : '') + '> ' + T('Нет турника') + '</label></div>' + stepper('f.pull', f.pull, 1, 100, T('Подтягивания'), draft.noBar) + '</div>' +
+        '<div class="qrow"><div class="ql">' + T('Приседания') + '<small>' + T('максимум подряд') + '</small></div>' + stepper('f.squat', f.squat, 1, 1000, T('Приседания')) + '</div>' +
+        '<div class="qrow"><div class="ql">' + T('Планка') + '<small>' + T('секунд') + '</small></div>' + stepper('f.plank', f.plank, 5, 1800, T('Планка')) + '</div></div>';
+    } else if (s === 'goal'){
+      title = T('Твоя цель'); sub = T('Выбери до трёх направлений.');
+      var G = GOAL_INFO();
+      body = '<div class="goals">' + P.GOALS.map(function(k){
+        var on = draft.goals.indexOf(k) >= 0;
+        return '<button class="goal" data-act="goal" data-id="' + k + '" aria-pressed="' + on + '"><span class="ico" aria-hidden="true">' + G[k].ico + '</span><b>' + esc(G[k].name) + '</b><small>' + esc(G[k].hint) + '</small></button>';
+      }).join('') + '</div>' +
+        '<div class="fld"><label for="qText">' + T('Цель своими словами (необязательно)') + '</label><textarea id="qText" data-k="goalText" maxlength="140" placeholder="' + esc(T('Например: 15 подтягиваний к лету и сдать сессию')) + '">' + esc(draft.goalText) + '</textarea></div>';
+    } else if (s === 'details'){
+      title = T('Подробнее о цели'); sub = T('Цифры подставлены сами. Поправь, если хочешь другое.');
+      var g = draft.goals, parts = [];
+      if (g.indexOf('strength') >= 0){
+        if (!draft.targets) draft.targets = P.suggestTargets(fitProfile().fitness);
+        var t = draft.targets;
+        parts.push('<div><div class="lb">' + T('Хочу уметь подряд') + '</div>' +
+          '<div class="qrow"><div class="ql">' + T('Отжимания') + '<small>' + T('сейчас {0}', draft.fitness.push) + '</small></div>' + stepper('t.push', t.push, 1, 1000, T('Цель: отжимания')) + '</div>' +
+          (draft.noBar ? '' : '<div class="qrow"><div class="ql">' + T('Подтягивания') + '<small>' + T('сейчас {0}', draft.fitness.pull) + '</small></div>' + stepper('t.pull', t.pull || 1, 1, 200, T('Цель: подтягивания')) + '</div>') +
+          '<div class="qrow"><div class="ql">' + T('Приседания') + '<small>' + T('сейчас {0}', draft.fitness.squat) + '</small></div>' + stepper('t.squat', t.squat, 1, 2000, T('Цель: приседания')) + '</div>' +
+          '<div class="qrow"><div class="ql">' + T('Планка, секунд') + '<small>' + T('сейчас {0}', draft.fitness.plank) + '</small></div>' + stepper('t.plank', t.plank, 5, 3600, T('Цель: планка')) + '</div></div>');
+      }
+      if (g.indexOf('study') >= 0){
+        parts.push('<div class="fld"><span class="lb">' + T('Учёба в день') + '</span><div class="chips">' + [1, 2, 3, 4, 6].map(function(h){
+          return '<button class="chip" data-act="hours" data-id="' + h + '" aria-pressed="' + (draft.study.hours === h) + '">' + esc(T('{0} ч', h)) + '</button>'; }).join('') + '</div></div>' +
+          '<div class="fld"><label for="qSubj">' + T('Предметы через запятую') + '</label><input type="text" id="qSubj" data-k="study.subjects" maxlength="200" value="' + esc(draft.study.subjects) + '" placeholder="' + esc(T('Например: Математика, Физика, История')) + '"></div>');
+      }
+      if (g.indexOf('language') >= 0){
+        parts.push('<div class="fld"><label for="qLang">' + T('Какой язык учишь?') + '</label><input type="text" id="qLang" data-k="study.language" maxlength="30" value="' + esc(draft.study.language) + '" placeholder="' + esc(T('Например: английский')) + '"></div>');
+      }
+      body = parts.join('<div style="height:6px"></div>');
+    } else if (s === 'deadline'){
+      title = T('К какому сроку?'); sub = T('План будет расти постепенно и выйдет на цель к этой дате.');
+      var w = Math.max(1, Math.ceil(P.daysBetween(today(), draft.deadline) / 7));
+      body = '<div class="chips">' + [[30, T('1 месяц')], [90, T('3 месяца')], [182, T('6 месяцев')], [365, T('1 год')]].map(function(o){
+        var k = P.addDays(today(), o[0]);
+        return '<button class="chip" data-act="dl" data-id="' + o[0] + '" aria-pressed="' + (draft.deadline === k) + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>' +
+        '<div class="fld"><label for="qDate">' + T('Своя дата') + '</label><input type="date" id="qDate" data-k="deadline" min="' + P.addDays(today(), 7) + '" max="' + P.addDays(today(), 730) + '" value="' + esc(draft.deadline) + '"></div>' +
+        '<p class="note" id="dlNote">' + esc(T('Срок: {0} · {1} {2}', HS.fullDate(draft.deadline), w, HS.plural(w, 'неделя', 'недели', 'недель'))) + '</p>';
+    } else if (s === 'plan'){
+      var res = P.makePlan(fitProfile(), today()), first = res.entries[0].plan, last = res.entries[res.entries.length - 1].plan;
+      draft._res = res;
+      title = T('Твой план готов'); sub = T('Каждую неделю нагрузка понемногу растёт. Поменять план можно в любой момент: Tasks → «Настроить план».');
+      var rows = first.workout.map(function(wk, i){
+        var end = last.workout[i] ? last.workout[i].reps : wk.reps;
+        return '<div class="pl"><span class="n">' + esc(wk.name) + '</span><span class="v">' + HS.num(wk.reps) + (end !== wk.reps ? ' <small>→ ' + HS.num(end) + '</small>' : '') + '</span></div>';
+      }).join('');
+      var wdShort = HS.weekdays('short'), order = [1, 2, 3, 4, 5, 6, 0];
+      var wk = '<div class="wk">' + order.map(function(d){ return '<div><span>' + esc(wdShort[d]) + '</span><b>' + first.study[d].length + '</b></div>'; }).join('') + '</div>';
+      var warn = res.warnings.map(function(x){
+        return '<div class="warn">' + esc(T('«{0}»: цель {1} к сроку слишком резкая. План растёт безопасно, до {2} в день. Продли срок, если хочешь больше.', x.name, HS.num(Math.round(x.wanted / (x.unit === 'sec' ? 1.5 : 2))), HS.num(x.safe))) + '</div>';
+      }).join('');
+      var hasStudy = res.studyBlocksWeek > 0;
+      body = '<div><div class="lb">' + T('Тренировка в день: сейчас → к сроку') + '</div><div class="plist">' + rows + '</div></div>' + warn +
+        (hasStudy ? '<div><div class="lb">' + T('Учебные блоки по дням (по 30 минут)') + '</div>' + wk + '</div>' : '') +
+        '<p class="note">' + esc(T('Срок: {0} · недель: {1}', HS.fullDate(res.deadline), res.weeks)) + (draft.goalText ? ' · ' + esc(draft.goalText) : '') + '</p>';
+    }
+    var lastStep = s === 'plan', canBack = stepI > 0 || editing;
+    showScreen('<div class="wrap"><div class="topline">' + (canBack ? '<button class="back" data-act="q-back">' + ICON.back + (stepI > 0 ? T('Назад') : T('Отмена')) + '</button>' : '<span></span>') + langSelect() + '</div>' + dots +
+      '<div class="card stack"><div><h2>' + esc(title) + '</h2><p class="sub">' + esc(sub) + '</p></div>' + body + '<div class="msg" id="qMsg" role="alert"></div></div>' +
+      '<div class="navrow"><button class="btn solid" data-act="q-next">' + (lastStep ? (editing ? T('Сохранить план') : T('Начать путь')) : T('Дальше')) + '</button></div></div>');
+    if (msg) setMsg('qMsg', msg, 'bad');
+    var nb = $('#noBar'); if (nb) nb.addEventListener('change', function(){ draft.noBar = nb.checked; draft.targets = null; renderStep(); });
+    var inp = $('#qName'); if (inp && !draft.name) inp.focus({preventScroll: true});
+  }
+  function setPath(k, v){
+    var p = k.split('.'), o = draft;
+    if (p[0] === 'f') o = draft.fitness; else if (p[0] === 't') o = draft.targets || (draft.targets = {}); else if (p[0] === 'study') o = draft.study;
+    o[p.length > 1 ? p[1] : p[0]] = v;
+  }
+  function getPath(k){ var p = k.split('.'); var o = p[0] === 'f' ? draft.fitness : p[0] === 't' ? (draft.targets || {}) : draft; return o[p[1]]; }
+  function nextStep(){
+    var s = steps[stepI];
+    if (s === 'name'){ draft.name = A.cleanName(draft.name); if (!draft.name){ renderStep(T('Впиши имя или ник.')); return; } }
+    if (s === 'goal'){
+      if (!draft.goals.length){ renderStep(T('Выбери хотя бы одну цель.')); return; }
+      buildSteps(); if (draft.goals.indexOf('strength') < 0) draft.targets = null;
+    }
+    if (s === 'deadline' && !(P.isKey(draft.deadline) && draft.deadline > today())){ renderStep(T('Выбери дату в будущем.')); return; }
+    if (s === 'plan'){ finishQuestions(); return; }
+    stepI++; renderStep();
+  }
+  function finishQuestions(){
+    var res = draft._res || P.makePlan(fitProfile(), today());
+    var first = !profile || !profile.done;
+    profile = Object.assign({v: 1}, res.profile, {name: draft.name, done: true, planStart: today(), deadline: res.deadline, created: (profile && profile.created) || Date.now()});
+    saveProfile();
+    put(boxKey(user.id), {at: Date.now(), entries: res.entries});
+    A.rename(user.id, draft.name);
+    showApp();
+    tellAll({type: 'profile', name: profile.name});
+    tell('study', {type: 'plan'});
+    toast(first ? T('Добро пожаловать, {0}! План на сегодня готов.', profile.name) : T('План обновлён с сегодняшнего дня.'));
+  }
+
+  /* ---------- settings ---------- */
+  var armed = {};
+  function arm(key, btn, label){
+    if (armed[key] && Date.now() - armed[key] < 4000){ armed[key] = 0; return true; }
+    armed[key] = Date.now(); btn.textContent = label; return false;
+  }
+  function prefs(){ var p = get(prefKey(user.id)) || {}; var s = get(dataKey('study', user.id)) || {};
+    return {sound: p.sound != null ? p.sound : s.sound !== false, music: p.music != null ? p.music : s.ambient !== false,
+            timerMode: p.timerMode || s.timerMode || '30', newPerDay: p.newPerDay || (s.cards && s.cards.newPerDay) || 10}; }
+  function setPref(patch){
+    var p = Object.assign(get(prefKey(user.id)) || {}, patch, {at: Date.now()});
+    put(prefKey(user.id), p); tellAll({type: 'prefs', prefs: p});
+  }
+  function goalSummary(){
+    if (!profile) return '';
+    var G = GOAL_INFO(), d = profile.deadline, left = d ? P.daysBetween(today(), d) : 0;
+    var span = d && profile.planStart ? Math.max(1, P.daysBetween(profile.planStart, d)) : 1, gone = Math.min(1, Math.max(0, 1 - left / span));
+    return '<div class="goalbox"><b>' + esc(profile.goals.map(function(g){ return G[g] ? G[g].name : g; }).join(' · ')) + '</b>' +
+      (profile.goalText ? '<span>' + esc(profile.goalText) + '</span>' : '') +
+      (d ? '<span class="note">' + esc(left > 0 ? T('Срок: {0} · осталось {1} {2}', HS.fullDate(d), left, HS.plural(left, 'день', 'дня', 'дней')) : T('Срок {0} прошёл. Поставь новую цель.', HS.fullDate(d))) + '</span><div class="bar"><i style="width:' + Math.round(gone * 100) + '%"></i></div>' : '') +
+      '</div>';
+  }
+  function renderSettings(){
+    var pr = prefs(), name = (profile && profile.name) || user.name || '';
+    var sw = function(id, on, label){ return '<div class="tgl"><span id="' + id + 'L">' + esc(label) + '</span><button class="sw" role="switch" data-act="pref" data-id="' + id + '" aria-checked="' + on + '" aria-labelledby="' + id + 'L"></button></div>'; };
+    var modes = [['30', T('30 мин')], ['25', '25 + 5'], ['50', '50 + 10']];
+    var html =
+      '<div class="sec"><h3>' + T('Профиль') + '</h3><div class="prof"><div class="ava" aria-hidden="true">' + esc((name || '?').charAt(0).toUpperCase()) + '</div>' +
+        '<div class="who"><b>' + esc(name || T('Без имени')) + '</b><small>' + esc(kindLabel(user.kind) + (user.email ? ' · ' + user.email : '') + (A.online ? ' · ' + T('онлайн') : ' · ' + T('на этом устройстве'))) + '</small></div></div>' +
+        '<div class="fld"><label for="sName">' + T('Имя или ник') + '</label><div class="row"><input class="grow" type="text" id="sName" maxlength="24" value="' + esc(name) + '"><button class="btn" data-act="s-name">' + T('Сохранить') + '</button></div></div>' +
+        (user.kind === 'guest' ? '<details><summary class="note" style="cursor:pointer">' + T('Привязать почту, чтобы не потерять прогресс') + '</summary><div class="stack" style="margin-top:10px">' +
+          '<input type="email" id="uMail" placeholder="' + esc(T('Почта')) + '" autocomplete="email"><input type="password" id="uPass" placeholder="' + esc(T('Пароль (минимум 6 символов)')) + '" autocomplete="new-password">' +
+          '<button class="btn" data-act="s-upgrade">' + T('Привязать') + '</button></div></details>' : '') +
+        '<div class="msg" id="sMsg"></div></div>' +
+      '<div class="sec"><h3>' + T('Цель и план') + '</h3>' + goalSummary() +
+        '<div class="row"><button class="btn solid grow" data-act="s-goal">' + T('Изменить цель и план') + '</button><button class="btn grow" data-act="s-test">' + T('Пройти тест заново') + '</button></div>' +
+        '<p class="note">' + T('Новый план начнётся сегодня. Прошлые дни и опыт останутся.') + '</p></div>' +
+      '<div class="sec"><h3>' + T('Язык') + '</h3><div class="langs">' + HS.LANGS.map(function(l){
+        return '<button data-act="s-lang" data-id="' + l.code + '" aria-pressed="' + (l.code === HS.lang) + '" lang="' + l.code + '">' + esc(l.name) + '</button>'; }).join('') + '</div></div>' +
+      '<div class="sec"><h3>' + T('Звук') + '</h3>' + sw('sound', pr.sound, T('Звуковые эффекты')) + sw('music', pr.music, T('Музыка')) + '</div>' +
+      '<div class="sec"><h3>' + T('Учёба') + '</h3><div class="fld"><span class="lb">' + T('Таймер по умолчанию') + '</span><div class="chips">' + modes.map(function(m){
+        return '<button class="chip" data-act="s-timer" data-id="' + m[0] + '" aria-pressed="' + (pr.timerMode === m[0]) + '">' + esc(m[1]) + '</button>'; }).join('') + '</div></div>' +
+        '<div class="fld"><label for="sNpd">' + T('Новых карточек в день') + '</label><select class="in" id="sNpd">' + [5, 10, 15, 20, 30, 50, 100].map(function(n){
+          return '<option' + (pr.newPerDay === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></div></div>' +
+      '<div class="sec"><h3>' + T('Данные') + '</h3><div class="row"><button class="btn grow" data-act="s-export">' + T('Скачать копию') + '</button>' +
+        '<label class="btn grow" for="sImport" style="cursor:pointer">' + T('Загрузить копию') + '</label><input type="file" id="sImport" accept=".json,application/json" hidden></div>' +
+        '<button class="btn warn" data-act="s-reset" id="sReset">' + T('Сбросить прогресс') + '</button>' +
+        '<p class="note">' + T('Сброс обнуляет опыт и историю в обеих частях. Профиль, цель и план останутся.') + '</p><div class="msg" id="dMsg"></div></div>' +
+      '<div class="sec"><h3>' + T('Аккаунт') + '</h3><div class="row"><button class="btn grow" data-act="s-logout">' + T('Выйти') + '</button>' +
+        '<button class="btn warn grow" data-act="s-delete" id="sDelete">' + T('Удалить аккаунт') + '</button></div>' +
+        (user.kind === 'guest' ? '<p class="note">' + T('Гость: после выхода вернуться в этот аккаунт будет нельзя. Сначала привяжи почту в профиле.') + '</p>' : '') + '</div>' +
+      '<div class="sec"><h3>' + T('О приложении') + '</h3><p class="note">Hunter System ' + VERSION + '. ' + T('На телефоне открой сайт и выбери «Добавить на главный экран»: приложение откроется на весь экран и будет работать без интернета.') + '</p></div>';
+    $('#setBody').innerHTML = html;
+    $('#sNpd').addEventListener('change', function(e){ setPref({newPerDay: +e.target.value}); toast(T('Сохранено')); });
+    $('#sImport').addEventListener('change', importFile);
+  }
+  function openSettings(){ renderSettings(); $('#settings').hidden = false; var x = $('#settings .x'); if (x) x.focus({preventScroll: true}); }
+  function closeSettings(){ $('#settings').hidden = true; }
+
+  function exportAll(){
+    var obj = {app: 'hunter-system', kind: 'platform', v: 1, exportedAt: new Date().toISOString(), profile: profile};
+    APPS.forEach(function(a){ obj[a] = get(dataKey(a, user.id)); });
+    var blob = new Blob([JSON.stringify(obj)], {type: 'application/json'}), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = 'hunter-system-' + today() + '.json'; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1000);
+    setMsg('dMsg', T('Файл сохранён в загрузки.'), 'good');
+  }
+  function importFile(e){
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      var obj = null; try{ obj = JSON.parse(String(rd.result || '')); }catch(x){}
+      if (!obj || typeof obj !== 'object'){ setMsg('dMsg', T('Это не файл Hunter System.'), 'bad'); return; }
+      resetFrames();
+      if (obj.kind === 'platform'){
+        APPS.forEach(function(a){ if (obj[a] && typeof obj[a] === 'object') put(dataKey(a, user.id), obj[a]); });
+        if (obj.profile && obj.profile.done){ profile = Object.assign({}, obj.profile); saveProfile(); }
+      } else if (obj.app === 'hunter-system' && obj.state){ put(dataKey('study', user.id), obj.state); }
+      else if (obj.quest || obj.targets){ put(dataKey('workout', user.id), obj); }
+      else { setMsg('dMsg', T('Это не файл Hunter System.'), 'bad'); showApp(); return; }
+      DOCS.forEach(queuePush);
+      closeSettings(); showApp(); toast(T('Копия загружена.'));
+    };
+    rd.readAsText(f);
+  }
+  function resetProgress(){
+    resetFrames();
+    APPS.forEach(function(a){ del(dataKey(a, user.id)); extraKeys(a, user.id).forEach(del); });
+    if (profile){ var res = P.makePlan(profile, today()); profile.planStart = today(); profile.deadline = res.deadline; saveProfile(); put(boxKey(user.id), {at: Date.now(), entries: res.entries}); }
+    queuePush('study'); queuePush('workout');
+    closeSettings(); showApp(); toast(T('Прогресс сброшен.'));
+  }
+  function logout(){
+    flush(); resetFrames();
+    A.logout().then(function(){ user = null; profile = null; closeSettings(); authMode = 'home'; renderAuth(); });
+  }
+  function removeAccount(){
+    var uid = user.id;
+    resetFrames();
+    A.remove(uid).then(function(){
+      [pKey(uid), boxKey(uid), prefKey(uid)].forEach(del);
+      APPS.forEach(function(a){ del(dataKey(a, uid)); extraKeys(a, uid).forEach(del); });
+      user = null; profile = null; closeSettings(); authMode = 'home'; renderAuth(); toast(T('Аккаунт удалён.'));
+    }).catch(function(e){ setMsg('dMsg', errText(e && e.code), 'bad'); showApp(); });
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var act = b.dataset.act, id = b.dataset.id;
+    switch (act){
+      case 'oauth':
+        if (!A.online){ setMsg('aMsg', T('Вход через {0} появится, когда к сайту подключат онлайн-аккаунты. Пока войди по почте или как гость: всё сохранится на этом устройстве.', PROVIDER_NAME[id])); return; }
+        lockAuth(true); setMsg('aMsg', T('Открываю окно входа…'));
+        A.oauth(id).then(function(u){ if (u) enter(u, u.name); }).catch(function(x){ lockAuth(false); setMsg('aMsg', errText(x && x.code), 'bad'); });
+        break;
+      case 'email': authMode = 'email'; renderAuth(); break;
+      case 'auth-home': authMode = 'home'; renderAuth(); break;
+      case 'etab': emailTab = id; renderAuth(); break;
+      case 'guest': lockAuth(true); A.guest().then(function(u){ enter(u, ''); }).catch(function(x){ lockAuth(false); setMsg('aMsg', errText(x && x.code), 'bad'); }); break;
+      case 'q-next': nextStep(); break;
+      case 'q-back': if (stepI > 0){ stepI--; renderStep(); } else if (editing) showApp(); break;
+      case 'inc': {
+        var k = b.dataset.k, v = (Number(getPath(k)) || 0) + Number(b.dataset.d), inp = $('input[data-k="' + k + '"]'), max = inp ? +inp.max : 9999;
+        v = Math.max(k.charAt(0) === 't' ? 1 : 0, Math.min(max, v)); setPath(k, v); if (inp) inp.value = v;
+        if (k.charAt(0) === 'f') draft.targets = null;
+        $$('[data-act="level"]').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
+        break; }
+      case 'level': {
+        var L = P.LEVELS[id]; draft.fitness = {push: L.push, pull: L.pull, squat: L.squat, plank: L.plank}; draft.targets = null;
+        renderStep(); var c = $('[data-act="level"][data-id="' + id + '"]'); if (c){ c.setAttribute('aria-pressed', 'true'); c.focus({preventScroll: true}); }
+        break; }
+      case 'goal': {
+        var i = draft.goals.indexOf(id);
+        if (i >= 0) draft.goals.splice(i, 1);
+        else if (draft.goals.length < 3) draft.goals.push(id);
+        else { setMsg('qMsg', T('Можно выбрать до трёх целей.'), 'bad'); return; }
+        b.setAttribute('aria-pressed', i < 0 ? 'true' : 'false'); setMsg('qMsg', '');
+        break; }
+      case 'hours': draft.study.hours = +id; $$('[data-act="hours"]').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.id === id ? 'true' : 'false'); }); break;
+      case 'dl': draft.deadline = P.addDays(today(), +id); renderStep(); break;
+      case 'me': openSettings(); break;
+      case 's-close': closeSettings(); break;
+      case 's-name': {
+        var n = A.cleanName($('#sName').value); if (!n){ setMsg('sMsg', T('Впиши имя или ник.'), 'bad'); return; }
+        profile.name = n; saveProfile(); A.rename(user.id, n); tellAll({type: 'profile', name: n});
+        $('#meBtn').textContent = n.charAt(0).toUpperCase(); renderSettings(); setMsg('sMsg', T('Сохранено'), 'good');
+        break; }
+      case 's-upgrade':
+        A.upgrade(user.id, $('#uMail').value, $('#uPass').value).then(function(u){ user = u; renderSettings(); setMsg('sMsg', T('Почта привязана. Теперь можно входить по ней.'), 'good'); })
+          .catch(function(x){ setMsg('sMsg', errText(x && x.code), 'bad'); });
+        break;
+      case 's-goal': closeSettings(); startQuestions(true, '', 'goal'); break;
+      case 's-test': closeSettings(); startQuestions(true, '', 'fitness'); break;
+      case 's-lang': if (id !== HS.lang && HS.setLang(id)) location.reload(); break;
+      case 'pref': {
+        var on = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', on ? 'true' : 'false');
+        setPref(id === 'sound' ? {sound: on} : {music: on}); break; }
+      case 's-timer': setPref({timerMode: id}); $$('[data-act="s-timer"]').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.id === id ? 'true' : 'false'); }); toast(T('Сохранено')); break;
+      case 's-export': exportAll(); break;
+      case 's-reset': if (arm('reset', b, T('Нажми ещё раз, чтобы сбросить'))) resetProgress(); break;
+      case 's-logout': if (user.kind !== 'guest' || arm('logout', b, T('Нажми ещё раз, чтобы выйти'))) logout(); break;
+      case 's-delete': if (arm('delete', b, T('Нажми ещё раз: удалить навсегда'))) removeAccount(); break;
+    }
+  });
+  document.addEventListener('input', function(e){
+    var el = e.target, k = el.dataset && el.dataset.k; if (!k || !draft) return;
+    if (el.type === 'number'){ var v = Math.round(Number(el.value)); if (isFinite(v) && el.value !== ''){ setPath(k, Math.max(0, Math.min(+el.max || 9999, v))); if (k.charAt(0) === 'f') draft.targets = null; } }
+    else if (k === 'deadline'){ if (P.isKey(el.value)){ draft.deadline = el.value; var w = Math.max(1, Math.ceil(P.daysBetween(today(), el.value) / 7)); var dn = $('#dlNote'); if (dn) dn.textContent = T('Срок: {0} · {1} {2}', HS.fullDate(el.value), w, HS.plural(w, 'неделя', 'недели', 'недель')); $$('[data-act="dl"]').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); }); } }
+    else setPath(k, el.value);
+  });
+  document.addEventListener('change', function(e){ if (e.target.id === 'langSel' && HS.setLang(e.target.value)) location.reload(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !$('#settings').hidden){ closeSettings(); return; }
+    if (e.key === 'Enter' && draft && !$('#screen').hidden && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox'){ e.preventDefault(); nextStep(); }
+  });
+  $('.seg').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) show(b.dataset.app, true); });
+  $('.seg').addEventListener('keydown', function(e){
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    var cur = $('.seg [aria-selected="true"]').dataset.app, next = APPS[(APPS.indexOf(cur) + 1) % 2];
+    show(next, true); $('.seg [data-app="' + next + '"]').focus();
+  });
+  window.addEventListener('hashchange', function(){ if (user && profile && $('#screen').hidden) show(pickApp(), false); });
+  /* the parts ask for settings with {hs:1, type:'settings'} */
+  window.addEventListener('message', function(e){
+    var d = e.data; if (!d || d.hs !== 1 || !user) return;
+    if (!APPS.some(function(a){ var f = $('#f-' + a); return f && f.contentWindow === e.source; })) return;
+    if (d.type === 'settings') openSettings();
+    else if (d.type === 'prefs-changed'){   /* sound changed inside one part: the other part follows */
+      var p = get(prefKey(user.id));
+      if (p) APPS.forEach(function(a){ var f = $('#f-' + a); if (f && f.contentWindow !== e.source) tell(a, {type: 'prefs', prefs: p}); });
+    }
+  });
+
+  /* ---------- start ---------- */
+  HS.tStatic(document.body);
+  busy();
+  A.current().then(function(u){ if (u) enter(u, u.name); else renderAuth(); }).catch(function(){ renderAuth(); });
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
+  HS.shell = {get user(){ return user; }, get profile(){ return profile; }, openSettings: openSettings};
+})();

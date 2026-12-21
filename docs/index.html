@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#04060d">
 <title>Hunter System</title>
-<meta name="description" content="Solo Leveling–style self-improvement: a study system with flashcards and a workout tracker in one app. Runs in the browser, no account needed.">
+<meta name="description" content="Solo Leveling–style self-improvement: a study system with flashcards and a workout tracker in one app. Runs in the browser.">
 <!-- phone install: "Add to Home Screen" opens it full screen like an app -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
@@ -14,67 +14,36 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hunter">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>
-/* One shell, two apps. Each app runs untouched in its own frame and keeps its own level and save.
-   Both frames stay loaded, so a running timer keeps going while you switch. */
-:root{color-scheme:dark;--bg:#04060d;--ln:#39c2ff;--lnd:rgba(57,194,255,.35);--ink:#e8f3ff;--dim:#8ea3c4;--vio:#a580ff;--bar:46px}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:600 14px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow:hidden}
-.switch{position:fixed;top:0;left:0;right:0;z-index:2;height:calc(var(--bar) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(8px,env(safe-area-inset-right,0px)) 0 max(8px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:8px;background:#04060d;border-bottom:1px solid var(--lnd)}
-.brand{font-weight:900;letter-spacing:.2em;font-size:12px;color:var(--ln);text-shadow:0 0 8px var(--ln);margin-right:auto;white-space:nowrap}
-.seg{display:flex;gap:4px;padding:3px;border:1px solid var(--lnd);border-radius:10px;background:rgba(8,18,38,.8)}
-.seg button{min-height:36px;min-width:104px;padding:0 12px;border:0;border-radius:7px;background:none;color:var(--dim);font:inherit;letter-spacing:.04em;cursor:pointer}
-.seg button[aria-selected="true"]{background:var(--ln);color:#020c14;box-shadow:0 0 14px var(--ln)}
-.seg button[data-app="workout"][aria-selected="true"]{background:var(--vio);box-shadow:0 0 14px var(--vio)}
-.seg button:focus-visible{outline:2px solid #ffd36b;outline-offset:2px}
-@media(max-width:380px){.brand{display:none}.seg{flex:1}.seg button{flex:1;min-width:0}}
-iframe{position:fixed;left:0;right:0;bottom:0;top:calc(var(--bar) + env(safe-area-inset-top,0px));width:100%;height:calc(100% - var(--bar) - env(safe-area-inset-top,0px));border:0;background:var(--bg)}
-iframe[hidden]{display:none}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="core/shell.css">
+<script src="core/i18n.js"></script>
+<script src="core/firebase-config.js"></script>
+<script src="core/auth.js"></script>
+<script src="core/plan.js"></script>
 </head>
 <body>
-<header class="switch">
+<!-- One platform, two parts. Sign-in and the first-run questions show in #screen; after that each
+     part runs in its own frame with its own level and save, one save per account. -->
+<header class="switch" id="bar" hidden>
   <span class="brand">HUNTER SYSTEM</span>
   <nav class="seg" role="tablist" aria-label="Раздел">
     <button role="tab" data-app="study" aria-controls="f-study">Учёба</button>
     <button role="tab" data-app="workout" aria-controls="f-workout">Тренировки</button>
   </nav>
+  <button class="me" id="meBtn" data-act="me" aria-label="Профиль и настройки">?</button>
 </header>
-<iframe id="f-study" title="Учёба — Study" data-src="study/index.html" hidden></iframe>
-<iframe id="f-workout" title="Тренировки — Workouts" data-src="workout/index.html" hidden></iframe>
-<script>
-(function(){
-  var KEY='hunter-shell-app', apps=['study','workout'];
-  function pick(){
-    var h=location.hash.slice(1); if(apps.indexOf(h)>=0) return h;
-    try{var s=localStorage.getItem(KEY); if(apps.indexOf(s)>=0) return s;}catch(e){}
-    return 'study';
-  }
-  function show(app, push){
-    apps.forEach(function(a){
-      var f=document.getElementById('f-'+a), b=document.querySelector('[data-app="'+a+'"]'), on=a===app;
-      if(on && !f.src) f.src=f.dataset.src;   /* load each app the first time it is opened */
-      f.hidden=!on; b.setAttribute('aria-selected', on?'true':'false'); b.tabIndex=on?0:-1;
-    });
-    try{localStorage.setItem(KEY,app);}catch(e){}
-    if(push && location.hash!=='#'+app) history.replaceState(null,'','#'+app);
-    document.title=(app==='study'?'Учёба':'Тренировки')+' · Hunter System';
-  }
-  document.querySelector('.seg').addEventListener('click',function(e){
-    var b=e.target.closest('button'); if(b) show(b.dataset.app,true);
-  });
-  document.querySelector('.seg').addEventListener('keydown',function(e){
-    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return;
-    var cur=document.querySelector('[aria-selected="true"]').dataset.app, next=apps[(apps.indexOf(cur)+1)%2];
-    show(next,true); document.querySelector('[data-app="'+next+'"]').focus();
-  });
-  window.addEventListener('hashchange',function(){ show(pick(),false); });
-  show(pick(),false);
-  /* offline support, only on a real website (a file opened from disk can't use it) */
-  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-    window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
-  }
-})();
-</script>
+<iframe id="f-study" title="Учёба" data-src="study/index.html" hidden></iframe>
+<iframe id="f-workout" title="Тренировки" data-src="workout/index.html" hidden></iframe>
+
+<main class="screen" id="screen" hidden></main>
+
+<div class="sheet" id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="sheet-win">
+    <div class="sh-h"><h2 id="setTitle">Настройки</h2><button class="x" data-act="s-close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div>
+    <div id="setBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+<script src="core/shell.js"></script>
 </body>
 </html>

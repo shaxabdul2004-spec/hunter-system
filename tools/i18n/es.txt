@@ -1,0 +1,1458 @@
+# Español. One phrase per line: hash|translation (see tools/i18n.py). Source: tools/i18n/source.tsv
+b9bp7k|Revisa la dirección de correo.
+egl6le|La contraseña debe tener al menos 6 caracteres.
+15zc123|Este correo ya está registrado. Entra en la pestaña «Entrar».
+7hf2aq|No hay ninguna cuenta con este correo.
+ap76mn|Correo o contraseña incorrectos.
+7yzduz|Las contraseñas no coinciden.
+skhio8|Inicio de sesión cancelado.
+1ocrfdi|No hay conexión con el servidor. Revisa internet.
+kgx8p7|Demasiados intentos. Espera un poco.
+18it81n|Este método de acceso aún no está activado en Firebase.
+145aab1|La dirección del sitio no está añadida en Firebase (Authorized domains).
+4fnrdq|Este navegador no puede guardar una contraseña de forma segura. Entra como invitado.
+3w40ok|Para eliminar la cuenta, vuelve a entrar y repítelo.
+5i5w56|No funcionó. Inténtalo de nuevo.
+rgj735|Invitado
+hd647z|Correo
+18nep1q|Idioma
+13lysw9|Cargando
+1dcw4cp|Atrás
+grikvd|Registro
+3mo60q|Entrar
+xths0s|Nombre o apodo
+1l0wi4n|Contraseña
+1awddtg|Repite la contraseña
+1tq5jtz|Crear cuenta
+1h4dl4y|Entrar
+ab92wg|La contraseña la guarda Firebase (Google); nosotros no la vemos.
+1fuscs8|La cuenta se guarda en este dispositivo. La contraseña se guarda solo como un hash protegido.
+nfmnk8|Entrar al Sistema
+rhegco|Elige cómo entrar. Tu objetivo, tu plan y tu progreso quedarán ligados a la cuenta.
+o4be9s|Continuar con {0}
+s3db11|en línea
+1gumlq7|Correo y contraseña
+e3h4o4|o
+b5x8vx|Continuar como invitado
+6tqdn6|Con una cuenta, el progreso se guarda en línea y está en todos tus dispositivos.
+q17r1e|Las cuentas y el progreso se guardan en este dispositivo. El acceso con Google, Apple y GitHub funciona cuando el sitio tiene cuentas en línea conectadas.
+7ko8cw|Estudio y entrenamiento como un juego: misiones, XP, rangos
+1g2n3gc|Comprobando…
+x4owtv|Estudio
+f2jt1r|Entrenamiento
+l9yjn3|Fuerza
+170jk3z|Más flexiones y dominadas seguidas
+dxro1y|Perder peso y definir
+1bbx6nz|Más movimiento cada día
+a7s3x8|Resistencia
+1otv0xv|Correr más tiempo, cansarte menos
+1nhmdj6|Estudios y exámenes
+1rz7hfn|Bloques de concentración por materia
+23x9g|Idioma extranjero
+sgtxk1|Un poco cada día
+10rdqxq|Disciplina y rutina
+v7jn78|Lectura, estiramientos, hábitos
+f2hlo4|Menos
+ee8hai|Más
+3aecjc|¿Cómo te llamamos?
+117ce2y|Verás tu nombre o apodo en tu perfil de cazador.
+p23tsj|Por ejemplo: Sombra
+j7iyjd|Tu forma actual
+1y26w7m|Cuántas puedes hacer en una serie con buena técnica. ¿No lo sabes? Elige un nivel y se rellenan los números.
+10pul2h|Principiante
+ulfk63|Intermedio
+1wsz6f4|Avanzado
+nt5cs3|Flexiones
+1h4s6p7|máximo seguidas
+1clt4gs|Dominadas
+1m266c1|Sin barra
+1h29q9u|Sentadillas
+1s4lz7u|Plancha
+fg20ah|segundos
+15tv08o|Tu objetivo
+1ck8fhk|Elige hasta tres direcciones.
+h4n0jt|Tu objetivo con tus palabras (opcional)
+12xeyb3|Por ejemplo: 15 dominadas para el verano y aprobar los exámenes
+16pif6y|Más sobre el objetivo
+13ov0zy|Los números se han rellenado solos. Cámbialos si quieres otra cosa.
+dislze|Quiero poder hacer seguidas
+met4si|ahora {0}
+1nbbqpr|Objetivo: flexiones
+e5n1aw|Objetivo: dominadas
+pjn6dy|Objetivo: sentadillas
+1cgody6|Plancha, segundos
+fv5ll2|Objetivo: plancha
+klp5kx|Estudio al día
+177y8s4|{0} h
+ihm44b|Materias separadas por comas
+1drzvys|Por ejemplo: Matemáticas, Física, Historia
+11kyj0k|¿Qué idioma estudias?
+ataq6q|Por ejemplo: inglés
+1xyylpn|¿Para cuándo?
+19d7qgs|El plan crecerá poco a poco y llegará al objetivo en esta fecha.
+1chqk77|1 mes
+8qydxf|3 meses
+sv964x|6 meses
+12mcahb|1 año
+1kszkul|Otra fecha
+b060nm|Plazo: {0} · {1} {2}
+10sw33q|semana
+162oja7|semanas
+10iwher|semanas
+1wy0pvc|Tu plan está listo
+6yk2ma|Cada semana la carga sube un poco. Puedes cambiar el plan cuando quieras: Tasks → «Ajustar plan».
+z4wnhs|«{0}»: el objetivo de {1} para el plazo es demasiado brusco. El plan crece de forma segura, hasta {2} al día. Alarga el plazo si quieres más.
+9cmbos|Entrenamiento al día: ahora → al final del plazo
+1e7xl4u|Bloques de estudio por día (de 30 minutos)
+110xdga|Plazo: {0} · semanas: {1}
+1d0cpfv|Cancelar
+1g85lvz|Guardar plan
+w0hhlf|Empezar el camino
+1s86pj9|Siguiente
+1b4v2n1|Escribe un nombre o apodo.
+1pysqju|Elige al menos un objetivo.
+1h37a9e|Elige una fecha futura.
+1yx9ajd|¡Te damos la bienvenida, {0}! El plan de hoy está listo.
+zjz5si|El plan se ha actualizado desde hoy.
+14mi62b|Plazo: {0} · quedan {1} {2}
+lkuklv|día
+vsqnzj|días
+gh11ik|días
+zvk765|El plazo {0} ya pasó. Ponte un objetivo nuevo.
+hm0lkx|30 min
+ez1von|Perfil
+fmkgm2|Sin nombre
+hjhxwq|en este dispositivo
+4njbq2|Guardar
+pf7fi8|Vincula un correo para no perder tu progreso
+1j2mkxg|Contraseña (mínimo 6 caracteres)
+c1295k|Vincular
+1dk0uc4|Objetivo y plan
+bbhplb|Cambiar objetivo y plan
+itt2gv|Repetir el test
+ysslmc|El plan nuevo empieza hoy. Los días pasados y la XP se quedan.
+etm0zp|Sonido
+99ssi|Efectos de sonido
+1heakwo|Música
+1pf3rxw|Temporizador por defecto
+1d06rb4|Tarjetas nuevas al día
+1if3l47|Datos
+1pdo1b4|Descargar una copia
+u3ve4g|Cargar una copia
+66vqf|Reiniciar progreso
+18dtf7s|El reinicio borra la XP y el historial en las dos partes. El perfil, el objetivo y el plan se quedan.
+fvnk2d|Cuenta
+c80x6j|Cerrar sesión
+n5y7ih|Eliminar cuenta
+xtfh8v|Acerca de
+qu73h8|En el móvil, abre el sitio y elige «Añadir a pantalla de inicio»: la app se abrirá a pantalla completa y funcionará sin internet.
+pw84kc|Guardado
+xrz4xo|El archivo está en Descargas.
+1tq6z3t|Esto no es un archivo de Hunter System.
+118rj9k|Copia cargada.
+shbye8|Progreso reiniciado.
+1xd6il7|Cuenta eliminada.
+1g3xp8u|El acceso con {0} aparecerá cuando el sitio tenga cuentas en línea. Por ahora entra con correo o como invitado: todo se guarda en este dispositivo.
+9uywhs|Abriendo la ventana de acceso…
+11rrvu0|Puedes elegir hasta tres objetivos.
+vc3ia6|Correo vinculado. Ya puedes entrar con él.
+2tvt72|Pulsa otra vez para reiniciar
+1ryc7rs|Pulsa otra vez: eliminar para siempre
+1wd5wqc|Dominadas negativas
+muaj76|Burpees
+i9whff|Caminar o correr, minutos
+1wlhdi5|Estiramientos, minutos
+sefzq6|Idioma: {0}
+tukga3|palabras
+1kgc3m9|Lectura
+1n7fn4l|Descanso y paseo
+1xs7fy|Ajustes
+1y0og3i|Sección
+lh4cry|Perfil y ajustes
+9wpu9j|Cerrar
+1io565h|Domingo
+bib1or|Lunes
+d5k2ms|Martes
+7fwvtr|Miércoles
+pkney5|Jueves
+wdd8ts|Viernes
+10mwbeh|Sábado
+vtoycc|Do
+2znn55|Lu
+wnnrf9|Ma
+r5mt38|Mi
+5htt58|Ju
+roo9vo|Vi
+14r3c2v|Sá
+h814j6|enero
+jdpuii|febrero
+7dyu3d|marzo
+f5doqh|abril
+1c2arne|mayo
+1a2thjr|junio
+1ixvn59|julio
+1tjv1gm|agosto
+r5h0kp|septiembre
+516jfw|octubre
+1b85fdn|noviembre
+kr5rre|diciembre
+f1hzgx|ene
+1lypfa8|feb
+18gfxmr|mar
+6dc3ww|abr
+e1uvtu|jun
+cdx9o0|jul
+1dec0os|ago
+ga6tv6|sep
+k59mgp|oct
+qsj6qf|nov
+ytd66g|dic
+ng9gcl|un bloque sin descanso
+n3fmda|Pomodoro: 25 min de concentración, 5 min de descanso
+1yxbqss|Concentración larga: 50 min, 10 min de descanso
+efphkf|Anatomía (repaso)
+tsp939|Cirugía
+1f3dhys|Latín
+1b8dza1|Química
+fdnj77|Anatomía
+jozw2c|Física
+1ghod0b|Introducción a la profesión
+ojmux0|Biología/Genética
+20vrh8|Informática
+1yrf532|Física (repaso)
+19i7dl5|Biología (repaso)
+15s6e86|Informática (repaso)
+1nup5bs|Historia/Bioética
+ips4b1|Biología
+88xoxc|Descanso y meditación que restaura el maná
+wv764g|Abdominales
+17bp1ph|Estudiante de medicina
+1mbc2vv|entrenamiento + materias de primer curso
+17594h7|Universal
+n4b7xv|entrenamiento ligero + 2 bloques de estudio
+1lgfdyx|Vacío
+18yd8bm|todo desde cero
+1arzkge|descans|meditaci
+hzvhlk|Bloques de concentración de 30 minutos
+1xpbsbl|en lugar del entrenamiento
+1wf2m26|Cazador novato
+zn1ddz|Despertado
+1e2oe0r|Curtido por la rutina diaria
+1nae0l2|Asaltante de portales
+jo87v9|Guardián del maná
+c4fe3c|Caballero de las sombras
+1ta7cf6|Comandante de las sombras
+6df7bp|Voluntad de hierro
+1qphx1j|Soberano de las sombras
+1dl7mxg|Conquistador de la incursión
+1usq7p7|Vence al jefe semanal
+1j5o2b|Inquebrantable
+1fir87a|7 días completos seguidos
+1fobtc9|Guardián del grimorio
+e3wvn4|300 repasos de tarjetas
+43q240|Concentración profunda
+36ph46|50 horas de concentración en el temporizador
+gzdoz7|Cuerpo de hierro
+10ltz72|15 000 repeticiones en total
+1lglc7z|Cueva
+1dl5yrz|Cripta
+1cepe4h|Ciudadela
+xzagdx|Abismo
+w4ptzr|Aguja
+1i2zvpn|Catacumbas
+vxaccc|Bastión
+a5jqjs|Tumba
+jmr3v8|Salón
+dgkzvg|Laberinto
+j0nbp5|de Ceniza
+1k65c69|de los Susurros
+1e0rsa3|de las Espadas Oxidadas
+nq73tc|de la Luna Pálida
+1g6tfbl|de los Reyes Olvidados
+123r4zb|de las Sombras Silenciosas
+h0o8zw|del Hielo Negro
+1hu6mdx|de los Ecos
+1likdai|de la Noche Carmesí
+1nw4duh|de las Estrellas Muertas
+ks3x9k|Burpees: 
+ya2vg0| veces
+ftlits|Plancha: 
+adokaz| segundos
+bjvt62|Zancadas: 
+1341o6o|Saltos de estrella: 
+14c4uf|Escaladores: 
+1m378l9|Sentadilla en la pared: 
+1wts5eg|Flexiones con agarre cerrado: 
+jw56ru|Repasa 
+zuv5d| términos del tema «
+mlht24|» sin pistas
+1dg98a2|Resuelve 
+wsqv79| preguntas de test del tema «
+as1qji|Explica en voz alta el tema «
+1hm6fxy|» como si dieras clase: 
+rz2re3| minutos
+1plejj1|Haz 
+1bdqsbb| tarjetas del tema «
+1w25v2e|» y ponte a prueba
+tt50vd|Haz un resumen de una página del tema «
+156tctx|Dibuja un esquema o una tabla del tema «
+aedyze|Caballero Carmesí
+86zop1|Gigante de Hielo
+1axwta0|Señor de los Huesos
+colzlh|Serpiente del Abismo
+132z8c|Devorador de Maná
+4n23bm|Guardián de la Aguja
+1ihuvnt|Demonio Archivero
+n6qxiu|Señor de la Ceniza
+8t16nl|Cazador
+yb62ow|tema actual
+15vfdni|Mis tarjetas
+gaioqt|Esto no es un archivo de progreso.
+1iyqo0d|No se pudo leer el JSON. Comprueba que has pegado todo el texto.
+2klk6u|hoy
+df80vi|1 día
+nntjw7|Sonido: 
+x6qwjt|efectos y música
+1awy5al|solo efectos
+1dcanmc|apagado
+b3dh0m|. Pulsa para cambiar
+pk9a57|<div class="chart" role="img" aria-label="XP por día en 14 días, total 
+12wdyoy| de 
+1y12eeq|<div class="heatwrap"><div class="hdays"><span>Lu</span><span></span><span>Mi</span><span></span><span>Vi</span><span></span><span>Do</span></div><div class="heat" role="img" aria-label="Tareas hechas por día en 12 semanas">
+189vtzp|<div class="hlegend">Menos <i class="hc"></i><i class="hc l1"></i><i class="hc l2"></i><i class="hc l3"></i><i class="hc l4"></i> día completo</div>
+1l0nuzg|</span><span>hasta LV 
+14zmi5c|<p class="hdesc">XP total: 
+1growy7| XP. Días completos seguidos: 
+njuclf|Siguiente rango: 
+1m7ejrd| en el nivel 
+18t3xd8|Rango máximo alcanzado.
+1df4fk9|" title="Nivel 
+1fbq7gn|</b><span>nivel de fuerza</span></div>
+193ai18| XP</span><span>entrenamiento y portales</span></div></div></article>
+1ajgcpd|</b><span>nivel de inteligencia</span></div>
+1b3yrth| XP</span><span>estudio y tarjetas</span></div></div></article>
+xmxf33|Hecho 
+cw84lk|No hay tareas para hoy
+jtxkjm| XP por un día completo</span></div>
+hh2s4b|<div class="note">Hasta medianoche: <b data-cd>--:--:--</b></div></div>
+17ce8wd|<button class="btn solid" data-act="tab" data-tab="tasks">Abrir Tasks</button>
+1xr7vd|<button class="btn solid" data-act="plan-open">Ajustar plan</button>
+1ck1fyv|<article class="sys"><div class="sys-h">Status<span class="r">desde 
+jz5yvu|días seguidos
+slf2pm|mejor racha
+1a51imh|días completos
+1cgx56s|bloques de estudio
+18fpzp7|horas de concentración
+ax4ekb|repeticiones
+3lkr75|repasos de tarjetas
+1qdzhdz|portales cerrados
+1ay3r9v|misiones principales hechas 
+bqjqtz| · jefes 
+131djey| · castigos 
+8fxh0p|<article class="sys"><div class="sys-h">XP en 14 días<span class="r">
+11ojuff|<article class="sys"><div class="sys-h">Actividad<span class="r">12 semanas</span></div><div class="sys-b" style="display:flex;flex-direction:column;gap:10px">
+1xpzq6r|objetivo
+g1ohu7|quedan {0} {1}
+1xqevql|plazo vencido
+1pfzmes|Inicio: {0}
+uetf54|Plazo: {0}
+143jgi|Cambiar objetivo
+1g7lr4n|</div><div class="t-meta">Tarea propia</div></div>
+10siczv|" aria-label="Marcar: 
+gvdd77|bloque 
+1twz6kz|estudio
+y8zoeq| aria-label="Quitar: 
+8sxq90|hecho
+1mt79of|quitar
+13vpqhx|<p class="note">Elige 1–
+17oj50i| tareas que hoy importan más. Subirán arriba y lo demás esperará. Si haces todo lo principal, ganas +
+k452re|<div class="pri-lbrow"><span class="pri-lb">Del plan de hoy</span><button class="lnk" data-act="plan-open">Cambiar plan</button></div>
+5d5ipe|<p class="note">El plan de hoy está vacío. Escribe tu tarea abajo o ajusta el plan.</p>
+f7s62n|<label class="pri-lb" for="priText">Tarea propia</label>
+zv6ns3|" autocomplete="off" placeholder="Por ejemplo: leer un capítulo"
+1v7x741|>Añadir</button></div>
+scrjxw|<div class="pri-bot"><span class="muted small">Elegidas 
+1k8tmov|>Listo</button></div>
+1tomyi0|Lo principal está hecho: +
+1113xsh| XP ganados
+eagwg8|Haz todo lo principal: +
+184eoaz|<button class="lnk" data-act="pri-edit">Cambiar</button></div></div>
+92j56i|Main quest · lo principal<span class="r">
+1ebkkhy|sin elegir
+u0lc4n|<span>Hecho</span>
+e46mio|repeticiones · STR +
+1y4zz7m|" aria-label="Temporizador: 
+1nchz1v|Bloque 
+1psg01b|, bloque 
+ev71ks|<li class="task moved"><span class="note">Todo lo de aquí está en «lo principal», arriba.</span></li>
+g08gqx|Las misiones se renuevan solas cada día
+1qxfpzt|El plan de hoy está vacío
+116jbjn| hechas
+x2wrrf|Sin tareas: la racha no se rompe y no hay castigo
+il2y8s|Bono +
+1bres39| XP recibidos
+1vupcn0|Bono por día completo +
+wpbaki|Ajustar plan</button></div></div></article>
+yri5qy|<li class="task moved"><span class="note">No hay entrenamiento en el plan. Puedes añadir ejercicios en «Ajustar plan».</span></li>
+18go819|<div class="rest"><b>Día sin estudio</b><span class="note">No hay bloques de estudio este día. Puedes añadirlos en «Ajustar plan».</span></div>
+abqnn|<div class="rest"><b>Día de descanso</b><span class="note">Sin bloques de estudio.
+1b9ab6f| El entrenamiento se mantiene.
+nr1kll| Puedes medir el descanso con el temporizador.</span></div>
+1u4ccf5|<p class="note">Modo del temporizador: 
+1l1adsv|). Puedes cambiarlo en el temporizador o en el menú. Cuando termine la concentración, el bloque se marcará solo.</p>
+2m977c|tarjeta
+ecdnk|tarjetas
+3pmrn1|tarjetas
+31zigv|</b>por repasar</span><span class="new"><b>
+14zuptb|</b>nuevas</span><span class="lrn"><b>
+14ophmh|</b>en memoria</span></div>
+1ujyust|<p class="note">El mazo está vacío. Añade tarjetas abajo, en «Añadir tus tarjetas».</p>
+1q4q56u|Estudiar · 
+1o6ctp1|Eso es todo por hoy
+m3t9k5|No hay tarjetas
+2neyzh|>Quiz</button></div></div>
+m4re0d|" autocomplete="off" aria-label="Nuevo nombre del mazo"><button class="btn sm solid" data-act="deck-ren-ok" data-id="
+d8r15r|">OK</button><button class="btn sm" data-act="deck-ren-no">Cancelar</button></div>
+iagh8b|Mostrar
+1una8k9|Ocultar
+ypl5h2| el mazo «
+1vpvbf4|" aria-label="Renombrar el mazo «
+lx3fvj|" aria-label="Eliminar el mazo «
+1ipf4l0| · incluido
+1r8qzwz| · tuyo
+1retj8k| · oculto
+dtfk8h|" aria-label="Color del mazo 
+1spj6bv|<details class="more" id="cDecks"><summary>Mazos · crear y ocultar
+1l04ble| · ocultos 
+1wiq7vv|<div class="fld"><label for="dName">Mazo nuevo</label><div class="pri-add"><input type="text" id="dName" maxlength="
+1lc3f5r|" autocomplete="off" placeholder="Por ejemplo: Inglés"><button class="btn" data-act="deck-add">Crear</button></div>
+ppfatl|<div class="swatches" role="group" aria-label="Color del mazo">
+1lbo8gs|<div class="fld"><span class="lb">Todos los mazos</span><div class="dmlist">
+s62og|<span class="note">El ojo oculta un mazo: desaparece de la lista, de «Repasar todo» y del quiz mixto, pero su progreso se guarda. Solo puedes eliminar tus propios mazos, junto con sus tarjetas.</span></div>
+sykucg|" autocomplete="off" aria-label="Pregunta">
+1rmmwlv|" autocomplete="off" aria-label="Respuesta">
+116rsit|<select id="eDeck" aria-label="Mazo">
+y0l39m|">Guardar</button><button class="btn sm" data-act="card-cancel">Cancelar</button></div></div></div>
+aqhoop|" aria-label="Editar tarjeta">
+16ezdsm|" aria-label="Eliminar tarjeta">
+1tio1be|<article class="sys"><div class="sys-h">Grimoire · repaso<span class="r">hoy 
+1xoxzyi|respuesta
+1qvzkzy|respuestas
+2p48a2|respuestas
+y9wyiq|<small>por repasar ahora</small></div>
+wicly2|<div class="grow"><div class="barmeta"><span>XP de tarjetas hoy</span><span>
+69vsl|<div class="note">Nuevas que quedan hoy: 
+4ewrh1|. Quiz hoy: 
+14p8dwz|Repasar todo · 
+1bx352a|Todo repasado
+17rfs6l|</button><button class="btn" data-act="quiz" data-id="">Quiz mixto</button></div>
+1yb8cil|<div class="deckbar"><span class="lb">Mazos · 
+17dcyuk|</span><button class="lnk" data-act="decks-manage">Crear u ocultar</button></div>
+113rfrc|<article class="sys"><div class="sys-b"><p class="note">Todos los mazos están ocultos. Puedes recuperarlos o crear el tuyo abajo, en «Mazos».</p></div></article>
+atjo5h|<article class="sys"><details class="more" id="cAdd"><summary>Añadir tus tarjetas</summary><div class="form">
+1sihqv5|<div class="fld"><label for="cDeck">Mazo</label><select id="cDeck">
+11b2ak9|<div class="fld"><label for="cFront">Pregunta</label><input type="text" id="cFront" maxlength="400" autocomplete="off" placeholder="Por ejemplo: os sacrum"></div>
+mgcl6v|<div class="fld"><label for="cBack">Respuesta</label><input type="text" id="cBack" maxlength="400" autocomplete="off" placeholder="sacro"></div>
+f7ovrd|<div class="row"><button class="btn solid" data-act="card-add">Añadir</button></div>
+1gpadqu|<div class="fld"><label for="cBulk">Muchas tarjetas a la vez</label><textarea id="cBulk" spellcheck="false" placeholder="Una línea es una tarjeta:\nos ilium — hueso ilíaco\nscapula — omóplato"></textarea></div>
+1keyzdi|<div class="row"><button class="btn" data-act="card-bulk">Añadir líneas</button></div>
+1uoz0xh|<details class="more" id="cMine"><summary>Mis tarjetas · 
+1ksd1z1|<p class="note">Repetición espaciada: «Otra vez» devuelve la tarjeta a esta misma sesión; «Bien» y «Fácil» alejan la próxima vez días y semanas. Los mazos incluidos siguen el programa de primer curso de Medicina: oculta los que no necesites y crea los tuyos en «Mazos».</p>
+xb6grw|Escribe el nombre del mazo.
+1bttkqs|Límite alcanzado: 
+xm3ad0| mazos.
+1prese5|Ya existe un mazo con ese nombre.
+iib6j1|Mazo «
+1wmwz3a|» creado. Añádele tarjetas arriba.
+10iqe27|El nombre está vacío o ya existe.
+113x5ed|<span style="font-size:11px;font-weight:800;color:#ff9aa8">¿Seguro?</span>
+jialz6|» eliminado
+hhz8a2|No hay más tarjetas por hoy
+kfh1nl|El quiz necesita al menos 4 tarjetas con respuestas distintas
+fea21z|Quiz · 
+16qshcx|Todos los mazos
+nlw99u| · nueva
+17ncewt|Respuesta mostrada
+u93xhq|Mostrar respuesta
+rqqb9g|</div><div class="hint">Recuerda la respuesta y toca la tarjeta</div></div>
+14a7op8|<button class="btn solid wide" data-act="flip">Mostrar respuesta <span class="kbd">espacio</span></button>
+1n522kt|Otra vez
+1q6tpiz|Difícil
+1i5agzm|Bien
+t17vuy|Fácil
+1dbp7iv|otra vez
+1vpg33h|Todas las tarjetas del día repasadas: +
+c5uqa2| · pregunta 
+1zooso|Resultados
+71jnys|<p class="note" style="text-align:center">Elige una respuesta: tócala o pulsa 1–4</p>
+bhztyd|Difícil / bien
+6tunnf|Correctas
+6a4giw|Errores
+ngco8m|Precisión
+6gdda8|tarjetas repasadas
+alkj6n|respuestas correctas
+113dlol| XP a la inteligencia</div>
+1min2ji|<div class="row" style="justify-content:center"><button class="btn solid" data-act="study-close">Listo</button>
+97j5g9|Quiz de este mazo
+10uwdk7|Otro quiz
+1o4xsfe|Rellena la pregunta y la respuesta.
+128o5pt|No se pudo añadir: se alcanzó el límite de tarjetas.
+1eukuwp|Tarjeta añadida al mazo «
+14dedxl|No encontré ninguna línea del tipo «pregunta — respuesta».
+2za2r|Tarjetas añadidas: 
+3fhv76| Se omitieron líneas sin separador: 
+js46tx|Portal 
+5g0s18|-rango
+d013xq|Portales cerrados
+1ysodvi| de daño · 
+dld8q4| · portales 
+2k5m8h|Derrotado
+zaa07f|último día
+1nliomy|quedan: 
+br8ppe|<div class="boss-top"><button class="ib" data-act="boss-poke" aria-label="Golpear al jefe" style="width:auto;height:auto">
+1w8kz6w|" aria-label="Salud del jefe"><i style="width:
+e9ff01|<p class="note">El plan de esta semana no tiene tareas, así que no hay con qué golpear al jefe. Añade tareas en «Ajustar plan», en la pestaña Tasks.</p>
+z514q|<p class="note">El jefe de la semana está derrotado. Recompensa recibida: +
+1ypqiyu| XP. El nuevo jefe llega el lunes.</p>
+11s4v8d|<p class="note">Cada tarea completada causa 
+pe5spc| de daño, y cada portal superado, otros 
+5xnbve|. Gana antes de que acabe el domingo: +
+whstf| STR y +
+x0ed4q| INT de XP y el título «Conquistador de la incursión».</p>
+1fpfsjy|" aria-label="Portal 
+102uxzz|, superado
+1m179ar|Superados
+2nyiuo|<article class="sys"><div class="sys-h">Instance dungeon<span class="r">superados 
+1b3g6pm|<div class="gpick" role="group" aria-label="Portales del día">
+leuxq9|</span><span class="rw">jefe −
+3fico3|Portal superado
+hvb1bb|<p class="note">Completa la tarea y pulsa «Gate cleared» para recoger la recompensa.</p></div></article>
+1tetvz6|<article class="sys"><div class="sys-h">Reset<span class="r">medianoche</span></div><div class="sys-b">
+1ypugk5|<p class="note">Los portales nuevos y la revisión de castigos llegan a la vez, cuando el contador llega a cero. Los portales sin superar se queman.</p>
+1iulg15|Todas las tareas hechas
+5wrxc9|Tareas pendientes: 
+ufxwa4|</span><span>hasta medianoche</span></div>
+13bwy4a|<article class="sys danger"><div class="sys-h">Si no te da tiempo</div><div class="sys-b"><ul class="rules">
+xtqayb|<li>A medianoche se revisan todas las tareas del día: el entrenamiento y los bloques de estudio.</li>
+leq5mq|<li>Si falta aunque sea una, se abre la Penalty Zone y el acceso al sistema se cierra.</li>
+1o4cp7h|En el castigo los ejercicios del entrenamiento se duplican.
+bg7405|No hay entrenamiento en el plan, así que el castigo son dos bloques de concentración extra.
+1mt8il4|<li>Un día cuyo plan no tiene tareas no se revisa.</li>
+1mzty3v|<li>Hasta que marques todo el castigo, las demás secciones no están disponibles.</li></ul></div></article>
+h8bjld|<article class="sys danger"><div class="sys-h">El castigo, si se activa</div><div class="sys-b"><div class="pcards">
+cvq9qr|<p class="note" style="margin-top:12px">Hazlo por series con descanso y cuida la técnica. Castigos cumplidos: 
+yazc5a|<div class="btnrow" style="justify-content:flex-start"><button class="btn warn" data-act="pz-preview">Ver la pantalla de castigo (prueba)</button></div></div></article>
+1g840h4|Sin hacer el 
+1j82t1o| Días perdidos: 
+lsm1pl|Esto es una vista previa. No cambia nada de tu progreso.
+1srii18|<p class="pz-sub">Misión diaria fallida. El acceso al sistema está cerrado hasta cumplir el castigo.<br>
+1inu0ai|×2 de lo normal 
+470fzt|como siempre
+1g79vuq|" aria-label="Castigo: 
+16yly2c|<button class="btn" data-act="pz-close">Cerrar vista previa</button>
+1trluud|>Entrar al sistema</button>
+1juvkun|La fuerza subió al nivel 
+1khmz3r|La inteligencia subió al nivel 
+1n1slj1|</div><div>Rango nuevo: 
+10mq3td| derrotado</div><div>+
+arb8y8| INT de XP</div>
+zft9tl|<div>Título nuevo: <b>
+a66uqo| · bloque 
+u036ec|Todas las tareas del día hechas: +
+1e9357a|Todo lo principal de hoy está hecho: +
+1u6wgpy|Quedan 
+dcqx8e| min 
+1csb0ed| s
+n338s9| — Bloque 
+1tc60un|Descanso
+1e0jmys|Listo
+1sncr73|DESCANSA. LEVÁNTATE Y ESTÍRATE
+pu1x0s|DESCANSO EN PAUSA
+1njp7s3|CONCENTRACIÓN...
+3lbwos|PAUSA
+x2ymrs| · bloque cerrado por el temporizador
+1rwdo5y|Concentración terminada. Descanso de 
+1ks3huy| min
+1p03y78|Descanso terminado. Puedes empezar el siguiente bloque
+j34h0h|Portal superado: 
+1djspv6|Castigo cumplido. Acceso al sistema restablecido.
+1ljktwo|" placeholder="Ejercicio" autocomplete="off" aria-label="Ejercicio 
+10q7ckp|" aria-label="Cuántas veces: 
+rls4cd|ejercicio 
+8oqv02|" aria-label="Quitar: 
+mz6n3t|: bloques 
+18co6tw|" placeholder="Materia o tarea" autocomplete="off" aria-label="Bloque 
+nfq0jk|<div class="pstep" role="group" aria-label="Número de bloque"><button data-act="plan-blk" data-i="
+va5c8d|" data-d="-1" aria-label="Bajar número de bloque"
+1l2zpge|sin №
+e70iti|" data-d="1" aria-label="Subir número de bloque"
+1q1l0qo|" aria-label="Quitar bloque 
+k4le8a|<p class="note">Tu propio plan: entrenamiento para cada día y bloques de estudio por día de la semana. Los cambios empiezan hoy; los días pasados se quedan como estaban.</p>
+fwiu80|Ahora el plan crece semana a semana hacia tu objetivo. Si guardas los cambios, el crecimiento se detiene y el plan queda como está aquí. Para recuperar el crecimiento: Ajustes → «Cambiar objetivo y plan».
+1f6s33y|<div class="fld"><span class="lb">Empezar con una plantilla</span><div class="tpls">
+1vws0kk|<div class="fld"><span class="lb">Entrenamiento · cada día</span><div class="plist">
+1peeegk|<p class="note">No hay ejercicios: el plan no tendrá entrenamiento.</p>
+1co2at0|Ejercicio</button></div></div>
+1fb3hix|<div class="fld"><span class="lb">Estudio · 
+znzsih|</span><div class="wdays" role="group" aria-label="Día de la semana">
+1v9htd3|<p class="note">No hay bloques este día: será un día sin estudio.</p>
+1v0vely|Bloque</button>
+1let1id|<button class="btn sm" data-act="plan-copy" data-id="wk">A todos los días laborables</button>
+2pvfow|<button class="btn sm" data-act="plan-copy" data-id="all">A todos los días</button></div>
+17pcau9|<span class="note">Un bloque es una sesión de concentración en el temporizador, +
+txl4ff| XP. El número sirve si una materia ocupa varios bloques seguidos. Las filas sin nombre no se guardan.</span></div>
+1aqxzge|Bloques del «
+1t0nr0u|» copiados
+18fjvc6|Día «
+3pdltr|» sin estudio copiado
+im8y92| a 
+b3giap|. No olvides guardar.
+dl6cnp|Plantilla «
+1r6mo8u|» aplicada. Ajústala a tu gusto y pulsa «Guardar».
+17ry9km|Indica cuántas veces hacer «
+1ob866d|No se pudo guardar: el día de hoy ya está cerrado.
+12sysaa|Plan guardado: hoy 
+73hbre|tarea
+1ywvpp8|tareas
+3rm3fq|tareas
+173brj5|Sonido: activado
+y1ba9a|Sonido: desactivado
+11bzmae|Música: activada
+h1i0j9|Música: desactivada
+1ovil84|Perfil, objetivo y todos los ajustes
+1loimq6|<div class="fld"><label for="nameIn">Nombre del cazador</label><input type="text" id="nameIn" maxlength="24" value="
+18780w4|<div class="fld"><span class="lb">Sonido</span><div class="row"><button class="btn" data-act="snd-master" id="sndM"></button><button class="btn" data-act="amb-toggle" id="ambT"></button></div>
+6vggad|<label for="volSfx">Volumen de efectos</label><input type="range" id="volSfx" min="0" max="100" step="1" value="
+1falm2|<label for="volAmb">Volumen de la música</label><input type="range" id="volAmb" min="0" max="100" step="1" value="
+6i9hfn|<span class="note">Cada pantalla tiene su música: Home, Tasks, Cards, Dungeon, Penalty, y también la concentración y el descanso del temporizador.</span></div>
+19987un|<div class="fld"><span class="lb">Modo del temporizador por defecto</span><div class="row">
+y7ej6p|<div class="fld"><label for="npd">Tarjetas nuevas al día</label><select id="npd">
+1eutm6v|<div class="fld"><label for="exOut">Exportar progreso</label><textarea id="exOut" readonly spellcheck="false"></textarea>
+vu0jez|<div class="row"><button class="btn solid" data-act="ex-copy">Copiar</button><button class="btn" data-act="ex-save" id="exSave" hidden>Guardar archivo</button></div>
+6hr93o|<div class="msg" id="exMsg"></div><span class="note">El progreso se guarda en este navegador y se duplica en el almacenamiento en la nube de la página. El texto copiado es una copia de seguridad.</span></div>
+15u80wa|<div class="fld"><label for="imIn">Importar progreso</label><textarea id="imIn" spellcheck="false" placeholder="Pega aquí el texto de progreso copiado"></textarea>
+1stcv7p|<div class="row"><input type="file" id="imFile" accept=".json,.txt,application/json,text/plain" aria-label="Archivo de progreso"><button class="btn" data-act="im-check">Comprobar</button></div>
+qouuto|<div class="fld"><span class="lb">Reinicio</span><div class="row"><button class="btn warn" data-act="reset" id="resetBtn">Reiniciar todo el progreso</button></div><span class="note">La XP, los niveles, el historial y los repasos volverán a cero. Tu plan, tus mazos y tus tarjetas se quedan.</span></div>
+n83mrk|No se pudo leer el archivo.
+4z99ey|Copiado.
+1kw0zyi|El texto está seleccionado. Cópialo a mano.
+w4x836|Archivo guardado.
+1w3tbw5|Guardado cancelado.
+1ux7y12|Aquí no se pudo guardar un archivo. Copia el texto.
+1uwimyd|Pega el texto del progreso o elige un archivo.
+kbdi7d|Encontrado: 
+ldwo2s|, nivel 
+1k2in4r| XP, días en el historial: 
+63ney7|, tarjetas aprendidas: 
+4sdze0|. Tu progreso actual será reemplazado.
+1blze18|<button class="btn solid" data-act="im-go">Reemplazar progreso</button><button class="btn" data-act="im-cancel">Cancelar</button>
+gt6puh|No se pudo importar.
+a0qicn|Progreso cargado
+1ohhydd|Pulsa otra vez para reiniciar
+10sq1zi|Progreso reiniciado
+11w0bot|<div>Has sido elegido como Jugador. Cada día el Sistema te da misiones: entrenamiento y bloques de estudio según el horario.</div>
+1bnd4ou|Tu plan según tu objetivo ya está listo: está en la pestaña Tasks. Puedes cambiarlo en «Ajustar plan».
+dc5fjr|<div>Ahora se abrirá el ajuste del plan: elige una plantilla o escribe el tuyo. Puedes cambiar el plan cuando quieras: Tasks → «Ajustar plan».</div>
+1wh7z0n|<div>Marca las casillas, gana XP, sube de nivel y de rango de E a S.</div>
+xrzkjq|<div>Tarjetas en Cards, portales y el jefe de incursión en Dungeon, estadísticas en Home.</div>
+1kdm7qa|<div class="gold">Si no lo terminas todo antes de medianoche, se abrirá la Penalty Zone.</div>
+210drc|<div>Tu propio plan del día (Tasks → «Ajustar plan») y tus propios mazos de tarjetas.</div>
+zal0ee|<div>Temporizador: modos 30, 25 + 5 y 50 + 10 con descansos.</div>
+h7s7vp|<div>Dungeon: un jefe de incursión semanal. Home: rachas, gráfico de XP, mapa de actividad.</div>
+191ybnm|<div class="gold">Cada pantalla tiene música nueva. El volumen está en el menú.</div>
+1jmimmk|Aceptar
+7z1m49|Guardado: este navegador ✓
+1yocn4v| · nube ✓
+iec5g| · nube no disponible
+1wh5xm0|Progreso cargado desde la nube
+962yxd|Se abrieron portales nuevos con el nuevo día
+rwa387|El día de ayer no se completó del todo
+fcv52h|Efectos y música
+km5izx|Solo efectos
+1s3c92|Sonido apagado
+1wgyrbu|Plan actualizado según tu objetivo
+1phh4qd|Saltar el descanso
+19u3cv9|Daily plan · ajustes
+11ggefh|Menú: sonido, temporizador, guardado
+x13f5b|Secciones
+1hgwxxv|Un caballero de las sombras con penacho rojo
+1wlbrhf|Temporizador del bloque
+hejl5j|Cerrar el temporizador
+173rl8q|Modo del temporizador
+1qmx0n9|Tiempo restante
+smuz11|Repaso de tarjetas
+1p67aqk|Terminar y salir
+3ufco1|Menú
+adr755|Ajuste del plan
+u9egqu|Cerrar sin guardar
+vjoq6l|Aviso del sistema
+u5uzh5|Escaladores
+11dd8at|Sentadillas búlgaras
+11zntdd|Flexiones en pica
+va5qwu|Correr en el sitio
+1fz34tb|Tormenta con forma humana
+1ihkh0d|Burpees sin parar
+sklu2m|Colgarse de la barra
+197erhv|El que recibe el amanecer
+pmjan5|Superviviente
+yn012y|Zancadas (con cada pierna)
+11lwk2h|Sentadillas goblet
+1b3q5ap|El que sostiene el cielo
+p2dexd|Elegido por el Sistema
+1t3xigb|Emperador del maná sin fondo
+4x7ui1|Espada que parte el amanecer
+813kan|Rey sin corona
+19p88hh|Rey de la luna roja
+zp87ro|Leyenda
+1sicn0w|Leyenda de Samarcanda
+1bsjbf3|Elevaciones laterales
+1l2fxvl|Espada celestial
+1j7wvkd|Indestructible
+1e65vuy|Inextinguible
+16ql9lw|Incansable
+u1o1vg|Fondos en silla
+qimj0x|Flexiones en una sola serie
+1hs6blr|Flexiones con pies elevados
+1cmpngs|Cazador de portales
+xjikzs|Cazador de rango S
+3jfu7k|Primera sangre
+1c0zxua|Plancha mantenida
+uwq8if|Señor de la adaptación
+11ko5je|Señor de las bestias
+1jb6g9c|Señor del maná
+27wq8a|Señor de la barra
+1atmkle|Dominadas por series
+13cbyvu|Dominadas supinas
+3vfjka|Elevaciones de piernas tumbado
+g946b4|Devorador de portales
+13ugu7m|Conquistador de portales rojos
+l5z42v|Cazador de medianoche
+sm2yrn|El último en pie
+anffrx|Sentadillas con salto
+8dqyj|Saltos de estrella
+1ku6mmh|Saltos desde sentadilla
+pio49u|Extensiones tras la nuca
+1b9icmq|Extensión tras la nuca a una mano
+19xhb0e|Peso muerto rumano a una pierna
+16tgf0c|Peso muerto rumano con mancuernas
+4nsczu|Curl con mancuernas
+7nlucf|Curl martillo
+ei2w03|Corazón de dragón
+166ujkn|Radiante
+1bovkau|Rompesellos
+1ktds0b|Columna de acero
+1gxxgfk|Cien portales
+1xbovn8|Viajero entre mundos
+2pncpk|Sentadilla en la pared
+njo95c|Sentadilla en la pared mantenida
+1328x47|Superman
+1mpolzz|El que baila con rayos
+kruwqh|Mercader de maná
+1ypmtru|Aquel a quien temen los portales
+1mq1cbb|Mil flexiones
+1pftv89|Remo con mancuerna inclinado
+1drgz1h|Remo inclinado con dos mancuernas
+6hqvaw|Asesino de la Voluntad del Cielo
+14suine|Asesino de incursiones
+cvkld4|Flexiones cerradas
+1rdofu|Fénix
+kb3f8c|Amo de lo prohibido
+zx3mr3|Domador de bestias
+ctmcfg|Flexiones abiertas
+10k5gj4|Puente de glúteos
+720vum|veces
+ew8teb|s
+1ej8szr|Pecho
+q05y72|Espalda
+1x42lfp|Cuádriceps
+ypsrb3|Isquiotibiales
+1xyo8o9|Hombros
+zvqr1t|Bíceps
+e1ivsw|Tríceps
+1xkn73i|Agarre un poco más ancho que los hombros, barbilla por encima de la barra. ¿No llegas a 8? Termina con negativas lentas.
+1ce0dwy|Mano y rodilla apoyadas, espalda recta, lleva el codo hacia la cintura.
+wx8d4x|con cada brazo
+1yii292|Cuerpo en una línea, el pecho casi toca el suelo. ¿12 es fácil? Baja en 3 segundos.
+yx3rnj|Pies sobre una silla o un sofá: la carga pasa a la parte alta del pecho.
+heajbc|Manos más abiertas que los hombros, codos a 45°, baja hasta abajo.
+2pwcml|Pie de atrás en una silla, paso largo, baja hasta 90°. ¿Fácil? Coge mancuernas.
+4nxbse|con cada pierna
+1odgxl8|Mancuerna en el pecho, baja hasta abajo, rodillas en línea con los pies, espalda recta.
+12ksyim|Rodillas un poco flexionadas, cadera atrás, espalda recta: se estira la parte trasera del muslo.
+usjvqz|Tronco y pierna libre en una línea, mancuerna en la mano contraria a la pierna de apoyo.
+1kk3ux7|Cadera arriba «en V», la cabeza baja entre las palmas. ¿Fácil? Sube los pies.
+fxhwpx|Mancuernas ligeras, codos un poco flexionados, sube hasta la altura de los hombros sin tirones.
+12fn2pc|Codos pegados al cuerpo, sin balanceo, baja despacio.
+1boc69e|Mancuerna con las dos manos tras la cabeza, codos hacia arriba y sin abrirse.
+1wnkptf|Palmas hacia ti, agarre al ancho de los hombros, lleva el pecho a la barra. También trabaja el bíceps.
+1cu3qbb|Inclínate casi paralelo al suelo, espalda recta, junta los omóplatos y lleva los codos atrás.
+z49abj|El codo mira arriba y no se va al lado; baja la mancuerna tras la cabeza despacio.
+1rb2uta|Palmas enfrentadas, codos pegados, sin balanceo.
+q5sv2c|Espalda + tríceps
+vdef42|Piernas + hombros
+bekkn5|Piernas
+1capaqr|Espalda + pecho
+64xn9m|Pecho + bíceps
+nflod0|Bíceps + abdomen
+15p8nrj|Agilidad
+ixn4ar|Voluntad
+16mclyi|+1 por cada 100 puntos: pecho, espalda, brazos, flexiones en pica (repeticiones ×3, dominadas ×4)
+188fkj1|+1 por cada 100: abdomen, elevaciones laterales (×3), plancha, saltos
+11yucty|+1 por cada 100: piernas (repeticiones ×4), burpees, correr en el sitio
+r4d534|+1 por cada misión cerrada
+1tbbw4t|Guarida
+3nxsp8|Fortaleza
+1na3fj8|Templo
+1psws5e|Mina
+1fxlbz0|Torre
+1lfue9c|Ruinas
+1dt1kx9|de gólems de piedra
+10p0mgc|de gigantes de hielo
+1r6ebb4|de arañas gigantes
+jy5v00|de orcos superiores
+8r4dgq|de caballeros de la muerte
+1nv4f4o|de hombres lagarto
+gehamn|de demonios
+hsi8xk|del pueblo serpiente
+e0iz75|de hombres lobo
+t2u953|de guerreros esqueleto
+1jczpfc|Guardián del portal
+1v2aab5|Señor de la guarida
+15y0t5f|Caballero guardián
+nsjgf2|Reina del enjambre
+1s1ihrh|Gigante ancestral
+sv6i4o|Barón demonio
+ytcjqt|Título inicial
+hl9ihp|Toda leyenda empezó con esta palabra.
+1ee0svq|Cierra tu primera misión diaria
+1dczv0n|El Sistema te ha visto. No hay vuelta atrás.
+143mp00|Supera tu primer portal
+1yns4y9|El primer portal cayó. Probaste la victoria y te gustó.
+1ev76x3|Sal de la zona de castigo
+g3ec1z|Las arenas querían enterrarte. Saliste por ti mismo.
+1fzx32y|Haz el cuidado diario 7 días
+7fbot5|La fuerza no son solo músculos. Quien se cuida brilla incluso sin armadura.
+aawbxd|Cierra la misión antes de las 9:00 cinco veces
+nrdcyp|Mientras la ciudad duerme, tú ya eres más fuerte que ayer.
+1711j17|Cierra la misión después de las 23:00 tres veces
+o46z5q|El último minuto también es un minuto. Siempre llegas a tiempo.
+1iliw1b|1000 flexiones en total
+1sqw9tv|Mil veces empujaste la tierra. Ella lo recuerda.
+12jw65l|Supera 10 portales
+h25nyl|Los gremios empiezan a pronunciar tu nombre en voz baja.
+p95opc|Gana 500 piedras de maná
+1mwc3lc|Los cristales encuentran solos el camino a tus manos.
+nrvh42|Racha de 7 días
+1wuhkxu|Siete días y ni un paso atrás.
+fbmxba|Supera un portal rojo
+180bsdo|Entraste donde nadie vuelve. Y volviste.
+1w09fl0|Vence al jefe de incursión de la semana
+1od9zjx|El gigante cayó a tus pies y la tierra tembló.
+1qt1yqy|3000 sentadillas en total
+1gdw9cv|El peso del mundo ya no te aplasta. Lo llevas sobre los hombros.
+1g9a73r|30 minutos de plancha en total
+t53xp6|El cielo se caía. Tú simplemente no lo dejaste caer.
+1vqx117|Reúne 5 mascotas
+1jb92wh|Las criaturas sienten la fuerza y se acercan a ella.
+pgy2oq|500 dominadas en total
+1dozrc1|Una y otra vez te elevas hacia el cielo.
+pbb2is|Racha de 30 días
+1tgtqtq|Treinta amaneceres seguidos. El acero se dobla; tú no.
+1a9hkdv|10 000 repeticiones en total
+qkzqt4|Dentro de ti late algo antiguo y ardiente.
+294tb|Llega al nivel 30 (rango B)
+1qu4ote|El Sistema ya no te pone a prueba. Apuesta por ti.
+v5hn5n|Supera 100 portales
+1njldi4|Cien mundos se derrumbaron intentando detenerte.
+r247fd|Supera 10 portales rojos
+lf7tl5|La luz sangrienta ya no te asusta. Se inclina ante ti.
+pc5th7|Reúne todas las mascotas
+7vuw0g|Cada criatura de este mundo te ha reconocido como su amo.
+1lxmpej|Invoca al General Mahoraga
+40ngqk|La rueda giró por última vez y se detuvo, reconociéndote. La invocación más fuerte ahora está a tu espalda.
+iifbj7|Libera una mascota prohibida
+srxlsv|El Sistema te advirtió. No hiciste caso, y acertaste.
+k9n3di|Libera todas las mascotas prohibidas
+11ag9on|Cuatro sellos yacen a tus pies. El abismo ya no te esconde a sus hijos.
+lmt3j7|Llega al rango S (nivel 60)
+bi3ae6|Hay muy pocos como tú en el mundo. Las puertas se abren solas.
+12zbmk|Racha de 100 días
+1e6a8wl|Durante cien días el fuego ardió sin pausa. Ya nadie puede apagarlo.
+158s8mh|Vence a 3 jefes de incursión
+1oqjfgs|Los cielos decidieron que seguirías siendo débil. No estuviste de acuerdo, y los cielos callaron.
+sxoeju|Llega al nivel 100
+18nsqh1|Ya no necesitas presentación.
+rjiojw|Estado
+ab7wln|Misión
+3vzxg7|Portales
+1c8ghj0|Diario
+kyk5ry|Tienda
+1tjnafz|<div class="wh">PROTECCIÓN DEL PROGRESO</div><p>En la nube hay más progreso guardado (XP 
+vtqbwj|), frente a este dispositivo (XP 
+l8ri0t|).</p><p class="sub">Para no sobrescribir nada, el Sistema ha detenido el guardado en la nube.</p>
+1j0urtc|Cargar desde la nube
+1rmzp8b|Quedarme con este dispositivo
+1mnzzdk|La nube está llena. El progreso está guardado en el dispositivo; haz una exportación.
+1qkyt6v|<div><b>SISTEMA</b><small>
+xcao59|sincronizando…
+awfhu9|actualizando…
+w4ngk|solo en el dispositivo
+cku8co|en la nube
+qo0fer|sin conexión · en el dispositivo
+1tk4b59|guardando…
+1qihmmg|no está en la nube
+1179bp8|guardado
+1lwy1mu|mañana
+1gs5l73|el domingo
+8g14bt|el lunes
+1pz62vi|el martes
+kx8cic|el miércoles
+ik96kj|el jueves
+c515hn|el viernes
+g5nd9y|el sábado
+1t7syu7|abs
+pfg0j2|<div class="qx"><div class="qh"><b>Abdominales</b><span class="
+13xqdlk|<span>la última vez: 
+1h83e0y|<span class="upc">↑ todas a 12: hazlo más difícil</span>
+zcfyoe| aria-label="Serie 
+1cealro|"><small>serie 
+aj2iai|<section class="win"><div class="wh">VOLUMEN SEMANAL<span>
+nmvo7i| series</span></div>
+1pfo5v1|<p class="sub" style="margin:10px 0 0">Lu: espalda y tríceps, Mi: piernas y hombros, Ju: espalda y pecho, Vi: pecho y bíceps, Sá: bíceps y abdomen. Cada serie son 8–12 repeticiones: casilla amarilla, menos de 8; morada, más de 12 y toca hacerlo más difícil.</p></section>
+160aw0g|Atributo aumentado: 
+1llmdfl|<div class="wh">AVISO</div><div class="ctr"><div class="sub">Subes de nivel</div><div class="lvup">
+v25gfd|<p class="rew">Nuevo rango de cazador: <b>
+3k8xy5|</b> (+5 puntos)</p>
+ly82vk|<p class="sub">Puntos de atributo recibidos: 
+1aowwgv|Título obtenido
+1jr6k3h|Equipar
+ag4g8k|Más tarde
+30xnq|Título obtenido: «
+6otk4d|<div class="ovt"><span class="chip">Entrada diaria</span><span class="chip">Día 
+17w5xle| seguido</span></div></div><div class="wh">AVISO DEL SISTEMA</div><p style="margin:0 0 6px">Te damos la bienvenida, cazador <b>
+qeluj1|series
+l825c8| + abdomen
+aa4zqf|abdominales · descanso
+kkjasj|</b><small>portales
+69w3ih| rojos
+17yywhq|</b><small>de XP y +
+1srxxh7| de maná</small></div></div><p class="sub" style="margin:12px 0 0">Cada día seguido que entras aumenta la recompensa (hasta +55).</p>
+mp2o3z|Recoger la recompensa
+1n1mlfh|<div class="wh" style="--ln:#ff7a1a">RENACIMIENTO</div><div class="ctr"><div class="lvup">
+drhsg|</div></div></div><p>La misión de ayer no se cumplió, pero renaciste de las cenizas.</p><p class="rew">Racha salvada. El próximo renacimiento, la semana que viene.</p></div>
+1aaevrf|Seguir ardiendo
+nui5nx|<div class="wh">SELLO DE PROTECCIÓN</div><div class="ctr">
+10z72fm|</div><p>La misión de ayer no se cumplió, pero el Sello de protección se activó.</p><p class="rew">Racha salvada. Sellos restantes: 
+kpnyn9|Entendido
+1x6oxjf|<div class="wh">AVISO DEL SISTEMA</div><div class="ctr"><div class="bigt">
+9eisnq|Te saltaste un día
+1vr8395|Te saltaste 
+5zb7xt|</b></p></div><p>La misión diaria no se completó antes de medianoche.</p><p class="rew" style="color:#ff8a99">
+1fis5a2|Icor repartió el golpe: racha 
+y4ojzy|Racha rota: 
+mqja5b|La racha está a cero. Empieza una nueva hoy.
+x2fjdq|</p><p class="sub" style="margin:8px 0 0">No hay castigos: solo vuelve y cierra la misión de hoy.</p>
+12bdo68|Volver a la caza
+1b2vgd8|<div class="wh">PORTALES ROJOS</div><p>El portal rojo se cerró y no lo superaste.</p><p class="rew">XP perdida: 
+vvzg60| h 
+1ziaco|Error: 
+wmzeto|</div><div class="row"><button class="btn" id="tmp">Pausa</button><button class="btn" id="tmx">Parar</button></div>
+1kpmy5f|Continuar
+1umh6v0|Pausa
+6he3cu|<svg class="ring" width="84" height="84" viewBox="0 0 64 64" aria-label="Progreso 
+d68b0l|" viewBox="0 0 40 44" aria-label="Rango 
+2h56xi|Todo rango S fue alguna vez rango E.
+1ucrlr3|El Sistema ve cada repetición.
+1ac4a63|Hoy eres más fuerte que ayer. Demuéstralo.
+1hllcrw|El cazador que no entrena se convierte en presa.
+1yhpfxc|Los portales no esperan. El nivel no sube solo.
+1uj7o6e|Una serie cada vez. Un nivel cada vez.
+9prtom|El dolor se va. El nivel se queda.
+1bsn29y|La debilidad es solo el punto de partida.
+1wy0dav|Quien aparece cada día adelanta a los que tienen talento.
+1yin7dw|Tu mayor rival eres tú de ayer.
+1gcg7x5|Una pequeña victoria hoy es un gran rango mañana.
+9t0sh3|La fuerza se acumula en silencio. Luego todos la ven.
+zcdc4g|Elixir de potencia
+1r3l56f|XP ×1,5 durante 60 minutos. Los efectos se suman en el tiempo.
+1f49yt1|Cristal de atributos
+ska4w7|+1 punto de atributo libre.
+1i1d0lr|Llave de mazmorra
+19uejwy|Abre un portal extra un rango por encima del tuyo. Desaparece a medianoche.
+cdcp5w|Pergamino de cambio
+1pp4k2f|Cambia las pruebas de cualquier portal cerrado. Se usa en la tarjeta del portal.
+12hqmt9|Sello de protección
+1yq0gx9|Si te saltas una misión, se activa solo y la racha se salva. Máximo 2.
+1ikw5zr|Rey de los gigantes de hielo
+v0vao9|Archidemonio del abismo
+1n1ia8m|Señor del nido de dragones
+13tsc39|Reina de las hormigas gigantes
+1hgyylm|Señor de los no muertos
+1x0f207|Titán de piedra
+1y0looo|Amo de la torre carmesí
+weu27x|¡Jefe de incursión derrotado! Recoge la recompensa en Portales
+1oi9jpn| de maná
+8i7unr|<svg class="radar" viewBox="-40 0 300 210" aria-label="Gráfico de atributos">
+194p7mx| de XP"></i>
+1qw3rzc|</div><div class="gfx-t">ENTRANDO EN UN PORTAL DE RANGO 
+19xs1j5|Común
+wd0ygv|Raro
+1sm9g4z|Épico
+di9ieb|Legendario
+cleztd|Mítico
+wtsu4z|Inmortal
+556fgl|Prohibido
+1o4wo4w|Deidad
+tr2hka|Pingüinito Helado
+by94wt|Gorro puesto, bufanda atada: ¡a entrenar!
+8lz5vz|Limo Menta
+36fph1|¡Plic, plic! Bajo la hoja, el maná se acumula solo.
+lmbvtk|Zorrito Escarcha
+dcfg02|¿Oyes crujir el hielo? Es tu fuerza que crece.
+x36o3p|Búho Luna
+mee7x3|¡Uh! Bajo la luna veo todos los portales.
+b98kz5|Gatito fantasma Humito
+1wgko5s|Mrrr… soy una sombra. El jefe de incursión no me verá.
+vb65w|Erizo Chispa
+7bljfz|¡Bzz! ¡Cada púa está cargada de fuerza!
+b6xmww|Conejo Destello
+8e6fgj|¡Mi cristal huele el maná!
+151udkp|Dragoncito Brasa
+14e3r22|¡Grrr! Mi colita arde: ¡hora de entrenar!
+1oa5mn8|Fénix Alba
+eol7s1|Cada día renazco más fuerte. Y tú también.
+yzoqp2|Kaira, Zorra de los nueve eclipses
+pakjnl|Nueve eclipses
+1bxhpcm|+3 % de XP por cada día de la racha actual, hasta +27 % el noveno día.
+118l7y8|Consigue una racha de 14 días seguidos
+mkkrcm|Cada día que no te rindes, se apaga otro sol. Me gusta la oscuridad.
+9vh6rm|Nueve veces se tragó el sol y nueve veces el mundo suplicó piedad. Solo romperá el sello quien no se rinda dos semanas seguidas.
+1anvluj|Icor, Serpiente del juramento de sangre
+1ezemv4|Juramento de sangre
+19x0bdg|Icor divide el castigo a la mitad: por un día perdido la racha baja a la mitad (otra vez a la mitad por cada día perdido más) en vez de llegar a cero, y los portales rojos sin cerrar quitan la mitad de XP.
+1afwl1s|Sss… El juramento está hecho. Tu dolor ahora es medio mío.
+c6ri7e|La serpiente a la que los cazadores juraban con sangre. No perdona la debilidad, pero comparte cualquier castigo con su amo.
+ac46jd|Eco, Polilla de la luna espejo
+16m94hk|Reflejo
+159ai0g|Cada serie anotada da +12 de XP extra: la luna refleja tu esfuerzo.
+ioz7bf|Completa el volumen semanal entero: las 76 series
+gw5sn|Te vi en el reflejo de la luna. Allí ya eres más fuerte.
+gubk0g|Vive al otro lado del espejo y solo viene a quienes pasaron una semana sin saltarse ni una serie.
+v58xd6|Az-Zarat, Hijo del Abismo
+1qvg1xa|Ojo del Abismo
+u97wo0|Un segundo giro gratis de la rueda cada día y +30% de experiencia por todo lo que hagas después de las 21:00.
+16s8c7i|Libera a las otras tres mascotas prohibidas
+a03ta5|Mamá Abismo dice que eres interesante. ¿Puedo mirarte con todos mis ojos?
+1ur1tgj|La más antigua de las criaturas selladas y la más pequeña. El Abismo mira a través de sus ojos. Solo responde a quien ya tiene tres sellos rotos.
+il2awg|General Mahoraga
+9kj0tp|Rueda de adaptación
+h64x4v|Cada misión completada gira la rueda un radio. Una vuelta completa (8 misiones) fortalece al General para siempre: +5% de experiencia y maná, hasta +50%.
+1f8fix7|Alcanza el nivel 20 (rango C)
+7s34ia|Racha de 30 días seguidos
+jngbt7|Completa el volumen semanal completo 4 veces
+17zlp4p|…………… (la rueda sobre su cabeza gira en silencio. Ya se ha adaptado a ti)
+vnphy4|La más fuerte de las invocaciones. No se puede comprar ni domar con astucia. Cada golpe que no lo mató lo hace más fuerte. La rueda sobre su cabeza gira, y lo que ayer lo hería hoy es inútil. Solo obedece a quien ha pasado por todo en carne propia.
+2edb5z|" viewBox="0 0 100 100" aria-label="Rueda de adaptación"><g style="transform:rotate(
+y4iqmh|<div><b>Vueltas: 
+xsem4e| · radio 
+1812nyh| / 8</b><small>Adaptación: +
+2upz3a|% de experiencia y maná
+1ug8ou6| (máximo)
+6yn7q3|<span class="rar r7">DEIDAD · JEFE FINAL</span>
+iqnj2s|<span class="rar r6">PROHIBIDO</span>
+3fa8zh|"><div class="bossbg"></div><div class="phx-in"><div class="ctr"><span class="rar r7">SELLO FINAL</span><div class="ftitle gold" data-t="GENERAL MAHORAGA">GENERAL MAHORAGA</div><p class="sub" style="margin:0 0 12px">El jefe de todos los jefes. No está a la venta. Solo para quienes se esfuerzan de verdad.</p></div><div style="position:relative;max-width:300px;margin:0 auto"
+aqgmbl|<span class="own-b">CONTIGO</span>
+1c89ftf|<span class="own-b">INVOCADO</span>
+18djp8t|La rueda está lista para la invocación
+1oycyb5|Las cinco pruebas del General
+1f5eom4|<button class="btn" data-a="setPet" data-x="">Liberar</button>
+8344e8|">Invocar</button>
+1kzv5ix|>Invocar al General</button>
+indp68|"><b>Don · 
+pakrfn|</g><path d="M28 28L72 72M72 28L28 72" stroke="currentColor" stroke-width="3" opacity=".55"/><text x="50" y="55" text-anchor="middle" font-family="Exo 2,sans-serif" font-weight="900" font-size="13" fill="#fff" letter-spacing="1">SELLO</text></svg></div>
+kfzite|<span class="own-b">LIBERADO</span>
+144ri6l|</p><span class="rar r6">PROHIBIDO</span><div class="bf">
+1netky2|El sello se ha debilitado
+b3f76q|Condición del sello
+sneodx|<button class="btn" data-a="setPet" data-x="">Guardar</button>
+1b9zmfu|">Llevar contigo</button>
+12nnfqz|>Romper el sello
+rr0q46|<div class="phx-in"><span class="rar r6">PROHIBIDAS · 
+e7epoe|</span><div class="ftitle" data-t="ZONA PROHIBIDA">ZONA PROHIBIDA</div><p class="lore" style="max-width:46ch;margin-inline:auto">Criaturas que el Sistema selló y borró de su catálogo. A algunas se las puede rescatar con maná; a otras solo las liberan las hazañas. Cada una tiene un Don, y este cambia las propias reglas del Sistema.</p></div></section>
+42ce72|El General aún no te ha reconocido
+nycqbq|El sello aún resiste: 
+1bfru9a|No tienes suficientes piedras de maná
+1gsylrr|GENERAL INVOCADO
+fcspn6|SELLO ROTO
+1c0sswf|Inclinar la cabeza
+nvwkqj|Aceptar el poder
+14dsw8h|¡Otra serie!
+10yxr0f|¡Tú puedes!
+1e4skuz|¡Creo en ti!
+1ez0t0b|¡Adelante, cazador!
+1t6lgod|¡Hoy eres más fuerte!
+1b7oiz0|¡No te rindas!
+1w1qj03|¡La misión no se hará sola!
+1omn7h3|¿Ya descansaste? ¡Vamos!
+1rdrmop|Atraviesa las cenizas: consigue una racha de 7 días
+j8e827|Te quemaron hasta las cenizas, y cada vez resurgiste más brillante que antes. El fuego ya no te mata. El fuego eres tú.
+1azm304|Los portales se abren ante ti y ya no vuelven a cerrarse.
+9ao8f1|Has visto más mundos que calles en tu propia ciudad.
+zbhs0q|El trueno es solo música para tu entrenamiento.
+pc6qm|Te golpearon con todo lo que tenían. Ni siquiera te tambaleaste.
+6uhf3t|Por donde pasas, el aire sigue temblando mucho tiempo.
+1e2ri7j|Un movimiento, y las nubes se apartan.
+1ihnc9c|El maná corre por tus venas en lugar de sangre.
+10n1tgb|El sol sale cuando tú se lo permites.
+ty845l|Cuando el polvo se asentó, solo tú seguías en pie.
+16ywm7v|La corona solo la necesita quien sin ella no convence.
+l64gv9|Los muros antiguos hablan de ti. En susurros.
+7xmwrx|Los portales tiemblan cuando te acercas. Algunos nunca se atreven a abrirse.
+1t10lkk|Un océano de maná es solo una gota en tu palma.
+bsn13i|Luz helada
+r8h7q9|El brillo frío del Sistema. Todo cazador empezó con él.
+19sjgoo|Veneno esmeralda
+1kcxeps|La luz venenosa de las mazmorras de rango D. No quema: se filtra por dentro.
+9v8mur|Sakura
+1j29oby|Los pétalos caen despacio. Los golpes, no.
+1uq37uh|Luna carmesí
+skfg9i|La luz de los portales rojos de los que saliste con vida. Ahora brilla para ti.
+1vgz2xk|Oro de rango S
+19kviik|Así brillan los cazadores que se cuentan con los dedos de una mano. El rótulo del Sistema destella en oro.
+uk5ccv|Monarca de las sombras
+ong5r0|«Levántate». La oscuridad ya no asusta: te obedece. Las ventanas respiran sombra y el rótulo del Sistema destella en violeta.
+zbm0su|<span class="own-b">PUESTO</span>
+3rzmw0|<span class="own-b">PROBANDO</span>
+gffljx|<span class="own-b">COMPRADO</span>
+470dpq|">SISTEMA</b><div class="bar sm" style="border-color:
+elzewm|<span class="tt ctr">puesto</span>
+jxmdsu|">Ponerse</button>
+ujhuwg|<button class="btn" data-a="trySkin" data-x="">Dejar de probar</button>
+1qo2n3c|">Probar</button>
+14irdbm|Renacimiento: una vez por semana salva tu racha de un día perdido
+17jcl15|de experiencia
+12d92xp|de maná
+1601v34|de experiencia por portales
+13wqt09|de daño en incursiones
+z82azu|al crecimiento de atributos
+1b78vk8|Sin bonificación: solo honor
+4rsreg|×2 a la recompensa diaria
+1i0p5a8|+20 de maná
+1bx8kxw|Pergamino
+qkllj2|+40 de maná
+11zhomu|Elixir
+1q4ynus|Cristal
+o7t9vp|PREMIO GORDO
+1k4d1ne|<div class="wheel"><svg viewBox="0 0 200 200" aria-label="Rueda de la fortuna"><circle cx="100" cy="100" r="99" fill="#05070f" stroke="#ffd36b" stroke-width="2"/><g id="whl" style="transform:rotate(
+objvjq|</div><div class="bl"><b>Vínculo nv. 
+u2drzw|/10</b><span>bonificación de mascota ×
+1pjexsp| ♥ hasta nv. 
+1cejlpw|<small>Vínculo máximo</small>
+1v1x4wq|Acaricia a tu mascota: <b>+
+rei30r| ♥</b> · quedan 
+1k58usw| hoy
+63hspw|Tu mascota ya recibió sus caricias de hoy. Vuelve mañana
+1imwopd|</div><small>Además, +1 ♥ por cada 10 XP. Cada corazón aumenta la bonificación de la mascota un 5%.</small></div>
+15lms2n|El vínculo crece: 
+1l302ny| — nv. 
+19hqg0c|Cepillarse los dientes
+1ry3x61|Con calma, todos los lados, al menos dos minutos
+7198qc|Ejercicios faciales
+1a53nzj|«Sonrisa y piquito», inflar las mejillas, barbilla arriba, masaje de pómulos
+fceqad|Haz el ritual de cuidado 
+3tvqhq| días
+1evd2qa|Supera 
+1wa4k1z| portales
+d4lke|Completa la misión diaria 
+10zpm73|Haz 
+kqgkux| repeticiones
+pcinkh|Completa la tarea secreta 
+1ycm4jk| veces
+19jmoo7|Gira la rueda de la fortuna 
+p271od|Entra al Sistema 
+7iz80f|Bolsa de maná (+30)
+1wecl8y|S I S T E M A
+tpy57q|TARJETA DE CAZADOR
+xluct4|NIVEL
+7jegll|RANGO
+1tbhnwv|PODER DE COMBATE
+1u2pen0|RACHA
+msq6f1|PORTALES
+fulizz|INCURSIONES
+gn4461| · experiencia total 
+1bmohzp|"><span class="brand">SISTEMA</span><span class="hdr-l">
+x1wjag|min</span>
+skf69z| aria-label="Introducir un número">±</button><button class="btn" data-a="
+hoihee|>Todo</button></div>
+1utihx2|Racha: 
+12axkdq|Aún no hay racha
+xs4t7f|</div><div class="ovl"><div class="lvo"><small>NIVEL</small><b>
+blucil|</div><div class="tt">Título: 
+hkk1dd|</div><div class="rk">Rango de cazador: <b style="--rc:
+5c6zvm|%"></i></div><div class="xpn"><span>Experiencia 
+1molh5a|</span><span>hasta LV.
+16mb3ne|</b><small>días de racha</small></div><div><b>
+1ctytn5|</b><small>experiencia hoy</small></div><div><b>
+1641lvk|</b><small>experiencia total</small></div></div><button class="btn full" style="margin-top:12px" data-a="card">Tarjeta de cazador</button></section>
+1g434jo|<span>Elixir ×1.5 · 
+1xl9bp3| min</span>
+18qqpks|<section class="win"><div class="wh">COMPAÑERO<span>ninguno</span></div><div class="comp"><div class="stage" style="--rc:#4a5a78" data-a="stab" data-x="pets"><div class="pimg pi-fox lockpet" style="background-position:48% 38%"></div><div class="lockq">?</div></div><div><p class="pname">Aún no tienes compañero</p><p class="sub" style="margin:6px 0 12px">Las mascotas decoran tu perfil y dan bonificaciones: más experiencia, maná y daño en incursiones.</p><button class="btn pri" data-a="stab" data-x="pets">Elegir en la Tienda</button></div></div>
+no1590|59"><div class="wh">COMPAÑERO<span>
+c7ro5m|acaríciame ♥
+1wjtjq2|ya acariciado
+gii1tq|<section class="win" style="--ln:#ffd36b;--lnd:rgba(255,211,107,.4)"><div class="wh">RUEDA DE LA FORTUNA<span>
+1l3abgg|gratis hoy
+1oztfa3|otra vez: 40 de maná
+8tlexr|<div class="wtx"><p class="sub" style="margin:0 0 10px">Un giro gratis cada día. Maná, experiencia, elixires, pergaminos y un raro premio gordo de +250 de maná.</p><button class="btn pri full" data-a="spin" id="spinb" 
+14z0sba|Girar gratis
+1h60wnh|Girar por 
+w9tgik|<section class="win"><div class="wh">PODER DE COMBATE<span>
+1c9yzqx| de maná</span></div><div class="pw"><b>
+ox28o8|</b><small>nivel, atributos, portales e incursiones</small></div>
+stxsgm|<p class="rew ctr" style="margin:6px 0 0">Elixir de potencia activo: experiencia ×1.5 durante 
+3lgpk1| min más</p>
+d6qpn7|<section class="win"><div class="wh">ATRIBUTOS<span>
+1glb09s|Libres: 
+12nbz1x|" aria-label="Subir 
+4cr5fp|<section class="win"><div class="wh">HOY<span class="cd">
+z5oi8y|Entrenamiento · 
+197hxy4|Abdominales · día de descanso
+rhbcxl|completada
+slfsa1| series
+1rxn6ms|%"></i></div><div class="qh" style="margin-top:14px"><b>Portales superados</b><span>
+1j1ka11|</span></div><div class="qh" style="margin-top:14px"><b>Cuidado diario</b><span class="
+z5igs3| / 2</span></div><div class="row" style="margin-top:12px"><button class="btn pri" data-a="go" data-x="quest">A la misión</button><button class="btn" data-a="go" data-x="gates">A los portales</button><button class="btn" data-a="settings">Ajustes</button></div></section>
+ftkhf0| series + abdominales
+1ckzskl|Día de descanso
+xsr55s|</span><span class="chip">Quedan 
+3kxo02|ENTRENAMIENTO · 
+gujije|DÍA DE RECUPERACIÓN
+cu79ey| series de 8–12 repeticiones. Toca la casilla de una serie y anota cuántas hiciste. Descansa 1,5–2 minutos entre series. Cada repetición da experiencia: ×3, dominadas ×4.</p>
+6t3v7s|<p class="sub">Los músculos crecen mientras descansas. Hoy solo abdominales y cuidado. La meta de abdominales está en Ajustes.</p><div class="qx"><div class="qh"><b>Abdominales</b><span class="
+m9f5qe|</div><p class="sub" style="margin:12px 0 0">Próximo entrenamiento: <b style="color:var(--ink)">
+ydrksr|<p class="rew ctr" style="margin-top:16px">Misión completada. Recompensa recibida. Racha: 
+aa8eq6|<div class="soft">Primer día del nuevo Sistema: hoy no hay penalización. Si la completas, la recompensa es tuya.</div>
+zjqid9|<div class="warn">Atención: si no completas la misión antes de medianoche, el día contará como perdido y tu racha se romperá.</div>
+1m7vlg1|<p class="rew">Recompensa: +
+1ukh8qg| de experiencia, +
+1k72dtd| de maná, Voluntad +1, racha +1</p><button class="btn pri full" data-a="claim" 
+1hs4qdd|>Recibir recompensa</button>
+1o1c0dp|<section class="win care"><div class="wh">CUIDADO DIARIO<span>extra</span></div><p class="sub">Pequeños rituales de cazador. Sin penalización: solo recompensas agradables.</p>
+1rkk45b| de maná</small></div><div class="ca">
+k8t12z|<span class="stamp">HECHO</span>
+10jy7to|" aria-label="Temporizador de 2 minutos"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>2:00</button>
+yzhagp|">Hecho</button>
+hkzq9p|Ritual del día completado
+2zv98t|Las dos marcas del día
+oiwit4|</span><b>+20 XP · +25 de maná</b></div><p class="rew" style="margin:10px 0 0">Racha de cuidado: 
+1pm245j| días · cada 7 días seguidos: un Elixir de potencia</p></section>
+17vk7io|"><div class="wh">TAREA SECRETA<span>+60 XP · +40 de maná</span></div>
+1ci92w6|<div class="seclk"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>??? ??? ???</b><small>Se desbloquea al completar la misión diaria</small></div></div>
+1vort7y|<button class="btn" data-a="secretTime">Empezar</button>
+7gqj7n|<button class="btn pri" data-a="secret">Completado</button></div>
+1ouonog|<section class="win" style="--ln:#4be39a;--lnd:rgba(75,227,154,.4)"><div class="wh">DESAFÍOS DE LA SEMANA<span>quedan 
+1asrmvh| días</span></div>
+lp48w7| de maná · +
+nfallr|<span class="stamp" style="font-size:12px">HECHO</span>
+wnlpiw|>Recoger</button>
+1n6ti2f|Bonificación semanal recibida: Llave de mazmorra
+1hds8bp|Completa los tres y obtendrás una Llave de mazmorra
+z3wk7g|<section class="win"><div class="wh">TEMPORIZADOR DE DESCANSO</div><div class="row"><button class="btn" data-a="rest" data-x="60">1 min</button><button class="btn" data-a="rest" data-x="90">1:30</button><button class="btn" data-a="rest" data-x="120">2 min</button><button class="btn" data-a="rest" data-x="180">3 min</button></div></section>
+t0f63e|<div class="ovt"><span class="chip">Portales abiertos: 
+84dfe1|</span></div></div><div class="cdbig"><div><p class="sub" style="margin:0">Los portales se cerrarán y aparecerán otros nuevos en</p><div class="cdv cd">
+4jk56k|</div></div></div><p class="sub" style="margin:10px 0 0">Supera portales y gana experiencia y piedras de maná. Los portales de rango superior al tuyo dan +50%; los rojos, ×2.</p></section>
+134kgmx|<div class="ovt"><span class="tag">INCURSIÓN DE LA SEMANA</span><span class="chip">
+1s3gh2p|derrotado
+1sh7a5g|</span></div></div></div></div><p class="sub" style="margin:0">Cada repetición en misiones y portales hace daño (entrenamiento ×3–4, burpees ×2). Daño causado: <b style="color:var(--ink)">
+1wnectp|</b>.</p><p class="rew" style="margin:8px 0 12px">Recompensa: +500 de experiencia, 300 de maná, 2 puntos de atributo</p>
+y4agz4|<span class="stamp">DERROTADO</span>
+1l6u7y2|Recoger la recompensa de la incursión
+1lunmcp|El jefe sigue vivo
+hir0s|Llave · 
+hq3afc| de maná</span></div><div class="ovl"><div>
+1875nr1|<span class="tag">PORTAL ROJO</span>
+1xb8sqf|<span class="stamp">SUPERADO</span>
+1uoexh7|<span class="chip" style="color:#fff">Dentro · 
+1jyko9l|</p><div class="gmeta">Portal de rango <b style="color:
+zvww7n| pruebas, la última es un jefe</div></div><div>
+9mz199|Jefe «
+9wswcl|">Empezar</button>
+5508bh|" aria-label="Marcar como hecho">
+14bcra9|>Superar el portal</button>
+1r7rd3t|<span class="sub" style="align-self:center;margin:0">No hay salida</span>
+741dkp|">Salir</button>
+3hofkn|">Entrar al portal</button>
+1se3v6v| Cambio (
+niye93|Objetos
+1b7xv79|Mascotas
+1s91z4y|Títulos
+1yrlhc6|Aspectos
+uztbnz|<div class="ovt"><span class="chip">Tienda del Sistema</span></div><div class="ovl"><div class="bal">
+1jsqjgs|</b><small>piedras de maná</small></div></div></div><p class="sub" style="margin:0">El maná se gasta en objetos, mascotas, títulos y aspectos. Se consigue con: entrenamiento +40…150 (según las series), abdominales en día de descanso +20, portales +15…200 según el rango (rojos ×2), entrada diaria +10, cuidado +15…55, tarea secreta +40, desafíos semanales +160…300, la rueda de la fortuna, trofeos e incursión +300.</p></section>
+18p9wv1|<section class="win sktry"><div><b>Probando: 
+8itinb|</b><small>Todo el Sistema lleva ahora este aspecto</small></div><div class="row"><button class="btn" data-a="trySkin" data-x="">Volver</button><button class="btn pri" data-a="buySkin" data-x="
+5a30pq|<section class="win"><div class="wh">ASPECTOS DE LA INTERFAZ<span>
+lilwx9|</span></div><p class="sub" style="margin:0">Un aspecto cambia el brillo de todo el Sistema: ventanas, botones, barras de experiencia, partículas, fondo, temporizador y tarjeta de cazador. Toca «Probar» para verlo antes de comprarlo.</p></section><div class="skgrid">
+1x25zy6|<section class="win"><div class="wh">MASCOTAS<span>
+1h2geao|</span></div><p class="sub" style="margin:0">Solo puede haber un compañero activo. Vive en tu Estado y da su bonificación.</p></section><div class="pgrid">
+1wlndjv|<div class="phx-in"><span class="rar r5">INMORTAL · ÚNICO</span><div class="treveal big">
+ghopiw|Prueba superada
+1buck6e|Prueba de las cenizas
+k17o0g|">Racha 
+1m951mm|<span class="tt">arde en ti</span>
+tqholi|<section class="win"><div class="wh">TÍTULOS POR MANÁ<span>el que llevas puesto da bonificación</span></div><p class="sub" style="margin:0">Los títulos gratuitos se desbloquean con hazañas: mira el Diario.</p></section>
+jm7ct1|<span class="tt">puesto</span>
+17tr5g9|</span><span class="own">En el inventario: 
+1x7edju|">Usar</button>
+b5ocby|>Comprar</button></div></div></section>
+q1614k|<section class="win"><div class="wh">CAMINO DEL CAZADOR<span>LV 
+h3begb|<p class="sub" style="margin:12px 0 0">Rango 
+17dpk2c| en 
+1pnfvdh| niveles</p>
+aazgm2|</section><section class="win"><div class="wh">MAPA DE ACTIVIDAD<span>12 semanas</span></div>
+ce3kth|<div class="hleg"><span>menos</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>más</span><span style="margin-left:auto">marco = misión cumplida</span></div><div class="kv"><div><b>
+ze8uxk|</b><small>récord de experiencia en un día</small></div><div><b>
+cws3fl|</b><small>mejor racha</small></div><div><b>
+c2bof4|</b><small>incursiones completadas</small></div></div></section><section class="win"><div class="wh">EXPERIENCIA EN 14 DÍAS<span>récord de racha: 
+9ki4ou| de experiencia"><div><i class="
+17yj3os|</div><p class="sub" style="margin:10px 0 0">Las barras verdes son días con la misión cumplida.</p></section>
+1ec7gdt|<section class="win"><div class="wh">TOTAL COMPLETADO<span>portales: 
+145u3kq| s
+1fh5x07|<p class="sub">Aún no hay nada: empieza con la misión diaria.</p>
+c2eoim|Comprado en la Tienda
+121hzbq|Desbloqueado
+oo918m|<section class="win"><div class="wh">SALA DE TÍTULOS<span>
+1wwv7ki|</span></div><p class="sub" style="margin:0 0 12px">El título que llevas puesto brilla en tu perfil y da su bonificación. Los gratuitos se desbloquean con hazañas; los de pago están en la Tienda.</p><div class="tlist">
+fyujwq|<div class="wh" style="margin-top:18px">AÚN BLOQUEADOS<span>
+dg1dhw|<button class="btn full" style="margin-top:14px" data-a="stab" data-x="titles">Títulos en la Tienda</button></section>
+1bpesp2|<section class="win"><div class="wh">DATOS<span>
+182xkiy|nube ✓
+1ea7oso|sin conexión
+vdnzux|sincronizando
+1jeoo3h|dispositivo
+1nhvobr|</span></div><p class="sub">El progreso se guarda en la nube del Sistema y en el dispositivo, y una vez por semana también en la propia página. Cada día se crean copias de seguridad automáticamente. La exportación es tu copia personal, por si acaso.</p><div class="row"><button class="btn pri" data-a="backups">Copias de seguridad</button><button class="btn" data-a="export">Exportar</button><button class="btn" data-a="import">Importar</button><button class="btn" data-a="settings">Ajustes</button><button class="btn" data-a="repair">Comprobar</button><button class="btn" data-a="reset">Restablecer</button></div></section>
+3yniru|<section class="win red"><div class="wh">ERROR DE VISUALIZACIÓN</div><p>Esta sección no pudo abrirse. Tu progreso está a salvo.</p><div class="row"><button class="btn pri" data-a="repair">Reparar</button><button class="btn" data-a="export">Exportar</button>
+2aoo0k|<button class="btn" data-a="go" data-x="status">Ir a Estado</button>
+1slglrd|Entrada cerrada. Primero completa la tarea de penalización.
+1fj82zq|<div class="wh">SERIE 
+tyarn1|</p><p class="sub" style="margin:0 0 12px">¿Cuántas repeticiones hiciste?
+1i3k866| Cuenta 
+1clba44| La última vez: 
+oq6ttr|</div><input type="number" id="rin" inputmode="numeric" min="1" max="100" placeholder="Otro número" style="margin-top:10px;text-align:center;font-size:20px">
+1p1q8du|Guardar
+at84wl|Toca un número o escribe el tuyo
+9zo128|Borrar
+okqmoo|¡CRÍTICO ×3!
+1370it6|¡Volumen semanal completo: las 76 series!
+162wfhq|¡Todas las series anotadas: recoge tu recompensa!
+1f5qb6m|DESCANSO · 
+le8g0r|Entrenamiento completado
+10lq0xp|Misión del día completada
+1rckl0b|. Voluntad +1
+2n1s0p|<div class="wh" style="--ln:#f3e7c4">ADAPTACIÓN</div><div class="ctr"><div class="lvup">
+12u2cy3|</div></div><p class="rew">La rueda dio una vuelta completa. El General se ha adaptado: ahora +
+19g28f5|% de experiencia y maná.</p></div>
+lweuk7|La Rueda de adaptación giró: 
+1bej5er|DESCANSO
+k6n6bk|<div class="wh">PORTAL ROJO</div><p>Experiencia ×2, pero no podrás salir.</p><p class="rew">Si no lo superas antes de medianoche, perderás el 10% de la experiencia del nivel.</p>
+mpcj0d|JEFE «
+10ls7vc|<div class="wh">PORTAL SUPERADO</div><div class="artbox">
+ntbhds|</div></div></div><p class="sub">de experiencia y 
+gct0xx| piedras de maná</p></div>
+1v6s2f3|El portal soltó un trofeo: 
+8gpd5t|</div><p class="sub">Hecho hasta ahora: 
+1vejeoo|. ¿Cuántas repeticiones añadir? Un número negativo corrige un error.</p><input type="number" id="nin" inputmode="numeric" placeholder="Por ejemplo, 17" style="font-size:22px;text-align:center">
+ceuyrm|Añadir
+1vutizf|Escribe un número
+1mltd81|Máximo: 
+p6jq66|Comprado: 
+mbi0ps|Elixir bebido: experiencia ×1.5 durante 
+1ql0wkh|+1 punto de atributo
+zr1z01|Portal extra abierto, rango 
+1i8z14c|Pruebas del portal cambiadas
+1ogpynf|Tarea secreta completada
+jigczc| — hecho ✦
+1rqj2d9|<p class="rew">¡Una semana de cuidado sin fallar! Recompensa: Elixir de potencia</p>
+41zs5e|<div class="wh" style="--ln:#7ee8fa">RITUAL COMPLETADO</div><div class="ctr"><div class="careglow">
+4ewnmc|</div><p>El cuerpo también es un arma del cazador. Hoy lo cuidaste.</p><p class="rew">+20 XP · +25 de maná · racha de cuidado: 
+12o16dp| días</p>
+72pkb4|Genial
+i98vdn|TAREA SECRETA — 
+sosc08|<div class="wh">INCURSIÓN COMPLETADA</div><div class="artbox">
+7nl3bh| derrotado</div><div class="bigt" style="color:#ff9ab0;text-shadow:0 0 22px #ff4d6d">+500</div></div></div><p class="sub">de experiencia, 300 piedras de maná y 2 puntos de atributo</p></div>
+1i9zzj1|<div class="wh">NUEVO COMPAÑERO</div><div class="lvup" style="padding:0">
+11aouq1|¡Bien!
+1vouu6n| ahora está contigo
+cf8m03|Tu mascota ya recibió sus caricias hoy. Mañana, de nuevo +
+364kj0| ♥ por toque
+131vvn|Probando: 
+175o0u8|Aspecto «
+48r1qm|» puesto
+k72qav|<div class="wh">NUEVO ASPECTO</div><div class="ctr"><div class="lvup">
+aylplz|Brillar
+80ca3o|Primero supera la prueba
+fx2mm|Resurgiste de las cenizas
+9spt6u|Nuevo título
+sj6nvg|Arder por siempre
+9gm0ua|Llevarlo con orgullo
+8lq2vh|No tienes suficiente maná
+14z2l6r|">RUEDA DE LA FORTUNA</div><div class="ctr"><div class="lvup">
+btukw7|<div><div class="sub">Te ha tocado</div><div class="bigt" style="color:#fff;text-shadow:0 0 22px 
+s4k9k1|<p class="rew">¡Premio gordo! El Sistema te sonríe.</p>
+15u6ygd|<p class="sub">Vuelve mañana para otro giro.</p>
+1dqc28v|Recoger
+1rcjizn|<div class="wh" style="--ln:#4be39a">TODOS LOS DESAFÍOS DE LA SEMANA</div><div class="ctr">
+a06ljw|<p class="rew">Recompensa: Llave de mazmorra</p><p class="sub">Úsala para abrir un portal extra en Tienda → Objetos.</p></div>
+3svlnf|Dibujando la tarjeta…
+1bnuvob|<div class="wh">TARJETA DE CAZADOR</div><img src="
+w71rq2|" alt="Tarjeta de cazador" class="cardimg"><p class="sub" style="margin:10px 0 0">
+1c46kwr|Guárdala y enseña tu progreso a tus amigos.
+7ea79g|Mantén pulsada la imagen para guardarla.
+10m8jb0|Descargar PNG
+frhxwf|Cancelado
+ny8bib|No se pudo guardar
+992wtj|No se pudo dibujar la tarjeta
+1yn3wyv|1 min
+mw0efu|2 min
+9mwab1|3 min
+btex7p|<div class="wh">AJUSTES</div><label class="f">Nombre del cazador<input type="text" id="s-name" maxlength="24" value="
+14m169h|"></label><p class="sub" style="margin:0 0 10px">Entrenamientos: lun: espalda + tríceps, mié: piernas + hombros, jue: espalda + pecho, vie: pecho + bíceps, sáb: bíceps + abdominales. Mar y dom: abdominales y cuidado. Saltarte cualquier misión rompe la racha; no hay penalizaciones.</p><label class="f">Meta de abdominales: mar, sáb, dom (crunches, al menos 10)<input type="number" min="10" max="2000" inputmode="numeric" id="s-crunch" value="
+1cl1kvv|"></label><label class="f">Temporizador de descanso automático tras cada serie<select id="s-rest">
+xnjs5|>Sonidos del Sistema</label><label class="chk"><input type="checkbox" id="s-amb" 
+lix3km|>Ambiente de fondo</label>
+13oxla7|Meta de abdominales: al menos 10 repeticiones
+1e3m01d|<div class="wh">EXPORTAR</div><p class="sub">Copia este texto y guárdalo. Con «Importar» puedes pegarlo en otro dispositivo.</p><textarea id="ex" readonly>
+bphsuw|Copiar
+1jxwio0|Copiado
+uw4ou0|Selecciónalo y cópialo a mano
+uqld35|Descargar archivo
+1jozzxt|Descarga cancelada
+11ka33v|<div class="wh">IMPORTAR</div><p class="sub">Pega el texto exportado o elige un archivo. Tu progreso actual se reemplazará.</p><textarea id="im" placeholder="{...}"></textarea><input type="file" id="imf" accept=".json,application/json,text/plain" style="margin-top:10px;max-width:100%">
+13g4m87|Cargar
+o9hr9t|No se pudieron leer los datos
+y8ft5r|Sistema revisado
+12ptu79|No se pudo reparar: 
+1q35rti| · experiencia 
+12moeex|">Restaurar</button></div>
+1vgy6b|<p class="sub">Aún no hay copias: aparecerán mañana.</p>
+wh8d6d|<div class="wh">COPIAS DE SEGURIDAD</div><p class="sub">Almacenamiento: 
+140c5qn|nube del Sistema (
+1co5bxl|sincronizado
+4jso5n|página y dispositivo
+4oahle|. Las copias se crean solas cada día: 7 diarias y 4 semanales en la nube, 7 días en el dispositivo.</p><div id="bkl">
+3kir2n|nube
+67xg27|La copia está dañada
+1ljwcbi|<div class="wh">¿RESTAURAR LA COPIA?</div><p>Tu progreso actual se reemplazará por la copia del <b>
+l8nsnx|, experiencia 
+tnaxk3|).</p><p class="sub">Antes, el estado actual se guardará en las copias del dispositivo.</p>
+1f1p2lu|Restaurar
+1u2icgp|Copia restaurada
+16i3eyc|<div class="wh">RESTABLECER</div><p>Todo el progreso se borrará sin posibilidad de recuperarlo. Exporta primero si podrías necesitarlo.</p>
+obfpkj|Borrar todo
+1ipv91u|Sistema: Entrenamientos
+1wijmm6|dorso
+tdr68x|piernas
+1pmiew7|pecho
+olxuj5|bíceps
+1g5apa7|Invitado: después de cerrar sesión no podrás volver a esta cuenta. Primero vincula un correo en tu perfil.
+wh90g3|Toca otra vez para salir

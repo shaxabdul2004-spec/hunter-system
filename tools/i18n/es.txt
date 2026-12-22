@@ -1549,3 +1549,51 @@ ltwfmq|Exclusivos
 jwfday|No tienes suficientes créditos: necesitas {0} y tienes {1}.
 gsq0hs|«{0}» por {1} créditos. Toca de nuevo para comprar.
 3ectrr|Recibes créditos por cada objetivo diario cumplido (+{0}) y por cada amigo que se una con tu enlace (+{1}).
+1rhz5dh|Logros
+iye8ol|Nuevo emblema de portal: {0}
+e00zbr|Logro desbloqueado: {0}
+1ycaxl9|(y {0} más)
+1bb9245|Portal de rango {0}
+1tty15z|Portal rojo
+1etcvlb|Señor de los portales
+9zpkpj|Supera cualquier portal
+16luv3y|Supera un portal de rango {0} o superior
+mugjns|Supera un portal rojo en Entrenamientos
+102vwuv|Supera {0} portales
+1ku52y2|Emblemas de portal
+86fcaf|Primer portal
+1xejf8o|Diez portales
+17dgx0|Cincuenta portales
+kymjzw|Rango máximo
+la5bt5|Luz roja
+afq2vr|Supera {0} portales rojos
+1higve|Objetivos diarios
+pso85s|Primer objetivo
+dlovuz|Cumple un objetivo diario
+lo6m1k|Diez objetivos
+14nky9w|Cumple {0} objetivos diarios
+lzao01|Cincuenta objetivos
+1wsrhvs|Cien objetivos
+nlv8xk|Calentamiento
+15rowh4|Cumple tu objetivo {0} días seguidos
+1on0ww7|Una semana sin fallos
+91og5j|Un mes de voluntad
+1wyogoy|XP y amigos
+1cispj|Mil de XP
+1f6i0k3|Consigue {0} de XP en total
+seux02|Diez mil de XP
+n471aa|Primer aliado
+j79ll2|Añade un amigo
+85jeno|Tu propio gremio
+5oqbxa|Añade {0} amigos
+5ds3bg|Reclutador
+1m2z8p0|Un amigo se unió con tu enlace
+510h92|Coleccionista
+1jknyzw|Compra un emblema exclusivo
+1mgibs9|Desbloqueado
+1lp7qp1|portales superados
+12ijnww|objetivos diarios
+1rx639q|Portales superados
+wsrs1x|Estudio {0} · Entrenamientos {1}
+19gtwzt|Supera portales para conseguir estos emblemas. Toca uno que ya tengas para ponerlo como avatar.
+1u88dae|Superados antes de contar los rangos: {0}.

@@ -5,7 +5,7 @@
   'use strict';
   var HS = window.HS, T = HS.T, P = HS.plan, A = HS.auth, NS = HS.NS, S = HS.social;
   var BASES = {study: 'hunter-system-v1', workout: 'sys-train-v1'};
-  var APPS = ['study', 'workout'], VIEWS = ['study', 'workout', 'friends'];
+  var APPS = ['study', 'workout'], VIEWS = ['study', 'workout', 'friends', 'ach'];
   var KEY_APP = NS + '-app', KEY_LEGACY = NS + '-legacy-claimed';
   var VERSION = '2.0';
 
@@ -75,7 +75,7 @@
   function showScreen(html){
     var s = $('#screen'); s.innerHTML = html; s.hidden = false; s.scrollTop = 0;
     $('#bar').hidden = true; APPS.forEach(function(a){ $('#f-' + a).hidden = true; });
-    $('#friends').hidden = true; if (S) S.closeDuel();
+    $('#friends').hidden = true; $('#ach').hidden = true; if (S) S.closeDuel();
     document.body.dataset.view = 'screen';
   }
   function busy(){ showScreen('<div class="wrap"><div class="spin" role="status" aria-label="' + esc(T('Загрузка')) + '"></div></div>'); }
@@ -255,10 +255,12 @@
     var fr = $('#friends'); fr.hidden = app !== 'friends';
     if (app === 'friends'){ S.render(); S.sync().then(function(changed){ if (changed && !fr.hidden) S.render(); updateMe(); }); }
     else S.closeDuel();
+    var ac = $('#ach'); ac.hidden = app !== 'ach';
+    if (app === 'ach'){ S.renderAch(); ac.scrollTop = 0; }
     document.body.dataset.view = app;
     put(KEY_APP, app);
     if (push && location.hash !== '#' + app) history.replaceState(null, '', '#' + app);
-    document.title = ({study: T('Учёба'), workout: T('Тренировки'), friends: T('Друзья')})[app] + ' · Hunter System';
+    document.title = ({study: T('Учёба'), workout: T('Тренировки'), friends: T('Друзья'), ach: T('Достижения')})[app] + ' · Hunter System';
   }
   /* the player card in the bar: avatar, name, this week's numbers */
   function updateMe(){
@@ -271,6 +273,13 @@
       '<div class="ss"><span>' + T('Целей за неделю') + '</span><b>' + st.wt + '</b></div>' +
       '<div class="ss"><span>' + T('Бонус друзей') + '</span><b class="gold">+' + b + '%</b></div>' +
       '<div class="ss"><span>' + T('Кредиты') + '</span><b class="gold">' + HS.num(S.credits(user.id, profile)) + '</b></div>';
+    /* something new earned: say so (one message, the newest first) */
+    var nw = profile.done ? S.fresh() : [];
+    if (nw.length){
+      var last = nw[nw.length - 1];
+      toast((last.gate ? T('Новая эмблема врат: {0}', last.n) : T('Достижение получено: {0}', last.n)) + (nw.length > 1 ? ' ' + T('(и ещё {0})', nw.length - 1) : ''));
+      if (!$('#ach').hidden) S.renderAch();
+    }
   }
   function showApp(){
     $('#screen').hidden = true; $('#screen').innerHTML = '';
@@ -448,7 +457,7 @@
   }
   /* a new avatar: in the questions it waits in the draft, otherwise it is saved at once */
   function setAvatar(av, small){
-    if (/^x:/.test(av) && !S.owns(profile, av)) return;                  /* exclusive emblems only once bought */
+    if (/^[xg]:/.test(av) && !S.owns(profile, av)) return;               /* exclusive emblems once bought, gate emblems once earned */
     if (!$('#screen').hidden && draft){
       draft.avatar = av; draft.avatarSm = small || '';
       var pk = $('.avpick'); if (pk) pk.outerHTML = S.avatarPicker(draft.avatar, draft.name);
@@ -457,6 +466,7 @@
     if (!profile) return;
     profile.avatar = av; profile.avatarSm = small || ''; saveProfile();
     updateMe(); renderSettings(); setMsg('sMsg', T('Аватар обновлён'), 'good');
+    if (!$('#ach').hidden){ S.renderAch(); toast(T('Аватар обновлён')); }
     S.publish(true);
   }
 
@@ -555,7 +565,7 @@
   }
   function logout(){
     flush(); resetFrames();
-    S.closeDuel(); $('#friends').hidden = true;
+    S.closeDuel(); $('#friends').hidden = true; $('#ach').hidden = true;
     A.logout().then(function(){ user = null; profile = null; closeSettings(); authMode = 'home'; renderAuth(); });
   }
   function removeAccount(){
@@ -564,7 +574,7 @@
     A.remove(uid).then(function(){
       [pKey(uid), boxKey(uid), prefKey(uid)].forEach(del); S.forget(uid);
       APPS.forEach(function(a){ del(dataKey(a, uid)); extraKeys(a, uid).forEach(del); });
-      user = null; profile = null; closeSettings(); S.closeDuel(); $('#friends').hidden = true; authMode = 'home'; renderAuth(); toast(T('Аккаунт удалён.'));
+      user = null; profile = null; closeSettings(); S.closeDuel(); $('#friends').hidden = true; $('#ach').hidden = true; authMode = 'home'; renderAuth(); toast(T('Аккаунт удалён.'));
     }).catch(function(e){ setMsg('dMsg', errText(e && e.code), 'bad'); showApp(); });
   }
 
@@ -661,7 +671,7 @@
   window.addEventListener('storage', function(e){
     if (!user || !profile || !e.key || e.key.indexOf(user.id) < 0) return;
     clearTimeout(meT);
-    meT = setTimeout(function(){ updateMe(); if (!$('#friends').hidden && $('#duel').hidden && !$('#friends').contains(document.activeElement)) S.render(); S.publish(false); }, 700);
+    meT = setTimeout(function(){ updateMe(); if (!$('#friends').hidden && $('#duel').hidden && !$('#friends').contains(document.activeElement)) S.render(); if (!$('#ach').hidden) S.renderAch(); S.publish(false); }, 700);
   });
   /* the parts ask for settings with {hs:1, type:'settings'} */
   window.addEventListener('message', function(e){

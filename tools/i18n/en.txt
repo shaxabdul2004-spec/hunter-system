@@ -1549,3 +1549,51 @@ ltwfmq|Exclusive
 jwfday|Not enough credits: you need {0} and have {1}.
 gsq0hs|“{0}” for {1} credits. Tap again to buy.
 3ectrr|You get credits for every daily target you finish (+{0}) and for every friend who joins through your link (+{1}).
+1rhz5dh|Achievements
+iye8ol|New gate emblem: {0}
+e00zbr|Achievement unlocked: {0}
+1ycaxl9|(and {0} more)
+1bb9245|Rank {0} Gate
+1tty15z|Red Gate
+1etcvlb|Gate Lord
+9zpkpj|Clear any gate
+16luv3y|Clear a rank {0} gate or higher
+mugjns|Clear a red gate in Workouts
+102vwuv|Clear {0} gates
+1ku52y2|Gate emblems
+86fcaf|First Gate
+1xejf8o|Ten Gates
+17dgx0|Fifty Gates
+kymjzw|Highest Rank
+la5bt5|Red Light
+afq2vr|Clear {0} red gates
+1higve|Daily targets
+pso85s|First Target
+dlovuz|Finish a daily target
+lo6m1k|Ten Targets
+14nky9w|Finish {0} daily targets
+lzao01|Fifty Targets
+1wsrhvs|A Hundred Targets
+nlv8xk|Warm-up
+15rowh4|Finish your target {0} days in a row
+1on0ww7|A Week Without Misses
+91og5j|A Month of Will
+1wyogoy|XP and friends
+1cispj|A Thousand XP
+1f6i0k3|Earn {0} XP in total
+seux02|Ten Thousand XP
+n471aa|First Ally
+j79ll2|Add a friend
+85jeno|Your Own Guild
+5oqbxa|Add {0} friends
+5ds3bg|Recruiter
+1m2z8p0|A friend joined through your link
+510h92|Collector
+1jknyzw|Buy an exclusive emblem
+1mgibs9|Unlocked
+1lp7qp1|gates cleared
+12ijnww|daily targets
+1rx639q|Gates cleared
+wsrs1x|Study {0} · Workouts {1}
+19gtwzt|Clear gates to earn these emblems. Tap one you've earned to make it your avatar.
+1u88dae|Cleared before ranks were counted: {0}.

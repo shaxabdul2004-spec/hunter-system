@@ -490,6 +490,42 @@ def test_exclusive_emblems_are_bought_with_credits(browser):
     assert errors == []
 
 
+def test_achievements_and_gate_emblems(browser):
+    page, errors = open_page(browser, "index.html")
+    as_guest(page, name="Рин")
+    me = uid(page)
+    # the old gate emblems are no longer free
+    settings(page)
+    assert page.locator("#settings [data-act='av-pick'][data-id='p:6']").count() == 0
+    assert page.locator("#settings [data-act='av-gate']").count() == 8      # all gate emblems locked
+    page.keyboard.press("Escape")
+    page.locator(".seg [data-app='ach']").click()
+    page.wait_for_selector("#ach .alist")
+    assert page.locator("#ach .ach.ok").count() == 0
+    # cleared gates in Workouts (2 of rank C, 1 red), and 3 finished days in a row
+    page.evaluate("""k => { const s = JSON.parse(localStorage.getItem(k) || '{}');
+        s.gatesCleared = 3; s.redCleared = 1; s.gr = [0, 0, 2, 0, 0, 0, 1];
+        s.history = ['2020-01-01', '2020-01-02', '2020-01-03'].map(d => ({d, xp: 30, q: 1}));
+        localStorage.setItem(k, JSON.stringify(s)); }""", f"sys-train-v1:{me}")
+    page.reload()
+    page.wait_for_selector("#ach .alist")
+    page.wait_for_selector("#toast:not([hidden])")               # "achievement unlocked"
+    tiles = page.locator("#ach .gtile")
+    assert tiles.nth(2).inner_text().split() == ["C", "2"] and "on" in tiles.nth(2).get_attribute("class")
+    assert tiles.nth(5).inner_text().split() == ["S", "1"]       # rank N counts as S
+    done = page.locator("#ach .ach.ok").all_inner_texts()
+    assert any("Первые врата" in t for t in done) and any("Разогрев" in t for t in done)
+    assert not any("Десять врат" in t for t in done)
+    # earned: E, D, C, B, A, S (an N gate is above S), red; not yet: 50 gates
+    assert page.locator("#ach [data-act='av-pick'][data-id^='g:']").count() == 7
+    page.locator("#ach [data-act='av-gate'][data-id='7']").click()
+    assert "50" in page.inner_text("#achMsg")
+    page.locator("#ach [data-act='av-pick'][data-id='g:6']").click()
+    assert store(page, f"hs-profile-{me}")["avatar"] == "g:6"
+    assert page.locator("#meBtn .av.gt").count() == 1
+    assert errors == []
+
+
 def friend_link(page):
     page.locator(".seg [data-app='friends']").click()
     page.wait_for_selector("#frLink")

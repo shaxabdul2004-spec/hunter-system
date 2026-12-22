@@ -2045,7 +2045,7 @@ function defaultState(today){
   return {v:STATE_VERSION,name:$t('Охотник'),startDate:today,xp:0,strXp:0,intXp:0,title:null,intro:false,seenV:0,
     sound:true,ambient:true,vol:{sfx:.8,amb:.5},timerMode:'30',
     days:{},penalty:{active:false,forDate:null,missed:0,items:{},served:0},
-    gates:{day:null,list:[],total:0,hist:{}},timers:{},xpLog:{},
+    gates:{day:null,list:[],total:0,hist:{},rk:[0,0,0,0,0,0]},timers:{},xpLog:{},
     stats:{focusMin:0,breaks:0},boss:{claimed:{},defeated:0},
     cards:{custom:[],decks:[],hidden:LANG==='ru'?{}:Object.fromEntries(STARTER_DECK_LIST.map(d=>[d.id,true])),prog:{},daily:{},newPerDay:NEW_PER_DAY_DEFAULT},
     plans:[],updatedAt:0};
@@ -2331,6 +2331,8 @@ function claimGate(state,id){
   g.done=true;
   state.gates.total=(state.gates.total||0)+1;
   state.gates.hist[key]=(state.gates.hist[key]||0)+1;
+  if(!Array.isArray(state.gates.rk))state.gates.rk=[0,0,0,0,0,0];
+  state.gates.rk[g.rank]=(state.gates.rk[g.rank]||0)+1;   /* cleared gates by rank, for the Achievements page */
   return {gate:g,before,after:snap(state,key)};
 }
 
@@ -2622,6 +2624,8 @@ function normalizeState(raw){
       }).filter(Boolean);
     }
     if(isObj(g.hist))newest(g.hist,HISTORY_MAX).forEach(k=>{s.gates.hist[k]=Math.floor(num(g.hist[k],GATES_PER_DAY));});
+    if(Array.isArray(g.rk))s.gates.rk=[0,1,2,3,4,5].map(i=>Math.floor(num(g.rk[i],999999)));
+    else s.gates.list.forEach(c=>{if(c.done)s.gates.rk[c.rank]++;});   /* older saves: count what is known */
   }
   const tm=raw.timers;
   if(isObj(tm))Object.keys(tm).slice(0,60).forEach(k=>{

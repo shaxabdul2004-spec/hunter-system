@@ -22,7 +22,7 @@ The ready-made flashcard decks are in Russian (see below). In the other language
    - **Guest.** No email needed. You can link an email later in Settings so you don't lose your progress. A guest who logs out can't get back into that guest account, so the app warns first.
    - **Google, Apple, GitHub.** These work once online accounts are switched on. Until then the buttons explain this instead of failing.
 2. **Answer a few questions:**
-   - your name or nickname, and an avatar if you like: one of 12 emblems or your own photo;
+   - your name or nickname, and an avatar if you like: one of 10 emblems or your own photo;
    - your current form (push-ups, pull-ups, squats, plank), or pick a level and the numbers fill in;
    - up to three goals (strength, weight loss, endurance, study, a foreign language, discipline), plus an optional goal in your own words;
    - details: target numbers, study hours per day, subjects, the language you're learning;
@@ -50,6 +50,11 @@ Tap your avatar (top left on a phone, in the side panel on a laptop). Settings h
 
 - **Profile.** Pick an emblem or upload a photo (it is cropped to a small square), change your name in both parts at once, and link an email to a guest account.
 - **Exclusive emblems.** Under the avatars there are 8 exclusive emblems (150 to 1000 credits). You earn 10 credits for every finished daily target (a Study day or a Workouts quest) and 100 for every friend who joined through your link. Tap a locked emblem once to see its price and again to buy it. Bought emblems stay yours even after a progress reset. The balance is also shown in the side panel on a laptop.
+- **Gate emblems.** 8 more emblems can't be bought: you earn them by clearing gates in Study or Workouts. There is one for a gate of each rank E to S (that rank or higher), one for a red gate and one for 50 gates.
+
+### Achievements
+
+The 4th tab shows your achievements: 20 of them (gates, daily targets, streaks, XP, friends, emblems), each with its progress. It also shows how many gates you cleared of each rank, plus red gates, and the gate emblems you have earned. Tap an earned emblem to make it your avatar. When you earn something new, a short message says so.
 - **Goal and plan.** See your goal and deadline, change the goal and plan, or retake the fitness test. A new plan starts today; past days and XP stay.
 - **Language.**
 - **Sound.** Sound effects and music for both parts.
@@ -185,7 +190,7 @@ The tests open every page in a real browser (Chromium, phone-sized) and fail on 
 - **Accounts:** email sign-up and log-in (wrong password, an unknown email, an email used twice), guest log-in, and two accounts on one device keeping separate progress. Also reset, logout (with the guest warning), and deleting an account with all its data.
 - **First run:** the questions build a plan that grows towards the goal and shows up in Tasks and on Home.
 - **Settings:** a new name and the sound setting reach both parts.
-- **Avatars and friends:** choosing an emblem or a photo, an invite link from one player to another, the leaderboard, the duel, the +10% bonus on a finished day (and taking it back), buying an exclusive emblem with credits (and being refused without enough), removing a friend, and the same with online accounts (against a stand-in for Firebase).
+- **Avatars and friends:** choosing an emblem or a photo, an invite link from one player to another, the leaderboard, the duel, the +10% bonus on a finished day (and taking it back), buying an exclusive emblem with credits (and being refused without enough), the achievements page with gates counted by rank and gate emblems earned by clearing gates, removing a friend, and the same with online accounts (against a stand-in for Firebase).
 - **Languages:** switching language, following the browser's language, and no Russian left in any tab in English, Spanish, Chinese and Hindi. Every phrase must have every translation.
 - **The two parts:** every tab, a custom plan, past days and old saves keeping their plan, and decks (create, edit, hide, delete).
 - **Phones and files:** nothing scrolls sideways on a 360 px phone (also in Spanish and Hindi), and the phone-install and offline files are complete.

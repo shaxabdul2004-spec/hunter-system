@@ -86,8 +86,9 @@
         '<path d="M24 23v4.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="29.6" r="1" fill="#fff"/>';
     }
   ];
+  var FREE = [0, 1, 2, 3, 4, 5, 8, 9, 10, 11];       /* 6 and 7 (the gates) are earned now, see GATES */
   var PHOTO = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
-  function avatarOk(a){ return typeof a === 'string' && (/^p:\d{1,2}$/.test(a) ? +a.slice(2) < EMBLEMS.length : /^x:\d$/.test(a) ? +a.slice(2) < 8 : a.length < 60000 && PHOTO.test(a)); }
+  function avatarOk(a){ return typeof a === 'string' && (/^p:\d{1,2}$/.test(a) ? +a.slice(2) < EMBLEMS.length : /^[xg]:\d$/.test(a) ? +a.slice(2) < 8 : a.length < 60000 && PHOTO.test(a)); }
   function presetSvg(i){
     var id = 'em' + i;
     return '<svg viewBox="0 0 48 48" aria-hidden="true"><defs>' +
@@ -154,6 +155,52 @@
       '<filter id="' + id + 'g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
       '</defs><rect width="48" height="48" fill="url(#' + id + 'bg)"/>' + EXCL[i].draw(id) + '</svg>';
   }
+  /* gate emblems: not sold and not free, they are earned by clearing gates (in Study or Workouts).
+     'g:0'..'g:5' a gate of rank E..S (or higher), 'g:6' a red gate, 'g:7' 50 gates in all. */
+  var RANK_L = ['E', 'D', 'C', 'B', 'A', 'S'];
+  function rankMark(c, letter){
+    return function(){
+      return '<rect x="17" y="35.5" width="14" height="10" rx="2" fill="#04060f" stroke="' + c + '" stroke-width="1.1"/>' +
+        '<text x="24" y="43.6" text-anchor="middle" font-family="Rajdhani,Montserrat,Arial,sans-serif" font-weight="700" font-size="9.5" fill="' + c + '">' + letter + '</text>';
+    };
+  }
+  var GATES = [
+    {c1: '#dfe5f7', c2: '#4a5580', mark: rankMark('#c3cbe4', 'E')},
+    {c1: '#a8ffcc', c2: '#0f8f4c', mark: rankMark('#45e08c', 'D')},
+    {c1: '#7fe3ff', c2: '#1a5cff', mark: rankMark('#4fb8ff', 'C')},
+    {c1: '#dcc2ff', c2: '#6a2cff', mark: rankMark('#b07bff', 'B')},
+    {c1: '#ffe9a8', c2: '#d98a00', mark: rankMark('#ffc94d', 'A')},
+    {c1: '#ffd0da', c2: '#ff2d6d', mark: rankMark('#ff4d6d', 'S')},
+    {c1: '#ff8a8a', c2: '#8a0012', mark: function(id){                                      /* red gate: cracks + "!" */
+      return '<g stroke="#ff3355" stroke-width="1.3" fill="none" stroke-linecap="round" filter="url(#' + id + 'g)"><path d="M7 10l4 3-1 4 3 2"/><path d="M41 12l-3.5 2.5 1 4-3 2.5"/><path d="M9 39l3.5-3 3 1"/></g>' +
+        rankMark('#ff4d6d', '!')(); }},
+    {c1: '#fff3c4', c2: '#ff9d00', mark: function(id){                                      /* gate lord: a crown over the gate */
+      return '<path d="M15.5 9.5 14 3.5l4.5 3 5.5-5 5.5 5 4.5-3-1.5 6z" fill="#ffc94d" stroke="#fff0c2" stroke-width=".8" filter="url(#' + id + 'g)"/>' +
+        '<ellipse cx="24" cy="24" rx="15.5" ry="19" fill="none" stroke="#ffd36b" stroke-width="1.2" stroke-dasharray="2 2.5"/>'; }}
+  ];
+  function gateSvg(i){
+    var id = 'gt' + i, x = GATES[i];
+    return '<svg viewBox="0 0 48 48" aria-hidden="true"><defs>' +
+      '<radialGradient id="' + id + 'bg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#0f1a40"/><stop offset="1" stop-color="#02030a"/></radialGradient>' +
+      '<filter id="' + id + 'b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2"/></filter>' +
+      '<filter id="' + id + 'g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+      '</defs><rect width="48" height="48" fill="url(#' + id + 'bg)"/>' + gate(x.c1, x.c2)(id) + x.mark(id) + '</svg>';
+  }
+  var GATE_LORD = 50;
+  function gateName(i){ return i < 6 ? T('Врата ранга {0}', RANK_L[i]) : i === 6 ? T('Красные врата') : T('Владыка врат'); }
+  function gateNeed(i){
+    return i === 0 ? T('Пройди любые врата') : i < 6 ? T('Пройди врата ранга {0} или выше', RANK_L[i]) :
+      i === 6 ? T('Пройди красные врата в Тренировках') : T('Пройди {0} врат', GATE_LORD);
+  }
+  /* [have, need] for each gate emblem */
+  function gateProg(g){
+    return GATES.map(function(_, i){
+      if (i === 0) return [g.t, 1];
+      if (i < 6){ var n = 0; for (var j = i; j < 6; j++) n += g.rk[j]; return [n, 1]; }
+      return i === 6 ? [g.red, 1] : [g.t, GATE_LORD];
+    });
+  }
+  function gatesWon(uid){ return gateProg(stats(uid).g).map(function(x, i){ return x[0] >= x[1] ? 'g:' + i : ''; }).filter(Boolean); }
   var CREDITS_TARGET = 10, CREDITS_FRIEND = 100;
   function owned(p){ return (p && Array.isArray(p.owned) ? p.owned : []).filter(function(x){ return /^x:\d$/.test(x) && +x.slice(2) < EXCL.length; }); }
   function credits(uid, p){
@@ -164,12 +211,13 @@
   /* av: 'p:<n>' (a ready-made emblem), 'x:<n>' (an exclusive one), a photo (data URL) or nothing (the first letter of the name) */
   function avatarHtml(av, name, cls){
     var inner;
-    var ex = avatarOk(av) && av.charAt(0) === 'x';
+    var ex = avatarOk(av) && av.charAt(0) === 'x', gt = avatarOk(av) && av.charAt(0) === 'g';
     if (avatarOk(av) && av.charAt(0) === 'p') inner = presetSvg(+av.slice(2));
     else if (ex) inner = exclSvg(+av.slice(2));
+    else if (gt) inner = gateSvg(+av.slice(2));
     else if (avatarOk(av)) inner = '<img src="' + av + '" alt="">';
     else inner = '<b>' + esc((String(name || '?').trim().charAt(0) || '?').toUpperCase()) + '</b>';
-    return '<span class="av' + (ex ? ' ex' : '') + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + inner + '</span>';
+    return '<span class="av' + (ex ? ' ex' : gt ? ' gt' : '') + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + inner + '</span>';
   }
   function avatarPicker(cur, name){
     var u = me(), p = prof(), have = owned(p), bal = u ? credits(u.id, p) : 0;
@@ -182,15 +230,28 @@
     var excl = '<div class="exhead"><span class="lb">' + T('Эксклюзивные') + '</span><b class="cr">' + esc(T('Кредиты: {0}', HS.num(bal))) + '</b></div>' +
       '<p class="note">' + esc(T('Кредиты даются за каждую выполненную дневную цель (+{0}) и за каждого друга, который пришёл по твоей ссылке (+{1}).', CREDITS_TARGET, CREDITS_FRIEND)) + '</p>' +
       '<div class="avpick shop" role="group" aria-label="' + esc(T('Эксклюзивные')) + '">' + shop + '</div><div class="msg" id="shopMsg" role="status"></div>';
-    var cells = EMBLEMS.map(function(_, i){
+    var cells = FREE.map(function(i, n){
       var v = 'p:' + i;
-      return '<button type="button" class="avp" data-act="av-pick" data-id="' + v + '" aria-pressed="' + (cur === v) + '" aria-label="' + esc(T('Эмблема {0}', i + 1)) + '">' + avatarHtml(v) + '</button>';
+      return '<button type="button" class="avp" data-act="av-pick" data-id="' + v + '" aria-pressed="' + (cur === v) + '" aria-label="' + esc(T('Эмблема {0}', n + 1)) + '">' + avatarHtml(v) + '</button>';
     }).join('');
+    if (FREE.indexOf(+String(cur).slice(2)) < 0 && /^p:/.test(cur || '') && avatarOk(cur))      /* an old gate emblem someone already wears */
+      cells += '<button type="button" class="avp" data-act="av-pick" data-id="' + cur + '" aria-pressed="true">' + avatarHtml(cur) + '</button>';
+    if (p.done && u) excl = '<span class="lb exl">' + T('Эмблемы врат') + '</span>' + gatePicker(u.id, cur, 'shopMsg') + excl;
     var photo = avatarOk(cur) && cur.charAt(0) === 'd';
     return '<div class="avpick" role="group" aria-label="' + esc(T('Аватар')) + '">' +
       '<button type="button" class="avp" data-act="av-pick" data-id="" aria-pressed="' + !avatarOk(cur) + '" aria-label="' + esc(T('Первая буква имени')) + '">' + avatarHtml('', name) + '</button>' + cells +
       '<label class="avp up' + (photo ? ' on' : '') + '" for="avFile" title="' + esc(T('Своё фото')) + '">' + (photo ? avatarHtml(cur) : '<span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>') +
       '<small>' + T('Фото') + '</small></label><input type="file" id="avFile" accept="image/*" hidden></div>' + (p.done ? excl : '');
+  }
+  /* the gate emblems as buttons: earned ones are put on, locked ones say how to earn them */
+  function gatePicker(uid, cur, msgId){
+    var pr = gateProg(stats(uid).g);
+    return '<div class="avpick gates" role="group" aria-label="' + esc(T('Эмблемы врат')) + '">' + GATES.map(function(_, i){
+      var v = 'g:' + i, nm = gateName(i), ok = pr[i][0] >= pr[i][1];
+      return ok ? '<button type="button" class="avp gt" data-act="av-pick" data-id="' + v + '" aria-pressed="' + (cur === v) + '" aria-label="' + esc(nm) + '" title="' + esc(nm) + '">' + avatarHtml(v) + '<small>' + esc(nm) + '</small></button>'
+        : '<button type="button" class="avp gt locked" data-act="av-gate" data-id="' + i + '" data-msg="' + msgId + '" aria-label="' + esc(nm + ': ' + gateNeed(i)) + '" title="' + esc(gateNeed(i)) + '">' + avatarHtml(v) +
+          '<small>' + ICO.lock + (pr[i][1] > 1 ? HS.num(pr[i][0]) + '/' + HS.num(pr[i][1]) : esc(i < 6 ? RANK_L[i] : '!')) + '</small></button>';
+    }).join('') + '</div>';
   }
   /* buying: the first tap shows the price, the second one buys */
   function buy(btn, v){
@@ -248,7 +309,14 @@
     if (isKey(w.day)){ if (inWeek(w.day)) wx += +w.todayXp || 0; if (w.quest && w.quest.claimed) hit(w.day); }
     var st = 0, k = done[t] ? t : addDays(t, -1);
     while (done[k] && st < 4000){ st++; k = addDays(k, -1); }
-    return {wk: mon, wx: Math.max(0, Math.round(wx)), wt: wt, st: st, tx: Math.max(0, Math.round((+s.xp || 0) + (+w.totalXp || 0))), tt: tt, today: !!done[t]};
+    var best = 0, run = 0, prev = '';
+    Object.keys(done).sort().forEach(function(d){ run = prev && addDays(prev, 1) === d ? run + 1 : 1; prev = d; if (run > best) best = run; });
+    /* gates: Study keeps gates.total and gates.rk (by rank E..S), Workouts gatesCleared, redCleared and gr (E..S, N) */
+    var sg = s.gates && typeof s.gates === 'object' ? s.gates : {}, srk = Array.isArray(sg.rk) ? sg.rk : [], wrk = Array.isArray(w.gr) ? w.gr : [];
+    var rk = RANK_L.map(function(_, i){ return num(srk[i], 1e6) + num(wrk[i], 1e6) + (i === 5 ? num(wrk[6], 1e6) : 0); });
+    var gs = num(sg.total, 1e6), gw = num(w.gatesCleared, 1e6);
+    var g = {t: Math.max(gs + gw, rk.reduce(function(a, b){ return a + b; }, 0)), s: gs, w: gw, red: num(w.redCleared, 1e6), rk: rk};
+    return {wk: mon, wx: Math.max(0, Math.round(wx)), wt: wt, st: st, tx: Math.max(0, Math.round((+s.xp || 0) + (+w.totalXp || 0))), tt: tt, best: Math.max(best, st), g: g, today: !!done[t]};
   }
 
   /* ---------- this player's friends ---------- */
@@ -290,7 +358,7 @@
   function prof(){ return (ctx && ctx.profile()) || {}; }
   function myCard(){
     var u = me(), p = prof(), st = stats(u.id), s = load(u.id);
-    var a = avatarOk(p.avatar) && /^[px]:/.test(p.avatar) ? p.avatar : avatarOk(p.avatarSm) ? p.avatarSm : '';
+    var a = avatarOk(p.avatar) && /^[pxg]:/.test(p.avatar) ? p.avatar : avatarOk(p.avatarSm) ? p.avatarSm : '';
     return {v: 1, id: u.id, n: p.name || u.name || '?', a: a, wk: st.wk, wx: st.wx, wt: st.wt, st: st.st, tx: st.tx, at: Date.now(), inv: s.invitedBy || ''};
   }
   function myLink(){ return linkFor(myCard()); }
@@ -384,6 +452,7 @@
     return {s: s, list: list, k: k, mine: mine};
   }
   var ICO = {
+    lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v10h-13z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>',
     share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
     fire: '<svg viewBox="0 0 24 24" aria-hidden="true" class="fi"><path d="M12 22c-4.2 0-7-2.8-7-6.6 0-3.9 3.2-5.9 3.8-10 2.6 1.6 3.9 3.9 4.1 5.8 1-1 1.6-2.4 1.7-3.7 2.6 2 4.4 5 4.4 7.9 0 3.8-2.8 6.6-7 6.6z" fill="currentColor"/></svg>'
@@ -482,6 +551,8 @@
 
   document.addEventListener('click', function(e){
     var sb = e.target.closest('[data-act="av-buy"]'); if (sb && me()){ buy(sb, sb.dataset.id); return; }
+    var gb = e.target.closest('[data-act="av-gate"]');
+    if (gb && me()){ var m = document.getElementById(gb.dataset.msg); if (m){ m.textContent = gateName(+gb.dataset.id) + ': ' + gateNeed(+gb.dataset.id); m.className = 'msg'; } return; }
     var b = e.target.closest('[data-act^="fr-"]'); if (!b || !me()) return;
     var id = b.dataset.id, u = me();
     switch (b.dataset.act){
@@ -503,14 +574,100 @@
     if (e.key === 'Escape' && $('#duel') && !$('#duel').hidden){ view.open = null; $('#duel').hidden = true; }
   });
 
+  /* ---------- achievements ---------- */
+  function ACH(uid){
+    var st = stats(uid), g = st.g, fs = load(uid).friends, inv = fs.filter(function(f){ return f.inv; }).length;
+    var ex = owned(prof()).length;
+    function a(id, ico, n, d, v, goal){ return {id: id, ico: ico, n: n, d: d, v: Math.min(v, goal), goal: goal, ok: v >= goal}; }
+    return [
+      {h: T('Врата'), list: [
+        a('g1', 'gate', T('Первые врата'), T('Пройди любые врата'), g.t, 1),
+        a('g10', 'gate', T('Десять врат'), T('Пройди {0} врат', 10), g.t, 10),
+        a('g50', 'gate', T('Пятьдесят врат'), T('Пройди {0} врат', 50), g.t, 50),
+        a('g100', 'gate', T('Сто врат'), T('Пройди {0} врат', 100), g.t, 100),
+        a('gs', 'gate', T('Высший ранг'), T('Пройди врата ранга {0} или выше', 'S'), g.rk[5], 1),
+        a('red1', 'red', T('Красный свет'), T('Пройди красные врата в Тренировках'), g.red, 1),
+        a('red10', 'red', T('Покоритель красных врат'), T('Пройди {0} красных врат', 10), g.red, 10)]},
+      {h: T('Дневные цели'), list: [
+        a('t1', 'check', T('Первая цель'), T('Выполни дневную цель'), st.tt, 1),
+        a('t10', 'check', T('Десять целей'), T('Выполни {0} дневных целей', 10), st.tt, 10),
+        a('t50', 'check', T('Полсотни целей'), T('Выполни {0} дневных целей', 50), st.tt, 50),
+        a('t100', 'check', T('Сотня целей'), T('Выполни {0} дневных целей', 100), st.tt, 100),
+        a('s3', 'fire', T('Разогрев'), T('Выполняй цель {0} дн. подряд', 3), st.best, 3),
+        a('s7', 'fire', T('Неделя без пропусков'), T('Выполняй цель {0} дн. подряд', 7), st.best, 7),
+        a('s30', 'fire', T('Месяц воли'), T('Выполняй цель {0} дн. подряд', 30), st.best, 30)]},
+      {h: T('Опыт и друзья'), list: [
+        a('x1k', 'star', T('Тысяча опыта'), T('Набери {0} XP за всё время', HS.num(1000)), st.tx, 1000),
+        a('x10k', 'star', T('Десять тысяч опыта'), T('Набери {0} XP за всё время', HS.num(10000)), st.tx, 10000),
+        a('f1', 'users', T('Первый союзник'), T('Добавь друга'), fs.length, 1),
+        a('f5', 'users', T('Своя гильдия'), T('Добавь {0} друзей', 5), fs.length, 5),
+        a('inv1', 'users', T('Вербовщик'), T('Друг пришёл по твоей ссылке'), inv, 1),
+        a('ex1', 'crown', T('Коллекционер'), T('Купи эксклюзивную эмблему'), ex, 1)]}
+    ];
+  }
+  var AICO = {
+    gate: '<ellipse cx="12" cy="12" rx="6.5" ry="8.5"/><path d="M12 6.5c3 .5 4.3 3 3.6 5.6S12 16 10 14.5s-1.4-4.3.7-5 3 1.4 1.8 2.4"/>',
+    red: '<ellipse cx="12" cy="12" rx="6.5" ry="8.5"/><path d="M12 8v4.5M12 15.5v.5"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    fire: '<path d="M12 21c-3.6 0-6-2.4-6-5.6 0-3.3 2.7-5 3.2-8.4 2.2 1.4 3.3 3.3 3.5 4.9.9-.8 1.4-2 1.4-3.1 2.2 1.7 3.9 4.2 3.9 6.7 0 3.2-2.4 5.5-6 5.5z"/>',
+    star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
+    users: '<path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19c.5-3.3 2.6-5.2 5.5-5.2s5 1.9 5.5 5.2M16 5.4a3 3 0 0 1 0 5.4M17.5 13.9c1.7.7 2.7 2.3 3 4.8"/>',
+    crown: '<path d="M4.5 17.5 3.5 7.5l5 4 3.5-6 3.5 6 5-4-1 10z"/>'
+  };
+  function aKey(uid){ return NS + '-ach-' + uid; }
+  /* names of what was earned since the last look; the first look only remembers */
+  function fresh(){
+    var u = me(); if (!u) return [];
+    var got = [], names = {};
+    ACH(u.id).forEach(function(grp){ grp.list.forEach(function(x){ if (x.ok){ got.push(x.id); names[x.id] = x.n; } }); });
+    gatesWon(u.id).forEach(function(v){ got.push(v); names[v] = gateName(+v.slice(2)); });
+    var seen = get(aKey(u.id));
+    put(aKey(u.id), got);
+    if (!Array.isArray(seen)) return [];
+    return got.filter(function(x){ return seen.indexOf(x) < 0; }).map(function(x){ return {id: x, n: names[x], gate: x.charAt(0) === 'g'}; });
+  }
+  function renderAch(){
+    var el = $('#ach'), u = me(); if (!el || !u) return;
+    var st = stats(u.id), g = st.g, groups = ACH(u.id), all = 0, ok = 0, cur = prof().avatar;
+    groups.forEach(function(x){ x.list.forEach(function(y){ all++; if (y.ok) ok++; }); });
+    var pr = gateProg(g), won = pr.filter(function(x){ return x[0] >= x[1]; }).length;
+    var known = g.rk.reduce(function(a, b){ return a + b; }, 0);
+    var tiles = RANK_L.map(function(L, i){
+      return '<div class="gtile r' + i + (g.rk[i] ? ' on' : '') + '"><b>' + L + '</b><span>' + HS.num(g.rk[i]) + '</span></div>';
+    }).join('') + '<div class="gtile red' + (g.red ? ' on' : '') + '"><b>!</b><span>' + HS.num(g.red) + '</span></div>';
+    var list = groups.map(function(grp){
+      return '<h3 class="ach-h">' + esc(grp.h) + '</h3><ul class="alist">' + grp.list.map(function(x){
+        return '<li class="ach' + (x.ok ? ' ok' : '') + '"><span class="aico ' + x.ico + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + AICO[x.ico] + '</svg></span>' +
+          '<span class="at"><b>' + esc(x.n) + '</b><small>' + esc(x.d) + '</small>' +
+          (x.ok ? '' : '<i class="meter"><i style="width:' + Math.round(x.v / x.goal * 100) + '%"></i></i>') + '</span>' +
+          '<span class="av2">' + (x.ok ? '<svg viewBox="0 0 24 24" aria-label="' + esc(T('Получено')) + '"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : HS.num(x.v) + '/' + HS.num(x.goal)) + '</span></li>';
+      }).join('') + '</ul>';
+    }).join('');
+    el.innerHTML = '<div class="fr achs">' +
+      '<section class="win top"><div class="win-h"><span class="tt">' + T('Достижения') + '</span><span class="r">' + ok + '/' + all + '</span></div><div class="win-b">' +
+        '<i class="meter big"><i style="width:' + Math.round(ok / all * 100) + '%"></i></i>' +
+        '<div class="kpis"><div><b>' + HS.num(g.t) + '</b><span>' + T('врат пройдено') + '</span></div><div><b>' + HS.num(st.tt) + '</b><span>' + T('дневных целей') + '</span></div>' +
+        '<div><b>' + HS.num(st.best) + '</b><span>' + T('лучшая серия') + '</span></div></div></div></section>' +
+      '<section class="win gatesw"><div class="win-h"><span class="tt">' + T('Пройденные врата') + '</span><span class="r">' + esc(T('Учёба {0} · Тренировки {1}', HS.num(g.s), HS.num(g.w))) + '</span></div><div class="win-b">' +
+        '<div class="gtiles">' + tiles + '</div>' +
+        (g.t > known ? '<p class="note">' + esc(T('Пройдено до начала подсчёта рангов: {0}.', HS.num(g.t - known))) + '</p>' : '') +
+        '<div class="exhead"><span class="lb">' + T('Эмблемы врат') + '</span><b class="cr">' + won + '/' + GATES.length + '</b></div>' +
+        '<p class="note">' + T('Проходи врата, чтобы получить эти эмблемы. Нажми на полученную, чтобы поставить её аватаром.') + '</p>' +
+        gatePicker(u.id, cur, 'achMsg') + '<div class="msg" id="achMsg" role="status"></div>' +
+      '</div></section>' +
+      '<section class="win alls"><div class="win-b">' + list + '</div></section>' +
+    '</div>';
+  }
+
   HS.social = {
     init: function(c){ ctx = c; },
     avatarHtml: avatarHtml, avatarPicker: avatarPicker, avatarOk: avatarOk, photoAvatar: photoAvatar,
-    owns: function(p, v){ return owned(p).indexOf(v) >= 0; }, credits: credits,
+    owns: function(p, v){ var u = me(); return /^g:/.test(v) ? !!u && gatesWon(u.id).indexOf(v) >= 0 : owned(p).indexOf(v) >= 0; }, credits: credits,
+    renderAch: renderAch, fresh: fresh,
     stats: stats, bonus: function(uid){ return bonusOf(load(uid)); }, load: load, save: save,
     render: render, sync: sync, publish: publish, accept: accept,
     readLink: readLink, myLink: myLink, fromAddress: fromAddress, setPending: setPending, pending: pending, takePending: takePending,
-    forget: function(uid){ del(sKey(uid)); },
+    forget: function(uid){ del(sKey(uid)); del(aKey(uid)); },
     closeDuel: function(){ view.open = null; var d = $('#duel'); if (d) d.hidden = true; }
   };
 })();

@@ -577,6 +577,15 @@ input[type=number]:focus-visible,select:focus-visible{outline:2px solid var(--gl
 
 /* phones: 16px fields stop iOS from zooming in on focus */
 @media(hover:none) and (pointer:coarse){input[type=text],input[type=number],textarea,select{font-size:16px}}
+
+/* ---------- laptops: a wider page, Home cards in two columns ---------- */
+@media(min-width:980px){
+  .top-in,.wrap{max-width:1180px}
+  #homeRest{display:block;columns:2;column-gap:16px}
+  #homeRest>*{break-inside:avoid;margin-bottom:16px}
+}
+/* inside the platform the side panel already shows the name of the app */
+.in-hs .brand{display:none!important}
 </style>
 
 <header class="top"><div class="top-in">
@@ -2191,6 +2200,18 @@ function priToggleCustom(state,key,id,on){
   const before=snap(state,key);p.done=on;return priResult(state,key,before,{on});
 }
 
+/* friends: every friend who joined through this player's invite (and joining through one) adds 10% to the
+   XP of a finished day, at most +50%. The platform keeps the number in <ns>-social-<user>. */
+function friendBonusPct(){
+  try{const H=window.HS,u=((H&&H.params&&H.params.get('u'))||'').replace(/[^\w-]/g,'').slice(0,64);if(!u)return 0;
+    const s=JSON.parse(localStorage.getItem(((H&&H.NS)||'hs')+'-social-'+u)),p=s?Math.round(+s.bonus):0;return p>0?Math.min(50,p):0;}catch(e){return 0;}
+}
+/* the daily bonus for a finished day (and the friend bonus on top); taking a tick back takes both back */
+function dayBonus(state,day,key,tasks,complete){
+  if(complete&&!day.bonus){const fb=Math.round((DAILY_BONUS+tasks.reduce((a,t)=>a+(+t.xp||0),0))*friendBonusPct()/100);day.bonus=true;if(fb>0)day.fbx=fb;else delete day.fbx;addXp(state,DAILY_BONUS+fb,null,0,key);return{xp:DAILY_BONUS+fb,fb};}
+  if(!complete&&day.bonus){const fb=Math.max(0,+day.fbx||0);day.bonus=false;delete day.fbx;addXp(state,-(DAILY_BONUS+fb),null,0,key);return{xp:-(DAILY_BONUS+fb),fb:-fb};}
+  return{xp:0,fb:0};
+}
 function toggleTask(state,key,id,on){
   const tasks=tasksFor(state,key), t=tasks.find(x=>x.id===id);
   if(!t)return null;
@@ -2202,11 +2223,9 @@ function toggleTask(state,key,id,on){
   const sg=on?1:-1;
   addXp(state,sg*t.xp,t.stat,sg*t.xp,key);
   const complete=tasks.every(x=>day.done[x.id]);
-  let bonus=0;
-  if(complete&&!day.bonus){day.bonus=true;bonus=DAILY_BONUS;addXp(state,bonus,null,0,key);}
-  else if(!complete&&day.bonus){day.bonus=false;bonus=-DAILY_BONUS;addXp(state,bonus,null,0,key);}
+  const db=dayBonus(state,day,key,tasks,complete),bonus=db.xp;
   const pri=syncPri(state,key);
-  return {task:t,on,bonus,pri,complete,done:tasks.filter(x=>day.done[x.id]).length,before,after:snap(state,key)};
+  return {task:t,on,bonus,fb:db.fb,pri,complete,done:tasks.filter(x=>day.done[x.id]).length,before,after:snap(state,key)};
 }
 /* Close every finished day. Unfinished ones open the Penalty Zone. */
 function rollover(state,today){
@@ -2255,8 +2274,7 @@ function applyPlan(state,key,raw){
   Object.keys(day.done).forEach(id=>{if(!byId[id])delete day.done[id];});
   Object.keys(state.timers||{}).forEach(k=>{const i=k.indexOf('|');if(k.slice(0,i)===key&&!byId[k.slice(i+1)])delete state.timers[k];});
   const complete=now.length>0&&now.every(t=>day.done[t.id]);
-  if(complete&&!day.bonus){day.bonus=true;addXp(state,DAILY_BONUS,null,0,key);xp+=DAILY_BONUS;}
-  else if(!complete&&day.bonus){day.bonus=false;addXp(state,-DAILY_BONUS,null,0,key);xp-=DAILY_BONUS;}
+  xp+=dayBonus(state,day,key,now,complete).xp;
   if(day.pri){day.pri=day.pri.filter(p=>p.text!=null||byId[p.id]);if(!day.pri.length)delete day.pri;}
   xp+=syncPri(state,key);
   return {plan,xp,complete,before,after:snap(state,key)};
@@ -3187,6 +3205,7 @@ const LS_BASE='hunter-system-v1';
 const HS_USER=((window.HS&&HS.params&&HS.params.get('u'))||'').replace(/[^\w-]/g,'').slice(0,64);
 const LS_KEY=LS_BASE+(HS_USER?':'+HS_USER:'');
 const EMBED=window.parent!==window&&!!HS_USER;
+if(EMBED)document.documentElement.classList.add('in-hs');
 const HSNS=(window.HS&&HS.NS)||'hs';
 function hsGet(k){try{return JSON.parse(localStorage.getItem(HSNS+'-'+k+'-'+HS_USER));}catch(e){return null;}}
 function hsPut(k,v){try{localStorage.setItem(HSNS+'-'+k+'-'+HS_USER,JSON.stringify(v));}catch(e){}}
@@ -3945,6 +3964,7 @@ function doToggle(id,on,anchor){
   Snd.play(on?'check':'uncheck',r.done);
   if(on){floatText(anchor,'+'+r.task.xp+' XP');toast('EXP +'+r.task.xp,r.task.name+(r.task.block?$t(' · блок ')+r.task.block:''));}
   if(r.bonus>0)setTimeout(()=>{toast('DAILY CLEAR',$t('Все задания дня выполнены: +')+DAILY_BONUS+' XP','gold');Snd.play('daily');},350);
+  if(r.fb>0)setTimeout(()=>toast('FRIENDS',$t('Бонус друзей: +')+r.fb+' XP','gold'),1500);
   if(r.pri>0)priClearFx(r.bonus>0?1300:350);
   if(on)celebrate(r.before,r.after);
   checkBoss();
@@ -4130,7 +4150,7 @@ function onTimerEvents(k,ev,rec){
       state.stats.focusMin=(state.stats.focusMin||0)+TIMER_MODES[rec.mode].focus;
       let r=null;
       if(!(state.days[dk]&&(state.days[dk].done[id]||state.days[dk].closed)))r=toggleTask(state,dk,id,true);
-      if(r){toast('EXP +'+r.task.xp,r.task.name+$t(' · блок закрыт таймером'));if(r.bonus>0)setTimeout(()=>toast('DAILY CLEAR',$t('Все задания дня выполнены: +')+DAILY_BONUS+' XP','gold'),350);}
+      if(r){toast('EXP +'+r.task.xp,r.task.name+$t(' · блок закрыт таймером'));if(r.bonus>0)setTimeout(()=>toast('DAILY CLEAR',$t('Все задания дня выполнены: +')+DAILY_BONUS+' XP','gold'),350);if(r.fb>0)setTimeout(()=>toast('FRIENDS',$t('Бонус друзей: +')+r.fb+' XP','gold'),1500);}
       Snd.play(TIMER_MODES[rec.mode].brk>0&&!rec.done?'phaseBreak':'alarm');
       if(TIMER_MODES[rec.mode].brk>0)toast('BREAK',$t('Фокус закончен. Перерыв ')+TIMER_MODES[rec.mode].brk+$t(' мин'),'gold');
       buzz([200,100,200]);

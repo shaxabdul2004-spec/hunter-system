@@ -3,9 +3,9 @@
    separate saves. The shell talks to the parts with postMessage ({hs:1, type:...}). */
 (function(){
   'use strict';
-  var HS = window.HS, T = HS.T, P = HS.plan, A = HS.auth, NS = HS.NS;
+  var HS = window.HS, T = HS.T, P = HS.plan, A = HS.auth, NS = HS.NS, S = HS.social;
   var BASES = {study: 'hunter-system-v1', workout: 'sys-train-v1'};
-  var APPS = ['study', 'workout'];
+  var APPS = ['study', 'workout'], VIEWS = ['study', 'workout', 'friends'];
   var KEY_APP = NS + '-app', KEY_LEGACY = NS + '-legacy-claimed';
   var VERSION = '2.0';
 
@@ -75,6 +75,8 @@
   function showScreen(html){
     var s = $('#screen'); s.innerHTML = html; s.hidden = false; s.scrollTop = 0;
     $('#bar').hidden = true; APPS.forEach(function(a){ $('#f-' + a).hidden = true; });
+    $('#friends').hidden = true; if (S) S.closeDuel();
+    document.body.dataset.view = 'screen';
   }
   function busy(){ showScreen('<div class="wrap"><div class="spin" role="status" aria-label="' + esc(T('Загрузка')) + '"></div></div>'); }
 
@@ -103,9 +105,15 @@
         (!online || provs.indexOf('guest') >= 0 ? '<div class="or">' + T('или') + '</div><button class="btn" data-act="guest">' + T('Продолжить как гость') + '</button>' : '') +
         '<p class="note">' + (online ? T('С аккаунтом прогресс сохраняется онлайн и доступен на всех устройствах.') : T('Аккаунты и прогресс хранятся на этом устройстве. Вход через Google, Apple и GitHub работает, когда к сайту подключены онлайн-аккаунты.')) + '</p>';
     }
-    showScreen('<div class="wrap"><div class="topline"><span></span>' + langSelect() + '</div>' +
-      '<div class="logo"><b>HUNTER SYSTEM</b><span>' + T('Учёба и тренировки как в игре: квесты, опыт, ранги') + '</span></div>' +
-      '<div class="card stack" id="authCard">' + body + '<div class="msg" id="aMsg" role="alert"></div></div></div>');
+    var inv = S.pending();
+    var invite = inv ? '<div class="invite-note">' + S.avatarHtml(inv.a, inv.n) + '<p>' + esc(T('{0} зовёт тебя в Hunter System. Зарегистрируйся: вы сможете соревноваться, и оба получите +10% опыта за дневные цели.', inv.n)) + '</p></div>' : '';
+    var feats = [['⚔', T('Ежедневные квесты'), T('План тренировок и учёбы на каждый день')],
+                 ['◆', T('Ранги от E до S'), T('Опыт, уровни и награды за каждое дело')],
+                 ['⚑', T('Битвы с друзьями'), T('Таблица недели и дуэли один на один')]];
+    showScreen('<div class="wrap auth"><div class="topline"><span class="sysmark">' + T('Система') + '</span>' + langSelect() + '</div>' +
+      '<div class="auth-grid"><div class="hero"><div class="logo"><small>' + T('Пробуждение игрока') + '</small><b>HUNTER <br>SYSTEM</b><span>' + T('Учёба и тренировки как в игре: квесты, опыт, ранги') + '</span></div>' +
+      '<ul class="feats">' + feats.map(function(f){ return '<li><i aria-hidden="true">' + f[0] + '</i><span><b>' + esc(f[1]) + '</b><small>' + esc(f[2]) + '</small></span></li>'; }).join('') + '</ul></div>' +
+      '<div class="authcol">' + invite + '<div class="card stack" id="authCard"><div class="sys-title"><i aria-hidden="true">!</i>' + T('Уведомление') + '</div>' + body + '<div class="msg" id="aMsg" role="alert"></div></div></div></div></div>');
     var f = $('#eForm');
     if (f){ f.addEventListener('submit', function(e){ e.preventDefault(); emailGo(); }); var first = $('#eName') || $('#eMail'); if (first) first.focus({preventScroll: true}); }
   }
@@ -183,8 +191,19 @@
       if (profile && profile.done){
         showApp();
         if (st){ openSettings(); var w = $('#settings .sheet-win'); if (w) w.scrollTop = st.top || 0; }
+        else takeInvite(false);
       }
       else startQuestions(false, nameHint || u.name || '');
+    });
+  }
+
+  /* a friend's invite link: a new player joins through it (bonus for both), anyone else just adds the friend */
+  function takeInvite(isNew){
+    var card = S.takePending(); if (!card || !user) return;
+    S.accept(card, isNew).then(function(r){
+      if (r.error) return;
+      show('friends', true); updateMe();
+      toast(isNew ? T('{0} теперь в друзьях. Бонус друзей: +{1}%', card.n, S.bonus(user.id)) : T('{0} теперь в друзьях', card.n));
     });
   }
 
@@ -212,6 +231,7 @@
     if (!A.online || !user) return;
     Object.keys(pending).forEach(function(n){ var j = raw(docKey(n, user.id)); if (j) A.push(user.id, n, j, stamp(n, j) || Date.now()).catch(function(){}); });
     pending = {};
+    S.publish(false);
   }
   function saveProfile(){ profile.updatedAt = Date.now(); put(pKey(user.id), profile); queuePush('profile'); }
 
@@ -221,23 +241,40 @@
     return f.dataset.src + '?u=' + encodeURIComponent(user.id) + '&lang=' + HS.lang + '&ns=' + NS;
   }
   function pickApp(){
-    var h = location.hash.slice(1); if (APPS.indexOf(h) >= 0) return h;
-    var s = raw(KEY_APP); return APPS.indexOf(s) >= 0 ? s : 'study';
+    var h = location.hash.slice(1); if (VIEWS.indexOf(h) >= 0) return h;
+    var s = raw(KEY_APP); return VIEWS.indexOf(s) >= 0 ? s : 'study';
   }
   function show(app, push){
+    if (VIEWS.indexOf(app) < 0) app = 'study';
     APPS.forEach(function(a){
-      var f = $('#f-' + a), b = $('.seg [data-app="' + a + '"]'), on = a === app;
+      var f = $('#f-' + a), on = a === app;
       if (on && !f.dataset.loaded){ f.dataset.loaded = '1'; f.src = frameUrl(a); }   /* load each part the first time it is opened */
-      f.hidden = !on; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      f.hidden = !on;
     });
+    VIEWS.forEach(function(v){ var b = $('.seg [data-app="' + v + '"]'), on = v === app; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+    var fr = $('#friends'); fr.hidden = app !== 'friends';
+    if (app === 'friends'){ S.render(); S.sync().then(function(changed){ if (changed && !fr.hidden) S.render(); updateMe(); }); }
+    else S.closeDuel();
+    document.body.dataset.view = app;
     put(KEY_APP, app);
     if (push && location.hash !== '#' + app) history.replaceState(null, '', '#' + app);
-    document.title = (app === 'study' ? T('Учёба') : T('Тренировки')) + ' · Hunter System';
+    document.title = ({study: T('Учёба'), workout: T('Тренировки'), friends: T('Друзья')})[app] + ' · Hunter System';
+  }
+  /* the player card in the bar: avatar, name, this week's numbers */
+  function updateMe(){
+    if (!user || !profile) return;
+    var name = profile.name || user.name || '', st = S.stats(user.id), b = S.bonus(user.id);
+    $('#meBtn').innerHTML = S.avatarHtml(profile.avatar, name);
+    $('#meName').textContent = name;
+    $('#meSub').textContent = T('Серия: {0} · {1} XP за неделю', st.st, HS.num(st.wx));
+    $('#sideStats').innerHTML = '<div class="ss"><span>' + T('Сегодня') + '</span><b class="' + (st.today ? 'ok' : '') + '">' + (st.today ? T('цель выполнена') : T('цель ждёт')) + '</b></div>' +
+      '<div class="ss"><span>' + T('Целей за неделю') + '</span><b>' + st.wt + '</b></div>' +
+      '<div class="ss"><span>' + T('Бонус друзей') + '</span><b class="gold">+' + b + '%</b></div>';
   }
   function showApp(){
     $('#screen').hidden = true; $('#screen').innerHTML = '';
     $('#bar').hidden = false;
-    $('#meBtn').textContent = ((profile && profile.name) || '?').trim().charAt(0).toUpperCase() || '?';
+    updateMe();
     show(pickApp(), false);
   }
   /* a fresh frame: removing the old one lets it finish saving before we touch its data */
@@ -269,6 +306,7 @@
     var lv = P.LEVELS.beginner;
     draft = {
       name: src.name || A.cleanName(nameHint || ''),
+      avatar: S.avatarOk(src.avatar) ? src.avatar : '', avatarSm: S.avatarOk(src.avatarSm) ? src.avatarSm : '',
       fitness: src.fitness ? Object.assign({}, src.fitness) : {push: lv.push, pull: lv.pull, squat: lv.squat, plank: lv.plank},
       goals: src.goals ? src.goals.slice() : [],
       targets: src.targets ? Object.assign({}, src.targets) : null,
@@ -301,7 +339,8 @@
     var dots = '<div class="dots" aria-hidden="true">' + steps.map(function(x, i){ return '<i class="' + (i === stepI ? 'on' : i < stepI ? 'done' : '') + '"></i>'; }).join('') + '</div>';
     if (s === 'name'){
       title = T('Как тебя называть?'); sub = T('Имя или ник увидишь в профиле охотника.');
-      body = '<div class="fld"><label for="qName">' + T('Имя или ник') + '</label><input type="text" id="qName" data-k="name" maxlength="24" autocomplete="nickname" value="' + esc(draft.name) + '" placeholder="' + esc(T('Например: Шадоу')) + '"></div>';
+      body = '<div class="fld"><label for="qName">' + T('Имя или ник') + '</label><input type="text" id="qName" data-k="name" maxlength="24" autocomplete="nickname" value="' + esc(draft.name) + '" placeholder="' + esc(T('Например: Шадоу')) + '"></div>' +
+        '<div class="fld"><span class="lb">' + T('Аватар (необязательно)') + '</span>' + S.avatarPicker(draft.avatar, draft.name) + '</div>';
     } else if (s === 'fitness'){
       title = T('Твоя форма сейчас'); sub = T('Сколько получится за один подход с хорошей техникой. Не знаешь — выбери уровень, цифры подставятся.');
       var lv = '<div class="chips">' + ['beginner', 'intermediate', 'advanced'].map(function(k){
@@ -369,7 +408,7 @@
     }
     var lastStep = s === 'plan', canBack = stepI > 0 || editing;
     showScreen('<div class="wrap"><div class="topline">' + (canBack ? '<button class="back" data-act="q-back">' + ICON.back + (stepI > 0 ? T('Назад') : T('Отмена')) + '</button>' : '<span></span>') + langSelect() + '</div>' + dots +
-      '<div class="card stack"><div><h2>' + esc(title) + '</h2><p class="sub">' + esc(sub) + '</p></div>' + body + '<div class="msg" id="qMsg" role="alert"></div></div>' +
+      '<div class="card stack"><div class="sys-title"><i aria-hidden="true">!</i>' + esc(T('Квест · шаг {0} из {1}', stepI + 1, steps.length)) + '</div><div><h2>' + esc(title) + '</h2><p class="sub">' + esc(sub) + '</p></div>' + body + '<div class="msg" id="qMsg" role="alert"></div></div>' +
       '<div class="navrow"><button class="btn solid" data-act="q-next">' + (lastStep ? (editing ? T('Сохранить план') : T('Начать путь')) : T('Дальше')) + '</button></div></div>');
     if (msg) setMsg('qMsg', msg, 'bad');
     var nb = $('#noBar'); if (nb) nb.addEventListener('change', function(){ draft.noBar = nb.checked; draft.targets = null; renderStep(); });
@@ -395,7 +434,7 @@
   function finishQuestions(){
     var res = draft._res || P.makePlan(fitProfile(), today());
     var first = !profile || !profile.done;
-    profile = Object.assign({v: 1}, res.profile, {name: draft.name, done: true, planStart: today(), deadline: res.deadline, created: (profile && profile.created) || Date.now()});
+    profile = Object.assign({v: 1}, res.profile, {name: draft.name, avatar: draft.avatar || '', avatarSm: draft.avatarSm || '', done: true, planStart: today(), deadline: res.deadline, created: (profile && profile.created) || Date.now()});
     saveProfile();
     put(boxKey(user.id), {at: Date.now(), entries: res.entries});
     A.rename(user.id, draft.name);
@@ -403,6 +442,20 @@
     tellAll({type: 'profile', name: profile.name});
     tell('study', {type: 'plan'});
     toast(first ? T('Добро пожаловать, {0}! План на сегодня готов.', profile.name) : T('План обновлён с сегодняшнего дня.'));
+    if (first) setTimeout(function(){ takeInvite(true); }, 300);
+    S.publish(true);
+  }
+  /* a new avatar: in the questions it waits in the draft, otherwise it is saved at once */
+  function setAvatar(av, small){
+    if (!$('#screen').hidden && draft){
+      draft.avatar = av; draft.avatarSm = small || '';
+      var pk = $('.avpick'); if (pk) pk.outerHTML = S.avatarPicker(draft.avatar, draft.name);
+      return;
+    }
+    if (!profile) return;
+    profile.avatar = av; profile.avatarSm = small || ''; saveProfile();
+    updateMe(); renderSettings(); setMsg('sMsg', T('Аватар обновлён'), 'good');
+    S.publish(true);
   }
 
   /* ---------- settings ---------- */
@@ -432,8 +485,9 @@
     var sw = function(id, on, label){ return '<div class="tgl"><span id="' + id + 'L">' + esc(label) + '</span><button class="sw" role="switch" data-act="pref" data-id="' + id + '" aria-checked="' + on + '" aria-labelledby="' + id + 'L"></button></div>'; };
     var modes = [['30', T('30 мин')], ['25', '25 + 5'], ['50', '50 + 10']];
     var html =
-      '<div class="sec"><h3>' + T('Профиль') + '</h3><div class="prof"><div class="ava" aria-hidden="true">' + esc((name || '?').charAt(0).toUpperCase()) + '</div>' +
+      '<div class="sec"><h3>' + T('Профиль') + '</h3><div class="prof">' + S.avatarHtml(profile && profile.avatar, name, 'lg') +
         '<div class="who"><b>' + esc(name || T('Без имени')) + '</b><small>' + esc(kindLabel(user.kind) + (user.email ? ' · ' + user.email : '') + (A.online ? ' · ' + T('онлайн') : ' · ' + T('на этом устройстве'))) + '</small></div></div>' +
+        '<div class="fld"><span class="lb">' + T('Аватар') + '</span>' + S.avatarPicker(profile && profile.avatar, name) + '</div>' +
         '<div class="fld"><label for="sName">' + T('Имя или ник') + '</label><div class="row"><input class="grow" type="text" id="sName" maxlength="24" value="' + esc(name) + '"><button class="btn" data-act="s-name">' + T('Сохранить') + '</button></div></div>' +
         (user.kind === 'guest' ? '<details><summary class="note" style="cursor:pointer">' + T('Привязать почту, чтобы не потерять прогресс') + '</summary><div class="stack" style="margin-top:10px">' +
           '<input type="email" id="uMail" placeholder="' + esc(T('Почта')) + '" autocomplete="email"><input type="password" id="uPass" placeholder="' + esc(T('Пароль (минимум 6 символов)')) + '" autocomplete="new-password">' +
@@ -499,15 +553,16 @@
   }
   function logout(){
     flush(); resetFrames();
+    S.closeDuel(); $('#friends').hidden = true;
     A.logout().then(function(){ user = null; profile = null; closeSettings(); authMode = 'home'; renderAuth(); });
   }
   function removeAccount(){
     var uid = user.id;
     resetFrames();
     A.remove(uid).then(function(){
-      [pKey(uid), boxKey(uid), prefKey(uid)].forEach(del);
+      [pKey(uid), boxKey(uid), prefKey(uid)].forEach(del); S.forget(uid);
       APPS.forEach(function(a){ del(dataKey(a, uid)); extraKeys(a, uid).forEach(del); });
-      user = null; profile = null; closeSettings(); authMode = 'home'; renderAuth(); toast(T('Аккаунт удалён.'));
+      user = null; profile = null; closeSettings(); S.closeDuel(); $('#friends').hidden = true; authMode = 'home'; renderAuth(); toast(T('Аккаунт удалён.'));
     }).catch(function(e){ setMsg('dMsg', errText(e && e.code), 'bad'); showApp(); });
   }
 
@@ -547,11 +602,12 @@
       case 'hours': draft.study.hours = +id; $$('[data-act="hours"]').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.id === id ? 'true' : 'false'); }); break;
       case 'dl': draft.deadline = P.addDays(today(), +id); renderStep(); break;
       case 'me': openSettings(); break;
+      case 'av-pick': setAvatar(id || '', ''); break;
       case 's-close': closeSettings(); break;
       case 's-name': {
         var n = A.cleanName($('#sName').value); if (!n){ setMsg('sMsg', T('Впиши имя или ник.'), 'bad'); return; }
         profile.name = n; saveProfile(); A.rename(user.id, n); tellAll({type: 'profile', name: n});
-        $('#meBtn').textContent = n.charAt(0).toUpperCase(); renderSettings(); setMsg('sMsg', T('Сохранено'), 'good');
+        updateMe(); renderSettings(); setMsg('sMsg', T('Сохранено'), 'good'); S.publish(true);
         break; }
       case 's-upgrade':
         A.upgrade(user.id, $('#uMail').value, $('#uPass').value).then(function(u){ user = u; renderSettings(); setMsg('sMsg', T('Почта привязана. Теперь можно входить по ней.'), 'good'); })
@@ -576,7 +632,13 @@
     else if (k === 'deadline'){ if (P.isKey(el.value)){ draft.deadline = el.value; var w = Math.max(1, Math.ceil(P.daysBetween(today(), el.value) / 7)); var dn = $('#dlNote'); if (dn) dn.textContent = T('Срок: {0} · {1} {2}', HS.fullDate(el.value), w, HS.plural(w, 'неделя', 'недели', 'недель')); $$('[data-act="dl"]').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); }); } }
     else setPath(k, el.value);
   });
-  document.addEventListener('change', function(e){ if (e.target.id === 'langSel') changeLang(e.target.value); });
+  document.addEventListener('change', function(e){
+    if (e.target.id === 'langSel') changeLang(e.target.value);
+    if (e.target.id === 'avFile'){
+      var file = e.target.files && e.target.files[0]; e.target.value = '';
+      S.photoAvatar(file).then(function(r){ setAvatar(r.avatar, r.small); }, function(){ toast(T('Не получилось открыть картинку. Выбери фото в формате JPG или PNG.'), true); });
+    }
+  });
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && !$('#settings').hidden){ closeSettings(); return; }
     if (e.key === 'Enter' && draft && !$('#screen').hidden && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox'){ e.preventDefault(); nextStep(); }
@@ -584,10 +646,21 @@
   $('.seg').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) show(b.dataset.app, true); });
   $('.seg').addEventListener('keydown', function(e){
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    var cur = $('.seg [aria-selected="true"]').dataset.app, next = APPS[(APPS.indexOf(cur) + 1) % 2];
+    var cur = $('.seg [aria-selected="true"]').dataset.app, step = e.key === 'ArrowLeft' ? VIEWS.length - 1 : 1, next = VIEWS[(VIEWS.indexOf(cur) + step) % VIEWS.length];
     show(next, true); $('.seg [data-app="' + next + '"]').focus();
   });
-  window.addEventListener('hashchange', function(){ if (user && profile && $('#screen').hidden) show(pickApp(), false); });
+  window.addEventListener('hashchange', function(){
+    var card = S.fromAddress();
+    if (card){ S.setPending(card); if (user && profile && profile.done) takeInvite(false); return; }
+    if (user && profile && $('#screen').hidden) show(pickApp(), false);
+  });
+  /* the parts save as the player works: refresh the bar and the board (and the online card) */
+  var meT = 0;
+  window.addEventListener('storage', function(e){
+    if (!user || !profile || !e.key || e.key.indexOf(user.id) < 0) return;
+    clearTimeout(meT);
+    meT = setTimeout(function(){ updateMe(); if (!$('#friends').hidden && $('#duel').hidden && !$('#friends').contains(document.activeElement)) S.render(); S.publish(false); }, 700);
+  });
   /* the parts ask for settings with {hs:1, type:'settings'} */
   window.addEventListener('message', function(e){
     var d = e.data; if (!d || d.hs !== 1 || !user) return;
@@ -601,6 +674,8 @@
 
   /* ---------- start ---------- */
   HS.tStatic(document.body);
+  S.init({user: function(){ return user; }, profile: function(){ return profile; }, toast: toast, changed: function(){ updateMe(); }});
+  (function(){ var card = S.fromAddress(); if (card) S.setPending(card); })();
   busy();
   A.current().then(function(u){ if (u) enter(u, u.name); else startAuth(); }).catch(function(){ startAuth(); });
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){

@@ -2,10 +2,10 @@
    Network first: when online you always get the newest version; the copy in the cache is only
    used when there is no connection, so the app still opens on a plane or in the metro.
    Progress is not stored here: it lives in the browser's localStorage. */
-const CACHE = 'hunter-v2';
+const CACHE = 'hunter-v3';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
-  'core/shell.css', 'core/shell.js', 'core/i18n.js', 'core/auth.js', 'core/plan.js', 'core/firebase-config.js',
+  'core/shell.css', 'core/shell.js', 'core/i18n.js', 'core/auth.js', 'core/plan.js', 'core/social.js', 'core/firebase-config.js',
   'core/lang/en.js', 'core/lang/es.js', 'core/lang/zh.js', 'core/lang/hi.js',
   'study/index.html', 'workout/index.html',
   'study/assets/knight.webp', 'study/assets/art-tasks.webp', 'study/assets/art-portal.webp',

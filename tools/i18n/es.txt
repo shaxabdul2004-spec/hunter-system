@@ -1456,3 +1456,80 @@ tdr68x|piernas
 olxuj5|bíceps
 1g5apa7|Invitado: después de cerrar sesión no podrás volver a esta cuenta. Primero vincula un correo en tu perfil.
 wh90g3|Toca otra vez para salir
+1bj487b|{0} te invita a Hunter System. Regístrate: podréis competir entre vosotros y los dos recibiréis +10 % de XP por los objetivos diarios.
+1gsq7zl|Misiones diarias
+yr0s4c|Un plan de entrenamiento y estudio para cada día
+1wmbwut|Rangos de E a S
+1elv65c|XP, niveles y recompensas por cada tarea
+mld3q5|Batallas con amigos
+19vx12z|Clasificación semanal y duelos uno contra uno
+1o67076|Sistema
+314nxc|Despertar del jugador
+ga476d|Notificación
+wdf2sb|{0} ya está en tus amigos. Bonus de amigos: +{1} %
+12j9506|{0} ya está en tus amigos
+qpeywe|Amigos
+16ba1ef|Racha: {0} · {1} XP esta semana
+h7dkd2|Hoy
+ggme1r|objetivo cumplido
+1j7k8fo|objetivo pendiente
+1nzvm62|Objetivos esta semana
+lt6w6z|Bonus de amigos
+xefzhk|Avatar (opcional)
+111ms5h|Misión · paso {0} de {1}
+1063gmc|Avatar actualizado
+11qrlcd|Avatar
+1xhxj3h|No se pudo abrir la imagen. Elige una foto en formato JPG o PNG.
+1m4a4nd|Emblema {0}
+o04t60|Primera letra del nombre
+vzqaoz|Tu propia foto
+xssm83|Foto
+8m9vu|XP de la semana
+16b3gq8|XP semanal
+vq65i|Objetivos de la semana
+1rxbh1r|Objetivos
+ql2wil|Racha de días
+1vhslek|Racha
+1qxix56|XP de siempre
+pymhry|XP total
+1mihcip|actualizado hoy
+ggpawq|actualizado ayer
+18g1ksj|actualizado hace {0} {1}
+7w0wcv|{0} d {1} h
+7qyl3e|tú
+1mcxbz9|objetivos: {0}
+13cj1v6|Batalla de la semana
+1t67wjd|Termina en {0}
+ri0d2y|Ordenar por
+9scvtl|Por ahora solo estás tú. Invita a tus amigos: quien consiga más XP en la semana gana.
+1j4hi0g|Toca a un amigo para compararos cara a cara.
+iesqg0|Envía tu enlace a: {0}. Así aparecerás también en su tabla.
+dm09qt|Enviar enlace
+shm2ln|Invita a amigos
+1nlroeh|bonus +{0} %
+32ayx1|de XP por cada objetivo diario cumplido
+16y2g7o|Se unieron con tu enlace: {0}. Máximo +{1} %.
+2shfj4|Cada amigo que se registre con tu enlace te da +{0} % de XP por cada objetivo diario cumplido en Estudio y Entrenamiento. Tu amigo también recibe +{0} %.
+11s77h7|Invitar
+1cpxtgo|Tu enlace
+ta0okw|Añadir amigo
+zsuoa1|Pega el enlace de tu amigo
+13vnqi5|En línea: los números de tus amigos se actualizan solos.
+lpj4pz|Las cuentas se guardan en este dispositivo, así que los números de un amigo se actualizan cuando vuelve a enviar su enlace. Con cuentas en línea, la tabla se actualiza sola.
+kesjk7|Vas por delante
+10n5fsg|{0} va por delante
+1fu613w|Empate
+1r1qldk|Duelo
+vugk6v|por tu invitación
+tm1pv|te uniste por su invitación
+xxaicl|Enviar mi enlace
+y6ktkc|Quitar de amigos
+1m4us28|¿Nos enfrentamos en Hunter System? Gana quien consiga más XP en la semana. Mi enlace:
+b0ndnm|Enlace copiado. Envíaselo a un amigo.
+105tu1m|Copia el enlace del campo de arriba.
+2oe0jv|Eso no es un enlace de Hunter System.
+8ztn1k|Ese es tu propio enlace.
+md4m72|Números de {0} actualizados
+16jm05p|Amigo eliminado
+msh097|Toca de nuevo para quitar
+7m7p8m|Bonus de amigos: +

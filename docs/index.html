@@ -14,26 +14,37 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hunter">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Rajdhani:wght@600;700&display=swap">
 <link rel="stylesheet" href="core/shell.css">
 <script src="core/i18n.js"></script>
 <script src="core/firebase-config.js"></script>
 <script src="core/auth.js"></script>
 <script src="core/plan.js"></script>
+<script src="core/social.js"></script>
 </head>
 <body>
 <!-- One platform, two parts. Sign-in and the first-run questions show in #screen; after that each
      part runs in its own frame with its own level and save, one save per account. -->
-<header class="switch" id="bar" hidden>
-  <span class="brand">HUNTER SYSTEM</span>
+<!-- phones: a bar on top. Laptops (1024 px and wider): the same bar becomes a panel on the left. -->
+<header class="hud" id="bar" hidden>
+  <div class="brand" aria-hidden="true"><i></i><span>HUNTER</span> <b>SYSTEM</b></div>
+  <div class="mecard">
+    <button class="me" id="meBtn" data-act="me" aria-label="Профиль и настройки">?</button>
+    <div class="me-t"><b id="meName" translate="no"></b><small id="meSub"></small></div>
+  </div>
   <nav class="seg" role="tablist" aria-label="Раздел">
-    <button role="tab" data-app="study" aria-controls="f-study">Учёба</button>
-    <button role="tab" data-app="workout" aria-controls="f-workout">Тренировки</button>
+    <button role="tab" data-app="study" aria-controls="f-study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1 5.5-1 8 1 2.5-2 5-2 8-1v14c-3-1-5.5-1-8 1-2.5-2-5-2-8-1zM12 6v14"/></svg><span>Учёба</span></button>
+    <button role="tab" data-app="workout" aria-controls="f-workout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/></svg><span>Тренировки</span></button>
+    <button role="tab" data-app="friends" aria-controls="friends"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.6-3.8 3.1-6 6.5-6s5.9 2.2 6.5 6M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.4c2 .8 3.2 2.7 3.5 5.6"/></svg><span>Друзья</span></button>
   </nav>
-  <button class="me" id="meBtn" data-act="me" aria-label="Профиль и настройки">?</button>
+  <div class="side-foot">
+    <div class="sidestats" id="sideStats"></div>
+    <button class="gear" data-act="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Настройки</span></button>
+  </div>
 </header>
 <iframe id="f-study" title="Учёба" data-src="study/index.html" hidden></iframe>
 <iframe id="f-workout" title="Тренировки" data-src="workout/index.html" hidden></iframe>
+<main class="pane" id="friends" hidden aria-label="Друзья"></main>
 
 <main class="screen" id="screen" hidden></main>
 
@@ -43,6 +54,7 @@
     <div id="setBody"></div>
   </div>
 </div>
+<div class="sheet" id="duel" hidden role="dialog" aria-modal="true" aria-labelledby="duelTitle"></div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 <script src="core/shell.js"></script>
 </body>

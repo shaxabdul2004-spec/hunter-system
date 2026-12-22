@@ -1,0 +1,382 @@
+/* Hunter System friends: avatars, the friend card (a few public numbers), invite links, the weekly battle board.
+
+   Two ways to stay connected:
+   - online (core/firebase-config.js has a config): every player's card lives in Firestore and the board
+     updates by itself;
+   - on this device only: the card travels inside the invite link (index.html#join=...). Opening a friend's
+     link adds them or refreshes their numbers; the board shows the last card each friend sent.
+
+   Invite bonus: every friend who joined through your link, and joining through someone's link yourself,
+   adds +10% to the XP for a finished daily target (at most +50%). The parts read it from the
+   <ns>-social-<uid> key ({bonus}) at the moment the target is finished. */
+(function(){
+  'use strict';
+  var HS = window.HS, T = HS.T, A = HS.auth, NS = HS.NS;
+  var STUDY = 'hunter-system-v1', WORK = 'sys-train-v1';
+  var BONUS_STEP = 10, BONUS_MAX = 50, KEY_INVITE = NS + '-invite';
+
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+  function put(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+  function del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function keyOf(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parse(k){ var p = String(k).split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12); }
+  function today(){ return keyOf(new Date()); }
+  function addDays(k, n){ var d = parse(k); d.setDate(d.getDate() + n); return keyOf(d); }
+  function weekStart(k){ return addDays(k, -((parse(k).getDay() + 6) % 7)); }   /* Monday */
+  function isKey(k){ return typeof k === 'string' && /^\d{4}-\d\d-\d\d$/.test(k); }
+  function cleanId(x){ return String(x || '').replace(/[^\w-]/g, '').slice(0, 64); }
+  function num(x, max){ x = Math.round(+x); return isFinite(x) ? Math.max(0, Math.min(max, x)) : 0; }
+
+  /* ---------- avatars ---------- */
+  var GLYPHS = [
+    '<path d="M19 3l-8.5 8.5M19 3h-4.5M19 3v4.5M7 13l4 4M5.5 18.5l3-3M4 20l1.5-1.5"/>',                                     /* sword */
+    '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>',                                                           /* shield */
+    '<path d="M4 17l-1-9 5 4 4-7 4 7 5-4-1 9zM5 20h14"/>',                                                                /* crown */
+    '<path d="M12 21c-4 0-6.5-2.7-6.5-6.2 0-3.6 3-5.5 3.5-9.3 2.4 1.5 3.6 3.6 3.8 5.4 1-1 1.5-2.2 1.6-3.4 2.4 1.9 4.1 4.6 4.1 7.3 0 3.5-2.5 6.2-6.5 6.2z"/>', /* flame */
+    '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',                                                                             /* bolt */
+    '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',                                                      /* moon */
+    '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',                                 /* star */
+    '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',                        /* eye */
+    '<path d="M12 3a8 8 0 0 0-8 8c0 2.6 1.3 4.4 3 5.5V20h10v-3.5c1.7-1.1 3-2.9 3-5.5a8 8 0 0 0-8-8z"/><circle cx="9" cy="11.5" r="1.6"/><circle cx="15" cy="11.5" r="1.6"/>', /* skull */
+    '<path d="M5 3l14 14M19 3L5 17M3 19l3-3M21 19l-3-3"/>',                                                               /* crossed blades */
+    '<path d="M4 5c3-1 5.5-1 8 1 2.5-2 5-2 8-1v14c-3-1-5.5-1-8 1-2.5-2-5-2-8-1zM12 6v14"/>',                               /* book */
+    '<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>'                                                                /* dumbbell */
+  ];
+  var PAL = [['#5fe1ff', '#1640d8'], ['#c3a4ff', '#5420d0'], ['#ffd36b', '#c8650c'], ['#ff7a95', '#a50f35'], ['#6bffc8', '#08785a'], ['#eaf4ff', '#4a5c9c']];
+  var PHOTO = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+  function avatarOk(a){ return typeof a === 'string' && (/^p:\d{1,2}$/.test(a) ? +a.slice(2) < GLYPHS.length : a.length < 60000 && PHOTO.test(a)); }
+  function presetSvg(i){
+    var c = PAL[i % PAL.length], id = 'avg' + i;
+    return '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient></defs>' +
+      '<rect width="48" height="48" fill="url(#' + id + ')"/><g transform="translate(12 12)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + GLYPHS[i] + '</g></svg>';
+  }
+  /* av: 'p:<n>' (a ready-made emblem), a photo (data URL) or nothing (the first letter of the name) */
+  function avatarHtml(av, name, cls){
+    var inner;
+    if (avatarOk(av) && av.charAt(0) === 'p') inner = presetSvg(+av.slice(2));
+    else if (avatarOk(av)) inner = '<img src="' + av + '" alt="">';
+    else inner = '<b>' + esc((String(name || '?').trim().charAt(0) || '?').toUpperCase()) + '</b>';
+    return '<span class="av' + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + inner + '</span>';
+  }
+  function avatarPicker(cur, name){
+    var cells = GLYPHS.map(function(_, i){
+      var v = 'p:' + i;
+      return '<button type="button" class="avp" data-act="av-pick" data-id="' + v + '" aria-pressed="' + (cur === v) + '" aria-label="' + esc(T('Эмблема {0}', i + 1)) + '">' + avatarHtml(v) + '</button>';
+    }).join('');
+    var photo = avatarOk(cur) && cur.charAt(0) === 'd';
+    return '<div class="avpick" role="group" aria-label="' + esc(T('Аватар')) + '">' +
+      '<button type="button" class="avp" data-act="av-pick" data-id="" aria-pressed="' + !avatarOk(cur) + '" aria-label="' + esc(T('Первая буква имени')) + '">' + avatarHtml('', name) + '</button>' + cells +
+      '<label class="avp up' + (photo ? ' on' : '') + '" for="avFile" title="' + esc(T('Своё фото')) + '">' + (photo ? avatarHtml(cur) : '<span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>') +
+      '<small>' + T('Фото') + '</small></label><input type="file" id="avFile" accept="image/*" hidden></div>';
+  }
+  /* a square crop of a picture as a JPEG data URL */
+  function squareJpeg(src, size, q){
+    return new Promise(function(res, rej){
+      var img = new Image();
+      img.onload = function(){
+        var s = Math.min(img.naturalWidth, img.naturalHeight); if (!s) return rej(new Error('image'));
+        var c = document.createElement('canvas'); c.width = c.height = size;
+        var g = c.getContext('2d'); g.fillStyle = '#0b1038'; g.fillRect(0, 0, size, size);
+        g.drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, size, size);
+        res(c.toDataURL('image/jpeg', q));
+      };
+      img.onerror = function(){ rej(new Error('image')); };
+      img.src = src;
+    });
+  }
+  /* a picked photo -> {avatar: 160 px, small: 48 px for invite links} */
+  function photoAvatar(file){
+    if (!file || !/^image\//.test(file.type || '') || file.size > 25e6) return Promise.reject(new Error('image'));
+    var url = URL.createObjectURL(file);
+    return squareJpeg(url, 160, .84).then(function(big){
+      URL.revokeObjectURL(url);
+      return squareJpeg(big, 48, .7).then(function(small){ return {avatar: big, small: small}; });
+    }, function(e){ URL.revokeObjectURL(url); throw e; });
+  }
+
+  /* ---------- numbers for the board, read from the two parts' saves ---------- */
+  function stats(uid){
+    var s = get(STUDY + ':' + uid) || {}, w = get(WORK + ':' + uid) || {};
+    var t = today(), mon = weekStart(t), wx = 0, wt = 0, done = {};
+    function inWeek(k){ return isKey(k) && k >= mon && k <= t; }
+    function hit(k){ done[k] = 1; if (inWeek(k)) wt++; }
+    var xl = s.xpLog && typeof s.xpLog === 'object' ? s.xpLog : {};
+    Object.keys(xl).forEach(function(k){ if (inWeek(k)) wx += +xl[k] || 0; });
+    var sd = s.days && typeof s.days === 'object' ? s.days : {};
+    Object.keys(sd).forEach(function(k){ if (sd[k] && sd[k].bonus && isKey(k)) hit(k); });
+    (Array.isArray(w.history) ? w.history : []).forEach(function(h){
+      if (!h || !isKey(h.d) || h.d === w.day) return;
+      if (inWeek(h.d)) wx += +h.xp || 0;
+      if (h.q) hit(h.d);
+    });
+    if (isKey(w.day)){ if (inWeek(w.day)) wx += +w.todayXp || 0; if (w.quest && w.quest.claimed) hit(w.day); }
+    var st = 0, k = done[t] ? t : addDays(t, -1);
+    while (done[k] && st < 4000){ st++; k = addDays(k, -1); }
+    return {wk: mon, wx: Math.max(0, Math.round(wx)), wt: wt, st: st, tx: Math.max(0, Math.round((+s.xp || 0) + (+w.totalXp || 0))), today: !!done[t]};
+  }
+
+  /* ---------- this player's friends ---------- */
+  function sKey(uid){ return NS + '-social-' + uid; }
+  function cleanCard(c){
+    if (!c || typeof c !== 'object') return null;
+    var id = cleanId(c.id); if (!id) return null;
+    return {v: 1, id: id, n: A.cleanName(c.n) || '?', a: avatarOk(c.a) ? c.a : '', wk: isKey(c.wk) ? c.wk : '',
+      wx: num(c.wx, 1e8), wt: num(c.wt, 14), st: num(c.st, 1e5), tx: num(c.tx, 1e10), at: num(c.at, 9e15), inv: cleanId(c.inv)};
+  }
+  function load(uid){
+    var s = get(sKey(uid)); if (!s || typeof s !== 'object') s = {};
+    s.friends = (Array.isArray(s.friends) ? s.friends : []).map(function(f){
+      var c = f && cleanCard(f.card); return c ? {id: c.id, card: c, since: num(f.since, 9e15), inv: f.inv === true, owe: f.owe === true} : null;
+    }).filter(Boolean);
+    s.invitedBy = cleanId(s.invitedBy);
+    s.sort = ['wx', 'wt', 'st', 'tx'].indexOf(s.sort) >= 0 ? s.sort : 'wx';
+    return s;
+  }
+  function bonusOf(s){ return Math.min(BONUS_MAX, BONUS_STEP * (s.friends.filter(function(f){ return f.inv; }).length + (s.invitedBy ? 1 : 0))); }
+  function save(uid, s){ s.bonus = bonusOf(s); s.at = Date.now(); put(sKey(uid), s); return s; }
+
+  /* ---------- links ---------- */
+  function b64e(str){ var b = new TextEncoder().encode(str), out = ''; for (var i = 0; i < b.length; i++) out += String.fromCharCode(b[i]); return btoa(out).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function b64d(str){ str = str.replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '='; var bin = atob(str), b = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return new TextDecoder().decode(b); }
+  function siteUrl(){ return location.href.replace(/[?#].*$/, ''); }
+  function linkFor(card){ return siteUrl() + '#join=' + b64e(JSON.stringify(card)); }
+  /* a friend's link (or just its code) -> their card, or null */
+  function readLink(text){
+    var t = String(text || '').trim(), m = t.match(/#join=([A-Za-z0-9_-]{8,90000})/) || t.match(/^([A-Za-z0-9_-]{8,90000})$/);
+    if (!m) return null;
+    try{ return cleanCard(JSON.parse(b64d(m[1]))); }catch(e){ return null; }
+  }
+
+  /* ---------- the module ---------- */
+  var ctx = null, view = {open: null, link: ''}, lastPub = 0, syncing = null;
+  function me(){ return ctx && ctx.user(); }
+  function changed(){ if (ctx && ctx.changed) ctx.changed(); }
+  function prof(){ return (ctx && ctx.profile()) || {}; }
+  function myCard(){
+    var u = me(), p = prof(), st = stats(u.id), s = load(u.id);
+    var a = avatarOk(p.avatar) && p.avatar.charAt(0) === 'p' ? p.avatar : avatarOk(p.avatarSm) ? p.avatarSm : '';
+    return {v: 1, id: u.id, n: p.name || u.name || '?', a: a, wk: st.wk, wx: st.wx, wt: st.wt, st: st.st, tx: st.tx, at: Date.now(), inv: s.invitedBy || ''};
+  }
+  function myLink(){ return linkFor(myCard()); }
+
+  /* add a friend from their card, or refresh their numbers. isNew: this player is joining through that card */
+  function accept(card, isNew){
+    var u = me(); card = cleanCard(card);
+    if (!u || !card) return Promise.resolve({error: 'bad'});
+    if (card.id === u.id) return Promise.resolve({error: 'self'});
+    var s = load(u.id), f = s.friends.filter(function(x){ return x.id === card.id; })[0], added = !f;
+    if (!f){ f = {id: card.id, card: card, since: Date.now(), inv: false, owe: !A.online && card.inv !== u.id}; s.friends.push(f); }   /* someone who joined through this player's link has them already */
+    else if (card.at >= f.card.at) f.card = card;
+    if (card.inv === u.id) f.inv = true;                          /* they joined through this player's link */
+    if (isNew && !s.invitedBy && added) s.invitedBy = card.id;
+    save(u.id, s); changed();
+    var done = A.online && A.friendAdd ? A.friendAdd(u.id, card.id, !!isNew && s.invitedBy === card.id).then(function(){ return publish(true); }).catch(function(){}) : Promise.resolve();
+    return done.then(function(){ return {added: added, friend: f, name: card.n}; });
+  }
+  function removeFriend(id){
+    var u = me(); if (!u) return;
+    var s = load(u.id); s.friends = s.friends.filter(function(f){ return f.id !== id; }); save(u.id, s); changed();
+    if (A.online && A.friendRemove) A.friendRemove(u.id, id).catch(function(){});
+  }
+  /* online: send this player's card (at most once a minute unless forced) */
+  function publish(force){
+    var u = me();
+    if (!A.online || !A.cardPut || !u || !prof().done) return Promise.resolve();
+    if (!force && Date.now() - lastPub < 60000) return Promise.resolve();
+    lastPub = Date.now();
+    return A.cardPut(u.id, JSON.stringify(myCard())).catch(function(){});
+  }
+  /* online: the friend list and every friend's latest card */
+  function sync(){
+    var u = me();
+    if (!A.online || !A.friendsList || !u) return Promise.resolve(false);
+    if (syncing) return syncing;
+    syncing = publish(true).then(function(){ return A.friendsList(u.id); }).then(function(list){
+      return Promise.all(list.map(function(x){
+        return A.cardGet(x.id).then(function(d){ var c = null; try{ c = d && cleanCard(JSON.parse(d.json)); }catch(e){} return {x: x, card: c}; }).catch(function(){ return {x: x, card: null}; });
+      }));
+    }).then(function(rows){
+      var s = load(u.id), old = {};
+      s.friends.forEach(function(f){ old[f.id] = f; });
+      s.friends = rows.map(function(r){
+        var o = old[r.x.id], c = r.card || (o && o.card);
+        return c && c.id === r.x.id ? {id: c.id, card: c, since: r.x.at || (o && o.since) || Date.now(), inv: r.x.inv, owe: false} : null;
+      }).filter(Boolean);
+      save(u.id, s); changed();
+      return true;
+    }).catch(function(){ return false; }).then(function(v){ syncing = null; return v; });
+    return syncing;
+  }
+
+  /* an invite link opened before signing in waits here until the new player has finished the questions */
+  function setPending(card){ put(KEY_INVITE, {card: card, at: Date.now()}); }
+  function pending(){ var p = get(KEY_INVITE); var c = p && Date.now() - (+p.at || 0) < 7 * 864e5 ? cleanCard(p.card) : null; if (!c) del(KEY_INVITE); return c; }
+  function takePending(){ var c = pending(); del(KEY_INVITE); return c; }
+  /* #join=... in the address: read it once and take it out of the address */
+  function fromAddress(){
+    var m = location.hash.match(/^#join=([A-Za-z0-9_-]+)/); if (!m) return null;
+    try{ history.replaceState(null, '', location.href.replace(/#.*$/, '')); }catch(e){}
+    return readLink('#join=' + m[1]);
+  }
+
+  /* ---------- the Friends screen ---------- */
+  var METRICS = function(){ return {
+    wx: {name: T('Опыт за неделю'), short: T('XP за неделю'), unit: 'XP'},
+    wt: {name: T('Цели за неделю'), short: T('Цели'), unit: ''},
+    st: {name: T('Серия дней'), short: T('Серия'), unit: ''},
+    tx: {name: T('Опыт за всё время'), short: T('Всего XP'), unit: 'XP'}
+  }; };
+  /* a friend's weekly numbers count only for the week they were sent in */
+  function val(c, k){ if ((k === 'wx' || k === 'wt') && c.wk !== weekStart(today())) return 0; return +c[k] || 0; }
+  function ago(at){
+    var d = Math.floor((Date.now() - at) / 864e5);
+    if (!at) return '';
+    if (d <= 0) return T('обновлено сегодня');
+    if (d === 1) return T('обновлено вчера');
+    return T('обновлено {0} {1} назад', d, HS.plural(d, 'день', 'дня', 'дней'));
+  }
+  function weekLeft(){
+    var end = parse(addDays(weekStart(today()), 7)); end.setHours(0, 0, 0, 0);
+    var ms = Math.max(0, end - Date.now()), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5);
+    return T('{0} д {1} ч', d, h);
+  }
+  function rows(){
+    var u = me(), s = load(u.id), mine = myCard();
+    var list = [{me: true, card: mine}].concat(s.friends.map(function(f){ return {me: false, card: f.card, f: f}; }));
+    var k = s.sort;
+    list.sort(function(a, b){ return val(b.card, k) - val(a.card, k) || (b.me ? 1 : 0) - (a.me ? 1 : 0) || a.card.n.localeCompare(b.card.n); });
+    return {s: s, list: list, k: k, mine: mine};
+  }
+  var ICO = {
+    share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+    fire: '<svg viewBox="0 0 24 24" aria-hidden="true" class="fi"><path d="M12 22c-4.2 0-7-2.8-7-6.6 0-3.9 3.2-5.9 3.8-10 2.6 1.6 3.9 3.9 4.1 5.8 1-1 1.6-2.4 1.7-3.7 2.6 2 4.4 5 4.4 7.9 0 3.8-2.8 6.6-7 6.6z" fill="currentColor"/></svg>'
+  };
+  function render(){
+    var el = $('#friends'); if (!el || !me()) return;
+    var typed = ($('#frPaste') || {}).value || '';
+    var r = rows(), M = METRICS(), k = r.k, top = Math.max(1, val(r.list[0].card, k)), u = me();
+    var board = r.list.map(function(x, i){
+      var c = x.card, v = val(c, k), pct = Math.round(v / top * 100), place = i + 1;
+      return '<li><button class="brow' + (x.me ? ' mine' : '') + (place <= 3 && v > 0 ? ' p' + place : '') + '" data-act="fr-open" data-id="' + esc(c.id) + '">' +
+        '<span class="pos">' + place + '</span>' + avatarHtml(c.a, c.n) +
+        '<span class="who"><b translate="no">' + esc(c.n) + (x.me ? ' <em>' + T('ты') + '</em>' : '') + '</b>' +
+        '<small>' + ICO.fire + HS.num(val(c, 'st')) + ' · ' + esc(T('целей: {0}', val(c, 'wt'))) + (x.me ? '' : ' · ' + esc(ago(c.at))) + '</small></span>' +
+        '<span class="val"><b>' + HS.num(v) + '</b>' + (M[k].unit ? '<small>' + M[k].unit + '</small>' : '') + '</span>' +
+        '<i class="meter"><i style="width:' + pct + '%"></i></i></button></li>';
+    }).join('');
+    var lonely = r.s.friends.length === 0;
+    var owe = r.s.friends.filter(function(f){ return f.owe; });
+    var bonus = bonusOf(r.s), invited = r.s.friends.filter(function(f){ return f.inv; }).length;
+    view.link = myLink();
+    el.innerHTML = '<div class="fr">' +
+      '<section class="win battle"><div class="win-h"><span class="tt">' + T('Битва недели') + '</span><span class="r">' + esc(T('Конец через {0}', weekLeft())) + '</span></div>' +
+        '<div class="win-b"><div class="chips sortby" role="group" aria-label="' + esc(T('Сортировка')) + '">' + ['wx', 'wt', 'st', 'tx'].map(function(m){
+          return '<button class="chip" data-act="fr-sort" data-id="' + m + '" aria-pressed="' + (m === k) + '">' + esc(M[m].short) + '</button>'; }).join('') + '</div>' +
+        '<ol class="board">' + board + '</ol>' +
+        (lonely ? '<p class="note empty">' + T('Пока здесь только ты. Пригласи друзей: кто наберёт больше опыта за неделю, тот и победил.') + '</p>' : '<p class="note">' + T('Нажми на друга, чтобы сравнить вас один на один.') + '</p>') +
+      '</div></section>' +
+      (owe.length ? '<section class="win alert"><div class="win-b"><p>' + esc(T('Отправь свою ссылку: {0}. Тогда ты появишься и в их таблице.', owe.map(function(f){ return f.card.n; }).join(', '))) + '</p>' +
+        '<div class="row"><button class="btn solid grow" data-act="fr-share">' + ICO.share + T('Отправить ссылку') + '</button><button class="btn" data-act="fr-owe-ok">' + T('Готово') + '</button></div></div></section>' : '') +
+      '<section class="win invite"><div class="win-h"><span class="tt">' + T('Пригласи друзей') + '</span><span class="r">' + esc(T('бонус +{0}%', bonus)) + '</span></div><div class="win-b">' +
+        '<div class="bonus"><b>+' + bonus + '%</b><span>' + esc(T('к опыту за выполненную дневную цель')) + '<i class="meter"><i style="width:' + Math.round(bonus / BONUS_MAX * 100) + '%"></i></i><small>' + esc(T('Пришли по твоей ссылке: {0}. Максимум +{1}%.', invited, BONUS_MAX)) + '</small></span></div>' +
+        '<p class="note">' + esc(T('Каждый друг, который зарегистрируется по твоей ссылке, даёт +{0}% опыта за каждую выполненную дневную цель в Учёбе и Тренировках. Друг тоже получает +{0}%.', BONUS_STEP)) + '</p>' +
+        '<div class="row"><button class="btn solid grow" data-act="fr-share">' + ICO.share + T('Пригласить') + '</button><button class="btn grow" data-act="fr-copy">' + ICO.copy + T('Копировать') + '</button></div>' +
+        '<input class="linkbox" id="frLink" readonly value="' + esc(view.link) + '" aria-label="' + esc(T('Твоя ссылка')) + '" translate="no">' +
+        '<div class="msg" id="frMsg" role="status"></div>' +
+      '</div></section>' +
+      '<section class="win add"><div class="win-h"><span class="tt">' + T('Добавить друга') + '</span></div><div class="win-b">' +
+        '<div class="row"><input class="grow" type="text" id="frPaste" placeholder="' + esc(T('Вставь ссылку друга')) + '" autocomplete="off" spellcheck="false"><button class="btn" data-act="fr-add">' + T('Добавить') + '</button></div>' +
+        '<p class="note">' + (A.online ? T('Онлайн: цифры друзей обновляются сами.') : T('Аккаунты хранятся на этом устройстве, поэтому цифры друга обновляются, когда он присылает свою ссылку заново. С онлайн-аккаунтами таблица обновляется сама.')) + '</p>' +
+      '</div></section>' +
+    '</div>';
+    if (typed) $('#frPaste').value = typed;
+    if (view.open) duel(view.open);
+  }
+  function duel(id){
+    var r = rows(), you = r.mine, f = r.s.friends.filter(function(x){ return x.id === id; })[0];
+    var box = $('#duel'); if (!box) return;
+    if (!f){ box.hidden = true; view.open = null; return; }
+    view.open = id;
+    var them = f.card, M = METRICS(), score = [0, 0];
+    var lines = ['wx', 'wt', 'st', 'tx'].map(function(k){
+      var a = val(you, k), b = val(them, k), max = Math.max(1, a, b);
+      if (a > b) score[0]++; else if (b > a) score[1]++;
+      return '<div class="dl"><div class="dn">' + esc(M[k].name) + '</div>' +
+        '<div class="dv' + (a > b ? ' win' : '') + '"><b>' + HS.num(a) + '</b><i class="meter l"><i style="width:' + Math.round(a / max * 100) + '%"></i></i></div>' +
+        '<div class="dv r' + (b > a ? ' win' : '') + '"><i class="meter"><i style="width:' + Math.round(b / max * 100) + '%"></i></i><b>' + HS.num(b) + '</b></div></div>';
+    }).join('');
+    var verdict = score[0] > score[1] ? T('Ты впереди') : score[0] < score[1] ? T('{0} впереди', them.n) : T('Ничья');
+    box.innerHTML = '<div class="sheet-win duel-win"><div class="sh-h"><h2 id="duelTitle">' + T('Дуэль') + '</h2><button class="x" data-act="fr-close" aria-label="' + esc(T('Закрыть')) + '"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div>' +
+      '<div class="duel"><div class="vs"><div class="side">' + avatarHtml(you.a, you.n, 'xl') + '<b translate="no">' + esc(you.n) + '</b></div><div class="mid"><span class="score">' + score[0] + ' : ' + score[1] + '</span><span class="verdict' + (score[0] > score[1] ? ' up' : score[0] < score[1] ? ' down' : '') + '" translate="no">' + esc(verdict) + '</span></div>' +
+      '<div class="side">' + avatarHtml(them.a, them.n, 'xl') + '<b translate="no">' + esc(them.n) + '</b></div></div>' + lines +
+      '<p class="note">' + esc(ago(them.at)) + (f.inv ? ' · ' + esc(T('по твоему приглашению')) : r.s.invitedBy === them.id ? ' · ' + esc(T('ты здесь по приглашению друга')) : '') + '</p>' +
+      '<div class="row"><button class="btn solid grow" data-act="fr-share">' + ICO.share + T('Отправить мою ссылку') + '</button><button class="btn warn grow" data-act="fr-remove" data-id="' + esc(them.id) + '">' + T('Удалить из друзей') + '</button></div></div></div>';
+    box.hidden = false;
+  }
+  function share(){
+    var url = myLink(), text = T('Сразимся в Hunter System? Кто наберёт больше опыта за неделю. Моя ссылка:');
+    var inp = $('#frLink'); if (inp) inp.value = url;
+    if (navigator.share && /^https:$/.test(location.protocol)){
+      return navigator.share({title: 'Hunter System', text: text, url: url}).then(function(){ return 'shared'; }, function(e){ return e && e.name === 'AbortError' ? 'cancel' : copy(); });
+    }
+    return copy();
+  }
+  function copy(){
+    var url = myLink(), inp = $('#frLink'); if (inp){ inp.value = url; }
+    var done = function(){ say(T('Ссылка скопирована. Отправь её другу.'), 'good'); return 'copied'; };
+    var manual = function(){ if (inp){ inp.focus(); inp.select(); } say(T('Скопируй ссылку из поля выше.')); return 'shown'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(url).then(done, function(){
+      try{ if (inp){ inp.select(); if (document.execCommand('copy')) return done(); } }catch(e){}
+      return manual();
+    });
+    return Promise.resolve(manual());
+  }
+  function say(text, cls){ var m = $('#frMsg'); if (m){ m.textContent = text; m.className = 'msg' + (cls ? ' ' + cls : ''); } }
+  function addFromText(text){
+    var card = readLink(text);
+    if (!card){ say(T('Это не ссылка Hunter System.'), 'bad'); return; }
+    accept(card, false).then(function(r){
+      if (r.error === 'self'){ say(T('Это твоя собственная ссылка.'), 'bad'); return; }
+      var inp = $('#frPaste'); if (inp) inp.value = '';
+      render();
+      ctx.toast(r.added ? T('{0} теперь в друзьях', card.n) : T('Цифры {0} обновлены', card.n));
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-act^="fr-"]'); if (!b || !me()) return;
+    var id = b.dataset.id, u = me();
+    switch (b.dataset.act){
+      case 'fr-sort': { var s = load(u.id); s.sort = id; save(u.id, s); render(); break; }
+      case 'fr-open': if (id !== u.id) duel(id); break;
+      case 'fr-close': view.open = null; $('#duel').hidden = true; break;
+      case 'fr-share': share(); break;
+      case 'fr-copy': copy(); break;
+      case 'fr-add': addFromText(($('#frPaste') || {}).value); break;
+      case 'fr-owe-ok': { var s2 = load(u.id); s2.friends.forEach(function(f){ f.owe = false; }); save(u.id, s2); render(); break; }
+      case 'fr-remove':
+        if (b.dataset.armed && Date.now() - +b.dataset.armed < 4000){ removeFriend(id); view.open = null; $('#duel').hidden = true; render(); ctx.toast(T('Друг удалён')); }
+        else { b.dataset.armed = Date.now(); b.textContent = T('Нажми ещё раз, чтобы удалить'); }
+        break;
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && e.target && e.target.id === 'frPaste'){ e.preventDefault(); addFromText(e.target.value); }
+    if (e.key === 'Escape' && $('#duel') && !$('#duel').hidden){ view.open = null; $('#duel').hidden = true; }
+  });
+
+  HS.social = {
+    init: function(c){ ctx = c; },
+    avatarHtml: avatarHtml, avatarPicker: avatarPicker, avatarOk: avatarOk, photoAvatar: photoAvatar,
+    stats: stats, bonus: function(uid){ return bonusOf(load(uid)); }, load: load, save: save,
+    render: render, sync: sync, publish: publish, accept: accept,
+    readLink: readLink, myLink: myLink, fromAddress: fromAddress, setPending: setPending, pending: pending, takePending: takePending,
+    forget: function(uid){ del(sKey(uid)); },
+    closeDuel: function(){ view.open = null; var d = $('#duel'); if (d) d.hidden = true; }
+  };
+})();

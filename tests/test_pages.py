@@ -10,6 +10,7 @@ import json
 import pathlib
 import re
 import struct
+import zlib
 
 import pytest
 from playwright.sync_api import sync_playwright
@@ -410,6 +411,248 @@ def test_reset_logout_and_delete_account(browser):
     assert not [k for k in keys if me in k]
     assert store(page, "hs-accounts") == []
     assert errors == []
+
+
+# ---------- avatars and friends ----------
+def tiny_png(path, w=8, h=6):
+    raw = b"".join(b"\x00" + bytes([200, 40, 60]) * w for _ in range(h))
+    def chunk(t, d):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+
+
+def test_avatar_in_questions_and_settings(browser, tmp_path):
+    page, errors = open_page(browser, "index.html")
+    page.locator("[data-act='guest']").click()
+    page.wait_for_selector("#qName")
+    page.fill("#qName", "Ава")
+    page.locator("[data-act='av-pick'][data-id='p:3']").click()
+    assert page.locator("[data-act='av-pick'][data-id='p:3']").get_attribute("aria-pressed") == "true"
+    assert page.input_value("#qName") == "Ава"              # picking an emblem keeps the typed name
+    answer_questions(page, name=None)
+    me = uid(page)
+    assert store(page, f"hs-profile-{me}")["avatar"] == "p:3"
+    assert page.locator("#meBtn svg").count() == 1
+    # a photo from the device: cropped to a small square and saved
+    png = tmp_path / "me.png"
+    tiny_png(png)
+    settings(page)
+    page.set_input_files("#avFile", str(png))
+    page.wait_for_function("k => ((JSON.parse(localStorage.getItem(k)) || {}).avatar || '').startsWith('data:image/jpeg')", arg=f"hs-profile-{me}")
+    prof = store(page, f"hs-profile-{me}")
+    assert prof["avatarSm"].startswith("data:image/jpeg") and len(prof["avatar"]) < 60000
+    assert page.locator("#meBtn img").count() == 1
+    # back to the first letter of the name
+    page.locator("#settings [data-act='av-pick'][data-id='']").click()
+    assert store(page, f"hs-profile-{me}")["avatar"] == ""
+    assert page.locator("#meBtn").inner_text() == "А"
+    # a file that is not a picture is refused politely
+    bad = tmp_path / "bad.png"
+    bad.write_bytes(b"not a picture")
+    page.set_input_files("#avFile", str(bad))
+    page.wait_for_selector("#toast:not([hidden])")
+    assert errors == []
+
+
+def friend_link(page):
+    page.locator(".seg [data-app='friends']").click()
+    page.wait_for_selector("#frLink")
+    return page.input_value("#frLink")
+
+
+def second_window(browser, viewport=PHONE):
+    ctx = browser.new_context(viewport=viewport, has_touch=True, locale="ru-RU")
+    _contexts.append(ctx)
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    return page, errors
+
+
+def test_invite_link_friends_board_duel_and_bonus(browser):
+    a, errors_a = open_page(browser, "index.html")
+    as_guest(a, name="Аня")
+    a_id = uid(a)
+    link = friend_link(a)
+    assert "#join=" in link
+    assert a.locator(".board .brow").count() == 1 and "Аня" in a.locator(".board").inner_text()
+    # a new player opens the invite: the sign-in screen says who is calling
+    b, errors_b = second_window(browser)
+    b.goto(link)
+    b.wait_for_selector("#authCard")
+    assert "Аня" in b.locator(".invite-note").inner_text()
+    assert "#join=" not in b.url                            # the code leaves the address
+    as_guest(b, name="Боря")
+    b.wait_for_selector("#friends:not([hidden]) .board")
+    b_id = uid(b)
+    sb = store(b, f"hs-social-{b_id}")
+    assert sb["invitedBy"] == a_id and sb["bonus"] == 10
+    assert [f["id"] for f in sb["friends"]] == [a_id]
+    assert b.locator(".win.alert").count() == 1             # on one device: send your link back
+    back = b.input_value("#frLink")
+    # Аня adds Боря from his link; he came through her invite, so her bonus grows too
+    a.fill("#frPaste", back)
+    a.locator("[data-act='fr-add']").click()
+    a.wait_for_timeout(400)
+    sa = store(a, f"hs-social-{a_id}")
+    assert sa["bonus"] == 10 and sa["friends"][0]["inv"] is True
+    assert a.locator(".board .brow").count() == 2
+    assert a.input_value("#frPaste") == ""                  # the box empties after adding
+    assert a.locator(".win.alert").count() == 0             # Боря has her already: nothing to send back
+    assert "+10%" in a.locator("#sideStats").inner_html()   # the side panel shows the new bonus
+    a.fill("#frPaste", link)                                # her own link is refused
+    a.locator("[data-act='fr-add']").click()
+    assert "собственная" in a.locator("#frMsg").inner_text()
+    a.locator("[data-act='fr-sort'][data-id='tx']").click()  # sorting is remembered
+    assert store(a, f"hs-social-{a_id}")["sort"] == "tx"
+    # one on one
+    a.locator(f".brow[data-id='{b_id}']").click()
+    a.wait_for_selector("#duel:not([hidden])")
+    assert a.locator("#duel .dl").count() == 4 and "Боря" in a.locator("#duel").inner_text()
+    a.locator("[data-act='fr-close']").click()
+    # the bonus: a finished day in Study pays 10% more, and taking a tick back takes it back
+    sf = open_part(a, "study")
+    go(sf, "tasks")
+    close_popups(sf)
+    n = sf.locator("#p-tasks [data-act='chk']").count()
+    assert n > 1
+    for i in range(n - 1):
+        sf.locator("#p-tasks [data-act='chk']").nth(i).click()
+        a.wait_for_timeout(250)
+        close_popups(sf)
+    day = datetime.date.today().isoformat()
+    xp_before = part(a, "study")["xp"]
+    sf.locator("#p-tasks [data-act='chk']").nth(n - 1).click()
+    a.wait_for_timeout(400)
+    close_popups(sf)
+    st = part(a, "study")
+    assert st["days"][day]["bonus"] is True and st["days"][day]["fbx"] > 0
+    sf.locator("#p-tasks [data-act='chk']").nth(n - 1).click()
+    a.wait_for_timeout(400)
+    close_popups(sf)
+    st = part(a, "study")
+    assert st["xp"] == xp_before and "fbx" not in st["days"][day]
+    # the bar shows this week's numbers, and removing a friend takes two taps
+    a.locator(".seg [data-app='friends']").click()
+    a.locator(f".brow[data-id='{b_id}']").click()
+    rm = a.locator("[data-act='fr-remove']")
+    rm.click()
+    rm.click()
+    a.wait_for_selector("#duel", state="hidden")
+    assert store(a, f"hs-social-{a_id}")["friends"] == []
+    assert errors_a == [] and errors_b == []
+
+
+# Online accounts, with a stand-in for Firebase: the stand-in keeps its "server" in a Python dict that
+# every window of the test shares, so two players can find each other the way they would online.
+FAKE_APP = "export function initializeApp(c){ return {options: c}; }"
+FAKE_AUTH = r"""
+const K = 'fake-firebase-user';
+const auth = {currentUser: JSON.parse(localStorage.getItem(K) || 'null'), languageCode: ''};
+const keep = u => { auth.currentUser = u; if (u) localStorage.setItem(K, JSON.stringify(u)); else localStorage.removeItem(K); };
+const no = async () => { throw {code: 'auth/operation-not-allowed'}; };
+export function getAuth(){ return auth; }
+export function onAuthStateChanged(a, cb){ setTimeout(() => cb(a.currentUser), 0); return () => {}; }
+export async function signInAnonymously(a){ const u = {uid: 'fb' + Math.random().toString(36).slice(2, 12), isAnonymous: true, displayName: '', email: '', providerData: []}; keep(u); return {user: u}; }
+export async function updateProfile(u, p){ Object.assign(u, p); keep(u); }
+export async function signOut(){ keep(null); }
+export async function deleteUser(){ keep(null); }
+export class GoogleAuthProvider {}
+export class GithubAuthProvider {}
+export class OAuthProvider { addScope(){} }
+export const EmailAuthProvider = {credential(){ return {}; }};
+export const signInWithPopup = no, signInWithRedirect = no, createUserWithEmailAndPassword = no, signInWithEmailAndPassword = no, linkWithCredential = no;
+"""
+FAKE_FS = r"""
+const call = (op, path, data) => window.__fs(op, path, data === undefined ? null : data);
+export function getFirestore(){ return {}; }
+export function doc(db, ...p){ return {path: p.join('/'), id: p[p.length - 1]}; }
+export function collection(db, ...p){ return {path: p.join('/')}; }
+export async function getDoc(r){ const d = await call('get', r.path); return {exists: () => d != null, data: () => d, id: r.id, ref: r}; }
+export async function setDoc(r, d){ await call('set', r.path, d); }
+export async function deleteDoc(r){ await call('del', r.path); }
+export async function getDocs(c){
+  const rows = await call('list', c.path);
+  const docs = rows.map(x => ({id: x.id, data: () => x.data, ref: {path: c.path + '/' + x.id, id: x.id}}));
+  return {docs, forEach: f => docs.forEach(f)};
+}
+"""
+TYPES = {".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".png": "image/png", ".webp": "image/webp",
+         ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".json": "application/json", ".webmanifest": "application/manifest+json"}
+
+
+def online_window(browser, server):
+    ctx = browser.new_context(viewport=PHONE, has_touch=True, locale="ru-RU", service_workers="block")
+    _contexts.append(ctx)
+
+    def fs(source, op, path, data):
+        if op == "get":
+            return server.get(path)
+        if op == "set":
+            server[path] = data
+        elif op == "del":
+            server.pop(path, None)
+        elif op == "list":
+            pre = path + "/"
+            return [{"id": k[len(pre):], "data": v} for k, v in server.items() if k.startswith(pre) and "/" not in k[len(pre):]]
+        return None
+
+    def serve(route):
+        url = route.request.url
+        if "/firebasejs/" in url:
+            body = FAKE_APP if url.endswith("firebase-app.js") else FAKE_AUTH if url.endswith("firebase-auth.js") else FAKE_FS
+            return route.fulfill(status=200, body=body, headers={"Content-Type": "application/javascript", "Access-Control-Allow-Origin": "*"})
+        rel = url.split("hunter.test/", 1)[1].split("?")[0].split("#")[0] or "index.html"
+        if rel == "core/firebase-config.js":
+            return route.fulfill(status=200, headers={"Content-Type": "application/javascript"},
+                                 body='window.HS_FIREBASE = {apiKey: "test", authDomain: "hunter.test", projectId: "demo", appId: "1:1:web:1", providers: ["google", "email", "guest"]};')
+        f = DOCS / rel
+        if not f.is_file():
+            return route.fulfill(status=404, body="")
+        return route.fulfill(status=200, body=f.read_bytes(), headers={"Content-Type": TYPES.get(f.suffix, "application/octet-stream")})
+
+    ctx.expose_binding("__fs", fs)
+    ctx.route("http://hunter.test/**", serve)
+    ctx.route("https://www.gstatic.com/firebasejs/**", serve)
+    ctx.route("https://fonts.googleapis.com/**", lambda r: r.fulfill(status=200, body="", headers={"Content-Type": "text/css"}))
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    return page, errors
+
+
+def test_online_friends_fill_the_board_by_themselves(browser):
+    server = {}
+    a, errors_a = online_window(browser, server)
+    a.goto("http://hunter.test/index.html")
+    a.wait_for_selector("#authCard")
+    as_guest(a, name="Аня")
+    a_id = uid(a)
+    link = friend_link(a)
+    a.wait_for_timeout(500)
+    assert f"cards/{a_id}" in server                        # her friend card is online
+    b, errors_b = online_window(browser, server)
+    b.goto(link)
+    b.wait_for_selector("#authCard")
+    as_guest(b, name="Боря")
+    b.wait_for_selector("#friends:not([hidden]) .board")
+    b_id = uid(b)
+    b.wait_for_timeout(500)
+    assert server[f"users/{a_id}/friends/{b_id}"]["inv"] is True and f"users/{b_id}/friends/{a_id}" in server
+    assert b.locator(".win.alert").count() == 0             # online there is nothing to send back
+    # Аня opens Friends: Боря is there without any link, and her invite bonus counts
+    a.locator(".seg [data-app='study']").click()
+    a.locator(".seg [data-app='friends']").click()
+    a.wait_for_selector(f".brow[data-id='{b_id}']")
+    assert store(a, f"hs-social-{a_id}")["bonus"] == 10
+    # removing a friend removes it on both sides
+    a.locator(f".brow[data-id='{b_id}']").click()
+    rm = a.locator("[data-act='fr-remove']")
+    rm.click()
+    rm.click()
+    a.wait_for_timeout(500)
+    assert f"users/{a_id}/friends/{b_id}" not in server and f"users/{b_id}/friends/{a_id}" not in server
+    assert errors_a == [] and errors_b == []
 
 
 # ---------- languages ----------

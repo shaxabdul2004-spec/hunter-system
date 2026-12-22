@@ -165,7 +165,13 @@
         return load().then(function(){
           var u = auth.currentUser; if (!u) return;
           var names = ['profile', 'study', 'workout'];
-          return Promise.all(names.map(function(n){ return mods.fs.deleteDoc(mods.fs.doc(db, 'users', u.uid, 'data', n)).catch(function(){}); }))
+          var gone = names.map(function(n){ return mods.fs.deleteDoc(mods.fs.doc(db, 'users', u.uid, 'data', n)).catch(function(){}); });
+          gone.push(mods.fs.deleteDoc(mods.fs.doc(db, 'cards', u.uid)).catch(function(){}));
+          gone.push(mods.fs.getDocs(mods.fs.collection(db, 'users', u.uid, 'friends')).then(function(q){
+            var all = []; q.forEach(function(d){ all.push(mods.fs.deleteDoc(d.ref).catch(function(){}), mods.fs.deleteDoc(mods.fs.doc(db, 'users', d.id, 'friends', u.uid)).catch(function(){})); });
+            return Promise.all(all);
+          }).catch(function(){}));
+          return Promise.all(gone)
             .then(function(){ return mods.auth.deleteUser(u); });
         }).catch(function(e){ if (String(e && e.code).indexOf('requires-recent-login') >= 0) throw err('relogin'); throw e; });
       },
@@ -176,6 +182,39 @@
       },
       push: function(uid, name, json, at){
         return load().then(function(){ return mods.fs.setDoc(mods.fs.doc(db, 'users', uid, 'data', name), {json: json, at: at || Date.now()}); });
+      },
+      /* friends. cards/{uid}: the public friend card {json, at}. users/{uid}/friends/{fid}: {at, by, inv}.
+         Adding a friend writes both lists (the rules allow a player to add themself to someone's list);
+         inv = true with by = the friend means the friend joined through this player's invite. */
+      cardPut: function(uid, json){
+        return load().then(function(){ return mods.fs.setDoc(mods.fs.doc(db, 'cards', uid), {json: json, at: Date.now()}); });
+      },
+      cardGet: function(fid){
+        return load().then(function(){ return mods.fs.getDoc(mods.fs.doc(db, 'cards', fid)); })
+          .then(function(s){ return s.exists() ? s.data() : null; });
+      },
+      friendsList: function(uid){
+        return load().then(function(){ return mods.fs.getDocs(mods.fs.collection(db, 'users', uid, 'friends')); }).then(function(q){
+          var out = [];
+          q.forEach(function(d){ var x = d.data() || {}; out.push({id: d.id, inv: x.inv === true && x.by === d.id, at: +x.at || 0}); });
+          return out;
+        });
+      },
+      friendAdd: function(uid, fid, inv){
+        return load().then(function(){
+          var at = Date.now(), mine = mods.fs.doc(db, 'users', uid, 'friends', fid);
+          return mods.fs.getDoc(mine).then(function(s){
+            return Promise.all([
+              s.exists() ? null : mods.fs.setDoc(mine, {at: at, by: uid, inv: false}),
+              mods.fs.setDoc(mods.fs.doc(db, 'users', fid, 'friends', uid), {at: at, by: uid, inv: !!inv})
+            ]);
+          });
+        });
+      },
+      friendRemove: function(uid, fid){
+        return load().then(function(){
+          return Promise.all([mods.fs.deleteDoc(mods.fs.doc(db, 'users', uid, 'friends', fid)), mods.fs.deleteDoc(mods.fs.doc(db, 'users', fid, 'friends', uid))]);
+        });
       }
     };
     return fb;

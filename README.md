@@ -1,8 +1,8 @@
 # Hunter System
 
-A self-improvement app in the style of the *Solo Leveling* "System": you get daily quests, earn XP, level up from rank E to S, and face a Penalty Zone if you skip a day. It has two parts, **Study** and **Workouts**, and a switch at the top moves between them. Each part keeps its own level and progress. It runs entirely in the browser.
+A self-improvement app in the style of the *Solo Leveling* "System": you get daily quests, earn XP, level up from rank E to S, and face a Penalty Zone if you skip a day. It has two parts, **Study** and **Workouts**, plus **Friends**: invite people, battle them on a weekly leaderboard and get bonus XP for every friend who joins. On a phone a bar at the top switches between them; on a laptop it becomes a panel on the left. Each part keeps its own level and progress. It runs entirely in the browser.
 
-**Live:** https://shaxabdul2004-spec.github.io/hunter-system/ (add `#study` or `#workout` to open a part directly)
+**Live:** https://shaxabdul2004-spec.github.io/hunter-system/ (add `#study`, `#workout` or `#friends` to open a part directly)
 
 | Part | What it does |
 |---|---|
@@ -22,7 +22,7 @@ The ready-made flashcard decks are in Russian (see below). In the other language
    - **Guest.** No email needed. You can link an email later in Settings so you don't lose your progress. A guest who logs out can't get back into that guest account, so the app warns first.
    - **Google, Apple, GitHub.** These work once online accounts are switched on. Until then the buttons explain this instead of failing.
 2. **Answer a few questions:**
-   - your name or nickname;
+   - your name or nickname, and an avatar if you like: one of 12 emblems or your own photo;
    - your current form (push-ups, pull-ups, squats, plank), or pick a level and the numbers fill in;
    - up to three goals (strength, weight loss, endurance, study, a foreign language, discipline), plus an optional goal in your own words;
    - details: target numbers, study hours per day, subjects, the language you're learning;
@@ -31,11 +31,24 @@ The ready-made flashcard decks are in Russian (see below). In the other language
 
 Each account has its own progress, profile and plan. Several people can use the same device.
 
+## Friends
+
+- **Invite.** Friends → **Invite** shares your link (or **Copy** it). Whoever opens it sees that you invited them.
+- **Bonus.** Every friend who signs up through your link gives you **+10% XP for each finished daily target** (all of a day's Study tasks, or the Workouts quest), up to +50%. The friend who joined gets +10% too.
+- **Battle of the week.** A leaderboard of you and your friends only: XP this week, daily targets this week, day streak, or all-time XP. It resets every Monday.
+- **Duel.** Tap a friend to compare the two of you head to head.
+- **Add a friend** by pasting their link. Remove one from the duel window (two taps).
+
+How the numbers stay fresh depends on the accounts:
+
+- **Online accounts** (see below): the board updates by itself.
+- **Accounts on this device** (the default): there is no server, so your numbers travel inside your link. A friend's row updates when they send you their link again, and the app reminds a new friend to send theirs back.
+
 ## Settings
 
-Tap the round button with your initial (top right). Settings has:
+Tap your avatar (top left on a phone, in the side panel on a laptop). Settings has:
 
-- **Profile.** Change your name in both parts at once, and link an email to a guest account.
+- **Profile.** Pick an emblem or upload a photo (it is cropped to a small square), change your name in both parts at once, and link an email to a guest account.
 - **Goal and plan.** See your goal and deadline, change the goal and plan, or retake the fitness test. A new plan starts today; past days and XP stay.
 - **Language.**
 - **Sound.** Sound effects and music for both parts.
@@ -89,7 +102,7 @@ Sign-in with Google, Apple or GitHub, and syncing between devices, need a free [
    - **GitHub:** create an OAuth app on GitHub (Settings → Developer settings → OAuth Apps), use the callback URL that Firebase shows, and paste the app's Client ID and Client secret into Firebase.
    - **Apple:** needs a paid Apple Developer account. Follow Firebase's instructions on that page.
 3. Open **Authentication → Settings → Authorized domains** and add the site's domain, for example `shaxabdul2004-spec.github.io`.
-4. Open **Build → Firestore Database → Create database** (production mode). Then, in **Rules**, replace everything with the rules below and click **Publish**. They let each person read and write only their own data:
+4. Open **Build → Firestore Database → Create database** (production mode). Then, in **Rules**, replace everything with the rules below and click **Publish**. They let each person read and write only their own data. The only shared things are each player's friend card (name, avatar and the leaderboard numbers), which signed-in players can read, and friend lists, where a player may add or remove only themself:
 
    ```
    rules_version = '2';
@@ -102,6 +115,22 @@ Sign-in with Google, Apple or GitHub, and syncing between devices, need a free [
            && request.resource.data.keys().hasOnly(['json', 'at'])
            && request.resource.data.json is string
            && request.resource.data.json.size() < 900000;
+       }
+       match /cards/{uid} {
+         allow read: if request.auth != null;
+         allow delete: if request.auth != null && request.auth.uid == uid;
+         allow create, update: if request.auth != null && request.auth.uid == uid
+           && request.resource.data.keys().hasOnly(['json', 'at'])
+           && request.resource.data.json is string
+           && request.resource.data.json.size() < 40000;
+       }
+       match /users/{uid}/friends/{fid} {
+         allow read: if request.auth != null && request.auth.uid == uid;
+         allow delete: if request.auth != null && (request.auth.uid == uid || request.auth.uid == fid);
+         allow create, update: if request.auth != null && (request.auth.uid == uid || request.auth.uid == fid)
+           && request.resource.data.keys().hasOnly(['at', 'by', 'inv'])
+           && request.resource.data.by == request.auth.uid
+           && request.resource.data.inv is bool;
        }
      }
    }
@@ -155,9 +184,11 @@ The tests open every page in a real browser (Chromium, phone-sized) and fail on 
 - **Accounts:** email sign-up and log-in (wrong password, an unknown email, an email used twice), guest log-in, and two accounts on one device keeping separate progress. Also reset, logout (with the guest warning), and deleting an account with all its data.
 - **First run:** the questions build a plan that grows towards the goal and shows up in Tasks and on Home.
 - **Settings:** a new name and the sound setting reach both parts.
+- **Avatars and friends:** choosing an emblem or a photo, an invite link from one player to another, the leaderboard, the duel, the +10% bonus on a finished day (and taking it back), removing a friend, and the same with online accounts (against a stand-in for Firebase).
 - **Languages:** switching language, following the browser's language, and no Russian left in any tab in English, Spanish, Chinese and Hindi. Every phrase must have every translation.
 - **The two parts:** every tab, a custom plan, past days and old saves keeping their plan, and decks (create, edit, hide, delete).
 - **Phones and files:** nothing scrolls sideways on a 360 px phone (also in Spanish and Hindi), and the phone-install and offline files are complete.
+- **Changing the language** keeps everything typed so far (sign-in form, questions, open Settings).
 
 GitHub Actions runs them on every push.
 
@@ -165,8 +196,9 @@ GitHub Actions runs them on every push.
 
 ```
 docs/                 the website (GitHub Pages serves this folder)
-  index.html          the platform: sign-in, first-run questions, top switch, settings
-  core/               shared code: shell.js (screens, settings), auth.js (accounts), plan.js (goal → daily plan),
+  index.html          the platform: sign-in, first-run questions, the bar / side panel, settings
+  core/               shared code: shell.js (screens, settings), social.js (avatars, friends, leaderboard),
+                      shell.css (the look), auth.js (accounts), plan.js (goal → daily plan),
                       i18n.js (languages), lang/*.js (dictionaries, generated), firebase-config.js
   manifest.webmanifest, sw.js, icons/   phone install and offline support
   study/              Study part + its pictures in assets/

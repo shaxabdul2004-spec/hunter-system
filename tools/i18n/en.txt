@@ -1456,3 +1456,80 @@ tdr68x|legs
 olxuj5|biceps
 1g5apa7|Guest: after you log out, you can't get back into this account. Link an email in your profile first.
 wh90g3|Tap again to log out
+1bj487b|{0} invites you to Hunter System. Sign up: you can compete with each other, and you both get +10% XP for daily targets.
+1gsq7zl|Daily quests
+yr0s4c|A workout and study plan for every day
+1wmbwut|Ranks from E to S
+1elv65c|XP, levels and rewards for everything you do
+mld3q5|Battles with friends
+19vx12z|A weekly leaderboard and one-on-one duels
+1o67076|System
+314nxc|Player awakening
+ga476d|Notification
+wdf2sb|{0} is now your friend. Friend bonus: +{1}%
+12j9506|{0} is now your friend
+qpeywe|Friends
+16ba1ef|Streak: {0} · {1} XP this week
+h7dkd2|Today
+ggme1r|target done
+1j7k8fo|target pending
+1nzvm62|Targets this week
+lt6w6z|Friend bonus
+xefzhk|Avatar (optional)
+111ms5h|Quest · step {0} of {1}
+1063gmc|Avatar updated
+11qrlcd|Avatar
+1xhxj3h|Couldn't open the picture. Choose a JPG or PNG photo.
+1m4a4nd|Emblem {0}
+o04t60|First letter of the name
+vzqaoz|Your own photo
+xssm83|Photo
+8m9vu|XP this week
+16b3gq8|Week XP
+vq65i|Targets this week
+1rxbh1r|Targets
+ql2wil|Day streak
+1vhslek|Streak
+1qxix56|All-time XP
+pymhry|Total XP
+1mihcip|updated today
+ggpawq|updated yesterday
+18g1ksj|updated {0} {1} ago
+7w0wcv|{0}d {1}h
+7qyl3e|you
+1mcxbz9|targets: {0}
+13cj1v6|Battle of the week
+1t67wjd|Ends in {0}
+ri0d2y|Sort by
+9scvtl|It's just you here for now. Invite friends: whoever earns the most XP this week wins.
+1j4hi0g|Tap a friend to compare the two of you head to head.
+iesqg0|Send your link to: {0}. Then you'll show up on their board too.
+dm09qt|Send link
+shm2ln|Invite friends
+1nlroeh|bonus +{0}%
+32ayx1|to XP for each finished daily target
+16y2g7o|Joined through your link: {0}. Up to +{1}%.
+2shfj4|Every friend who signs up through your link gives you +{0}% XP for each finished daily target in Study and Workouts. Your friend gets +{0}% too.
+11s77h7|Invite
+1cpxtgo|Your link
+ta0okw|Add a friend
+zsuoa1|Paste a friend's link
+13vnqi5|Online: your friends' numbers update by themselves.
+lpj4pz|Accounts are stored on this device, so a friend's numbers update when they send their link again. With online accounts the board updates by itself.
+kesjk7|You're ahead
+10n5fsg|{0} is ahead
+1fu613w|Draw
+1r1qldk|Duel
+vugk6v|invited by you
+tm1pv|you joined through their invite
+xxaicl|Send my link
+y6ktkc|Remove friend
+1m4us28|Battle me in Hunter System? Whoever earns more XP this week wins. My link:
+b0ndnm|Link copied. Send it to a friend.
+105tu1m|Copy the link from the box above.
+2oe0jv|That's not a Hunter System link.
+8ztn1k|That's your own link.
+md4m72|{0}'s numbers updated
+16jm05p|Friend removed
+msh097|Tap again to remove
+7m7p8m|Friend bonus: +

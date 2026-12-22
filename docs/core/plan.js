@@ -1,6 +1,7 @@
 /* Hunter System: build a personal daily plan from a fitness test, goals and a deadline.
    Output is the Study app's plan format, one entry per week, so the load grows week by week:
-     entries = [{from:'YYYY-MM-DD', plan:{workout:[{id,name,reps,xp}], study:{0..6:[{id,name,block}]}}}]
+     entries = [{from:'YYYY-MM-DD', plan:{workout:[{id,name,reps,xp}], rest:[weekdays], study:{0..6:[{id,name,block}]}}}]
+   workout reps are the total for a training day, done in sets; rest lists the weekdays (0 = Sunday) without training.
    A day uses the newest entry that started on or before it; after the deadline the last week stays.
    Pure functions, no DOM. Needs core/i18n.js (HS.T) for the names. */
 (function(){
@@ -15,6 +16,16 @@
     advanced:     {push: 50, pull: 15, squat: 80, plank: 120}
   };
   var WEEKLY_MAX = 1.15;          /* never more than +15% a week */
+  /* training weekdays for 2..6 days a week (0 = Sunday); the other days are rest */
+  var TRAIN_DAYS = {2: [2, 5], 3: [1, 3, 5], 4: [1, 2, 4, 5], 5: [1, 2, 3, 5, 6], 6: [1, 2, 3, 4, 5, 6]};
+
+  /* how fit the person is now: decides the default number of training days and the extra dumbbell routine */
+  function levelOf(f){
+    if (f.push >= 40 && (f.pull == null || f.pull >= 8)) return 'advanced';
+    if (f.push >= 15 && (f.pull == null || f.pull >= 1)) return 'intermediate';
+    return 'beginner';
+  }
+  var DEFAULT_DAYS = {beginner: 3, intermediate: 4, advanced: 5};
   var MAX_WEEKS = 104;
 
   function pad(n){ return n < 10 ? '0' + n : '' + n; }
@@ -24,7 +35,7 @@
   function daysBetween(a, b){ return Math.round((keyDate(b) - keyDate(a)) / 864e5); }
   function weekday(k){ return keyDate(k).getUTCDay(); }
   function isKey(k){ return typeof k === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k) && fromDate(keyDate(k)) === k; }
-  function int(v, lo, hi, d){ v = Math.round(Number(v)); return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; }
+  function int(v, lo, hi, d){ if (v == null || v === '') return d; v = Math.round(Number(v)); return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; }
   function r5(x){ return Math.max(5, Math.round(x / 5) * 5); }
   function roundReps(x){ return x >= 20 ? r5(x) : Math.max(1, Math.round(x)); }
 
@@ -57,12 +68,13 @@
       squat: int(t.squat, 1, 2000, sugg.squat),
       plank: int(t.plank, 5, 3600, sugg.plank)
     };
+    var lvl = levelOf(fit), days = int(p.days, 2, 6, DEFAULT_DAYS[lvl]);
     var st = p.study || {};
     var subjects = (Array.isArray(st.subjects) ? st.subjects : String(st.subjects || '').split(/[,;\n]/))
       .map(function(s){ return String(s).replace(/\s+/g, ' ').trim().slice(0, 30); })
       .filter(function(s, i, a){ return s && a.indexOf(s) === i; }).slice(0, 8);
     return {
-      fitness: fit, goals: goals, targets: targets,
+      fitness: fit, goals: goals, targets: targets, level: lvl, days: days,
       study: {hours: Math.min(8, Math.max(0.5, Math.round((Number(st.hours) || 2) * 2) / 2)), subjects: subjects,
               language: String(st.language || '').replace(/\s+/g, ' ').trim().slice(0, 30)},
       goalText: String(p.goalText || '').replace(/\s+/g, ' ').trim().slice(0, 140),
@@ -95,8 +107,8 @@
         var pu0 = Math.max(3, f.pull * 2);
         list.push(exercise('w-pull', T('Подтягивания'), 40, pu0, strength ? t.pull * 2 : soft(pu0), weeks, warn, 'reps'));
       } else {
-        /* can't pull up yet: slow negatives build the strength for the first one */
-        list.push(exercise('w-pullneg', T('Негативные подтягивания'), 40, 5, strength ? 20 : 12, weeks, warn, 'reps'));
+        /* can't pull up yet: a few slow negatives build the strength for the first one */
+        list.push(exercise('w-pullneg', T('Негативные подтягивания'), 40, 3, strength ? 10 : 6, weeks, warn, 'reps'));
       }
     }
     var pl0 = Math.max(20, f.plank * 1.5);
@@ -146,6 +158,7 @@
     var weeks = Math.max(1, Math.min(MAX_WEEKS, Math.ceil(days / 7)));
     var warn = [];
     var ex = buildWorkout(p, weeks, warn), study = buildStudy(p);
+    var train = TRAIN_DAYS[p.days] || TRAIN_DAYS[3], rest = [0, 1, 2, 3, 4, 5, 6].filter(function(d){ return train.indexOf(d) < 0; });
     var monday = addDays(today, (8 - weekday(today)) % 7 || 7);       /* next Monday */
     var entries = [];
     for (var w = 0; w < weeks; w++){
@@ -153,15 +166,25 @@
       if (from > deadline && w > 0) break;
       var k = weeks > 1 ? w / (weeks - 1) : 1;
       var plan = {workout: ex.map(function(e){ return {id: e.id, name: e.name, reps: Math.min(9999, roundReps(e.start + (e.end - e.start) * k)), xp: e.xp}; }),
-                  study: JSON.parse(JSON.stringify(study))};
+                  rest: rest.slice(), study: JSON.parse(JSON.stringify(study))};
       entries.push({from: from, plan: plan});
     }
     /* the first week starts easier, so day one is never the hardest */
     if (entries.length > 1) entries[0].plan.workout.forEach(function(w, i){ w.reps = Math.min(w.reps, ex[i].start); });
     var blocks = 0; for (var d = 0; d < 7; d++) blocks += study[d].length;
-    return {profile: p, deadline: deadline, weeks: weeks, entries: entries, exercises: ex, warnings: warn, studyBlocksWeek: blocks};
+    return {profile: p, deadline: deadline, weeks: weeks, entries: entries, exercises: ex, warnings: warn, studyBlocksWeek: blocks,
+            level: p.level, trainDays: train, rest: rest};
   }
 
+  /* a sensible split of a day's total into sets, e.g. 16 push-ups → 4 × 4 */
+  function sets(total, unit){
+    if (unit === 'min') return null;
+    var n = unit === 'sec' ? (total <= 60 ? 2 : 3) : total <= 6 ? 2 : total <= 15 ? 3 : total <= 40 ? 4 : 5;
+    return {n: n, each: Math.ceil(total / n)};
+  }
+  function unitOf(id){ return id === 'w-plank' ? 'sec' : id === 'w-cardio' || id === 'w-stretch' ? 'min' : 'reps'; }
+
   HS.plan = {GOALS: GOALS, LEVELS: LEVELS, cleanProfile: cleanProfile, suggestTargets: suggestTargets, makePlan: makePlan,
+             levelOf: levelOf, DEFAULT_DAYS: DEFAULT_DAYS, TRAIN_DAYS: TRAIN_DAYS, sets: sets, unitOf: unitOf,
              addDays: addDays, daysBetween: daysBetween, isKey: isKey};
 })();

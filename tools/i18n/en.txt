@@ -1715,3 +1715,92 @@ oo6tcg|<li>At midnight all of the day's study blocks are checked.</li>
 1yi6sgf|<li>The penalty is two extra focus blocks.</li>
 3v8hvn|<p class="note">Your own plan: study blocks for each day of the week. Changes start today; past days stay as they were.</p>
 i7polt|<div>You have been chosen as a Player. Every day the System gives you quests: study blocks on a schedule.</div>
+8x3acn|Your account and progress are stored on this device. You can save a copy in Settings.
+c0uvlx|Workouts per week
+1qykwp6|{0} days
+zg62wf|The other days are for rest: muscles grow while you recover. For your level we suggest {0}.
+1e9ii7p|The load grows a little every week. You can change the plan at any time.
+j905dr|{0} {1} of {2}
+11gq29t|set
+1h9l63n|sets
+notq9|{0} sec
+1ky8i83|rest
+1d9swwl|train
+zdbyqe|Workout days
+cauu36|Total per workout day: now → by the deadline
+bluevs|This is the total for the whole day, not for one go: split it into sets with 1–2 minutes of rest between them.
+m9ud5c|<button class="btn solid" data-act="plan-open">Edit plan</button>
+12wybrz|Edit plan</button></div></div></article>
+9xmowa|<div class="rest"><b>No study today</b><span class="note">There are no study blocks for this day. You can add them in “Edit plan”.</span></div>
+5gzz1r|No decks yet
+8jm6sg|Make your own deck: a question on one side of the card, the answer on the other. The System reminds you to review a card just when you start to forget it.
+1qfsqxc|Create your first deck
+tgoh77|Show ready-made decks ({0})
+1ywtrf6|The ready-made decks are in Russian and follow the 1st-year medical school course.
+1vajz40|<span style="font-size:12px;font-weight:800;color:#ff9aa8">Sure?</span>
+dv69ih|<p class="note">There are no tasks in this week's plan, so there is nothing to hit the boss with. Add tasks in “Set up plan” on the Tasks tab.</p>
+78yfxf|<p class="note" style="margin-top:12px">Penalties done: 
+3l0e4i|Your goal plan is ready: it's on the Tasks tab. You can change it in “Set up plan”.
+177i0y3|<div>The plan setup opens now: pick a template or write your own. You can change the plan any time: Tasks → “Edit plan”.</div>
+1nfr0mm|<div>Your own daily plan (Tasks → “Edit plan”) and your own card decks.</div>
+1pgiifa|A knight in dark armour with a horned helmet
+1aq72px|Master of the Colossus
+of9pdi|Summon the Obsidian Colossus
+1o9asci|The rune circle is closed, and the Colossus bows its head to you. The strongest summon now stands behind you.
+1360dw9|DUMBBELL PROGRAM
+uxa4l3|extra
+1dslwhs|Today the program has a rest day. Next workout: 
+1arc3k1|On top of the daily quest, matched to your level. Sets of 8–12 reps, 1.5–2 minutes of rest. You can turn it off in settings.
+8ulalh|Today's program is done.
+v6zu5c|Reward: +{0} XP, +{1} mana
+1sutcae|Dumbbell program (extra)
+wvj1fq|A ready-made program: Mon — back + triceps, Wed — legs + shoulders, Thu — back + chest, Fri — chest + biceps, Sat — biceps + abs. The number of sets is matched to your level. The main thing every day is the daily quest from your plan.
+y906u6|Add exercises
+fegobh|Exercises: {0}
+1bxirnp|REST DAY
+vtybyw|DAILY QUEST · WORKOUT
+c1mdsk|Muscles grow while you rest. No tasks today; your streak won't break.
+z8674z|Next workout: 
+90y89x|Your goal has no exercises yet. Add them yourself or pick the goal “Strength”, “Weight loss” or “Endurance” in settings.
+czwrfa|The number is how much to do over the whole day, not in one go. Split it into sets with 1–2 minutes of rest (see the hint under the name). Tick the exercise when the target is done.
+1xo4fpo|min
+1l6dxd|in sets: {0}
+1o3nnem|Quest complete. Reward claimed. Streak: 
+1n9xndu|No penalty today. Finish it and the reward is yours.
+1trpry3|Leave it undone by midnight and the penalty zone opens: half of these exercises, and Workouts stay locked until it's done.
+w05kbv|Reward: +{0} XP, +{1} mana, Will +1, streak +1
+3g9gdd|How much to do on a workout day. Changes start today; the week-by-week growth towards your goal stops.
+s1j2i|Workout days (the others are rest days):
+isagkc|exercises in the quest
+wy86v9|rest day
+28ybs5|Obsidian Colossus
+1r7k6y1|Tempering Circle
+1e337vq|Each completed quest lights one rune of the circle. A full circle (8 quests) tempers the Colossus for good: +5% XP and mana, up to +50%.
+1b6fbk6|…………… (the runes on its chest slowly glow. The stone remembers you)
+odh4hh|The strongest of all summons. It can't be bought or tamed by tricks. It is carved from the stone of ancient gates and grows sturdier with every quest you finish. It obeys only one who has been through it all.
+1lspo63|" viewBox="0 0 100 100" aria-label="Tempering Circle"><g style="transform:rotate(
+7f35k6|<div><b>Circles: 
+1pzop44| · rune 
+18w667b| / 8</b><small>Tempering: +
+15tn7b6|The circle is ready to summon
+11v0x5h|The Colossus's five trials
+of9hd3|>Summon the Colossus</button>
+1eepzy4|The Colossus doesn't recognise you yet
+ysjhjp|COLOSSUS SUMMONED
+1mpm8rr|Lord of Twilight
+zeuwag|Daily quest · workout
+v813j7|PENALTY ZONE
+1lblpsw|PENALTY TASK
+2mjfzy|A workout was missed and the streak was reset. Do half of its exercises and Workouts open again. The penalty gives no XP.
+1j6gb3p|Leave the penalty zone
+19uzgqx|Dumbbell program done
+9zwqd9|Penalty done. Workouts are open again
+15zbgt8|You need at least two workout days
+14ys7g8|Unlocks at level {0}
+iapnk3|<div class="wh" style="--ln:#f3e7c4">TEMPERING</div><div class="ctr"><div class="lvup">
+f4e94u|</div></div><p class="rew">The rune circle is closed. The Colossus is tempered: now +
+ahoa09|Tempering Circle: rune 
+i3ajhx|Pets unlock at level {0}
+78g5mg|<p class="sub" style="margin:0 0 10px">Workouts: Mon: back + triceps, Wed: legs + shoulders, Thu: back + chest, Fri: chest + biceps, Sat: biceps + abs. Tue and Sun: abs and care. Missing any quest breaks your streak; there are no penalties.</p><label class="f">Abs target: Tue, Sat, Sun (crunches, at least 10)<input type="number" min="10" max="2000" inputmode="numeric" id="s-crunch" value="
+1t5yv5y|<label class="f">Auto rest timer after a set<select id="s-rest">
+bddunl|Workouts · Hunter System

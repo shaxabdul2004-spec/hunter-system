@@ -28,7 +28,7 @@
   function putPlan(uid, res){
     var at = Date.now();
     put(boxKey(uid), {at: at, entries: res.entries});
-    put(tplanKey(uid), {at: at, entries: res.entries.map(function(e){ return {from: e.from, workout: e.plan.workout}; })});
+    put(tplanKey(uid), {at: at, lvl: res.level || 'beginner', entries: res.entries.map(function(e){ return {from: e.from, workout: e.plan.workout, rest: e.plan.rest || []}; })});
   }
   /* Study is shown only to players with a study goal (study, a language or discipline with its reading) */
   function hasStudy(){
@@ -109,26 +109,27 @@
         '<p class="note">' + (online ? T('Пароль хранится у Firebase (Google), мы его не видим.') : T('Аккаунт хранится на этом устройстве. Пароль сохраняется только в виде защищённого хеша.')) + '</p>';
     } else {
       body = '<h2>' + T('Вход в систему') + '</h2><p class="sub">' + T('Выбери способ входа. Цель, план и прогресс будут привязаны к аккаунту.') + '</p>' +
-        ['google', 'apple', 'github'].filter(function(k){ return !online || provs.indexOf(k) >= 0; }).map(function(k){
+        ['google', 'apple', 'github'].filter(function(k){ return online && provs.indexOf(k) >= 0; })   /* without online accounts these can't work, so they are not shown */.map(function(k){
           var on = online && provs.indexOf(k) >= 0;
           return '<button class="btn prov" data-act="oauth" data-id="' + k + '">' + ICON[k] + '<span class="lbl">' + esc(T('Войти через {0}', PROVIDER_NAME[k])) + '</span>' + (on ? '' : '<span class="tag">' + T('онлайн') + '</span>') + '</button>';
         }).join('') +
         (!online || provs.indexOf('email') >= 0 ? '<button class="btn prov" data-act="email">' + ICON.mail + '<span class="lbl">' + T('Почта и пароль') + '</span></button>' : '') +
         (!online || provs.indexOf('guest') >= 0 ? '<div class="or">' + T('или') + '</div><button class="btn" data-act="guest">' + T('Продолжить как гость') + '</button>' : '') +
-        '<p class="note">' + (online ? T('С аккаунтом прогресс сохраняется онлайн и доступен на всех устройствах.') : T('Аккаунты и прогресс хранятся на этом устройстве. Вход через Google, Apple и GitHub работает, когда к сайту подключены онлайн-аккаунты.')) + '</p>';
+        '<p class="note">' + (online ? T('С аккаунтом прогресс сохраняется онлайн и доступен на всех устройствах.') : T('Аккаунт и прогресс хранятся на этом устройстве. Копию можно сохранить в Настройках.')) + '</p>';
     }
     var inv = S.pending();
     var invite = inv ? '<div class="invite-note">' + S.avatarHtml(inv.a, inv.n) + '<p>' + esc(T('{0} зовёт тебя в Hunter System. Зарегистрируйся: вы сможете соревноваться, и оба получите +10% опыта за дневные цели.', inv.n)) + '</p></div>' : '';
-    var feats = [['⚔', T('Ежедневные квесты'), T('План тренировок и учёбы на каждый день')],
-                 ['◆', T('Ранги от E до S'), T('Опыт, уровни и награды за каждое дело')],
-                 ['⚑', T('Битвы с друзьями'), T('Таблица недели и дуэли один на один')]];
-    showScreen('<div class="wrap auth"><div class="topline"><span class="sysmark">' + T('Система') + '</span>' + langSelect() + '</div>' +
-      '<div class="auth-grid"><div class="hero"><div class="logo"><small>' + T('Пробуждение игрока') + '</small><b>HUNTER <br>SYSTEM</b><span>' + T('Учёба и тренировки как в игре: квесты, опыт, ранги') + '</span></div>' +
+    var feats = [['<svg viewBox="0 0 24 24"><path d="M20 4l-9.5 9.5M20 4h-4l-8.5 8.5M20 4v4l-8.5 8.5M6 13l5 5M8.5 15.5L4 20"/></svg>', T('Ежедневные квесты'), T('План тренировок и учёбы на каждый день')],
+                 ['<svg viewBox="0 0 24 24"><path d="M12 3l7 9-7 9-7-9z"/><path d="M12 8l3 4-3 4-3-4z"/></svg>', T('Ранги от E до S'), T('Опыт, уровни и награды за каждое дело')],
+                 ['<svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>', T('Битвы с друзьями'), T('Таблица недели и дуэли один на один')]];
+    showScreen('<div class="wrap auth"><div class="topline"><span class="sysmark">' + MARK + '<span translate="no">Hunter <b>System</b></span></span>' + langSelect() + '</div>' +
+      '<div class="auth-grid"><div class="hero"><div class="logo"><svg class="bigmk" aria-hidden="true"><use href="#hs-mark"/></svg><small>' + T('Пробуждение игрока') + '</small><b translate="no">HUNTER <br>SYSTEM</b><span>' + T('Учёба и тренировки как в игре: квесты, опыт, ранги') + '</span></div>' +
       '<ul class="feats">' + feats.map(function(f){ return '<li><i aria-hidden="true">' + f[0] + '</i><span><b>' + esc(f[1]) + '</b><small>' + esc(f[2]) + '</small></span></li>'; }).join('') + '</ul></div>' +
       '<div class="authcol">' + invite + '<div class="card stack" id="authCard"><div class="sys-title"><i aria-hidden="true">!</i>' + T('Уведомление') + '</div>' + body + '<div class="msg" id="aMsg" role="alert"></div></div></div></div></div>');
     var f = $('#eForm');
     if (f){ f.addEventListener('submit', function(e){ e.preventDefault(); emailGo(); }); var first = $('#eName') || $('#eMail'); if (first) first.focus({preventScroll: true}); }
   }
+  var MARK = '<svg class="mk" aria-hidden="true"><use href="#hs-mark"/></svg>';   /* the logo, drawn once in index.html */
   function lockAuth(on){ $$('#authCard button').forEach(function(b){ b.disabled = on; }); }
   function emailGo(){
     var reg = emailTab === 'register', mail = $('#eMail').value, pass = $('#ePass').value;
@@ -284,6 +285,7 @@
     $('#meName').textContent = name;
     var hu = HS.hunter.info(user.id), mana = HS.hunter.mana(user.id);
     $('#meSub').textContent = T('LV {0} · ранг {1} · {2} маны', hu.level, hu.rank.k, HS.num(mana));
+    $('#meChip').innerHTML = '<b>LV ' + hu.level + '</b><span><i aria-hidden="true"></i>' + HS.num(mana) + '</span>';   /* phones: level and mana next to the avatar */
     $('#sideStats').innerHTML = '<div class="ss"><span>' + T('Сегодня') + '</span><b class="' + (st.today ? 'ok' : '') + '">' + (st.today ? T('цель выполнена') : T('цель ждёт')) + '</b></div>' +
       '<div class="ss"><span>' + T('Целей за неделю') + '</span><b>' + st.wt + '</b></div>' +
       '<div class="ss"><span>' + T('Бонус друзей') + '</span><b class="gold">+' + b + '%</b></div>' +
@@ -324,13 +326,22 @@
   function tellAll(msg){ APPS.forEach(function(a){ tell(a, Object.assign({}, msg)); }); }
 
   /* ---------- first-run questions ---------- */
+  var gi = function(d){ return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };
+  var GICON = {
+    strength: gi('<path d="M3 10v4M6.5 7v10M17.5 7v10M21 10v4M6.5 12h11"/>'),
+    fat: gi('<path d="M12 3c1 3 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1.2 2.5 2.2 2.8C11 9 11 6 12 3z"/>'),
+    endurance: gi('<path d="M3 12h4l2-5 4 10 2-5h6"/>'),
+    study: gi('<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6"/>'),
+    language: gi('<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>'),
+    discipline: gi('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>')
+  };
   var GOAL_INFO = function(){ return {
-    strength:   {ico: '💪', name: T('Сила'), hint: T('Больше отжиманий и подтягиваний подряд')},
-    fat:        {ico: '🔥', name: T('Похудение и рельеф'), hint: T('Больше движения каждый день')},
-    endurance:  {ico: '🏃', name: T('Выносливость'), hint: T('Дольше бегать, меньше уставать')},
-    study:      {ico: '📚', name: T('Учёба и экзамены'), hint: T('Блоки фокуса по предметам')},
-    language:   {ico: '🗣️', name: T('Иностранный язык'), hint: T('Каждый день понемногу')},
-    discipline: {ico: '🧭', name: T('Дисциплина и режим'), hint: T('Чтение, растяжка, привычки')}
+    strength:   {ico: GICON.strength, name: T('Сила'), hint: T('Больше отжиманий и подтягиваний подряд')},
+    fat:        {ico: GICON.fat, name: T('Похудение и рельеф'), hint: T('Больше движения каждый день')},
+    endurance:  {ico: GICON.endurance, name: T('Выносливость'), hint: T('Дольше бегать, меньше уставать')},
+    study:      {ico: GICON.study, name: T('Учёба и экзамены'), hint: T('Блоки фокуса по предметам')},
+    language:   {ico: GICON.language, name: T('Иностранный язык'), hint: T('Каждый день понемногу')},
+    discipline: {ico: GICON.discipline, name: T('Дисциплина и режим'), hint: T('Чтение, растяжка, привычки')}
   }; };
   function startQuestions(edit, nameHint, at){
     editing = !!edit;
@@ -340,6 +351,7 @@
       name: src.name || A.cleanName(nameHint || ''),
       avatar: S.avatarOk(src.avatar) ? src.avatar : '', avatarSm: S.avatarOk(src.avatarSm) ? src.avatarSm : '',
       fitness: src.fitness ? Object.assign({}, src.fitness) : {push: lv.push, pull: lv.pull, squat: lv.squat, plank: lv.plank},
+      days: src.days || 0,
       goals: src.goals ? src.goals.slice() : [],
       targets: src.targets ? Object.assign({}, src.targets) : null,
       study: src.study ? {hours: src.study.hours, subjects: (src.study.subjects || []).join(', '), language: src.study.language || ''} : {hours: 2, subjects: '', language: ''},
@@ -353,8 +365,7 @@
     renderStep();
   }
   function buildSteps(){
-    var g = draft.goals, details = g.indexOf('strength') >= 0 || g.indexOf('study') >= 0 || g.indexOf('language') >= 0;
-    steps = ['name', 'fitness', 'goal'].concat(details ? ['details'] : [], ['deadline', 'plan']);
+    steps = ['name', 'fitness', 'goal', 'details', 'deadline', 'plan'];
   }
   function stepper(k, val, step, max, label, off){
     return '<div class="step' + (off ? ' off' : '') + '" role="group" aria-label="' + esc(label) + '">' +
@@ -364,7 +375,7 @@
   }
   function fitProfile(){
     var f = Object.assign({}, draft.fitness); if (draft.noBar) f.pull = null;
-    return {fitness: f, goals: draft.goals, targets: draft.targets, study: draft.study, goalText: draft.goalText, deadline: draft.deadline, name: draft.name};
+    return {fitness: f, goals: draft.goals, targets: draft.targets, study: draft.study, goalText: draft.goalText, deadline: draft.deadline, name: draft.name, days: draft.days || null};
   }
   function renderStep(msg){
     var s = steps[stepI], body = '', title = '', sub = '';
@@ -403,6 +414,12 @@
           '<div class="qrow"><div class="ql">' + T('Приседания') + '<small>' + T('сейчас {0}', draft.fitness.squat) + '</small></div>' + stepper('t.squat', t.squat, 1, 2000, T('Цель: приседания')) + '</div>' +
           '<div class="qrow"><div class="ql">' + T('Планка, секунд') + '<small>' + T('сейчас {0}', draft.fitness.plank) + '</small></div>' + stepper('t.plank', t.plank, 5, 3600, T('Цель: планка')) + '</div></div>');
       }
+      if (g.some(function(x){ return x === 'strength' || x === 'fat' || x === 'endurance' || x === 'discipline'; })){
+        var lvl = P.levelOf(fitProfile().fitness), dd = draft.days || P.DEFAULT_DAYS[lvl];
+        parts.push('<div class="fld"><span class="lb">' + T('Тренировок в неделю') + '</span><div class="chips">' + [2, 3, 4, 5, 6].map(function(n){
+          return '<button class="chip" data-act="days" data-id="' + n + '" aria-pressed="' + (dd === n) + '">' + esc(T('{0} дн.', n)) + '</button>'; }).join('') + '</div>' +
+          '<p class="note">' + esc(T('Остальные дни — отдых: мышцы растут, пока ты восстанавливаешься. Для твоего уровня советуем {0}.', P.DEFAULT_DAYS[lvl])) + '</p></div>');
+      }
       if (g.indexOf('study') >= 0){
         parts.push('<div class="fld"><span class="lb">' + T('Учёба в день') + '</span><div class="chips">' + [1, 2, 3, 4, 6].map(function(h){
           return '<button class="chip" data-act="hours" data-id="' + h + '" aria-pressed="' + (draft.study.hours === h) + '">' + esc(T('{0} ч', h)) + '</button>'; }).join('') + '</div></div>' +
@@ -423,18 +440,23 @@
     } else if (s === 'plan'){
       var res = P.makePlan(fitProfile(), today()), first = res.entries[0].plan, last = res.entries[res.entries.length - 1].plan;
       draft._res = res;
-      title = T('Твой план готов'); sub = T('Каждую неделю нагрузка понемногу растёт. Поменять план можно в любой момент: Tasks → «Настроить план».');
+      title = T('Твой план готов'); sub = T('Каждую неделю нагрузка понемногу растёт. Поменять план можно в любой момент.');
       var rows = first.workout.map(function(wk, i){
-        var end = last.workout[i] ? last.workout[i].reps : wk.reps;
-        return '<div class="pl"><span class="n">' + esc(wk.name) + '</span><span class="v">' + HS.num(wk.reps) + (end !== wk.reps ? ' <small>→ ' + HS.num(end) + '</small>' : '') + '</span></div>';
+        var end = last.workout[i] ? last.workout[i].reps : wk.reps, u = P.unitOf(wk.id), st = P.sets(wk.reps, u);
+        var how = !st ? '' : T('{0} {1} по {2}', st.n, HS.plural(st.n, 'подход', 'подхода', 'подходов'), u === 'sec' ? T('{0} сек', st.each) : st.each);
+        return '<div class="pl"><span class="n">' + esc(wk.name) + (how ? '<small>' + esc(how) + '</small>' : '') + '</span><span class="v">' + HS.num(wk.reps) + (end !== wk.reps ? ' <small>→ ' + HS.num(end) + '</small>' : '') + '</span></div>';
       }).join('');
       var wdShort = HS.weekdays('short'), order = [1, 2, 3, 4, 5, 6, 0];
+      var days = '<div class="wk days">' + order.map(function(d){ var r = res.rest.indexOf(d) >= 0;
+        return '<div class="' + (r ? 'off' : 'on') + '"><span>' + esc(wdShort[d]) + '</span><b>' + (r ? '–' : '✓') + '</b><small>' + esc(r ? T('отдых') : T('трен.')) + '</small></div>'; }).join('') + '</div>';
       var wk = '<div class="wk">' + order.map(function(d){ return '<div><span>' + esc(wdShort[d]) + '</span><b>' + first.study[d].length + '</b></div>'; }).join('') + '</div>';
       var warn = res.warnings.map(function(x){
         return '<div class="warn">' + esc(T('«{0}»: цель {1} к сроку слишком резкая. План растёт безопасно, до {2} в день. Продли срок, если хочешь больше.', x.name, HS.num(Math.round(x.wanted / (x.unit === 'sec' ? 1.5 : 2))), HS.num(x.safe))) + '</div>';
       }).join('');
       var hasStudy = res.studyBlocksWeek > 0;
-      body = '<div><div class="lb">' + T('Тренировка в день: сейчас → к сроку') + '</div><div class="plist">' + rows + '</div></div>' + warn +
+      body = '<div><div class="lb">' + T('Дни тренировок') + '</div>' + days + '</div>' +
+        '<div><div class="lb">' + T('Сколько всего за тренировочный день: сейчас → к сроку') + '</div><div class="plist">' + rows + '</div>' +
+        '<p class="note">' + esc(T('Это сумма за весь день, а не за один раз: раздели её на подходы с отдыхом 1–2 минуты между ними.')) + '</p></div>' + warn +
         (hasStudy ? '<div><div class="lb">' + T('Учебные блоки по дням (по 30 минут)') + '</div>' + wk + '</div>' : '') +
         '<p class="note">' + esc(T('Срок: {0} · недель: {1}', HS.fullDate(res.deadline), res.weeks)) + (draft.goalText ? ' · ' + esc(draft.goalText) : '') + '</p>';
     }
@@ -457,7 +479,7 @@
     if (s === 'name'){ draft.name = A.cleanName(draft.name); if (!draft.name){ renderStep(T('Впиши имя или ник.')); return; } }
     if (s === 'goal'){
       if (!draft.goals.length){ renderStep(T('Выбери хотя бы одну цель.')); return; }
-      buildSteps(); if (draft.goals.indexOf('strength') < 0) draft.targets = null;
+      if (draft.goals.indexOf('strength') < 0) draft.targets = null;
     }
     if (s === 'deadline' && !(P.isKey(draft.deadline) && draft.deadline > today())){ renderStep(T('Выбери дату в будущем.')); return; }
     if (s === 'plan'){ finishQuestions(); return; }
@@ -473,6 +495,7 @@
     showApp();
     tellAll({type: 'profile', name: profile.name});
     tell('study', {type: 'plan'});
+    tell('workout', {type: 'plan'});
     toast(first ? T('Добро пожаловать, {0}! План на сегодня готов.', profile.name) : T('План обновлён с сегодняшнего дня.'));
     if (first) setTimeout(function(){ takeInvite(true); }, 300);
     S.publish(true);
@@ -633,6 +656,7 @@
         else { setMsg('qMsg', T('Можно выбрать до трёх целей.'), 'bad'); return; }
         b.setAttribute('aria-pressed', i < 0 ? 'true' : 'false'); setMsg('qMsg', '');
         break; }
+      case 'days': draft.days = +id; $$('[data-act="days"]').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.id === id ? 'true' : 'false'); }); break;
       case 'hours': draft.study.hours = +id; $$('[data-act="hours"]').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.id === id ? 'true' : 'false'); }); break;
       case 'dl': draft.deadline = P.addDays(today(), +id); renderStep(); break;
       case 'me': openSettings(); break;

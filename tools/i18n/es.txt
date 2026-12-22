@@ -1715,3 +1715,92 @@ oo6tcg|<li>A medianoche se revisan todos los bloques de estudio del día.</li>
 1yi6sgf|<li>El castigo son dos bloques de concentración extra.</li>
 3v8hvn|<p class="note">Tu propio plan: bloques de estudio para cada día de la semana. Los cambios empiezan hoy; los días pasados quedan como estaban.</p>
 i7polt|<div>Has sido elegido como Jugador. Cada día el Sistema te da misiones: bloques de estudio según el horario.</div>
+8x3acn|Tu cuenta y tu progreso se guardan en este dispositivo. Puedes guardar una copia en Ajustes.
+c0uvlx|Entrenamientos por semana
+1qykwp6|{0} días
+zg62wf|Los demás días son de descanso: los músculos crecen mientras te recuperas. Para tu nivel te recomendamos {0}.
+1e9ii7p|La carga sube un poco cada semana. Puedes cambiar el plan cuando quieras.
+j905dr|{0} {1} de {2}
+11gq29t|serie
+1h9l63n|series
+notq9|{0} s
+1ky8i83|descanso
+1d9swwl|entreno
+zdbyqe|Días de entrenamiento
+cauu36|Total por día de entrenamiento: ahora → para la fecha límite
+bluevs|Es el total de todo el día, no de una sola vez: divídelo en series con 1–2 minutos de descanso entre ellas.
+m9ud5c|<button class="btn solid" data-act="plan-open">Ajustar plan</button>
+12wybrz|Ajustar plan</button></div></div></article>
+9xmowa|<div class="rest"><b>Día sin estudio</b><span class="note">No hay bloques de estudio este día. Puedes añadirlos en «Ajustar plan».</span></div>
+5gzz1r|Aún no hay mazos
+8jm6sg|Crea tu propio mazo: una pregunta en un lado de la tarjeta y la respuesta en el otro. El Sistema te recordará repasar cada tarjeta cuando empieces a olvidarla.
+1qfsqxc|Crear tu primer mazo
+tgoh77|Mostrar mazos ya hechos ({0})
+1ywtrf6|Los mazos ya hechos están en ruso y siguen el programa de 1.er curso de Medicina.
+1vajz40|<span style="font-size:12px;font-weight:800;color:#ff9aa8">¿Seguro?</span>
+dv69ih|<p class="note">El plan de esta semana no tiene tareas, así que no hay con qué golpear al jefe. Añade tareas en «Configurar plan», en la pestaña Tareas.</p>
+78yfxf|<p class="note" style="margin-top:12px">Castigos cumplidos: 
+3l0e4i|Tu plan para el objetivo ya está listo: está en la pestaña Tareas. Puedes cambiarlo en «Configurar plan».
+177i0y3|<div>Ahora se abrirá el ajuste del plan: elige una plantilla o escribe el tuyo. Puedes cambiar el plan cuando quieras: Tareas → «Ajustar plan».</div>
+1nfr0mm|<div>Tu propio plan del día (Tareas → «Ajustar plan») y tus propios mazos de tarjetas.</div>
+1pgiifa|Un caballero con armadura oscura y yelmo con cuernos
+1aq72px|Señor del Coloso
+of9pdi|Invoca al Coloso de Obsidiana
+1o9asci|El círculo de runas se ha cerrado y el Coloso inclina la cabeza ante ti. La invocación más fuerte ahora está a tu espalda.
+1360dw9|PROGRAMA CON MANCUERNAS
+uxa4l3|extra
+1dslwhs|Hoy el programa toca descanso. Próximo entrenamiento: 
+1arc3k1|Además de la misión del día, adaptado a tu nivel. Series de 8–12 repeticiones, descanso de 1,5–2 minutos. Puedes desactivarlo en los ajustes.
+8ulalh|El programa de hoy está hecho.
+v6zu5c|Recompensa: +{0} de experiencia, +{1} de maná
+1sutcae|Programa con mancuernas (extra)
+wvj1fq|Un programa ya hecho: lu — espalda + tríceps, mi — piernas + hombros, ju — espalda + pecho, vi — pecho + bíceps, sá — bíceps + abdominales. El número de series se ajusta a tu nivel. Lo principal cada día es la misión del día de tu plan.
+y906u6|Añadir ejercicios
+fegobh|Ejercicios: {0}
+1bxirnp|DÍA DE DESCANSO
+vtybyw|MISIÓN DEL DÍA · ENTRENAMIENTO
+c1mdsk|Los músculos crecen mientras descansas. Hoy no hay tareas y tu racha no se rompe.
+z8674z|Próximo entrenamiento: 
+90y89x|Tu objetivo aún no tiene ejercicios. Añádelos tú o elige el objetivo «Fuerza», «Perder peso» o «Resistencia» en los ajustes.
+czwrfa|El número es lo que hay que hacer en todo el día, no de una vez. Divídelo en series con 1–2 minutos de descanso (mira la pista bajo el nombre). Marca el ejercicio cuando cumplas la meta.
+1xo4fpo|min
+1l6dxd|en series: {0}
+1o3nnem|Misión cumplida. Recompensa recibida. Racha: 
+1n9xndu|Hoy no hay castigo. Complétala y la recompensa es tuya.
+1trpry3|Si no la completas antes de medianoche, se abrirá la zona de castigo: la mitad de estos ejercicios, y Entrenamiento quedará cerrado hasta que la hagas.
+w05kbv|Recompensa: +{0} de experiencia, +{1} de maná, Voluntad +1, racha +1
+3g9gdd|Cuánto hacer en un día de entrenamiento. Los cambios empiezan hoy; el aumento semanal de carga hacia tu objetivo se detiene.
+s1j2i|Días de entrenamiento (los demás, descanso):
+isagkc|ejercicios en la misión
+wy86v9|día de descanso
+28ybs5|Coloso de Obsidiana
+1r7k6y1|Círculo de temple
+1e337vq|Cada misión cumplida enciende una runa del círculo. Un círculo completo (8 misiones) templa al Coloso para siempre: +5% de experiencia y maná, hasta +50%.
+1b6fbk6|…………… (las runas de su pecho se encienden despacio. La piedra te recuerda)
+odh4hh|La más fuerte de las invocaciones. No se puede comprar ni domar con trucos. Está tallado en la piedra de portales antiguos y se vuelve más sólido con cada misión que cumples. Solo obedece a quien lo ha superado todo.
+1lspo63|" viewBox="0 0 100 100" aria-label="Círculo de temple"><g style="transform:rotate(
+7f35k6|<div><b>Círculos: 
+1pzop44| · runa 
+18w667b| / 8</b><small>Temple: +
+15tn7b6|El círculo está listo para invocar
+11v0x5h|Las cinco pruebas del Coloso
+of9hd3|>Invocar al Coloso</button>
+1eepzy4|El Coloso aún no te reconoce
+ysjhjp|COLOSO INVOCADO
+1mpm8rr|Señor del Crepúsculo
+zeuwag|Misión del día · entrenamiento
+v813j7|ZONA DE CASTIGO
+1lblpsw|TAREA DE CASTIGO
+2mjfzy|Te saltaste un entrenamiento y la racha se reinició. Haz la mitad de sus ejercicios y Entrenamiento se abrirá de nuevo. El castigo no da experiencia.
+1j6gb3p|Salir de la zona de castigo
+19uzgqx|Programa con mancuernas completado
+9zwqd9|Castigo cumplido. Entrenamiento vuelve a estar abierto
+15zbgt8|Hacen falta al menos dos días de entrenamiento
+14ys7g8|Se desbloquea en el nivel {0}
+iapnk3|<div class="wh" style="--ln:#f3e7c4">TEMPLE</div><div class="ctr"><div class="lvup">
+f4e94u|</div></div><p class="rew">El círculo de runas se cerró. El Coloso se ha templado: ahora +
+ahoa09|Círculo de temple: runa 
+i3ajhx|Las mascotas se desbloquean en el nivel {0}
+78g5mg|<p class="sub" style="margin:0 0 10px">Entrenamientos: lun: espalda + tríceps, mié: piernas + hombros, jue: espalda + pecho, vie: pecho + bíceps, sáb: bíceps + abdominales. Mar y dom: abdominales y cuidado. Saltarte cualquier misión rompe la racha; no hay penalizaciones.</p><label class="f">Meta de abdominales: mar, sáb, dom (crunches, al menos 10)<input type="number" min="10" max="2000" inputmode="numeric" id="s-crunch" value="
+1t5yv5y|<label class="f">Temporizador de descanso automático tras cada serie<select id="s-rest">
+bddunl|Entrenamiento · Hunter System

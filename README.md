@@ -1,15 +1,15 @@
 # Hunter System
 
-A self-improvement app in the style of the *Solo Leveling* "System": you get daily quests, earn XP, level up from rank E to S, and face a Penalty Zone if you skip a day. It has two parts, **Study** and **Workouts**, plus **Friends**: invite people, battle them on a weekly leaderboard and get bonus XP for every friend who joins. On a phone a bar at the top switches between them; on a laptop it becomes a panel on the left. Both parts feed **one level and rank**: XP from Study and from Workouts adds up. It runs entirely in the browser.
+A self-improvement app that works like the "System" of a game: you get daily quests, earn XP, level up from rank E to S, and face a Penalty Zone if you skip a day. It has two parts, **Study** and **Workouts**, plus **Friends**: invite people, battle them on a weekly leaderboard and get bonus XP for every friend who joins. On a phone one bar at the bottom switches between the parts, and each part shows its sections as tabs along the top; on a laptop the bar becomes a panel on the left. The logo, an **H shaped like a gate**, and the name **Hunter System** are the same on every screen. Both parts feed **one level and rank**: XP from Study and from Workouts adds up. It runs entirely in the browser.
 
 **Live:** https://shaxabdul2004-spec.github.io/hunter-system/ (add `#study`, `#workout` or `#friends` to open a part directly)
 
 | Part | What it does |
 |---|---|
 | **Study** (`docs/study/`) | Study only: your study blocks for each weekday with a focus timer, a study "main quest" of the 1–3 things that matter most today, flashcards with spaced repetition and quiz mode, your own decks, gates and a weekly raid boss, a Penalty Zone for missed days, and study stats. If you picked only training goals at the start, the Study tab is hidden. |
-| **Workouts** (`docs/workout/`), "System" | A training **main quest** at the top of the Quest tab with your goal's exercises for today, plus daily workout quests with sets and reps, gates, pets you look after, skins and a shop, and a penalty zone. |
+| **Workouts** (`docs/workout/`) | The **daily quest**: your plan's exercises for today, with real rest days, each number split into sets. Beginners start gently (no pull-ups yet means a few slow negatives, not daily pull-ups). An optional **dumbbell program** can be switched on in Workouts settings; it is scaled to your level. Gates, the shop, pets and more **unlock as your level grows**, so the first days stay simple. |
 
-**Mana** is the one currency of the whole System. You get it from Workouts tasks, from the training main quest, from studying (+1 for every 4 XP) and from friends who join through your link (+100). You spend it in the Workouts shop and on exclusive emblems.
+**Mana** is the one currency of the whole System. You get it from Workouts tasks, from the Workouts daily quest, from studying (+1 for every 4 XP) and from friends who join through your link (+100). You spend it in the Workouts shop and on exclusive emblems.
 
 ## Languages
 
@@ -22,14 +22,14 @@ The ready-made flashcard decks are in Russian (see below). In the other language
 1. **Sign in.** Choose one way:
    - **Email and password.** Works everywhere. Without online accounts (see below) the account lives on this device and the password is stored only as a salted hash (PBKDF2).
    - **Guest.** No email needed. You can link an email later in Settings so you don't lose your progress. A guest who logs out can't get back into that guest account, so the app warns first.
-   - **Google, Apple, GitHub.** These work once online accounts are switched on. Until then the buttons explain this instead of failing.
+   - **Google, Apple, GitHub.** These buttons appear only once online accounts are switched on (see below), so there is never a button that does nothing.
 2. **Answer a few questions:**
    - your name or nickname, and an avatar if you like: one of 10 emblems or your own photo;
    - your current form (push-ups, pull-ups, squats, plank), or pick a level and the numbers fill in;
    - up to three goals (strength, weight loss, endurance, study, a foreign language, discipline), plus an optional goal in your own words;
-   - details: target numbers, study hours per day, subjects, the language you're learning;
+   - details: target numbers, **workouts per week** (2–6; the other days are rest days, and the app suggests a number for your level), study hours per day, subjects, the language you're learning;
    - a deadline.
-3. **Get your daily plan.** It starts near your current level and grows a little every week until it reaches the goal by the deadline. It won't ramp up faster than is safe; if the goal is too steep for the deadline, it says so.
+3. **Get your daily plan.** It starts near your current level and grows a little every week until it reaches the goal by the deadline. It won't ramp up faster than is safe; if the goal is too steep for the deadline, it says so. The plan screen shows your training days, and each number is the **total for a training day**, with a hint how to split it into sets (for example "4 sets of 4").
 
 Each account has its own progress, profile and plan. Several people can use the same device.
 
@@ -62,6 +62,26 @@ Tap your avatar (top left on a phone, in the side panel on a laptop). Settings h
 
 Both parts also open these Settings from their own menus.
 
+## Penalty Zone
+
+The same rule in both parts. Miss a day's quest and that part opens a **penalty task**; the part stays locked until it is done.
+
+- **Study:** two extra focus blocks.
+- **Workouts:** half of the missed day's exercises. No XP for the penalty, and the streak starts again.
+- Rest days and your first day are never punished.
+
+## Unlocks in Workouts
+
+| Level | Opens |
+|---|---|
+| 1 | Status, the daily quest, the log |
+| 2 | Daily care and the daily login reward |
+| 3 | Gates and the secret task |
+| 4 | Shop and the weekly challenges |
+| 5 | Pets and the Tempering Circle of the Obsidian Colossus |
+
+A locked tab shows a small lock and says at which level it opens.
+
 ## Achievements and status
 
 The 4th tab starts with your **hunter status**: one level and rank for the whole System, the rank ladder, and **one activity map** of the last 12 weeks (Study and Workouts together; a gold frame marks a day you hit your target).
@@ -70,7 +90,7 @@ Below it are your achievements: 20 of them (gates, daily targets, streaks, XP, f
 
 ## Make it yours
 
-- **Daily plan.** Tasks → **Edit plan**. Start from the plan made from your goal, a template (medical student, universal, or empty), or build your own study blocks for each weekday. Exercises are changed in Workouts → main quest → **Edit exercises**. A change starts today; past days keep the plan they had, so your history and streaks stay correct. Ticks on a task you remove give their XP back.
+- **Daily plan.** Tasks → **Edit plan**. Start from the plan made from your goal, a template (medical student, universal, or empty), or build your own study blocks for each weekday. Exercises and training days are changed in Workouts → Quest → **Edit exercises**. A change starts today; past days keep the plan they had, so your history and streaks stay correct. Ticks on a task you remove give their XP back.
 - **Main quest.** Pick the 1–3 most important things for today from your plan, or type your own.
 - **Decks.** Cards → **Create or hide**. Create your own decks (name and colour), rename or delete them, and hide any ready-made deck you don't need. Your own cards can be edited.
 
@@ -192,7 +212,10 @@ python -m pytest -v
 The tests open every page in a real browser (Chromium, phone-sized) and fail on any JavaScript error. They cover:
 
 - **Accounts:** email sign-up and log-in (wrong password, an unknown email, an email used twice), guest log-in, and two accounts on one device keeping separate progress. Also reset, logout (with the guest warning), and deleting an account with all its data.
-- **First run:** the questions build a plan that grows towards the goal: study blocks in Study, exercises in the Workouts main quest. A player who chose only training goals doesn't see Study.
+- **First run:** the questions build a plan that grows towards the goal: study blocks in Study, exercises in the Workouts daily quest. A player who chose only training goals doesn't see Study.
+- **Beginners and rest days:** with 0 pull-ups the plan starts with a few negatives, the chosen number of training days leaves real rest days, the step counter never changes, and the plan screen explains that numbers are a day's total in sets.
+- **Workouts:** a rest day asks nothing, a missed training day opens the penalty zone with half of its exercises (and finishing it opens Workouts again), and locked tabs say at which level they open.
+- **One menu style:** the four parts in one bar at the bottom of the phone, each part's sections as tabs at its top; the sign-in screen offers only ways in that work; an empty Cards tab offers to create the first deck.
 - **Settings:** a new name and the sound setting reach both parts.
 - **Avatars and friends:** choosing an emblem or a photo, an invite link from one player to another, the leaderboard, the duel, the +10% bonus on a finished day (and taking it back), buying an exclusive emblem with mana (and being refused without enough), the achievements page with gates counted by rank and gate emblems earned by clearing gates, removing a friend, and the same with online accounts (against a stand-in for Firebase).
 - **Languages:** switching language, following the browser's language, and no Russian left in any tab in English, Spanish, Chinese and Hindi. Every phrase must have every translation.
@@ -221,4 +244,4 @@ tests/                browser tests
 
 Code: MIT, see [LICENSE](LICENSE). The artwork is **not** covered by the MIT licence; see the LICENSE file.
 
-This is a fan-made project. It is not affiliated with or endorsed by the creators or publishers of *Solo Leveling* or *Jujutsu Kaisen*.
+All characters, creatures and the logo are original to this project. The idea of a game-like "System" is a common theme of hunter and dungeon stories; this project is not affiliated with any of them.

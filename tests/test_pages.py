@@ -77,8 +77,15 @@ def saved(page):
 
 
 def go(page, tab):
-    page.locator(f".bnav .tab[data-tab='{tab}']").click()
+    """Open a Study tab: the bottom bar on its own page, the row of tabs on top inside the platform."""
+    page.locator(f".tab[data-tab='{tab}']:visible").first.click()
     page.wait_for_timeout(300)
+
+
+def wgo(f, view):
+    """Open a Workouts section inside the platform (the row of tabs on top)."""
+    f.locator(f"header.tb .tab[data-x='{view}']").click(force=True)
+    f.wait_for_timeout(300)
 
 
 # ---------- platform helpers ----------
@@ -196,6 +203,14 @@ def open_part(page, app):
     return f
 
 
+def set_rest(page, rest, back_days=0):
+    """Choose the rest days of the training plan (weekday numbers, 0 = Sunday), so a test does not
+    depend on today's weekday. back_days moves the plan's start into the past."""
+    page.evaluate("""([k, r, back]) => { const b = JSON.parse(localStorage.getItem(k)); b.entries.forEach(e => e.rest = r);
+        if (back) { const d = new Date(); d.setDate(d.getDate() - back); b.entries[0].from = d.toISOString().slice(0, 10); }
+        b.at = Date.now(); localStorage.setItem(k, JSON.stringify(b)); }""", [f"hs-tplan-{uid(page)}", rest, back_days])
+
+
 def msg(page):
     page.wait_for_timeout(1200)
     return page.locator("#aMsg").inner_text()
@@ -245,11 +260,20 @@ def test_one_app_switches_between_study_and_workouts(browser):
     page.get_by_role("tab", name="Тренировки").click()
     page.wait_for_timeout(1500)
     assert workout.is_visible() and not study.is_visible()
-    assert page.frame_locator("#f-workout").locator("nav.bn button").count() == 5
+    # one menu style: the four parts in one bar at the bottom of the phone, each part's sections as tabs on top
+    bar = page.locator(".seg").bounding_box()
+    assert bar["y"] + bar["height"] >= PHONE["height"] - 1 and bar["y"] > PHONE["height"] - 120
+    wtop = page.frame_locator("#f-workout").locator("header.tb .tab")
+    assert wtop.count() == 5 and page.frame_locator("#f-workout").locator("nav.bn").count() == 0
+    assert wtop.first.bounding_box()["y"] - workout.bounding_box()["y"] < 20   # right at the top of the part
     # Switching back keeps the Study app loaded (timers keep running)
     page.get_by_role("tab", name="Учёба").click()
     assert study.is_visible()
-    assert page.frame_locator("#f-study").locator(".bnav .tab").count() == 5
+    stabs = page.frame_locator("#f-study").locator(".top .tabs .tab")
+    assert stabs.count() == 5 and stabs.first.is_visible() and stabs.first.bounding_box()["y"] - study.bounding_box()["y"] < 20
+    assert page.frame_locator("#f-study").locator(".bnav").is_hidden()
+    # the same name and mark everywhere
+    assert page.locator("#bar .brand").inner_text().lower() == "hunter system" and page.locator("#bar .brand use").count() == 1
     # The session and the last choice are remembered on the next visit
     page.get_by_role("tab", name="Тренировки").click()
     page.reload(); page.wait_for_timeout(1500)
@@ -257,16 +281,105 @@ def test_one_app_switches_between_study_and_workouts(browser):
     assert errors == []
 
 
-def test_sign_in_screen_offers_every_way_in(browser):
+def test_sign_in_screen_shows_only_ways_in_that_work(browser):
     page, errors = open_page(browser, "index.html")
-    for k in ["google", "apple", "github"]:
-        btn = page.locator(f"[data-act='oauth'][data-id='{k}']")
-        assert btn.is_visible()
-        assert "онлайн" in btn.inner_text().lower()               # without Firebase they explain instead of failing
+    # Without online accounts Google, Apple and GitHub can't work, so they are not offered at all
+    assert page.locator("[data-act='oauth']").count() == 0
     assert page.locator("[data-act='email']").is_visible() and page.locator("[data-act='guest']").is_visible()
-    page.locator("[data-act='oauth'][data-id='google']").click()
-    text = msg(page)
-    assert "Google" in text and "гость" in text
+    assert errors == []
+
+
+def test_beginner_plan_has_rest_days_and_sets(browser):
+    """0 pull-ups: no daily pull-ups, real rest days, and the plan screen says the numbers are a day's total."""
+    page, errors = open_page(browser, "index.html")
+    page.locator("[data-act='guest']").click()
+    page.wait_for_selector("#qName"); page.fill("#qName", "Новичок")
+    nxt = page.locator("[data-act='q-next']")
+    counters = []
+    nxt.click()
+    page.fill("input[data-k='f.push']", "3"); page.fill("input[data-k='f.pull']", "0")
+    nxt.click()
+    page.locator("[data-act='goal'][data-id='strength']").click()
+    nxt.click()
+    # the number of steps never changes on the way
+    for _ in range(4):
+        counters.append(page.locator(".sys-title").first.inner_text().lower())
+        if page.locator(".plist").count():
+            break
+        if page.locator("[data-act='days'][data-id='2']").count():
+            page.locator("[data-act='days'][data-id='2']").click()   # train twice a week
+        nxt.click(); page.wait_for_timeout(150)
+    assert len({c.split(" из ")[-1] for c in counters}) == 1 and counters[-1].endswith("из 6")
+    days = page.locator(".wk.days > *")
+    assert days.count() == 7 and page.locator(".wk.days .on").count() == 2
+    text = page.locator("#screen").inner_text()
+    assert "за весь день" in text and "подход" in text
+    nxt.click()
+    page.wait_for_selector("#bar", state="visible")
+    tp = store(page, f"hs-tplan-{uid(page)}")
+    assert sorted(tp["entries"][0]["rest"]) == [0, 1, 3, 4, 6] and tp["lvl"] == "beginner"
+    first = {w["name"]: w["reps"] for w in tp["entries"][0]["workout"]}
+    assert first.get("Негативные подтягивания", 3) <= 3              # gentle start without a single pull-up
+    assert errors == []
+
+
+def test_workouts_rest_day_penalty_and_unlocks(browser):
+    page, errors = open_page(browser, "index.html")
+    as_guest(page, name="Воин", goals=("strength",), push=8)
+    me = uid(page)
+    # a rest day: nothing to do, nothing to lose
+    set_rest(page, [0, 1, 2, 3, 4, 5, 6])
+    page.reload(); page.wait_for_selector("#bar", state="visible"); page.wait_for_timeout(1200)   # Workouts was open: start it again
+    wf = open_part(page, "workout")
+    assert part(page, "workout")["quest"]["kind"] == "off"
+    assert "ДЕНЬ ОТДЫХА" in wf.locator(".mq").inner_text()
+    # level 1: Gates and Shop wait for their level and say when they open
+    tabs = wf.locator("header.tb .tab")
+    assert wf.locator("header.tb .tab.lock").count() == 2
+    wf.locator("header.tb .tab[data-x='gates']").click(force=True)
+    wf.wait_for_timeout(300)
+    assert "Откроется на уровне 3" in wf.locator("#toasts").inner_text()
+    assert wf.locator("header.tb .tab.on").get_attribute("data-x") != "gates"
+    # a missed training day: the penalty zone with half of that day's exercises, Workouts closed until done
+    set_rest(page, [], back_days=3)
+    page.evaluate("""k => { const s = JSON.parse(localStorage.getItem(k)); const d = new Date(); d.setDate(d.getDate() - 1);
+        const y = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        s.day = y; s.quest = {kind: 'plan', claimed: false}; s.mq = {d: y, done: {}, claimed: false}; s.updated = Date.now();
+        localStorage.setItem(k, JSON.stringify(s)); }""", f"{WORKOUT_KEY}:{me}")
+    page.locator(".seg [data-app='friends']").click()
+    page.reload(); page.wait_for_selector("#bar", state="visible"); page.wait_for_timeout(1200)
+    wf = open_part(page, "workout")
+    pen = part(page, "workout")["penalty"]
+    assert pen and len(pen["tasks"]) >= 3
+    plan = {w["name"]: w["reps"] for w in store(page, f"hs-tplan-{me}")["entries"][0]["workout"]}
+    for t in pen["tasks"]:
+        if t["n"] in plan:
+            assert t["t"] <= max(1, (plan[t["n"]] + 1) // 2)
+    assert "ШТРАФНАЯ ЗОНА" in wf.locator("body").inner_text()
+    for _ in range(80):
+        btn = wf.locator("[data-a='p']:not([disabled])").filter(has_text="+").last
+        if btn.count() == 0:
+            break
+        btn.click(); wf.wait_for_timeout(60)
+    wf.locator("[data-a='penDone']").click(); wf.wait_for_timeout(500)
+    assert not part(page, "workout").get("penalty")
+    assert errors == []
+
+
+def test_empty_cards_offer_a_first_deck(browser):
+    """In English the Russian ready-made decks are hidden: Cards shows a clear way to start."""
+    page, errors = open_page(browser, "index.html", query="?lang=en")
+    as_guest(page, name="Tester", goals=("study",))
+    sf = frame(page, "study")
+    close_popups(sf)
+    go(sf, "cards")
+    empty = sf.locator(".cempty")
+    assert empty.is_visible()
+    assert "No decks yet" in empty.inner_text()
+    assert empty.locator("[data-act='decks-manage']").is_visible()
+    empty.locator("[data-act='decks-showall']").click()
+    sf.wait_for_timeout(300)
+    assert sf.locator(".decks").is_visible() and sf.locator(".cempty").count() == 0
     assert errors == []
 
 
@@ -342,16 +455,21 @@ def test_questions_make_a_daily_plan(browser):
     assert sf.locator(".goalc").is_visible()
     tp = store(page, f"hs-tplan-{me}")
     assert len(tp["entries"]) == len(plans) and tp["entries"][0]["workout"][0]["name"] == "Отжимания"
+    # a beginner trains 3 days a week (Mon, Wed, Fri): the other days are real rest days
+    assert prof["level"] == "beginner" and prof["days"] == 3
+    assert sorted(tp["entries"][0]["rest"]) == [0, 2, 4, 6]
+    set_rest(page, [])                                      # today a training day, whatever the weekday
     wf = open_part(page, "workout")
-    wf.locator("nav.bn button").nth(1).click(force=True)
+    wgo(wf, "quest")
     wf.wait_for_selector(".mq")
     mq = wf.locator(".mq").inner_text()
     assert "Отжимания" in mq and "Приседания" in mq
+    assert "подходами:" in mq                               # the day's total is split into sets
     # ticking every exercise and claiming closes the training target of the day
     for b in wf.locator("[data-a='mqDone']").all():
         b.click(force=True)
         wf.wait_for_timeout(150)
-    wf.locator("[data-a='mqClaim']").click(force=True)
+    wf.locator(".mq [data-a='claim']").click(force=True)
     wf.wait_for_timeout(600)
     w = part(page, "workout")
     assert w["mq"]["claimed"] and len(w["mq"]["done"]) == len(first)
@@ -793,8 +911,9 @@ def test_language_choice(browser):
     sf = frame(page, "study")
     assert sf.evaluate("() => document.documentElement.lang") == "en"
     # the plan made from the goal speaks the chosen language too (the exercises are the Workouts main quest)
+    set_rest(page, [])
     wf = open_part(page, "workout")
-    wf.locator("nav.bn button").nth(1).click(force=True)
+    wgo(wf, "quest")
     wf.wait_for_selector(".mq")
     assert "Push-ups" in wf.locator(".mq").inner_text()
     page.locator(".seg [data-app='study']").click()

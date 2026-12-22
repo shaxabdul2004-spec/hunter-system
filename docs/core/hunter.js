@@ -8,11 +8,18 @@
   'use strict';
   var HS = window.HS || (window.HS = {});
   var STUDY = 'hunter-system-v1', WORK = 'sys-train-v1';
+  var cs = document.currentScript, RBASE = cs && cs.src ? cs.src.replace(/[^\/]*$/, '') + 'ranks/' : 'core/ranks/';
   var RANKS = [
     {k: 'E', min: 1,  c: '#a3adc8'}, {k: 'D', min: 10, c: '#45e08c'}, {k: 'C', min: 20, c: '#4fb8ff'},
     {k: 'B', min: 30, c: '#b07bff'}, {k: 'A', min: 40, c: '#ffc94d'}, {k: 'S', min: 50, c: '#ff4d6d'},
     {k: 'N', min: 70, c: '#ff2d55'}
   ];
+  /* each rank has an emblem picture: core/ranks/r0.webp (E, bronze) ... r6.webp (N, crimson) */
+  RANKS.forEach(function(r, i){ r.img = RBASE + 'r' + i + '.webp'; });
+  function emblem(i, cls){
+    var r = RANKS[i] || RANKS[0];
+    return '<span class="emb' + (cls ? ' ' + cls : '') + '" style="--rc:' + r.c + '"><img src="' + r.img + '" alt="" decoding="async"><b>' + r.k + '</b></span>';
+  }
   var STUDY_MANA_XP = 4, FRIEND_MANA = 100;
   function ns(){ return HS.NS || 'hs'; }
   function get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
@@ -38,6 +45,6 @@
     if (workStones == null){ var w = get(WORK + ':' + uid) || {}; workStones = n(w.stones); }
     return Math.max(0, Math.round(n(workStones) + extraMana(uid)));
   }
-  HS.hunter = {RANKS: RANKS, level: level, info: info, rankIndex: rankIndex, mana: mana, extraMana: extraMana,
+  HS.hunter = {RANKS: RANKS, emblem: emblem, level: level, info: info, rankIndex: rankIndex, mana: mana, extraMana: extraMana,
                STUDY_MANA_XP: STUDY_MANA_XP, FRIEND_MANA: FRIEND_MANA};
 })();

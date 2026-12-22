@@ -1804,3 +1804,25 @@ i3ajhx|Las mascotas se desbloquean en el nivel {0}
 78g5mg|<p class="sub" style="margin:0 0 10px">Entrenamientos: lun: espalda + tríceps, mié: piernas + hombros, jue: espalda + pecho, vie: pecho + bíceps, sáb: bíceps + abdominales. Mar y dom: abdominales y cuidado. Saltarte cualquier misión rompe la racha; no hay penalizaciones.</p><label class="f">Meta de abdominales: mar, sáb, dom (crunches, al menos 10)<input type="number" min="10" max="2000" inputmode="numeric" id="s-crunch" value="
 1t5yv5y|<label class="f">Temporizador de descanso automático tras cada serie<select id="s-rest">
 bddunl|Entrenamiento · Hunter System
+1niflxh|Tu héroe
+1jw2ifi|Héroe
+1k69vm5|La interfaz toma el color de tu héroe.
+1flgmox|Héroe elegido: {0}
+plr8hz|Rango {0}
+be1z9j|Cazador de Sombras
+4hkupb|Sombras y voluntad. La fría luz azul del Sistema.
+rful8f|Sanador Esmeralda
+zxk7sf|Espíritu del búho. Conocimiento, medicina y sanación.
+17vfr0v|Puño del Trueno
+1dxq2s3|Espíritu del tigre. Fuerza, velocidad y trueno.
+gjrtfn|Bailarina de Fuego
+fhaf88|Espíritu del fénix. Un fuego que renace.
+ep00lm|Señor de las Profundidades
+oxtquk|Espíritu del dragón marino. Calma y firmeza.
+1bhluc8|Arquera Lunar
+7hy56q|Espíritu del ciervo lunar. Precisión y paciencia.
+a31m8b|Guardián de Lava
+r2o5mq|Espíritu del gólem de piedra. Resistencia y tenacidad.
+b7t56j|Sabio Estelar
+16u18ah|Espíritu de la ballena estelar. Un universo de conocimiento.
+e11ziu|" aria-label="Rango 

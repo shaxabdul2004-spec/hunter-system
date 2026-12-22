@@ -119,7 +119,7 @@ def collect():
         if s and CY.search(s):
             phrases.setdefault(s, where)
 
-    for name in ['core/shell.js', 'core/social.js', 'core/plan.js', 'core/auth.js']:
+    for name in ['core/shell.js', 'core/social.js', 'core/plan.js', 'core/auth.js', 'core/theme.js']:
         t = (DOCS / name).read_text(encoding='utf-8')
         for s in literals_in(t, 0, len(t), every=True):
             add(s, name)
@@ -155,7 +155,7 @@ def extract():
     print(f'{len(lines)} phrases, {sum(len(s) for _, _, s in lines)} characters')
 
 
-ORDER = {'core/shell.js': 0, 'core/social.js': 0.5, 'core/plan.js': 1, 'core/auth.js': 2, 'index.html': 3, 'study/index.html': 4, 'workout': 5, 'workout/index.html': 6, 'extra': 7}
+ORDER = {'core/shell.js': 0, 'core/social.js': 0.5, 'core/plan.js': 1, 'core/auth.js': 2, 'core/theme.js': 2.5, 'index.html': 3, 'study/index.html': 4, 'workout': 5, 'workout/index.html': 6, 'extra': 7}
 # phrases built at run time that no literal shows whole
 EXTRA = ['отдых|медитац']
 

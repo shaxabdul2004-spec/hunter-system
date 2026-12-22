@@ -2,12 +2,14 @@
    Network first: when online you always get the newest version; the copy in the cache is only
    used when there is no connection, so the app still opens on a plane or in the metro.
    Progress is not stored here: it lives in the browser's localStorage. */
-const CACHE = 'hunter-v9';
+const CACHE = 'hunter-v10';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
-  'core/shell.css', 'core/shell.js', 'core/i18n.js', 'core/auth.js', 'core/plan.js', 'core/hunter.js', 'core/social.js', 'core/firebase-config.js',
+  'core/shell.css', 'core/shell.js', 'core/i18n.js', 'core/auth.js', 'core/plan.js', 'core/hunter.js', 'core/theme.js', 'core/social.js', 'core/firebase-config.js',
   'core/lang/en.js', 'core/lang/es.js', 'core/lang/zh.js', 'core/lang/hi.js', 'core/logo.webp',
   'core/gates/steel.webp', 'core/gates/green.webp', 'core/gates/blue.webp', 'core/gates/purple.webp', 'core/gates/orange.webp', 'core/gates/yellow.webp', 'core/gates/red.webp',
+  'core/heroes/deer-s.webp', 'core/heroes/deer.webp', 'core/heroes/dragon-s.webp', 'core/heroes/dragon.webp', 'core/heroes/golem-s.webp', 'core/heroes/golem.webp', 'core/heroes/owl-s.webp', 'core/heroes/owl.webp', 'core/heroes/phoenix-s.webp', 'core/heroes/phoenix.webp', 'core/heroes/shadow-s.webp', 'core/heroes/tiger-s.webp', 'core/heroes/tiger.webp', 'core/heroes/whale-s.webp', 'core/heroes/whale.webp',
+  'core/ranks/r0.webp', 'core/ranks/r1.webp', 'core/ranks/r2.webp', 'core/ranks/r3.webp', 'core/ranks/r4.webp', 'core/ranks/r5.webp', 'core/ranks/r6.webp',
   'study/index.html', 'workout/index.html',
   'study/assets/knight.webp', 'study/assets/art-tasks.webp',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'

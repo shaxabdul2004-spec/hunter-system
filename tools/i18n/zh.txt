@@ -1804,3 +1804,25 @@ i3ajhx|宠物在等级 {0} 解锁
 78g5mg|<p class="sub" style="margin:0 0 10px">训练：周一 背 + 肱三头肌，周三 腿 + 肩，周四 背 + 胸，周五 胸 + 肱二头肌，周六 肱二头肌 + 腹肌。周二和周日：腹肌和护理。错过任何任务都会中断连续记录，没有惩罚。</p><label class="f">腹肌目标：周二、周六、周日（卷腹，至少 10 个）<input type="number" min="10" max="2000" inputmode="numeric" id="s-crunch" value="
 1t5yv5y|<label class="f">每组后自动开始休息计时<select id="s-rest">
 bddunl|训练 · Hunter System
+1niflxh|你的英雄
+1jw2ifi|英雄
+1k69vm5|界面会变成英雄的颜色。
+1flgmox|已选择英雄：{0}
+plr8hz|等级 {0}
+be1z9j|暗影猎人
+4hkupb|暗影与意志。系统冰冷的蓝光。
+rful8f|翡翠治愈者
+zxk7sf|猫头鹰之魂。知识、医学与治愈。
+17vfr0v|雷霆之拳
+1dxq2s3|猛虎之魂。力量、速度与雷霆。
+gjrtfn|火焰舞者
+fhaf88|凤凰之魂。浴火重生的火焰。
+ep00lm|深海之主
+oxtquk|海龙之魂。沉着与坚韧。
+1bhluc8|月之弓手
+7hy56q|月鹿之魂。精准与耐心。
+a31m8b|熔岩守卫
+r2o5mq|石魔像之魂。耐力与毅力。
+b7t56j|星辰贤者
+16u18ah|星鲸之魂。知识的宇宙。
+e11ziu|" aria-label="等级 

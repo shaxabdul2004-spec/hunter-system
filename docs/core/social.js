@@ -653,10 +653,10 @@
   function statusHtml(uid){
     var H = HS.hunter; if (!H) return '';
     var h = H.info(uid), R = H.RANKS, ladder = R.map(function(x, i){
-      return '<span class="rk' + (i === h.ri ? ' now' : i < h.ri ? ' past' : '') + '" style="--c:' + x.c + '"><b>' + x.k + '</b><small>' + x.min + '+</small></span>';
+      return '<span class="rk' + (i === h.ri ? ' now' : i < h.ri ? ' past' : '') + '" style="--c:' + x.c + '">' + H.emblem(i) + '<small>' + x.min + '+</small></span>';
     }).join('');
     return '<section class="win hstat" style="--rc:' + h.rank.c + '"><div class="win-h"><span class="tt">' + T('Статус охотника') + '</span><span class="r">' + esc(T('Мана: {0}', HS.num(H.mana(uid)))) + '</span></div><div class="win-b">' +
-      '<div class="hs-top"><div class="hs-rank"><b>' + h.rank.k + '</b><small>' + T('ранг') + '</small></div><div class="hs-lv"><span>' + T('Уровень') + '</span><b>' + h.level + '</b></div>' +
+      '<div class="hs-top"><div class="hs-rank" role="img" aria-label="' + esc(T('Ранг {0}', h.rank.k)) + '">' + H.emblem(h.ri, 'big') + '</div><div class="hs-lv"><span>' + T('Уровень') + '</span><b>' + h.level + '</b></div>' +
       '<div class="hs-xp"><div class="barmeta"><span>' + esc(T('Опыт {0} / {1}', HS.num(h.cur), HS.num(h.need))) + '</span><span>' + esc(T('до LV {0}', h.level + 1)) + '</span></div><i class="meter"><i style="width:' + Math.round(h.pct * 100) + '%"></i></i>' +
       '<small class="note">' + esc(T('Всего опыта: {0}. Один уровень на всю Систему: Учёба и Тренировки вместе.', HS.num(h.xp))) + (h.next ? ' ' + esc(T('Ранг {0} — с уровня {1}.', h.next.k, h.next.min)) : '') + '</small></div></div>' +
       '<div class="ladder2">' + ladder + '</div>' +

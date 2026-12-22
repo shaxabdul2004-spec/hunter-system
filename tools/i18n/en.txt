@@ -1804,3 +1804,25 @@ i3ajhx|Pets unlock at level {0}
 78g5mg|<p class="sub" style="margin:0 0 10px">Workouts: Mon: back + triceps, Wed: legs + shoulders, Thu: back + chest, Fri: chest + biceps, Sat: biceps + abs. Tue and Sun: abs and care. Missing any quest breaks your streak; there are no penalties.</p><label class="f">Abs target: Tue, Sat, Sun (crunches, at least 10)<input type="number" min="10" max="2000" inputmode="numeric" id="s-crunch" value="
 1t5yv5y|<label class="f">Auto rest timer after a set<select id="s-rest">
 bddunl|Workouts · Hunter System
+1niflxh|Your hero
+1jw2ifi|Hero
+1k69vm5|The interface takes on your hero's colour.
+1flgmox|Hero chosen: {0}
+plr8hz|Rank {0}
+be1z9j|Shadow Hunter
+4hkupb|Shadows and will. The cold blue light of the System.
+rful8f|Emerald Healer
+zxk7sf|Spirit of the owl. Knowledge, medicine and healing.
+17vfr0v|Thunder Fist
+1dxq2s3|Spirit of the tiger. Strength, speed and thunder.
+gjrtfn|Fire Dancer
+fhaf88|Spirit of the phoenix. A fire that is reborn.
+ep00lm|Lord of the Deep
+oxtquk|Spirit of the sea dragon. Calm and resilience.
+1bhluc8|Moon Archer
+7hy56q|Spirit of the moon stag. Precision and patience.
+a31m8b|Lava Guardian
+r2o5mq|Spirit of the stone golem. Endurance and grit.
+b7t56j|Star Sage
+16u18ah|Spirit of the star whale. A universe of knowledge.
+e11ziu|" aria-label="Rank 

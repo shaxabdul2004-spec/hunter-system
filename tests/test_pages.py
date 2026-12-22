@@ -1236,6 +1236,54 @@ def test_phone_install_files():
             assert f.relative_to(DOCS).as_posix() in cached, f.name
 
 
+def test_heroes_colour_the_interface_and_ranks_have_emblems(browser):
+    """The hero chosen in the questions colours the platform and both parts and shows on the cards;
+    changing it in Settings reaches an open part at once. Ranks are drawn with their emblems."""
+    for i in range(7):
+        assert (DOCS / "core" / "ranks" / f"r{i}.webp").stat().st_size > 1000
+    for h in ["owl", "tiger", "phoenix", "dragon", "deer", "golem", "whale"]:
+        assert (DOCS / "core" / "heroes" / f"{h}.webp").stat().st_size > 1000
+        assert (DOCS / "core" / "heroes" / f"{h}-s.webp").stat().st_size > 1000
+    page, errors = open_page(browser, "index.html", locale="en-US")
+    page.locator("[data-act='guest']").click()
+    page.wait_for_selector("#qName")
+    assert page.locator(".heropick [data-act='hero']").count() == 8
+    assert page.locator(".heropick [data-id='shadow'][aria-pressed='true']").count() == 1   # the default
+    page.locator(".heropick [data-id='owl']").click()
+    assert page.evaluate("() => document.documentElement.style.getPropertyValue('--ha')") == "47,232,140"
+    answer_questions(page, name="Hunter")
+    assert store(page, f"hs-profile-{uid(page)}")["hero"] == "owl"
+    sf = frame(page, "study"); close_popups(sf)
+    go(sf, "tasks")
+    assert sf.evaluate("() => document.documentElement.dataset.hero") == "owl"
+    assert "owl.webp" in sf.eval_on_selector(".artcard .art-bg", "e => getComputedStyle(e).backgroundImage")
+    # a themed colour really changes: Study's glow colour is the hero's green, not the old blue
+    assert sf.evaluate("() => getComputedStyle(document.documentElement).getPropertyValue('--glow').trim()") == "rgb(47,232,140)"
+    wf = open_part(page, "workout"); close_popups(wf)
+    wgo(wf, "status")
+    assert "owl.webp" in wf.eval_on_selector(".bgimg.im-status", "e => getComputedStyle(e).backgroundImage")
+    assert wf.eval_on_selector(".rb img", "e => e.complete && e.naturalWidth > 0")
+    # change the hero in Settings: the open part follows without a reload
+    settings(page)
+    page.locator("#settings [data-act='hero'][data-id='phoenix']").click()
+    page.wait_for_timeout(300)
+    assert store(page, f"hs-profile-{uid(page)}")["hero"] == "phoenix"
+    assert wf.evaluate("() => document.documentElement.style.getPropertyValue('--ha')") == "255,90,60"
+    page.locator("[data-act='s-close']").first.click()
+    # Achievements: the status card shows the rank emblem
+    page.locator("[data-app='ach']").click()
+    page.wait_for_timeout(400)
+    assert page.eval_on_selector(".hs-rank .emb img", "e => e.complete && e.naturalWidth > 0")
+    assert page.locator(".ladder2 .emb").count() == 7
+    # the default hero sets no colours at all: the original look
+    settings(page)
+    page.locator("#settings [data-act='hero'][data-id='shadow']").click()
+    page.wait_for_timeout(300)
+    assert page.evaluate("() => document.documentElement.style.getPropertyValue('--ha')") == ""
+    assert wf.evaluate("() => document.documentElement.style.getPropertyValue('--ha')") == ""
+    assert not errors
+
+
 def test_level_tool_and_gate_pictures(browser):
     """tools/set-level.html lifts the signed-in hunter to level 75; both parts then show high-rank
     gates, each drawn with its own picture from core/gates."""

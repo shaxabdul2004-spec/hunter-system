@@ -7,15 +7,15 @@
    PICTURE: огромный номер уровня и светящиеся порталы врат
    COLOUR/TYPE: ночь #04060d, ледяной голубой свет, фиолет врат, красный штраф; Exo 2
    LAYOUT: одна колонка до 720px, окна-панели, нижняя навигация */
-:root{color-scheme:dark;--bg:#04060d;--pn:rgba(8,18,38,.8);--ln:#39c2ff;--lnd:rgba(57,194,255,.35);--sk:#39c2ff;--bg1:rgba(120,80,255,.2);--bg2:rgba(57,194,255,.12);--grid:rgba(57,194,255,.05);--lt:#d6f4ff;--ink:#e8f3ff;--dim:#a6b8d6;--red:#ff3d55;--gold:#ffd36b;--ok:#4be39a}
+:root{color-scheme:dark;--bg:#04060d;--pn:rgba(8,18,38,.8);--ln:rgb(var(--ha,57,194,255));--lnd:rgba(var(--ha,57,194,255),.35);--sk:rgb(var(--ha,57,194,255));--bg1:rgba(var(--hv,120,80,255),.2);--bg2:rgba(var(--ha,57,194,255),.12);--grid:rgba(var(--ha,57,194,255),.05);--lt:#d6f4ff;--ink:#e8f3ff;--dim:#a6b8d6;--red:#ff3d55;--gold:#ffd36b;--ok:#4be39a}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Exo 2',system-ui,sans-serif;overflow-x:clip}
-body{background:radial-gradient(1000px 520px at 85% -10%,rgba(120,80,255,.2),transparent 60%),radial-gradient(800px 480px at 0% 110%,rgba(57,194,255,.12),transparent 60%),var(--bg);background-attachment:fixed;min-height:100vh}
-body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(57,194,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(57,194,255,.05) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+body{background:radial-gradient(1000px 520px at 85% -10%,rgba(var(--hv,120,80,255),.2),transparent 60%),radial-gradient(800px 480px at 0% 110%,rgba(var(--ha,57,194,255),.12),transparent 60%),var(--bg);background-attachment:fixed;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(var(--ha,57,194,255),.05) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ha,57,194,255),.05) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
 .red{--ln:#ff3d55;--lnd:rgba(255,61,85,.4)}.vio{--ln:#a580ff;--lnd:rgba(150,110,255,.4)}
 header.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px max(4vw,14px);background:rgba(4,6,13,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--lnd)}
 .brand{display:inline-flex;align-items:center;font-weight:900;letter-spacing:.12em;color:var(--ln);text-shadow:0 0 10px var(--ln);white-space:nowrap}
-.wmk{width:22px;height:22px;flex:none;margin-right:7px;border-radius:5px;box-shadow:0 0 0 1px rgba(79,216,255,.6),0 0 8px rgba(79,216,255,.4)}
+.wmk{width:22px;height:22px;flex:none;margin-right:7px;border-radius:5px;box-shadow:0 0 0 1px rgba(var(--ha,79,216,255),.6),0 0 8px rgba(var(--ha,79,216,255),.4)}
 .sy{font-size:13px;color:var(--dim);margin-left:auto;display:flex;align-items:center;gap:6px;white-space:nowrap}
 .sy i{width:8px;height:8px;border-radius:50%;background:var(--dim)}.sy.ok i{background:var(--ok);box-shadow:0 0 6px var(--ok)}.sy.wait i{background:var(--gold)}
 main{max-width:720px;margin:0 auto;padding:16px max(4vw,14px) 110px;display:grid;gap:16px}
@@ -93,11 +93,11 @@ nav.bn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8
 .bigt{font-size:clamp(40px,12vw,60px);font-weight:900;text-align:center;line-height:1;color:var(--ln);text-shadow:0 0 22px var(--ln);margin:6px 0}
 .ctr{text-align:center}
 #toasts{position:fixed;top:60px;left:50%;transform:translateX(-50%);z-index:30;display:grid;gap:6px;width:min(420px,92vw);pointer-events:none}
-.toast{background:rgba(6,14,30,.95);border:1px solid var(--ln);color:var(--ink);padding:10px 14px;border-radius:4px;box-shadow:0 0 16px rgba(57,194,255,.35);font-size:15px;animation:pop .2s ease-out;transition:opacity .4s}
+.toast{background:rgba(6,14,30,.95);border:1px solid var(--ln);color:var(--ink);padding:10px 14px;border-radius:4px;box-shadow:0 0 16px rgba(var(--ha,57,194,255),.35);font-size:15px;animation:pop .2s ease-out;transition:opacity .4s}
 #tm{position:fixed;inset:0;z-index:40;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:20px}
 #tm.show{display:flex}
 #tm .lb{color:var(--dim);font-size:18px;text-align:center;letter-spacing:.06em}
-.seg{width:min(92vw,720px);height:auto}.seg .on{fill:#39c2ff;filter:drop-shadow(0 0 6px #39c2ff)}.seg .off{fill:#0b1a26}
+.seg{width:min(92vw,720px);height:auto}.seg .on{fill:rgb(var(--ha,57,194,255));filter:drop-shadow(0 0 6px rgb(var(--ha,57,194,255)))}.seg .off{fill:#0b1a26}
 #tm.low .seg .on{fill:#ff3d55;filter:drop-shadow(0 0 6px #ff3d55)}
 #tm .row .btn{min-width:130px}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
@@ -111,7 +111,9 @@ nav.bn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8
 .chip{background:rgba(2,4,10,.75);border:1px solid var(--lnd);color:var(--gold);font-weight:800;font-size:14px;padding:4px 10px;border-radius:3px;backdrop-filter:blur(4px)}
 .lvo small{display:block;font-size:12px;letter-spacing:.24em;color:#cfe6ff}
 .lvo b{display:block;font-size:clamp(64px,18vw,96px);font-weight:900;line-height:.85;color:#fff;text-shadow:0 0 18px var(--ln),0 0 40px var(--ln)}
-.rb{display:block;filter:drop-shadow(0 0 8px var(--rc))}
+.rb{position:relative;display:inline-block;flex:none;vertical-align:middle}
+.rb img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--rc) 60%,transparent))}
+.rb b{position:absolute;right:-8%;bottom:-6%;min-width:calc(var(--fs) + 6px);padding:2px 3px;border-radius:4px;background:#050a1c;border:1px solid var(--rc);font:900 var(--fs)/1 'Exo 2',sans-serif;color:#fff;text-align:center;box-shadow:0 0 8px color-mix(in srgb,var(--rc) 50%,transparent)}
 .hdr-l{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:var(--ink)}
 header.top .xl{position:absolute;left:0;bottom:-1px;height:2px;background:var(--ln);box-shadow:0 0 8px var(--ln)}
 .swirl{animation:dash 6s linear infinite}@keyframes dash{to{stroke-dashoffset:-300}}
@@ -161,8 +163,10 @@ nav.bn button.on::before{content:'';position:absolute;top:0;width:36px;height:2p
 .pen .bgimg{mix-blend-mode:multiply;background-position:50% 28%}
 .pen:not(.on){filter:saturate(.45) brightness(.65)}
 .pen.on .sun{animation:pl 2.4s ease-in-out infinite}
-.ring{position:absolute;right:12px;top:12px;z-index:2;filter:drop-shadow(0 0 8px rgba(57,194,255,.6))}
+.ring{position:absolute;right:12px;top:12px;z-index:2;filter:drop-shadow(0 0 8px rgba(var(--ha,57,194,255),.6))}
 .quest-ph .bgimg{background-position:50% 50%}
+/* the chosen hero (core/theme.js) on the Quest and Status pictures */
+html[data-hero]:not([data-hero=shadow]) .bgimg.im-quest,html[data-hero]:not([data-hero=shadow]) .bgimg.im-status{background-image:var(--hero-img);background-position:50% 20%}
 @media(prefers-reduced-motion:reduce){.gport .gim,.gport .glow,.gport.zap::after,.spk i,.pen .sun{animation:none!important}}
 .btns{grid-template-columns:repeat(6,minmax(0,1fr))!important}
 .sto{display:inline-block;vertical-align:-3px;filter:drop-shadow(0 0 4px #9b6bff)}
@@ -187,13 +191,13 @@ header.top .sy>span{display:none}@media(min-width:460px){header.top .sy>span{dis
 .btn .iic{vertical-align:-4px}
 .heat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}.heat div{display:grid;gap:4px}
 .heat i,.hleg i{display:block;aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.05)}
-.heat i.h-1{opacity:0}.h1{background:rgba(57,194,255,.25)!important}.h2{background:rgba(57,194,255,.5)!important}.h3{background:rgba(57,194,255,.75)!important}.h4{background:#39c2ff!important;box-shadow:0 0 8px #39c2ff}
+.heat i.h-1{opacity:0}.h1{background:rgba(var(--ha,57,194,255),.25)!important}.h2{background:rgba(var(--ha,57,194,255),.5)!important}.h3{background:rgba(var(--ha,57,194,255),.75)!important}.h4{background:rgb(var(--ha,57,194,255))!important;box-shadow:0 0 8px rgb(var(--ha,57,194,255))}
 .heat i.q{outline:2px solid #4be39a;outline-offset:-2px}
 .hleg{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--dim);margin-top:8px;flex-wrap:wrap}.hleg i{width:12px}
 .gfx{position:fixed;inset:0;z-index:70;background:#000;display:grid;place-items:center;pointer-events:none;animation:gfxo 1.7s ease-in forwards}
 .gfx-p{width:min(90vw,520px);border-radius:50%;overflow:hidden;animation:gfxz 1.7s cubic-bezier(.6,0,.9,.4) forwards}
 .gfx-p .gport{aspect-ratio:1}
-.gfx-t{position:absolute;bottom:18%;font-weight:900;letter-spacing:.2em;font-size:16px;color:#fff;text-shadow:0 0 12px #39c2ff;text-align:center;padding:0 16px}
+.gfx-t{position:absolute;bottom:18%;font-weight:900;letter-spacing:.2em;font-size:16px;color:#fff;text-shadow:0 0 12px rgb(var(--ha,57,194,255));text-align:center;padding:0 16px}
 @keyframes gfxz{0%{transform:scale(.25);opacity:0}25%{opacity:1}100%{transform:scale(3.2);opacity:1}}
 @keyframes gfxo{0%,80%{opacity:1}100%{opacity:0}}
 nav.bn{grid-template-columns:repeat(5,minmax(0,1fr))}nav.bn button{font-size:12px}
@@ -229,7 +233,7 @@ nav.bn{grid-template-columns:repeat(5,minmax(0,1fr))}nav.bn button{font-size:12p
 .pname{font-size:22px;font-weight:800;line-height:1.15;margin:0}
 .rar{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--rc);border:1px solid var(--rc);border-radius:3px;padding:1px 7px;margin:6px 0}
 .bf{color:var(--gold);font-weight:700;font-size:15px}
-.abf{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.abf span{font-size:13px;font-weight:700;color:#d9ecff;border:1px solid var(--lnd);border-radius:20px;padding:3px 10px;background:rgba(57,194,255,.08)}
+.abf{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.abf span{font-size:13px;font-weight:700;color:#d9ecff;border:1px solid var(--lnd);border-radius:20px;padding:3px 10px;background:rgba(var(--ha,57,194,255),.08)}
 .seg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px;border:1px solid var(--lnd);border-radius:6px;background:rgba(2,4,10,.6);position:sticky;top:58px;z-index:4;backdrop-filter:blur(6px)}
 .seg3 button{min-height:44px;border:0;border-radius:4px;background:none;color:var(--dim);font:700 15px 'Exo 2',sans-serif;cursor:pointer}
 .seg3 button.on{background:var(--ln);color:#05101a;box-shadow:0 0 14px var(--ln)}
@@ -280,7 +284,7 @@ nav.bn{grid-template-columns:repeat(5,minmax(0,1fr))}nav.bn button{font-size:12p
 .pcard .own-b{position:absolute;z-index:2;top:8px;left:8px;font-size:12px;font-weight:900;letter-spacing:.06em;background:var(--rc);color:#05070f;padding:2px 8px;border-radius:3px}
 .pcard .pn{position:absolute;z-index:2;left:10px;right:10px;bottom:8px;font-weight:800;font-size:15px;line-height:1.15;color:#fff;text-shadow:0 2px 6px #000}
 .lockpet{filter:grayscale(1) brightness(.25) blur(2px)!important;opacity:1!important}
-.lockq{position:absolute;inset:0;display:grid;place-items:center;z-index:2;font-size:54px;font-weight:900;color:#8da0bf;text-shadow:0 0 16px #39c2ff}
+.lockq{position:absolute;inset:0;display:grid;place-items:center;z-index:2;font-size:54px;font-weight:900;color:#8da0bf;text-shadow:0 0 16px rgb(var(--ha,57,194,255))}
 @media(prefers-reduced-motion:reduce){.stage .kb,.stage .glint{animation:none}}
 .ttl5{background:linear-gradient(100deg,#ff3d00 0%,#ff8a00 22%,#ffd36b 40%,#fff8dc 50%,#ffd36b 60%,#ff8a00 78%,#ff3d00 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:.04em;animation:shim 2.4s linear infinite,flick 1.8s ease-in-out infinite}
 @keyframes flick{0%,100%{filter:drop-shadow(0 0 6px rgba(255,120,30,.75))}50%{filter:drop-shadow(0 0 16px rgba(255,70,0,.95)) drop-shadow(0 -2px 6px rgba(255,200,80,.6))}}
@@ -330,19 +334,19 @@ nav.bn{grid-template-columns:repeat(5,minmax(0,1fr))}nav.bn button{font-size:12p
 .bond .bl{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}.bond .bl b{color:#ffb3cd}.bond .bl span{color:var(--dim)}
 .tapl{margin-top:4px;padding:7px 10px;border-radius:8px;border:1px dashed rgba(255,107,154,.45);font-size:13px;color:#ffc6da;background:rgba(255,107,154,.06)}.tapl b{color:#ff8ab4}.tapl.done{border-style:solid;border-color:rgba(255,255,255,.1);color:var(--dim);background:none}
 [data-a="petTap"]{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.care{--ln:#7ee8fa;--lnd:rgba(126,232,250,.35)}
+.care{--ln:rgb(var(--ha,126,232,250));--lnd:rgba(var(--ha,126,232,250),.35)}
 .cr{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:12px;row-gap:8px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.06)}
-.cr .ci{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#c9f6ff;background:radial-gradient(circle at 30% 25%,rgba(126,232,250,.32),rgba(126,232,250,.04) 70%);border:1px solid rgba(126,232,250,.45);box-shadow:0 0 16px rgba(126,232,250,.22),inset 0 0 10px rgba(126,232,250,.12)}
+.cr .ci{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#c9f6ff;background:radial-gradient(circle at 30% 25%,rgba(var(--ha,126,232,250),.32),rgba(var(--ha,126,232,250),.04) 70%);border:1px solid rgba(var(--ha,126,232,250),.45);box-shadow:0 0 16px rgba(var(--ha,126,232,250),.22),inset 0 0 10px rgba(var(--ha,126,232,250),.12)}
 .cr .ct small{display:block;color:var(--dim);font-size:13px;line-height:1.35}.cr .ct .crw{color:#9fe8f5;margin-top:2px}
 .cr .ca{grid-column:2;display:flex;gap:8px;justify-content:flex-end}
-.cr .tmb{display:inline-flex;align-items:center;gap:6px;border-color:#7ee8fa;color:#c9f6ff}
+.cr .tmb{display:inline-flex;align-items:center;gap:6px;border-color:rgb(var(--ha,126,232,250));color:#c9f6ff}
 .cr.dn .ct b{opacity:.55;text-decoration:line-through}.cr.dn .ci{border-color:var(--ok);color:var(--ok);box-shadow:0 0 16px rgba(75,227,154,.3)}
-.crb{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding:10px 12px;border:1px dashed rgba(126,232,250,.4);border-radius:10px;font-size:14px;color:var(--dim)}.crb{align-items:center}.crb span{min-width:0}.crb b{color:#9fe8f5;white-space:nowrap;flex:none}
+.crb{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding:10px 12px;border:1px dashed rgba(var(--ha,126,232,250),.4);border-radius:10px;font-size:14px;color:var(--dim)}.crb{align-items:center}.crb span{min-width:0}.crb b{color:#9fe8f5;white-space:nowrap;flex:none}
 .crb.ok{border-style:solid;border-color:var(--ok);color:var(--ok);background:rgba(75,227,154,.06)}.crb.ok b{color:var(--ok)}
-.careglow{display:flex;justify-content:center;gap:18px;margin:8px 0 14px}.careglow span{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;color:#c9f6ff;border:1px solid #7ee8fa;box-shadow:0 0 26px rgba(126,232,250,.45);animation:cg 2.4s ease-in-out infinite}.careglow span:nth-child(2){animation-delay:.4s}.careglow svg{width:34px;height:34px}
-@keyframes cg{50%{box-shadow:0 0 40px rgba(126,232,250,.75);transform:translateY(-3px)}}
-.care-m .btn.pri{border-color:#7ee8fa}
-.cardimg{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 0 24px rgba(57,194,255,.3)}
+.careglow{display:flex;justify-content:center;gap:18px;margin:8px 0 14px}.careglow span{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;color:#c9f6ff;border:1px solid rgb(var(--ha,126,232,250));box-shadow:0 0 26px rgba(var(--ha,126,232,250),.45);animation:cg 2.4s ease-in-out infinite}.careglow span:nth-child(2){animation-delay:.4s}.careglow svg{width:34px;height:34px}
+@keyframes cg{50%{box-shadow:0 0 40px rgba(var(--ha,126,232,250),.75);transform:translateY(-3px)}}
+.care-m .btn.pri{border-color:rgb(var(--ha,126,232,250))}
+.cardimg{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 0 24px rgba(var(--ha,57,194,255),.3)}
 /* программа 3×/нед */
 select{font:16px 'Exo 2',sans-serif;background:#060c1a;color:var(--ink);border:1px solid var(--lnd);border-radius:4px;padding:10px;min-height:44px;width:100%}
 .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 14px}
@@ -356,7 +360,7 @@ select{font:16px 'Exo 2',sans-serif;background:#060c1a;color:var(--ink);border:1
 .upc{color:#c9a4ff;font-weight:800;text-shadow:0 0 8px rgba(201,164,255,.6)}
 .tip{display:block;color:#7f93b3;font-size:12.5px;line-height:1.35;margin-top:5px}
 .sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
-.setc{min-height:56px;border:1px dashed var(--lnd);background:rgba(57,194,255,.04);border-radius:6px;color:var(--dim);font:600 13px 'Exo 2',sans-serif;cursor:pointer;display:grid;place-items:center;align-content:center;gap:1px;padding:4px 0;line-height:1.1;-webkit-tap-highlight-color:transparent}
+.setc{min-height:56px;border:1px dashed var(--lnd);background:rgba(var(--ha,57,194,255),.04);border-radius:6px;color:var(--dim);font:600 13px 'Exo 2',sans-serif;cursor:pointer;display:grid;place-items:center;align-content:center;gap:1px;padding:4px 0;line-height:1.1;-webkit-tap-highlight-color:transparent}
 .setc small{font-size:12px;letter-spacing:.12em;text-transform:uppercase}.setc b{font-size:22px;font-weight:900}
 .setc:active{transform:scale(.96)}
 .setc.ok{border:1px solid var(--ok);color:#fff;background:rgba(75,227,154,.1);box-shadow:0 0 12px rgba(75,227,154,.25)}.setc.ok small{color:var(--ok)}
@@ -385,7 +389,7 @@ header.top.tb{height:48px;gap:0;padding:0 max(2px,env(safe-area-inset-right,0px)
 .tb .tabs{flex:1;min-width:0;align-self:stretch;display:flex;justify-content:center;overflow-x:auto;scrollbar-width:none}
 .tb .tabs::-webkit-scrollbar{display:none}
 .tb .tab{position:relative;flex:none;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 18px;border:0;background:none;cursor:pointer;font:600 14px/1 system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif;letter-spacing:.01em;color:#b4c6ea;white-space:nowrap}
-.tb .tab:hover{color:#fff;background:rgba(79,216,255,.07)}
+.tb .tab:hover{color:#fff;background:rgba(var(--ha,79,216,255),.07)}
 .tb .tab.on{color:#fff}
 .tb .tab.on::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--ln);box-shadow:0 0 10px var(--ln)}
 .tb .tab.lock{color:#6f80a6}
@@ -397,6 +401,8 @@ header.top.tb{height:48px;gap:0;padding:0 max(2px,env(safe-area-inset-right,0px)
 @media(max-width:380px){.tb .tab{padding:0 7px;font-size:13px}}
 .gfx-t{text-shadow:0 0 12px var(--sk)}
 html[data-skin=gold] header.top:not(.pz) .brand,html[data-skin=shadow] header.top:not(.pz) .brand{background:linear-gradient(100deg,var(--sa) 0%,var(--sb) 42%,#fff 50%,var(--sb) 58%,var(--sa) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;animation:shim 3.2s linear infinite;filter:drop-shadow(0 0 8px var(--lnd))}
+/* the starting skin follows the hero's colour (core/theme.js); a bought skin keeps its own */
+html[data-skin]:not([data-skin=ice]){--ha:initial!important;--hal:initial!important;--hb:initial!important;--hbl:initial!important;--hd:initial!important;--hv:initial!important}
 html[data-skin=gold]{--sa:#ff9f1a;--sb:#ffe08a}html[data-skin=shadow]{--sa:#5a1fd1;--sb:#c9a4ff}
 html[data-skin=shadow] .win{box-shadow:0 0 28px color-mix(in srgb,var(--ln) 20%,transparent),inset 0 0 36px rgba(70,20,160,.16)}
 .seg3{grid-template-columns:repeat(4,minmax(0,1fr))}.seg3 button{font-size:14px}
@@ -423,18 +429,18 @@ html[data-skin=shadow] .win{box-shadow:0 0 28px color-mix(in srgb,var(--ln) 20%,
 .stage .fx6{position:absolute;inset:3px;z-index:1;border-radius:7px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 2px,transparent 2px 4px)}
 @keyframes glt{0%,100%{transform:none;filter:none}91%{transform:translate(2px,-1px);filter:hue-rotate(40deg) saturate(1.7)}93%{transform:translate(-3px,1px);filter:hue-rotate(-35deg)}95%{transform:none;filter:none}}
 .rar.r6{color:#fff;border:1px solid #e23bff;background:linear-gradient(90deg,#1a0020,#b21fd6,#1a0020);background-size:200%;animation:shim 2.6s linear infinite;box-shadow:0 0 14px rgba(226,59,255,.55);text-shadow:1px 0 #00f0ff,-1px 0 #ff2b6a}
-.forb-h{--ln:#e23bff;--lnd:rgba(226,59,255,.45);overflow:hidden;text-align:center;padding:28px 18px;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(226,59,255,.28),transparent 70%),radial-gradient(ellipse 60% 40% at 50% 110%,rgba(0,240,255,.12),transparent 70%),linear-gradient(#0d0212,#040108)!important}
+.forb-h{--ln:#e23bff;--lnd:rgba(226,59,255,.45);overflow:hidden;text-align:center;padding:28px 18px;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(226,59,255,.28),transparent 70%),radial-gradient(ellipse 60% 40% at 50% 110%,rgba(var(--ha,0,240,255),.12),transparent 70%),linear-gradient(#0d0212,#040108)!important}
 .forb-h .spk i{box-shadow:0 0 10px 3px rgba(226,59,255,.5)}
 .ftitle{position:relative;font-size:clamp(30px,9vw,44px);font-weight:900;letter-spacing:.1em;line-height:1.05;color:#fff;text-shadow:0 0 18px #e23bff,0 0 40px rgba(226,59,255,.5);margin:10px 0 8px}
 .ftitle::before,.ftitle::after{content:attr(data-t);position:absolute;inset:0;opacity:0;pointer-events:none}
-.ftitle::before{color:#00f0ff;clip-path:inset(0 0 55% 0);animation:g1 3.1s steps(1) infinite}
+.ftitle::before{color:rgb(var(--ha,0,240,255));clip-path:inset(0 0 55% 0);animation:g1 3.1s steps(1) infinite}
 .ftitle::after{color:#ff2b6a;clip-path:inset(50% 0 0 0);animation:g2 2.7s steps(1) infinite}
 @keyframes g1{0%,86%,100%{opacity:0;transform:none}88%{opacity:1;transform:translate(-4px,0)}92%{opacity:1;transform:translate(3px,0)}}
 @keyframes g2{0%,80%,100%{opacity:0;transform:none}82%{opacity:1;transform:translate(4px,0)}88%{opacity:1;transform:translate(-2px,0)}}
 .fcard{--ln:var(--ac);--lnd:color-mix(in srgb,var(--ac) 45%,transparent);background:radial-gradient(ellipse 80% 60% at 15% 0%,color-mix(in srgb,var(--ac) 16%,transparent),transparent 70%),linear-gradient(#0a0612,#05030a)!important}
 .fcard.act{box-shadow:0 0 0 2px var(--ac),0 0 30px color-mix(in srgb,var(--ac) 45%,transparent)!important}
 .fcard .own-b{position:absolute;z-index:3;top:8px;left:8px;font-size:12px;font-weight:900;letter-spacing:.06em;background:var(--ac);color:#05070f;padding:2px 8px;border-radius:3px}
-.glt{text-shadow:1px 0 rgba(0,240,255,.55),-1px 0 rgba(255,43,106,.55)}
+.glt{text-shadow:1px 0 rgba(var(--ha,0,240,255),.55),-1px 0 rgba(255,43,106,.55)}
 .gift{margin:8px 0;padding:8px 10px;border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);border-radius:6px;background:color-mix(in srgb,var(--ac) 9%,transparent)}
 .gift b{display:block;color:var(--ac);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 0 8px var(--ac)}
 .gift small{display:block;color:#ece6f7;font-size:13.5px;line-height:1.4;margin-top:2px}
@@ -491,7 +497,7 @@ html[data-skin=shadow] .win{box-shadow:0 0 28px color-mix(in srgb,var(--ln) 20%,
 </style></head>
 <body><canvas id="fx"></canvas><div id="app"></div><div id="ov"></div><div id="toasts"></div><div id="tm"></div>
 <script src="../core/i18n.js"></script>
-<script src="../core/hunter.js"></script>
+<script src="../core/hunter.js"></script><script src="../core/theme.js"></script>
 <script>
 /* $t('Русский текст') -> the chosen language (core/i18n.js); plain Russian when the file is opened on its own */
 const $t=window.HS&&HS.T?HS.T:function(s){const a=arguments;return String(s).replace(/\{(\d)\}/g,(m,i)=>a[+i+1]!=null?a[+i+1]:m);};
@@ -832,9 +838,9 @@ return '<div class="gport'+(wide?' wide':'')+(st==='cleared'?' cl':'')+(st==='op
 function heroArt(){const c=RANKS[rankIdx(LV())].c;return '<div class="ph" style="aspect-ratio:900/594"><div class="bgimg im-status"></div>'+sparks(10,c,2)+'</div>'}
 function gatesArt(){return portalImg(rankIdx(LV()),false,'closed',true)}
 function gateArt(g){return portalImg(g.ri,g.red,g.st)}
-function ring(p,c){const L=2*Math.PI*26;return $t('<svg class="ring" width="84" height="84" viewBox="0 0 64 64" aria-label="Прогресс ')+p+'%"><circle cx="32" cy="32" r="26" fill="rgba(2,4,10,.7)" stroke="'+c+'" stroke-opacity=".25" stroke-width="5"/><circle cx="32" cy="32" r="26" fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+f1(L*p/100)+' '+f1(L)+'" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-family="Exo 2,sans-serif" font-weight="900" font-size="15" fill="#fff">'+p+'%</text></svg>'}
-function questArt(p){const c=p>=100?'#4be39a':'#39c2ff';return '<div class="ph quest-ph" style="aspect-ratio:4/3"><div class="bgimg im-quest"></div>'+sparks(12,'#ff9a4a',4)+ring(p,c)+'</div>'}
-function rankBadge(ri,sz){const R=RANKS[ri],t=R.r;return '<svg class="rb" style="--rc:'+R.c+'" width="'+sz+'" height="'+f1(sz*1.1)+$t('" viewBox="0 0 40 44" aria-label="Ранг ')+t+'"><polygon points="20,2 38,12 38,32 20,42 2,32 2,12" fill="rgba(2,4,10,.75)" stroke="'+R.c+'" stroke-width="2.4"/><polygon points="20,7 33.5,14.5 33.5,29.5 20,37 6.5,29.5 6.5,14.5" fill="none" stroke="'+R.c+'" stroke-opacity=".45"/><text x="20" y="'+(t.length>1?27:28.5)+'" text-anchor="middle" font-family="Exo 2,sans-serif" font-weight="900" font-size="'+(t.length>1?12:17)+'" fill="'+R.c+'">'+t+'</text></svg>'}
+function ring(p,c){const L=2*Math.PI*26;return $t('<svg class="ring" width="84" height="84" viewBox="0 0 64 64" aria-label="Прогресс ')+p+'%"><circle cx="32" cy="32" r="26" fill="rgba(2,4,10,.7)" style="stroke:'+c+'" stroke-opacity=".25" stroke-width="5"/><circle cx="32" cy="32" r="26" fill="none" style="stroke:'+c+'" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+f1(L*p/100)+' '+f1(L)+'" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-family="Exo 2,sans-serif" font-weight="900" font-size="15" fill="#fff">'+p+'%</text></svg>'}
+function questArt(p){const c=p>=100?'#4be39a':'rgb(var(--ha,57,194,255))';return '<div class="ph quest-ph" style="aspect-ratio:4/3"><div class="bgimg im-quest"></div>'+sparks(12,'#ff9a4a',4)+ring(p,c)+'</div>'}
+function rankBadge(ri,sz){const R=RANKS[ri],t=R.r,fs=Math.max(9,Math.round(sz*.34));return '<span class="rb" role="img" style="--rc:'+R.c+';width:'+sz+'px;height:'+sz+'px;--fs:'+fs+'px'+$t('" aria-label="Ранг ')+t+'"><img src="../core/ranks/r'+ri+'.webp" alt="" decoding="async"><b>'+t+'</b></span>'}
 function rays(c){let o='';for(let i=0;i<18;i++){const a1=(i*20-3)*Math.PI/180,a2=(i*20+3)*Math.PI/180;o+='<polygon points="150,150 '+f1(150+Math.cos(a1)*150)+','+f1(150+Math.sin(a1)*150)+' '+f1(150+Math.cos(a2)*150)+','+f1(150+Math.sin(a2)*150)+'" fill="'+c+'" opacity=".22"/>'}return '<svg viewBox="0 0 300 300" aria-hidden="true"><g class="rays">'+o+'</g><circle cx="150" cy="150" r="50" fill="'+c+'" opacity=".25"/></svg>'}
 const QUOTES=[$t('Каждый ранг S когда-то был рангом E.'),$t('Система видит каждое повторение.'),$t('Сегодня ты сильнее, чем вчера. Докажи это.'),$t('Охотник, который не тренируется, становится добычей.'),$t('Врата не ждут. Уровень не растёт сам.'),$t('Один подход за раз. Один уровень за раз.'),$t('Боль уходит. Уровень остаётся.'),$t('Слабость — это только стартовая точка.'),$t('Тот, кто приходит каждый день, обгоняет талантливых.'),$t('Твой главный противник — ты вчерашний.'),$t('Маленькая победа сегодня — большой ранг завтра.'),$t('Сила копится тихо. Потом её видят все.')];
 /* ---------- лавка, рейд, секретный квест ---------- */
@@ -940,7 +946,7 @@ const SKN=id=>SKINS.find(k=>k.id===id)||SKINS[0];
 let tryS=null;
 const skinNow=()=>SKN(tryS||S.skin);
 function applySkin(){document.documentElement.dataset.skin=skinNow().id}
-{const st=document.createElement('style');st.id='skins';st.textContent=SKINS.map(k=>'html[data-skin='+k.id+']{--ln:'+k.c+';--lnd:'+k.lnd+';--sk:'+k.c+';--bg:'+k.bg+';--bg1:'+k.bg1+';--bg2:'+k.bg2+';--grid:'+k.g+';--lt:'+k.lt+'}').join('');document.head.appendChild(st)}
+{const st=document.createElement('style');st.id='skins';st.textContent=SKINS.filter(k=>k.id!=='ice').map(k=>'html[data-skin='+k.id+']{--ln:'+k.c+';--lnd:'+k.lnd+';--sk:'+k.c+';--bg:'+k.bg+';--bg1:'+k.bg1+';--bg2:'+k.bg2+';--grid:'+k.g+';--lt:'+k.lt+'}').join('');document.head.appendChild(st)}
 function skinCard(k){const R=RAR[k.r],own=S.skins.includes(k.id),on=S.skin===k.id,tr=tryS===k.id;return '<div class="win skc'+(on||tr?' act':'')+'" style="--ln:'+k.c+';--lnd:'+k.lnd+'"><div class="skp" style="--g:'+k.g+';background:radial-gradient(120% 80% at 90% 0%,'+k.bg1+',transparent 60%),radial-gradient(100% 70% at 0% 100%,'+k.bg2+',transparent 60%),'+k.bg+'">'+(on?$t('<span class="own-b">НАДЕТ</span>'):tr?$t('<span class="own-b">ПРИМЕРКА</span>'):own?$t('<span class="own-b">КУПЛЕН</span>'):'')+'<b style="color:'+k.c+';text-shadow:0 0 10px '+k.c+'" translate="no">HUNTER SYSTEM</b><div class="bar sm" style="border-color:'+k.lnd+'"><i style="width:68%;background:linear-gradient(90deg,'+k.c+','+k.lt+');box-shadow:0 0 10px '+k.c+'"></i></div><div class="skdots"><i style="background:rgb('+k.p1+');box-shadow:0 0 6px rgb('+k.p1+')"></i><i style="background:rgb('+k.p2+');box-shadow:0 0 6px rgb('+k.p2+')"></i><i style="background:'+k.lt+'"></i></div></div><b class="skn">'+k.n+'</b><span class="rar" style="--rc:'+R.c+'">'+R.n.toUpperCase()+'</span><p class="lore">'+k.L+'</p><div class="row">'+(on?$t('<span class="tt ctr">надет</span>'):own?'<button class="btn pri" data-a="setSkin" data-x="'+k.id+$t('">Надеть</button>'):(tr?$t('<button class="btn" data-a="trySkin" data-x="">Снять примерку</button>'):'<button class="btn" data-a="trySkin" data-x="'+k.id+$t('">Примерить</button>'))+'<button class="btn pri" data-a="buySkin" data-x="'+k.id+'" '+(MANA()>=k.p?'':'disabled')+'>'+stoneIco(15)+' '+k.p+'</button>')+'</div></div>'}
 const PHXT=$t('Возрождение: раз в неделю спасает серию от пропущенного дня');
 const BL={xp:$t('опыта'),mana:$t('маны'),gatexp:$t('опыта за врата'),raid:$t('урона по рейду'),stat:$t('к росту характеристик')};
@@ -997,7 +1003,7 @@ function nav(){if(EMBED)return '';return '<nav class="bn">'+VIEWS.map(v=>'<butto
 function counter(prefix,i,p,t,steps){return '<div class="btns">'+steps.map(s=>'<button class="btn" data-a="'+prefix+'" data-x="'+i+'" data-y="'+s+'" '+((s<0?p<=0:p>=t)?'disabled':'')+'>'+(s>0?'+':'−')+Math.abs(s)+'</button>').join('')+'<button class="btn" data-a="num" data-x="'+prefix+'" data-y="'+i+'" '+(p>=t?'disabled':'')+$t(' aria-label="Ввести число">±</button><button class="btn" data-a="')+prefix+'" data-x="'+i+'" data-y="all" '+(p>=t?'disabled':'')+$t('>Всё</button></div>')}
 const V={
 status(){const ri=rankIdx(LV()),R=RANKS[ri],h=HUN(),n=h?h.need:need(S.level),xpNow=h?h.cur:S.xp,[qa,qt]=qProg(),gc=S.gates.filter(g=>g.st==='cleared').length;
-return '<section class="win'+(tRar(S.title)===5?' phx-aura':'')+'" style="--ln:'+R.c+';--lnd:'+R.c+'59"><div class="artbox">'+heroArt()+'<div class="ovt"><span class="chip">'+(S.streak?$t('Серия: ')+S.streak+$t(' дн.'):$t('Серия не начата'))+'</span>'+rankBadge(ri,46)+$t('</div><div class="ovl"><div class="lvo"><small>УРОВЕНЬ</small><b>')+LV()+'</b></div></div>'+(S.pet?'<div class="hpet" data-a="petTap"><div class="medal" style="--rc:'+RAR[(PETS.find(x=>x.id===S.pet)||{r:0}).r].c+'">'+petSvg(S.pet)+'</div></div>':'')+'</div><div class="nm">'+esc(S.name)+$t('</div><div class="tt">Титул: ')+ttlSpan(S.title)+$t('</div><div class="rk">Ранг охотника: <b style="--rc:')+R.c+';min-width:0;height:auto;border:0;box-shadow:none;font-size:16px;padding:0">'+R.r+'</b></div><div style="margin-top:14px" class="bar"><i style="width:'+pct(xpNow,n)+$t('%"></i></div><div class="xpn"><span>Опыт ')+xpNow+' / '+n+$t('</span><span>до LV.')+(LV()+1)+': '+(n-xpNow)+'</span></div>'+(HH?$t('<p class="sub" style="margin:6px 0 0">Один уровень на всю Систему: опыт Учёбы и Тренировок вместе.</p>'):'')+'<div class="kv"><div><b>'+S.streak+$t('</b><small>серия дней</small></div><div><b>')+S.todayXp+$t('</b><small>опыт сегодня</small></div><div><b>')+S.totalXp+$t('</b><small>опыт всего</small></div></div><button class="btn full" style="margin-top:12px" data-a="card">Карточка охотника</button></section>')
+return '<section class="win'+(tRar(S.title)===5?' phx-aura':'')+'" style="--ln:'+R.c+';--lnd:'+R.c+'59"><div class="artbox">'+heroArt()+'<div class="ovt"><span class="chip">'+(S.streak?$t('Серия: ')+S.streak+$t(' дн.'):$t('Серия не начата'))+'</span>'+rankBadge(ri,46)+$t('</div><div class="ovl"><div class="lvo"><small>УРОВЕНЬ</small><b>')+LV()+'</b></div></div>'+(S.pet?'<div class="hpet" data-a="petTap"><div class="medal" style="--rc:'+RAR[(PETS.find(x=>x.id===S.pet)||{r:0}).r].c+'">'+petSvg(S.pet)+'</div></div>':'')+'</div><div class="nm">'+esc(S.name)+$t('</div><div class="tt">Титул: ')+ttlSpan(S.title)+$t('</div><div class="rk">Ранг охотника: <b style="--rc:')+R.c+';min-width:0;height:auto;border:0;box-shadow:none;background:none;font-size:16px;padding:0;display:inline-flex;vertical-align:middle">'+rankBadge(RANKS.indexOf(R),30)+'</b></div><div style="margin-top:14px" class="bar"><i style="width:'+pct(xpNow,n)+$t('%"></i></div><div class="xpn"><span>Опыт ')+xpNow+' / '+n+$t('</span><span>до LV.')+(LV()+1)+': '+(n-xpNow)+'</span></div>'+(HH?$t('<p class="sub" style="margin:6px 0 0">Один уровень на всю Систему: опыт Учёбы и Тренировок вместе.</p>'):'')+'<div class="kv"><div><b>'+S.streak+$t('</b><small>серия дней</small></div><div><b>')+S.todayXp+$t('</b><small>опыт сегодня</small></div><div><b>')+S.totalXp+$t('</b><small>опыт всего</small></div></div><button class="btn full" style="margin-top:12px" data-a="card">Карточка охотника</button></section>')
 +(!unl('pets')?'':(()=>{const p=PETS.find(x=>x.id===S.pet),ab=allBuffs(),abl=Object.keys(ab).map(k=>'<span>'+btxt({[k]:ab[k]})+'</span>').join('')+(boostOn()?$t('<span>Эликсир ×1.5 · ')+boostMin()+$t(' мин</span>'):'');if(!p)return $t('<section class="win"><div class="wh">СПУТНИК<span>нет</span></div><div class="comp"><div class="stage" style="--rc:#4a5a78" data-a="stab" data-x="pets"><div class="pimg pi-fox lockpet" style="background-position:48% 38%"></div><div class="lockq">?</div></div><div><p class="pname">Спутника пока нет</p><p class="sub" style="margin:6px 0 12px">Питомцы украшают профиль и дают бонусы: больше опыта, маны, урона по рейду.</p><button class="btn pri" data-a="stab" data-x="pets">Выбрать в Лавке</button></div></div>')+(abl?'<div class="abf">'+abl+'</div>':'')+'</section>';const R=RAR[p.r];return '<section class="win" style="--ln:'+R.c+';--lnd:'+R.c+$t('59"><div class="wh">СПУТНИК<span>')+(tapsLeft()?$t('погладь меня ♥'):$t('наглажен'))+'</span></div><div class="comp"><div data-a="petTap">'+petStage(p)+'</div><div><p class="pname">'+p.n+'</p><span class="rar" style="--rc:'+R.c+'">'+R.n.toUpperCase()+'</span><div class="bf">'+btxt(p.b)+'</div>'+giftHtml(p)+(p.boss?adaptHtml():'')+'<p class="sub" style="margin:8px 0 0">«'+p.say+'»</p>'+bondHtml(p)+'</div></div>'+(abl?'<div class="abf">'+abl+'</div>':'')+'</section>'})())
 +(!unl('wheel')?'':(()=>{const free=freeSpin();return $t('<section class="win" style="--ln:#ffd36b;--lnd:rgba(255,211,107,.4)"><div class="wh">КОЛЕСО ФОРТУНЫ<span>')+(free?$t('бесплатно сегодня'):$t('ещё раз — 40 маны'))+'</span></div><div class="wbox">'+wheelSvg()+$t('<div class="wtx"><p class="sub" style="margin:0 0 10px">Каждый день — одно бесплатное вращение. Мана, опыт, эликсиры, свитки и редкий джекпот +250 маны.</p><button class="btn pri full" data-a="spin" id="spinb" ')+(!free&&MANA()<40?'disabled':'')+'>'+(free?$t('Крутить бесплатно'):$t('Крутить за ')+stoneIco(15)+' 40')+'</button></div></div></section>'})())
 +$t('<section class="win"><div class="wh">БОЕВАЯ МОЩЬ<span>')+stoneIco(14)+' '+MANA()+$t(' маны</span></div><div class="pw"><b>')+power()+$t('</b><small>уровень, характеристики, врата и рейды</small></div>')+radar(R.c)+(boostOn()?$t('<p class="rew ctr" style="margin:6px 0 0">Эликсир усиления активен: опыт ×1.5 ещё ')+boostMin()+$t(' мин</p>'):'')+'</section>'

@@ -94,6 +94,7 @@
 
   /* ---------- sign-in ---------- */
   function renderAuth(){
+    HS.heroes.apply('shadow');
     var online = A.online, provs = A.providers, body;
     if (authMode === 'email'){
       var reg = emailTab === 'register';
@@ -285,7 +286,7 @@
     $('#meName').textContent = name;
     var hu = HS.hunter.info(user.id), mana = HS.hunter.mana(user.id);
     $('#meSub').textContent = T('LV {0} · ранг {1} · {2} маны', hu.level, hu.rank.k, HS.num(mana));
-    $('#meChip').innerHTML = '<b>LV ' + hu.level + '</b><span><i aria-hidden="true"></i>' + HS.num(mana) + '</span>';   /* phones: level and mana next to the avatar */
+    $('#meChip').innerHTML = HS.hunter.emblem(hu.ri, 'sm') + '<b>LV ' + hu.level + '</b><span><i aria-hidden="true"></i>' + HS.num(mana) + '</span>';   /* phones: level and mana next to the avatar */
     $('#sideStats').innerHTML = '<div class="ss"><span>' + T('Сегодня') + '</span><b class="' + (st.today ? 'ok' : '') + '">' + (st.today ? T('цель выполнена') : T('цель ждёт')) + '</b></div>' +
       '<div class="ss"><span>' + T('Целей за неделю') + '</span><b>' + st.wt + '</b></div>' +
       '<div class="ss"><span>' + T('Бонус друзей') + '</span><b class="gold">+' + b + '%</b></div>' +
@@ -307,6 +308,7 @@
   }
   function showApp(){
     $('#screen').hidden = true; $('#screen').innerHTML = '';
+    HS.heroes.apply(profile && profile.hero);
     $('#bar').hidden = false;
     updateMe();
     show(pickApp(), false);
@@ -350,6 +352,7 @@
     draft = {
       name: src.name || A.cleanName(nameHint || ''),
       avatar: S.avatarOk(src.avatar) ? src.avatar : '', avatarSm: S.avatarOk(src.avatarSm) ? src.avatarSm : '',
+      hero: HS.heroes.ok(src.hero) ? src.hero : 'shadow',
       fitness: src.fitness ? Object.assign({}, src.fitness) : {push: lv.push, pull: lv.pull, squat: lv.squat, plank: lv.plank},
       days: src.days || 0,
       goals: src.goals ? src.goals.slice() : [],
@@ -361,6 +364,7 @@
     draft.noBar = draft.fitness.pull == null;
     if (draft.noBar) draft.fitness.pull = 0;
     buildSteps();
+    HS.heroes.apply(draft.hero);
     stepI = at ? Math.max(0, steps.indexOf(at)) : 0;
     renderStep();
   }
@@ -383,7 +387,8 @@
     if (s === 'name'){
       title = T('Как тебя называть?'); sub = T('Имя или ник увидишь в профиле охотника.');
       body = '<div class="fld"><label for="qName">' + T('Имя или ник') + '</label><input type="text" id="qName" data-k="name" maxlength="24" autocomplete="nickname" value="' + esc(draft.name) + '" placeholder="' + esc(T('Например: Шадоу')) + '"></div>' +
-        '<div class="fld"><span class="lb">' + T('Аватар (необязательно)') + '</span>' + S.avatarPicker(draft.avatar, draft.name) + '</div>';
+        '<div class="fld"><span class="lb">' + T('Аватар (необязательно)') + '</span>' + S.avatarPicker(draft.avatar, draft.name) + '</div>' +
+        '<div class="fld"><span class="lb">' + T('Твой герой') + '</span>' + heroPicker(draft.hero) + '</div>';
     } else if (s === 'fitness'){
       title = T('Твоя форма сейчас'); sub = T('Сколько получится за один подход с хорошей техникой. Не знаешь — выбери уровень, цифры подставятся.');
       var lv = '<div class="chips">' + ['beginner', 'intermediate', 'advanced'].map(function(k){
@@ -488,7 +493,7 @@
   function finishQuestions(){
     var res = draft._res || P.makePlan(fitProfile(), today());
     var first = !profile || !profile.done;
-    profile = Object.assign({v: 1}, res.profile, {name: draft.name, avatar: draft.avatar || '', avatarSm: draft.avatarSm || '', done: true, planStart: today(), deadline: res.deadline, created: (profile && profile.created) || Date.now()});
+    profile = Object.assign({v: 1}, res.profile, {name: draft.name, avatar: draft.avatar || '', avatarSm: draft.avatarSm || '', hero: draft.hero || 'shadow', done: true, planStart: today(), deadline: res.deadline, created: (profile && profile.created) || Date.now()});
     saveProfile();
     putPlan(user.id, res);
     A.rename(user.id, draft.name);
@@ -513,6 +518,25 @@
     updateMe(); renderSettings(); setMsg('sMsg', T('Аватар обновлён'), 'good');
     if (!$('#ach').hidden){ S.renderAch(); toast(T('Аватар обновлён')); }
     S.publish(true);
+  }
+
+  /* ---------- heroes (core/theme.js): the colour of the interface and the picture on the cards ---------- */
+  function heroPicker(sel){
+    var H = HS.heroes; sel = H.get(sel).id;
+    return '<div class="heropick" role="group" aria-label="' + esc(T('Герой')) + '">' + H.list.map(function(h){
+      return '<button type="button" class="hero-c" data-act="hero" data-id="' + h.id + '" aria-pressed="' + (h.id === sel) + '" style="--c:' + h.hex + '" title="' + esc(H.desc(h)) + '">' +
+        '<img src="' + H.thumb(h.id) + '" alt="" width="120" height="160" loading="lazy" decoding="async"><span>' + esc(H.name(h)) + '</span></button>';
+    }).join('') + '</div><p class="note herodesc">' + esc(H.desc(H.get(sel))) + ' ' + T('Цвет интерфейса меняется под героя.') + '</p>';
+  }
+  function setHero(id){
+    var H = HS.heroes; if (!H.ok(id)) return;
+    H.apply(id);
+    var show = function(){ $$('.heropick').forEach(function(pk){ var n = pk.nextElementSibling; if (n && n.classList.contains('herodesc')) n.remove(); pk.outerHTML = heroPicker(id); }); };
+    if (!$('#screen').hidden && draft){ draft.hero = id; show(); return; }
+    if (!profile) return;
+    profile.hero = id; saveProfile();
+    tellAll({type: 'hero', id: id});
+    show(); toast(T('Герой выбран: {0}', H.name(H.get(id))));
   }
 
   /* ---------- settings ---------- */
@@ -545,6 +569,7 @@
       '<div class="sec"><h3>' + T('Профиль') + '</h3><div class="prof">' + S.avatarHtml(profile && profile.avatar, name, 'lg') +
         '<div class="who"><b>' + esc(name || T('Без имени')) + '</b><small>' + esc(kindLabel(user.kind) + (user.email ? ' · ' + user.email : '') + (A.online ? ' · ' + T('онлайн') : ' · ' + T('на этом устройстве'))) + '</small></div></div>' +
         '<div class="fld"><span class="lb">' + T('Аватар') + '</span>' + S.avatarPicker(profile && profile.avatar, name) + '</div>' +
+        '<div class="fld"><span class="lb">' + T('Герой') + '</span>' + heroPicker(profile && profile.hero) + '</div>' +
         '<div class="fld"><label for="sName">' + T('Имя или ник') + '</label><div class="row"><input class="grow" type="text" id="sName" maxlength="24" value="' + esc(name) + '"><button class="btn" data-act="s-name">' + T('Сохранить') + '</button></div></div>' +
         (user.kind === 'guest' ? '<details><summary class="note" style="cursor:pointer">' + T('Привязать почту, чтобы не потерять прогресс') + '</summary><div class="stack" style="margin-top:10px">' +
           '<input type="email" id="uMail" placeholder="' + esc(T('Почта')) + '" autocomplete="email"><input type="password" id="uPass" placeholder="' + esc(T('Пароль (минимум 6 символов)')) + '" autocomplete="new-password">' +
@@ -661,6 +686,7 @@
       case 'dl': draft.deadline = P.addDays(today(), +id); renderStep(); break;
       case 'me': openSettings(); break;
       case 'av-pick': setAvatar(id || '', ''); break;
+      case 'hero': setHero(id); break;
       case 's-close': closeSettings(); break;
       case 's-name': {
         var n = A.cleanName($('#sName').value); if (!n){ setMsg('sMsg', T('Впиши имя или ник.'), 'bad'); return; }

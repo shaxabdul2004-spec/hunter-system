@@ -24,7 +24,7 @@ The ready-made flashcard decks are in Russian (see below). In the other language
    - **Guest.** No email needed. You can link an email later in Settings so you don't lose your progress. A guest who logs out can't get back into that guest account, so the app warns first.
    - **Google, Apple, GitHub.** These buttons appear only once online accounts are switched on (see below), so there is never a button that does nothing.
 2. **Answer a few questions:**
-   - your name or nickname, and an avatar if you like: one of 10 emblems or your own photo;
+   - your name or nickname, an avatar if you like (one of 10 emblems or your own photo) and your **hero**;
    - your current form (push-ups, pull-ups, squats, plank), or pick a level and the numbers fill in;
    - up to three goals (strength, weight loss, endurance, study, a foreign language, discipline), plus an optional goal in your own words;
    - details: target numbers, **workouts per week** (2–6; the other days are rest days, and the app suggests a number for your level), study hours per day, subjects, the language you're learning;
@@ -82,9 +82,28 @@ The same rule in both parts. Miss a day's quest and that part opens a **penalty 
 
 A locked tab shows a small lock and says at which level it opens.
 
+## Heroes
+
+Pick one of 8 heroes in the first questions or later in Settings → Profile. The hero gives the **whole interface its colour** (frames, buttons, glows, the background) in the platform and in both parts, and its picture appears on the Quest, Status and Tasks cards. A change shows at once, even in a part that is open.
+
+| Hero | Colour |
+|---|---|
+| Shadow Hunter (default) | the original blue |
+| Emerald Healer (owl) | green |
+| Thunder Fist (tiger) | yellow |
+| Fire Dancer (phoenix) | red |
+| Lord of the Deep (sea dragon) | aqua |
+| Moon Archer (moon stag) | ice blue |
+| Lava Guardian (stone golem) | orange |
+| Star Sage (star whale) | purple |
+
+In Workouts, a skin bought in the shop keeps its own colours; the free starting skin follows the hero.
+
+How it works: the heroes are listed in `docs/core/theme.js`. The styles write the blue accent colours as `var(--ha, 79,216,255)` and so on; a hero sets those variables on the page. The default hero sets none, so the original look stays exactly as it was.
+
 ## Achievements and status
 
-The 4th tab starts with your **hunter status**: one level and rank for the whole System, the rank ladder, and **one activity map** of the last 12 weeks (Study and Workouts together; a gold frame marks a day you hit your target).
+The 4th tab starts with your **hunter status**: one level and rank for the whole System, the rank ladder (each rank has its own emblem: E bronze, D silver, C gold, B amethyst, A sapphire, S legend, N crimson), and **one activity map** of the last 12 weeks (Study and Workouts together; a gold frame marks a day you hit your target).
 
 Below it are your achievements: 20 of them (gates, daily targets, streaks, XP, friends, emblems), each with its progress. It also shows how many gates you cleared of each rank, plus red gates, and the gate emblems you have earned. Tap an earned emblem to make it your avatar. When you earn something new, a short message says so.
 
@@ -219,6 +238,7 @@ The tests open every page in a real browser (Chromium, phone-sized) and fail on 
 - **First run:** the questions build a plan that grows towards the goal: study blocks in Study, exercises in the Workouts daily quest. A player who chose only training goals doesn't see Study.
 - **Beginners and rest days:** with 0 pull-ups the plan starts with a few negatives, the chosen number of training days leaves real rest days, the step counter never changes, and the plan screen explains that numbers are a day's total in sets.
 - **Workouts:** a rest day asks nothing, a missed training day opens the penalty zone with half of its exercises (and finishing it opens Workouts again), and locked tabs say at which level they open.
+- **Heroes and ranks:** the hero chosen in the questions colours the platform and both parts and shows on the cards; changing it in Settings reaches an open part at once; the default hero changes nothing; rank emblems load.
 - **Gates and levels:** `tools/set-level.html` lifts a signed-in hunter to level 75, and then both parts show high-rank gates, each with its own picture.
 - **One menu style:** the four parts in one bar at the bottom of the phone, each part's sections as tabs at its top; the sign-in screen offers only ways in that work; an empty Cards tab offers to create the first deck.
 - **Settings:** a new name and the sound setting reach both parts.
@@ -238,7 +258,8 @@ docs/                 the website (GitHub Pages serves this folder)
   core/               shared code: shell.js (screens, settings), social.js (avatars, friends, leaderboard),
                       shell.css (the look), auth.js (accounts), plan.js (goal → daily plan),
                       i18n.js (languages), lang/*.js (dictionaries, generated), firebase-config.js,
-                      logo.webp, gates/*.webp (one gate picture per rank colour)
+                      theme.js (heroes and their colours), logo.webp, gates/*.webp (one gate picture per rank colour),
+                      heroes/*.webp (hero pictures, -s = picker card), ranks/r0..r6.webp (rank emblems E..N)
   manifest.webmanifest, sw.js, icons/   phone install and offline support
   study/              Study part + its pictures in assets/
   workout/            Workouts part (one self-contained file)
@@ -251,4 +272,4 @@ tests/                browser tests
 
 Code: MIT, see [LICENSE](LICENSE). The artwork is **not** covered by the MIT licence; see the LICENSE file.
 
-Most pictures are original to this project. The logo (the stone face), the hunter picture on the Quest, Status and Tasks cards and the gate pictures (`docs/core/gates/`) are AI-generated fan art in the style of *Solo Leveling*; this is a non-commercial fan project, not affiliated with or endorsed by the creators or publishers of *Solo Leveling*.
+Most pictures are original to this project. The logo (the stone face), the hunter picture on the Quest, Status and Tasks cards and the gate pictures (`docs/core/gates/`), the heroes (`docs/core/heroes/`) and the rank emblems (`docs/core/ranks/`) are AI-generated fan art in the style of *Solo Leveling*; this is a non-commercial fan project, not affiliated with or endorsed by the creators or publishers of *Solo Leveling*.

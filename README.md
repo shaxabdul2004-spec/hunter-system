@@ -244,4 +244,4 @@ tests/                browser tests
 
 Code: MIT, see [LICENSE](LICENSE). The artwork is **not** covered by the MIT licence; see the LICENSE file.
 
-All characters, creatures and the logo are original to this project. The idea of a game-like "System" is a common theme of hunter and dungeon stories; this project is not affiliated with any of them.
+The logo and most pictures are original to this project. The hunter picture on the Quest, Status and Tasks cards is AI-generated fan art in the style of *Solo Leveling*; this is a non-commercial fan project, not affiliated with or endorsed by the creators or publishers of *Solo Leveling*.

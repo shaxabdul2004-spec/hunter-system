@@ -24,7 +24,10 @@ SOFTWARE.
 Parts of this repository that are NOT covered by the licence above:
 
 - All pictures: docs/study/assets/*.webp and the images embedded in
-  docs/workout/index.html. They are original artwork made for this project
-  and show no characters from other works.
+  docs/workout/index.html. Most are original artwork made for this project.
+  The hunter picture (docs/study/assets/art-tasks.webp and the Quest and
+  Status pictures in docs/workout/index.html) is AI-generated fan art in the
+  style of Solo Leveling, whose characters belong to their rights holders;
+  it is used here for a non-commercial fan project only.
 - Fonts loaded from Google Fonts (Anton, Montserrat, Poppins, Exo 2):
   SIL Open Font License 1.1.

@@ -330,3 +330,19 @@ iframe[hidden],.pane[hidden]{display:none}
 .screen .card,.fr .win{animation:winIn .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes winIn{from{opacity:0;transform:translateY(10px) scale(.985);filter:blur(4px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- exclusive emblems ---------- */
+.av.ex{box-shadow:0 0 0 2px #ffc94d,0 0 16px rgba(255,201,77,.55);animation:exGlow 2.6s ease-in-out infinite}
+@keyframes exGlow{50%{box-shadow:0 0 0 2px #ffe7ad,0 0 26px rgba(255,201,77,.85)}}
+.exhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:6px}
+.exhead .lb{color:var(--gold)}
+.cr{font:700 17px/1 var(--fh);color:var(--gold);text-shadow:0 0 10px rgba(255,201,77,.5)}
+.avpick.shop{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
+.avp.ex{min-height:88px;padding:8px 4px}
+.avp.ex .av{--s:46px}
+.avp.ex small{display:flex;align-items:center;gap:3px;max-width:100%;font-size:10.5px;letter-spacing:.04em;text-transform:none;color:#ffe7ad;text-align:center;line-height:1.15}
+.avp.ex small svg{width:11px;height:11px;flex:none}
+.avp.locked .av{filter:grayscale(.55) brightness(.6);animation:none;box-shadow:0 0 0 1px rgba(255,201,77,.4)}
+.avp.locked.can .av{filter:none}
+.avp.locked.can small{color:var(--ok)}
+.avp.locked:hover .av{filter:none}

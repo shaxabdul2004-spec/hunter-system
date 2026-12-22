@@ -1533,3 +1533,19 @@ md4m72|Números de {0} actualizados
 16jm05p|Amigo eliminado
 msh097|Toca de nuevo para quitar
 7m7p8m|Bonus de amigos: +
+575955|Créditos
+1g11w9r|La tienda se abre después de las primeras preguntas.
+nbl0cg|Comprado: {0}
+15tfj72|Corona de sombra
+s92uxq|Hoja de hielo
+1bvjjue|Máscara de demonio
+1fbfz63|Obelisco rúnico
+1tymk7s|Alas de fuego
+1vphodi|Ojo del Sistema
+l77cag|Rango S dorado
+wh0564|{0}: comprar por {1} créditos
+ltwfmq|Exclusivos
+1m1j5if|Créditos: {0}
+jwfday|No tienes suficientes créditos: necesitas {0} y tienes {1}.
+gsq0hs|«{0}» por {1} créditos. Toca de nuevo para comprar.
+3ectrr|Recibes créditos por cada objetivo diario cumplido (+{0}) y por cada amigo que se una con tu enlace (+{1}).

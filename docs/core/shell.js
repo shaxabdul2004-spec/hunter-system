@@ -269,7 +269,8 @@
     $('#meSub').textContent = T('Серия: {0} · {1} XP за неделю', st.st, HS.num(st.wx));
     $('#sideStats').innerHTML = '<div class="ss"><span>' + T('Сегодня') + '</span><b class="' + (st.today ? 'ok' : '') + '">' + (st.today ? T('цель выполнена') : T('цель ждёт')) + '</b></div>' +
       '<div class="ss"><span>' + T('Целей за неделю') + '</span><b>' + st.wt + '</b></div>' +
-      '<div class="ss"><span>' + T('Бонус друзей') + '</span><b class="gold">+' + b + '%</b></div>';
+      '<div class="ss"><span>' + T('Бонус друзей') + '</span><b class="gold">+' + b + '%</b></div>' +
+      '<div class="ss"><span>' + T('Кредиты') + '</span><b class="gold">' + HS.num(S.credits(user.id, profile)) + '</b></div>';
   }
   function showApp(){
     $('#screen').hidden = true; $('#screen').innerHTML = '';
@@ -447,6 +448,7 @@
   }
   /* a new avatar: in the questions it waits in the draft, otherwise it is saved at once */
   function setAvatar(av, small){
+    if (/^x:/.test(av) && !S.owns(profile, av)) return;                  /* exclusive emblems only once bought */
     if (!$('#screen').hidden && draft){
       draft.avatar = av; draft.avatarSm = small || '';
       var pk = $('.avpick'); if (pk) pk.outerHTML = S.avatarPicker(draft.avatar, draft.name);
@@ -674,7 +676,14 @@
 
   /* ---------- start ---------- */
   HS.tStatic(document.body);
-  S.init({user: function(){ return user; }, profile: function(){ return profile; }, toast: toast, changed: function(){ updateMe(); }});
+  S.init({user: function(){ return user; }, profile: function(){ return profile; }, toast: toast, changed: function(){ updateMe(); },
+    buy: function(v, price, name){
+      if (!profile || !profile.done){ toast(T('Магазин откроется после первых вопросов.'), true); return; }
+      profile.owned = (Array.isArray(profile.owned) ? profile.owned : []).concat([v]);
+      profile.spent = (+profile.spent || 0) + price;
+      toast(T('Куплено: {0}', name));
+      setAvatar(v, '');
+    }});
   (function(){ var card = S.fromAddress(); if (card) S.setPending(card); })();
   busy();
   A.current().then(function(u){ if (u) enter(u, u.name); else startAuth(); }).catch(function(){ startAuth(); });

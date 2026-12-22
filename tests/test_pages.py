@@ -454,6 +454,42 @@ def test_avatar_in_questions_and_settings(browser, tmp_path):
     assert errors == []
 
 
+def test_exclusive_emblems_are_bought_with_credits(browser):
+    page, errors = open_page(browser, "index.html")
+    page.locator("[data-act='guest']").click()
+    page.wait_for_selector("#qName")
+    assert page.locator("[data-act='av-buy']").count() == 0      # no shop before the first questions
+    answer_questions(page, name="Ким")
+    me = uid(page)
+    # 16 finished daily targets in the past = 160 credits
+    page.evaluate("""k => { const s = JSON.parse(localStorage.getItem(k) || '{}'); s.history = s.history || [];
+        for (let i = 1; i <= 16; i++) s.history.push({d: '2020-01-' + String(i).padStart(2, '0'), xp: 30, q: 1});
+        localStorage.setItem(k, JSON.stringify(s)); }""", f"sys-train-v1:{me}")
+    page.reload()
+    page.wait_for_selector("#meBtn")
+    settings(page)
+    assert "160" in page.locator("#settings .cr").inner_text()
+    assert page.locator("#settings [data-act='av-buy']").count() == 8
+    # too expensive: a clear message, nothing bought
+    page.locator("#settings [data-act='av-buy'][data-id='x:1']").click()
+    assert "bad" in page.locator("#shopMsg").get_attribute("class")
+    # affordable: the first tap shows the price, the second buys and puts it on
+    page.locator("#settings [data-act='av-buy'][data-id='x:0']").click()
+    assert "150" in page.locator("#shopMsg").inner_text()
+    assert "x:0" not in (store(page, f"hs-profile-{me}").get("owned") or [])
+    page.locator("#settings [data-act='av-buy'][data-id='x:0']").click()
+    prof = store(page, f"hs-profile-{me}")
+    assert prof["owned"] == ["x:0"] and prof["spent"] == 150 and prof["avatar"] == "x:0"
+    assert page.locator("#meBtn .av.ex").count() == 1
+    assert "10" in page.locator("#settings .cr").inner_text()
+    # owned ones are picked like any other; locked ones cannot be put on
+    page.locator("#settings [data-act='av-pick'][data-id='p:2']").click()
+    page.locator("#settings [data-act='av-pick'][data-id='x:0']").click()
+    assert store(page, f"hs-profile-{me}")["avatar"] == "x:0"
+    assert page.locator("#settings [data-act='av-pick'][data-id='x:1']").count() == 0
+    assert errors == []
+
+
 def friend_link(page):
     page.locator(".seg [data-app='friends']").click()
     page.wait_for_selector("#frLink")

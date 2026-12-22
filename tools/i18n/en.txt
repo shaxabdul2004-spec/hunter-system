@@ -1533,3 +1533,19 @@ md4m72|{0}'s numbers updated
 16jm05p|Friend removed
 msh097|Tap again to remove
 7m7p8m|Friend bonus: +
+575955|Credits
+1g11w9r|The shop opens after the first questions.
+nbl0cg|Bought: {0}
+15tfj72|Shadow Crown
+s92uxq|Ice Blade
+1bvjjue|Demon Mask
+1fbfz63|Rune Obelisk
+1tymk7s|Wings of Flame
+1vphodi|Eye of the System
+l77cag|Golden S-Rank
+wh0564|{0}: buy for {1} credits
+ltwfmq|Exclusive
+1m1j5if|Credits: {0}
+jwfday|Not enough credits: you need {0} and have {1}.
+gsq0hs|“{0}” for {1} credits. Tap again to buy.
+3ectrr|You get credits for every daily target you finish (+{0}) and for every friend who joins through your link (+{1}).

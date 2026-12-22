@@ -87,7 +87,7 @@
     }
   ];
   var PHOTO = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
-  function avatarOk(a){ return typeof a === 'string' && (/^p:\d{1,2}$/.test(a) ? +a.slice(2) < EMBLEMS.length : a.length < 60000 && PHOTO.test(a)); }
+  function avatarOk(a){ return typeof a === 'string' && (/^p:\d{1,2}$/.test(a) ? +a.slice(2) < EMBLEMS.length : /^x:\d$/.test(a) ? +a.slice(2) < 8 : a.length < 60000 && PHOTO.test(a)); }
   function presetSvg(i){
     var id = 'em' + i;
     return '<svg viewBox="0 0 48 48" aria-hidden="true"><defs>' +
@@ -96,15 +96,92 @@
       '<filter id="' + id + 'g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
       '</defs><rect width="48" height="48" fill="url(#' + id + 'bg)"/>' + EMBLEMS[i](id) + '</svg>';
   }
-  /* av: 'p:<n>' (a ready-made emblem), a photo (data URL) or nothing (the first letter of the name) */
+  /* exclusive emblems, bought with credits (+10 for every finished daily target, +100 for every friend
+     who joined through your link). What a player owns is kept in their profile: {owned: ['x:0', ...], spent}. */
+  var EXCL = [
+    {price: 150, name: function(){ return T('Корона тени'); }, draw: function(id){
+      return '<defs><linearGradient id="' + id + 'k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3d2ff"/><stop offset=".55" stop-color="#8a4dff"/><stop offset="1" stop-color="#2a0f66"/></linearGradient></defs>' +
+        '<path d="M14 16c1-5 4-7 3-11 4 3 4 7 2 10M34 16c-1-5-4-7-3-11-4 3-4 7-2 10M24 13c-2-4 0-8 2-10 1 4 3 6 1 10" fill="#a26bff" opacity=".7" filter="url(#' + id + 'b)"/>' +
+        '<path d="M10.5 33l-2.5-16 8.5 6.5L24 12l7.5 11.5L40 17l-2.5 16z" fill="url(#' + id + 'k)" stroke="#e3d2ff" stroke-width="1.1" filter="url(#' + id + 'g)"/>' +
+        '<rect x="10.5" y="33" width="27" height="4.5" rx="1" fill="#2a0f66" stroke="#c9a8ff" stroke-width="1"/>' +
+        '<g fill="#fff" filter="url(#' + id + 'g)"><circle cx="24" cy="27" r="2.2"/><circle cx="16.5" cy="29" r="1.3"/><circle cx="31.5" cy="29" r="1.3"/></g>'; }},
+    {price: 200, name: function(){ return T('Ледяной клинок'); }, draw: function(id){
+      return '<defs><linearGradient id="' + id + 'k" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bff4ff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#4fc8ff"/></linearGradient></defs>' +
+        '<ellipse cx="24" cy="22" rx="8" ry="17" fill="#4fd8ff" opacity=".45" filter="url(#' + id + 'b)"/>' +
+        '<path d="M24 4.5l3.2 4.5-.6 21h-5.2l-.6-21z" fill="url(#' + id + 'k)" filter="url(#' + id + 'g)"/><path d="M24 7v22" stroke="#4fb8ff" stroke-width=".8"/>' +
+        '<path d="M15 30.5h18l-2 2.6H17z" fill="#7fe3ff"/><rect x="22.6" y="33" width="2.8" height="7" fill="#123a66"/><circle cx="24" cy="41.5" r="2" fill="#bff4ff"/>' +
+        '<g fill="#dff8ff" filter="url(#' + id + 'g)"><path d="M12 14l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/><path d="M36 22l.8 1.6 1.6.8-1.6.8-.8 1.6-.8-1.6-1.6-.8 1.6-.8z"/><path d="M33 9l.6 1.2 1.2.6-1.2.6-.6 1.2-.6-1.2-1.2-.6 1.2-.6z"/></g>'; }},
+    {price: 250, name: function(){ return T('Маска демона'); }, draw: function(id){
+      return '<ellipse cx="24" cy="26" rx="15" ry="15" fill="#ff2d4d" opacity=".4" filter="url(#' + id + 'b)"/>' +
+        '<path d="M15 19C11 15 9 9 11 4c2 5 5 8 9 10M33 19c4-4 6-10 4-15-2 5-5 8-9 10" fill="#7a0d22" stroke="#ff6b7f" stroke-width=".9"/>' +
+        '<path d="M24 14c-7 0-11 5-11 11 0 6 4 13 11 16 7-3 11-10 11-16 0-6-4-11-11-11z" fill="#1a0509" stroke="#ff4d6d" stroke-width="1.2"/>' +
+        '<g fill="#ff3355" filter="url(#' + id + 'g)"><path d="M16.5 23.5l6 2-1 1.6-5-1.5z"/><path d="M31.5 23.5l-6 2 1 1.6 5-1.5z"/></g>' +
+        '<path d="M19 33l2 2.5 1.5-2 1.5 2.5 1.5-2.5 1.5 2 2-2.5" fill="none" stroke="#ffb3bf" stroke-width="1.1" stroke-linejoin="round"/>'; }},
+    {price: 300, name: function(){ return T('Обелиск рун'); }, draw: function(id){
+      return '<ellipse cx="24" cy="25" rx="11" ry="18" fill="#2f8cff" opacity=".45" filter="url(#' + id + 'b)"/>' +
+        '<path d="M20 7h8l3.5 33h-15z" fill="#0b1636" stroke="#6fb8ff" stroke-width="1.1"/><path d="M20 7l4-3 4 3" fill="#0b1636" stroke="#6fb8ff" stroke-width="1.1"/>' +
+        '<g fill="none" stroke="#7fe8ff" stroke-width="1.3" stroke-linecap="round" filter="url(#' + id + 'g)"><path d="M22 12l2 2 2-2M24 14v3"/><path d="M21.5 21h5M24 19v5l2 1"/><path d="M22 28l4 3M26 28l-4 3"/><path d="M23 35h2v2"/></g>' +
+        '<path d="M12 41h24" stroke="#6fb8ff" stroke-opacity=".6" stroke-width="1.2"/>'; }},
+    {price: 400, name: function(){ return T('Крылья пламени'); }, draw: function(id){
+      return '<defs><linearGradient id="' + id + 'k" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d1f"/><stop offset=".6" stop-color="#ffb02e"/><stop offset="1" stop-color="#fff3b0"/></linearGradient></defs>' +
+        '<ellipse cx="24" cy="26" rx="17" ry="13" fill="#ff7a1f" opacity=".45" filter="url(#' + id + 'b)"/>' +
+        '<path d="M22 32C14 32 7 26 5 15c4 4 7 5 10 5-2-3-3-6-2-10 3 5 6 8 9 10z" fill="url(#' + id + 'k)" filter="url(#' + id + 'g)"/>' +
+        '<path d="M26 32c8 0 15-6 17-17-4 4-7 5-10 5 2-3 3-6 2-10-3 5-6 8-9 10z" fill="url(#' + id + 'k)" filter="url(#' + id + 'g)"/>' +
+        '<path d="M24 41c-4 0-6-3-6-6 0-4 3-6 4-10 2 2 3 4 3 6 1-1 2-2 2-4 2 2 3 5 3 8 0 3-2 6-6 6z" fill="#fff3b0" stroke="#ff8a2e" stroke-width=".8"/>'; }},
+    {price: 500, name: function(){ return T('Глаз Системы'); }, draw: function(id){
+      return '<path d="' + HEX + '" fill="#ffc94d" opacity=".3" filter="url(#' + id + 'b)"/>' +
+        '<path d="' + HEX + '" fill="#120d02" stroke="#ffd36b" stroke-width="1.8"/>' +
+        '<path d="M11 24s5.5-8 13-8 13 8 13 8-5.5 8-13 8-13-8-13-8z" fill="#2a1d03" stroke="#ffe7ad" stroke-width="1.2"/>' +
+        '<circle cx="24" cy="24" r="5.2" fill="#ffc94d" filter="url(#' + id + 'g)"/><path d="M24 19.5c-1 1.5-1.4 3-1.4 4.5s.4 3 1.4 4.5c1-1.5 1.4-3 1.4-4.5s-.4-3-1.4-4.5z" fill="#1a1000"/>'; }},
+    {price: 700, name: function(){ return T('Владыка теней'); }, draw: function(id){
+      return '<ellipse cx="24" cy="27" rx="17" ry="18" fill="#7b2cff" opacity=".6" filter="url(#' + id + 'b)"/>' +
+        '<path d="M24 12c-7.5 0-11.5 6.5-11.5 14 0 5.5-2.5 9-5 13.5 5 2.5 10.5 3.5 16.5 3.5s11.5-1 16.5-3.5c-2.5-4.5-5-8-5-13.5 0-7.5-4-14-11.5-14z" fill="#05030d"/>' +
+        '<path d="M24 17c-4.5 0-7 4-7 8.5s3 8 7 8 7-3.5 7-8-2.5-8.5-7-8.5z" fill="#000"/>' +
+        '<g fill="#b98cff" filter="url(#' + id + 'g)"><path d="M18.2 25l4.2 1.2-.4 1.3-4-.8z"/><path d="M29.8 25l-4.2 1.2.4 1.3 4-.8z"/></g>' +
+        '<path d="M15.5 13.5l-1.5-8 5 4 5-6 5 6 5-4-1.5 8z" fill="#ffc94d" stroke="#fff0c2" stroke-width=".8" filter="url(#' + id + 'g)"/>'; }},
+    {price: 1000, name: function(){ return T('Золотой S-ранг'); }, draw: function(id){
+      return '<path d="' + HEX + '" fill="#ffc94d" opacity=".45" filter="url(#' + id + 'b)"/>' +
+        '<path d="M4 22c3-2 5-2 7 0M3 27c3-2 6-2 8 0M44 22c-3-2-5-2-7 0M45 27c-3-2-6-2-8 0" fill="none" stroke="#ffe7ad" stroke-width="1.4" stroke-linecap="round"/>' +
+        '<path d="' + HEX + '" fill="#1d1402" stroke="#ffd36b" stroke-width="2.2"/>' +
+        '<path d="M24 10.5 35.7 17.2V30.8L24 37.5 12.3 30.8V17.2Z" fill="none" stroke="#ffd36b" stroke-width="1"/>' +
+        '<text x="24" y="31" text-anchor="middle" font-family="Rajdhani,Montserrat,Arial,sans-serif" font-weight="700" font-size="21" fill="#fff3c4" filter="url(#' + id + 'g)">S</text>'; }}
+  ];
+  function exclSvg(i){
+    var id = 'ex' + i;
+    return '<svg viewBox="0 0 48 48" aria-hidden="true"><defs>' +
+      '<radialGradient id="' + id + 'bg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#1c1640"/><stop offset="1" stop-color="#030208"/></radialGradient>' +
+      '<filter id="' + id + 'b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2"/></filter>' +
+      '<filter id="' + id + 'g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+      '</defs><rect width="48" height="48" fill="url(#' + id + 'bg)"/>' + EXCL[i].draw(id) + '</svg>';
+  }
+  var CREDITS_TARGET = 10, CREDITS_FRIEND = 100;
+  function owned(p){ return (p && Array.isArray(p.owned) ? p.owned : []).filter(function(x){ return /^x:\d$/.test(x) && +x.slice(2) < EXCL.length; }); }
+  function credits(uid, p){
+    var st = stats(uid), s = load(uid);
+    var earned = st.tt * CREDITS_TARGET + s.friends.filter(function(f){ return f.inv; }).length * CREDITS_FRIEND;
+    return Math.max(0, earned - Math.max(0, +(p && p.spent) || 0));
+  }
+  /* av: 'p:<n>' (a ready-made emblem), 'x:<n>' (an exclusive one), a photo (data URL) or nothing (the first letter of the name) */
   function avatarHtml(av, name, cls){
     var inner;
+    var ex = avatarOk(av) && av.charAt(0) === 'x';
     if (avatarOk(av) && av.charAt(0) === 'p') inner = presetSvg(+av.slice(2));
+    else if (ex) inner = exclSvg(+av.slice(2));
     else if (avatarOk(av)) inner = '<img src="' + av + '" alt="">';
     else inner = '<b>' + esc((String(name || '?').trim().charAt(0) || '?').toUpperCase()) + '</b>';
-    return '<span class="av' + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + inner + '</span>';
+    return '<span class="av' + (ex ? ' ex' : '') + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + inner + '</span>';
   }
   function avatarPicker(cur, name){
+    var u = me(), p = prof(), have = owned(p), bal = u ? credits(u.id, p) : 0;
+    var shop = EXCL.map(function(x, i){
+      var v = 'x:' + i, mine = have.indexOf(v) >= 0, nm = x.name();
+      return mine ? '<button type="button" class="avp ex" data-act="av-pick" data-id="' + v + '" aria-pressed="' + (cur === v) + '" aria-label="' + esc(nm) + '" title="' + esc(nm) + '">' + avatarHtml(v) + '<small>' + esc(nm) + '</small></button>'
+        : '<button type="button" class="avp ex locked' + (bal >= x.price ? ' can' : '') + '" data-act="av-buy" data-id="' + v + '" aria-label="' + esc(T('{0}: купить за {1} кредитов', nm, x.price)) + '" title="' + esc(nm) + '">' + avatarHtml(v) +
+          '<small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v10h-13z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>' + HS.num(x.price) + '</small></button>';
+    }).join('');
+    var excl = '<div class="exhead"><span class="lb">' + T('Эксклюзивные') + '</span><b class="cr">' + esc(T('Кредиты: {0}', HS.num(bal))) + '</b></div>' +
+      '<p class="note">' + esc(T('Кредиты даются за каждую выполненную дневную цель (+{0}) и за каждого друга, который пришёл по твоей ссылке (+{1}).', CREDITS_TARGET, CREDITS_FRIEND)) + '</p>' +
+      '<div class="avpick shop" role="group" aria-label="' + esc(T('Эксклюзивные')) + '">' + shop + '</div><div class="msg" id="shopMsg" role="status"></div>';
     var cells = EMBLEMS.map(function(_, i){
       var v = 'p:' + i;
       return '<button type="button" class="avp" data-act="av-pick" data-id="' + v + '" aria-pressed="' + (cur === v) + '" aria-label="' + esc(T('Эмблема {0}', i + 1)) + '">' + avatarHtml(v) + '</button>';
@@ -113,7 +190,19 @@
     return '<div class="avpick" role="group" aria-label="' + esc(T('Аватар')) + '">' +
       '<button type="button" class="avp" data-act="av-pick" data-id="" aria-pressed="' + !avatarOk(cur) + '" aria-label="' + esc(T('Первая буква имени')) + '">' + avatarHtml('', name) + '</button>' + cells +
       '<label class="avp up' + (photo ? ' on' : '') + '" for="avFile" title="' + esc(T('Своё фото')) + '">' + (photo ? avatarHtml(cur) : '<span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>') +
-      '<small>' + T('Фото') + '</small></label><input type="file" id="avFile" accept="image/*" hidden></div>';
+      '<small>' + T('Фото') + '</small></label><input type="file" id="avFile" accept="image/*" hidden></div>' + (p.done ? excl : '');
+  }
+  /* buying: the first tap shows the price, the second one buys */
+  function buy(btn, v){
+    var u = me(), p = prof(), i = +v.slice(2), x = EXCL[i]; if (!u || !x || !ctx.buy) return;
+    var bal = credits(u.id, p), msg = $('#shopMsg');
+    if (bal < x.price){ if (msg){ msg.textContent = T('Не хватает кредитов: нужно {0}, у тебя {1}.', HS.num(x.price), HS.num(bal)); msg.className = 'msg bad'; } return; }
+    if (!(btn.dataset.armed && Date.now() - +btn.dataset.armed < 4000)){
+      btn.dataset.armed = Date.now();
+      if (msg){ msg.textContent = T('«{0}» за {1} кредитов. Нажми ещё раз, чтобы купить.', x.name(), HS.num(x.price)); msg.className = 'msg'; }
+      return;
+    }
+    ctx.buy(v, x.price, x.name());
   }
   /* a square crop of a picture as a JPEG data URL */
   function squareJpeg(src, size, q){
@@ -145,7 +234,8 @@
     var s = get(STUDY + ':' + uid) || {}, w = get(WORK + ':' + uid) || {};
     var t = today(), mon = weekStart(t), wx = 0, wt = 0, done = {};
     function inWeek(k){ return isKey(k) && k >= mon && k <= t; }
-    function hit(k){ done[k] = 1; if (inWeek(k)) wt++; }
+    var tt = 0;
+    function hit(k){ done[k] = 1; tt++; if (inWeek(k)) wt++; }
     var xl = s.xpLog && typeof s.xpLog === 'object' ? s.xpLog : {};
     Object.keys(xl).forEach(function(k){ if (inWeek(k)) wx += +xl[k] || 0; });
     var sd = s.days && typeof s.days === 'object' ? s.days : {};
@@ -158,7 +248,7 @@
     if (isKey(w.day)){ if (inWeek(w.day)) wx += +w.todayXp || 0; if (w.quest && w.quest.claimed) hit(w.day); }
     var st = 0, k = done[t] ? t : addDays(t, -1);
     while (done[k] && st < 4000){ st++; k = addDays(k, -1); }
-    return {wk: mon, wx: Math.max(0, Math.round(wx)), wt: wt, st: st, tx: Math.max(0, Math.round((+s.xp || 0) + (+w.totalXp || 0))), today: !!done[t]};
+    return {wk: mon, wx: Math.max(0, Math.round(wx)), wt: wt, st: st, tx: Math.max(0, Math.round((+s.xp || 0) + (+w.totalXp || 0))), tt: tt, today: !!done[t]};
   }
 
   /* ---------- this player's friends ---------- */
@@ -200,7 +290,7 @@
   function prof(){ return (ctx && ctx.profile()) || {}; }
   function myCard(){
     var u = me(), p = prof(), st = stats(u.id), s = load(u.id);
-    var a = avatarOk(p.avatar) && p.avatar.charAt(0) === 'p' ? p.avatar : avatarOk(p.avatarSm) ? p.avatarSm : '';
+    var a = avatarOk(p.avatar) && /^[px]:/.test(p.avatar) ? p.avatar : avatarOk(p.avatarSm) ? p.avatarSm : '';
     return {v: 1, id: u.id, n: p.name || u.name || '?', a: a, wk: st.wk, wx: st.wx, wt: st.wt, st: st.st, tx: st.tx, at: Date.now(), inv: s.invitedBy || ''};
   }
   function myLink(){ return linkFor(myCard()); }
@@ -391,6 +481,7 @@
   }
 
   document.addEventListener('click', function(e){
+    var sb = e.target.closest('[data-act="av-buy"]'); if (sb && me()){ buy(sb, sb.dataset.id); return; }
     var b = e.target.closest('[data-act^="fr-"]'); if (!b || !me()) return;
     var id = b.dataset.id, u = me();
     switch (b.dataset.act){
@@ -415,6 +506,7 @@
   HS.social = {
     init: function(c){ ctx = c; },
     avatarHtml: avatarHtml, avatarPicker: avatarPicker, avatarOk: avatarOk, photoAvatar: photoAvatar,
+    owns: function(p, v){ return owned(p).indexOf(v) >= 0; }, credits: credits,
     stats: stats, bonus: function(uid){ return bonusOf(load(uid)); }, load: load, save: save,
     render: render, sync: sync, publish: publish, accept: accept,
     readLink: readLink, myLink: myLink, fromAddress: fromAddress, setPending: setPending, pending: pending, takePending: takePending,

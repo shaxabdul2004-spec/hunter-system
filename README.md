@@ -1,6 +1,6 @@
 # Hunter System
 
-A self-improvement app that works like the "System" of a game: you get daily quests, earn XP, level up from rank E to S, and face a Penalty Zone if you skip a day. It has two parts, **Study** and **Workouts**, plus **Friends**: invite people, battle them on a weekly leaderboard and get bonus XP for every friend who joins. On a phone one bar at the bottom switches between the parts, and each part shows its sections as tabs along the top; on a laptop the bar becomes a panel on the left. The logo, an **H shaped like a gate**, and the name **Hunter System** are the same on every screen. Both parts feed **one level and rank**: XP from Study and from Workouts adds up. It runs entirely in the browser.
+A self-improvement app that works like the "System" of a game: you get daily quests, earn XP, level up from rank E to S, and face a Penalty Zone if you skip a day. It has two parts, **Study** and **Workouts**, plus **Friends**: invite people, battle them on a weekly leaderboard and get bonus XP for every friend who joins. On a phone one bar at the bottom switches between the parts, and each part shows its sections as tabs along the top; on a laptop the bar becomes a panel on the left. The logo, a **grinning stone face**, and the name **Hunter System** are the same on every screen and on the app icon. Both parts feed **one level and rank**: XP from Study and from Workouts adds up. It runs entirely in the browser.
 
 **Live:** https://shaxabdul2004-spec.github.io/hunter-system/ (add `#study`, `#workout` or `#friends` to open a part directly)
 
@@ -201,6 +201,10 @@ The build refuses a translation if its HTML tags, `{0}` placeholders or punctuat
 
 To add a language: add it to `LANGS` in `docs/core/i18n.js` and `tools/i18n.py`, create `tools/i18n/<code>.txt`, run the commands above, and add `core/lang/<code>.js` to the list in `docs/sw.js`.
 
+## Seeing a high level (testing)
+
+To look at high-rank gates and unlocked sections without playing for weeks: open the app from this folder (`docs/index.html`) and sign in, close its tab, open `tools/set-level.html` in the same browser, choose a level and press **Set level**. Then open the app again. It changes only the account on this computer.
+
 ## Tests
 
 ```
@@ -215,6 +219,7 @@ The tests open every page in a real browser (Chromium, phone-sized) and fail on 
 - **First run:** the questions build a plan that grows towards the goal: study blocks in Study, exercises in the Workouts daily quest. A player who chose only training goals doesn't see Study.
 - **Beginners and rest days:** with 0 pull-ups the plan starts with a few negatives, the chosen number of training days leaves real rest days, the step counter never changes, and the plan screen explains that numbers are a day's total in sets.
 - **Workouts:** a rest day asks nothing, a missed training day opens the penalty zone with half of its exercises (and finishing it opens Workouts again), and locked tabs say at which level they open.
+- **Gates and levels:** `tools/set-level.html` lifts a signed-in hunter to level 75, and then both parts show high-rank gates, each with its own picture.
 - **One menu style:** the four parts in one bar at the bottom of the phone, each part's sections as tabs at its top; the sign-in screen offers only ways in that work; an empty Cards tab offers to create the first deck.
 - **Settings:** a new name and the sound setting reach both parts.
 - **Avatars and friends:** choosing an emblem or a photo, an invite link from one player to another, the leaderboard, the duel, the +10% bonus on a finished day (and taking it back), buying an exclusive emblem with mana (and being refused without enough), the achievements page with gates counted by rank and gate emblems earned by clearing gates, removing a friend, and the same with online accounts (against a stand-in for Firebase).
@@ -232,11 +237,13 @@ docs/                 the website (GitHub Pages serves this folder)
   index.html          the platform: sign-in, first-run questions, the bar / side panel, settings
   core/               shared code: shell.js (screens, settings), social.js (avatars, friends, leaderboard),
                       shell.css (the look), auth.js (accounts), plan.js (goal → daily plan),
-                      i18n.js (languages), lang/*.js (dictionaries, generated), firebase-config.js
+                      i18n.js (languages), lang/*.js (dictionaries, generated), firebase-config.js,
+                      logo.webp, gates/*.webp (one gate picture per rank colour)
   manifest.webmanifest, sw.js, icons/   phone install and offline support
   study/              Study part + its pictures in assets/
   workout/            Workouts part (one self-contained file)
-tools/                i18n.py, i18n_wrap.py and the translation files in i18n/
+tools/                i18n.py, i18n_wrap.py and the translation files in i18n/;
+                      set-level.html (testing: lifts the signed-in local account to any level)
 tests/                browser tests
 ```
 
@@ -244,4 +251,4 @@ tests/                browser tests
 
 Code: MIT, see [LICENSE](LICENSE). The artwork is **not** covered by the MIT licence; see the LICENSE file.
 
-The logo and most pictures are original to this project. The hunter picture on the Quest, Status and Tasks cards is AI-generated fan art in the style of *Solo Leveling*; this is a non-commercial fan project, not affiliated with or endorsed by the creators or publishers of *Solo Leveling*.
+Most pictures are original to this project. The logo (the stone face), the hunter picture on the Quest, Status and Tasks cards and the gate pictures (`docs/core/gates/`) are AI-generated fan art in the style of *Solo Leveling*; this is a non-commercial fan project, not affiliated with or endorsed by the creators or publishers of *Solo Leveling*.

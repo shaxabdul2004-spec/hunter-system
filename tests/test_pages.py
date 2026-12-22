@@ -1236,11 +1236,41 @@ def test_phone_install_files():
             assert f.relative_to(DOCS).as_posix() in cached, f.name
 
 
+def test_level_tool_and_gate_pictures(browser):
+    """tools/set-level.html lifts the signed-in hunter to level 75; both parts then show high-rank
+    gates, each drawn with its own picture from core/gates."""
+    for name in ["steel", "green", "blue", "purple", "orange", "yellow", "red"]:
+        assert (DOCS / "core" / "gates" / f"{name}.webp").stat().st_size > 1000
+    page, errors = open_page(browser, "index.html", locale="en-US")
+    as_guest(page, name="Hunter", goals=("strength", "study"), push=8)
+    wf = open_part(page, "workout"); close_popups(wf)
+    tool = page.context.new_page()
+    tool.goto((DOCS.parent / "tools" / "set-level.html").as_uri())
+    tool.click("#go")
+    assert "level 75" in tool.inner_text("#out")
+    tool.close()
+    page.reload(); page.wait_for_timeout(1500)
+    assert "75" in page.inner_text("#meChip")
+    wf = open_part(page, "workout"); close_popups(wf); close_popups(page)
+    wgo(wf, "gates"); wf.wait_for_timeout(500)
+    pics = wf.eval_on_selector_all(".gport", "els => els.map(e => getComputedStyle(e.querySelector('.gim')).backgroundImage)")
+    assert pics and all("core/gates/" in x for x in pics)
+    assert any("red.webp" in x for x in pics) and any("yellow.webp" in x for x in pics)   # rank N / S at level 75
+    ok = wf.evaluate("""() => new Promise(r => { const i = new Image(); i.onload = () => r(i.naturalWidth > 0); i.onerror = () => r(false);
+        i.src = getComputedStyle(document.querySelector('.gport .gim')).backgroundImage.slice(5, -2) })""")
+    assert ok
+    sf = open_part(page, "study"); close_popups(sf)
+    go(sf, "dungeon"); sf.wait_for_timeout(500)
+    img = sf.eval_on_selector(".vstage .vimg", "e => getComputedStyle(e).backgroundImage")
+    assert "orange.webp" in img or "yellow.webp" in img     # Study's dungeon follows the shared level too
+    assert not errors
+
+
 def test_study_images_load(browser):
     page, _ = open_page(browser, "study/index.html")
     ok = page.evaluate("() => { const i = document.querySelector('img.art'); return i.complete && i.naturalWidth > 0 }")
     assert ok
-    for name in ["art-portal.webp", "art-tasks.webp", "knight.webp"]:
+    for name in ["art-tasks.webp", "knight.webp"]:
         assert (DOCS / "study" / "assets" / name).stat().st_size > 1000
 
 

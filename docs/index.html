@@ -24,12 +24,10 @@
 <script src="core/social.js"></script>
 </head>
 <body>
-<!-- the Hunter System mark: an H shaped like a gate, with a portal glowing under the bar -->
+<!-- the Hunter System logo: the grinning stone face (core/logo.webp) in a rounded frame -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <linearGradient id="hsP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eafcff"/><stop offset="1" stop-color="#4fd8ff"/></linearGradient>
-  <radialGradient id="hsG" cx=".5" cy=".85" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#c4a8ff"/><stop offset=".7" stop-color="#7a5cff"/><stop offset="1" stop-color="#2f8cff" stop-opacity=".2"/></radialGradient>
-  <filter id="hsF" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <symbol id="hs-mark" viewBox="0 0 32 32"><path fill="url(#hsG)" filter="url(#hsF)" d="M11.3 26V22.3a4.7 4.7 0 0 1 9.4 0V26z"/><path fill="url(#hsP)" d="M4 3h8v3h-1.5v8h11V6H20V3h8v3h-1.5v20H28v3h-8v-3h1.5v-9h-11v9H12v3H4v-3h1.5V6H4z"/><path fill="#fff" d="M16 6.4l2.3 2.9L16 12.2l-2.3-2.9z"/></symbol>
+  <clipPath id="hsClip"><rect width="32" height="32" rx="7"/></clipPath>
+  <symbol id="hs-mark" viewBox="0 0 32 32"><image href="core/logo.webp" width="32" height="32" clip-path="url(#hsClip)" preserveAspectRatio="xMidYMid slice"/><rect x=".5" y=".5" width="31" height="31" rx="6.5" fill="none" stroke="#4fd8ff" stroke-opacity=".75"/></symbol>
 </defs></svg>
 <!-- One platform, two parts. Sign-in and the first-run questions show in #screen; after that each
      part runs in its own frame with its own level and save, one save per account. -->

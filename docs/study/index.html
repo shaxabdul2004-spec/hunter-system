@@ -172,17 +172,13 @@ svg{display:block}
 
 /* ---------- dungeon ---------- */
 .gatebox{display:grid;grid-template-columns:1fr;gap:6px;justify-items:center;text-align:center;padding:10px 16px 20px}
-.vstage{position:relative;width:min(100%,400px);aspect-ratio:720/766;margin:0 auto;color:var(--gc,#42507a);-webkit-mask-image:radial-gradient(ellipse 46% 49% at 52.7% 51%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 46% 49% at 52.7% 51%,#000 70%,transparent 100%)}
-.vimg{position:absolute;inset:0;background:url(assets/art-portal.webp) center/100% 100% no-repeat;transform-origin:52.7% 51.4%;animation:vbreath 7s ease-in-out infinite}
-.vimg::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(70,22,140,.26),rgba(30,8,80,.20) 55%,rgba(64,20,128,.28))}
+.vstage{position:relative;width:min(100%,330px);aspect-ratio:456/546;margin:0 auto;color:var(--gc,#42507a);border-radius:16px;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 72% 74% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 72% 74% at 50% 50%,#000 70%,transparent 100%)}
+.vimg{position:absolute;inset:0;background:var(--gi) center/cover no-repeat;transform-origin:50% 55%;animation:vbreath 7s ease-in-out infinite}
 .vstage.off .vimg{filter:saturate(.28) brightness(.5)}
 @keyframes vbreath{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
-.vrings{position:absolute;width:96%;aspect-ratio:1;left:4.7%;top:calc(51.4% - 48% * 720 / 766);overflow:visible;filter:drop-shadow(0 0 5px currentColor)}
-.p-ring{transform-origin:100px 100px;transform-box:view-box}
-.p-r1{animation:spin 18s linear infinite}
-.p-r2{animation:spin 11s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-.p-letter{font:italic 800 62px var(--f-sys);fill:#07103a;text-anchor:middle;paint-order:stroke;stroke:rgba(255,255,255,.75);stroke-width:3px}
+.vlet{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);font:italic 800 64px/1 var(--f-sys);color:#fff;text-shadow:0 0 10px var(--gc),0 0 26px var(--gc),0 2px 4px #000;pointer-events:none}
+.vstage.off .vlet{color:#cfd8f0;text-shadow:0 2px 6px #000}
 .vstage.off .p-letter{fill:#e8f3ff;stroke:rgba(7,16,58,.6)}
 .gname{font:italic 700 20px/1.25 var(--f-sys);margin-top:4px}
 .gtext{font-size:14.5px;font-weight:600;max-width:40ch;margin-top:2px}
@@ -1980,8 +1976,8 @@ const RANKS = [
   {k:'E',min:1, color:'#8b97b8'},
   {k:'D',min:10,color:'#3be3a5'},
   {k:'C',min:20,color:'#4cc9ff'},
-  {k:'B',min:30,color:'#7a8cff'},
-  {k:'A',min:40,color:'#c46bff'},
+  {k:'B',min:30,color:'#9a6bff'},
+  {k:'A',min:40,color:'#ff8a3c'},
   {k:'S',min:50,color:'#ffbf3c'}
 ];
 /* level titles + achievement titles (need: function of stats) */
@@ -2323,9 +2319,16 @@ function clearPenalty(state){
 }
 
 /* ---------- gates (appear at midnight together with the penalty check) ---------- */
+/* gate rank follows the hunter's shared level (study + workout XP) inside Hunter System */
+function gateLevel(state){
+  let xp=Math.max(0,+state.xp||0);
+  try{const u=((window.HS&&HS.params&&HS.params.get('u'))||'').replace(/[^\w-]/g,'').slice(0,64);
+    if(u&&window.parent!==window){const w=JSON.parse(localStorage.getItem('sys-train-v1:'+u))||{};xp+=Math.max(0,+w.totalXp||0);}}catch(e){}
+  return levelOf(xp,xpTotalFor);
+}
 function genDailyGates(state,key,rng){
   rng=rng||Math.random;
-  const ri=rankIndex(levelOf(state.xp,xpTotalFor));
+  const ri=rankIndex(gateLevel(state));
   const ranks=[Math.max(0,ri-1),ri,Math.min(5,ri+1)];
   const kinds=['int','int','int'];
   const subs=tasksFor(state,key).filter(t=>t.kind==='study'&&!t.rest).map(t=>t.name.replace(/\s*\(повтор\)/,''));
@@ -3833,13 +3836,11 @@ function deleteCard(id,btn){
 }
 
 /* ---------- dungeon ---------- */
+const GATE_IMG=['steel','green','blue','purple','orange','yellow'];
 function portalSVG(rank,has,letter){
   const c=has?RANKS[rank].color:'#3b4670';
-  return '<div class="vstage'+(has?'':' off')+'" style="--gc:'+c+'" role="img" aria-label="'+(has?$t('Врата ')+RANKS[rank].k+$t('-ранга'):$t('Врата закрыты'))+'"><div class="vimg"></div>'+
-    '<svg class="vrings" viewBox="0 0 200 200" aria-hidden="true">'+
-    '<circle class="p-ring p-r1" cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="4 11" stroke-linecap="round"/>'+
-    '<circle class="p-ring p-r2" cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="46 16" stroke-linecap="round" opacity=".8"/>'+
-    '<text class="p-letter" x="100" y="122">'+(letter||(has?RANKS[rank].k:'?'))+'</text></svg></div>';
+  return '<div class="vstage'+(has?'':' off')+'" style="--gc:'+c+';--gi:url(../core/gates/'+(GATE_IMG[rank]||'steel')+'.webp)" role="img" aria-label="'+(has?$t('Врата ')+RANKS[rank].k+$t('-ранга'):$t('Врата закрыты'))+'"><div class="vimg"></div>'+
+    '<div class="vlet" aria-hidden="true">'+(letter||(has?RANKS[rank].k:'?'))+'</div></div>';
 }
 function bossHTML(){
   const b=bossInfo(state,currentKey),left=b.hp-b.dmg;

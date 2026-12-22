@@ -32,27 +32,69 @@
   function num(x, max){ x = Math.round(+x); return isFinite(x) ? Math.max(0, Math.min(max, x)) : 0; }
 
   /* ---------- avatars ---------- */
-  var GLYPHS = [
-    '<path d="M19 3l-8.5 8.5M19 3h-4.5M19 3v4.5M7 13l4 4M5.5 18.5l3-3M4 20l1.5-1.5"/>',                                     /* sword */
-    '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>',                                                           /* shield */
-    '<path d="M4 17l-1-9 5 4 4-7 4 7 5-4-1 9zM5 20h14"/>',                                                                /* crown */
-    '<path d="M12 21c-4 0-6.5-2.7-6.5-6.2 0-3.6 3-5.5 3.5-9.3 2.4 1.5 3.6 3.6 3.8 5.4 1-1 1.5-2.2 1.6-3.4 2.4 1.9 4.1 4.6 4.1 7.3 0 3.5-2.5 6.2-6.5 6.2z"/>', /* flame */
-    '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',                                                                             /* bolt */
-    '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',                                                      /* moon */
-    '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',                                 /* star */
-    '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',                        /* eye */
-    '<path d="M12 3a8 8 0 0 0-8 8c0 2.6 1.3 4.4 3 5.5V20h10v-3.5c1.7-1.1 3-2.9 3-5.5a8 8 0 0 0-8-8z"/><circle cx="9" cy="11.5" r="1.6"/><circle cx="15" cy="11.5" r="1.6"/>', /* skull */
-    '<path d="M5 3l14 14M19 3L5 17M3 19l3-3M21 19l-3-3"/>',                                                               /* crossed blades */
-    '<path d="M4 5c3-1 5.5-1 8 1 2.5-2 5-2 8-1v14c-3-1-5.5-1-8 1-2.5-2-5-2-8-1zM12 6v14"/>',                               /* book */
-    '<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>'                                                                /* dumbbell */
+  /* 12 emblems in the style of the System: hunter rank badges, gates, shadow daggers, a hooded shadow,
+     a horned shadow knight and the System's own "!" window. Each is drawn here, on a dark glowing tile. */
+  var HEX = 'M24 6.5 39.2 15.2V32.8L24 41.5 8.8 32.8V15.2Z';
+  function rank(letter, c){
+    return function(id){
+      return '<path d="' + HEX + '" fill="' + c + '" opacity=".22" filter="url(#' + id + 'b)"/>' +
+        '<path d="' + HEX + '" fill="url(#' + id + 'h)" stroke="' + c + '" stroke-width="2"/>' +
+        '<path d="M24 10.5 35.7 17.2V30.8L24 37.5 12.3 30.8V17.2Z" fill="none" stroke="' + c + '" stroke-opacity=".45" stroke-width=".8"/>' +
+        '<text x="24" y="30.5" text-anchor="middle" font-family="Rajdhani,Montserrat,Arial,sans-serif" font-weight="700" font-size="20" fill="#fff" filter="url(#' + id + 'g)">' + letter + '</text>' +
+        '<defs><linearGradient id="' + id + 'h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c + '" stop-opacity=".35"/><stop offset="1" stop-color="#05081c"/></linearGradient></defs>';
+    };
+  }
+  function gate(c1, c2){
+    return function(id){
+      return '<defs><radialGradient id="' + id + 'p"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="' + c1 + '"/><stop offset=".7" stop-color="' + c2 + '" stop-opacity=".55"/><stop offset="1" stop-color="' + c2 + '" stop-opacity="0"/></radialGradient></defs>' +
+        '<ellipse cx="24" cy="24" rx="17" ry="20" fill="url(#' + id + 'p)" filter="url(#' + id + 'b)" opacity=".8"/>' +
+        '<ellipse cx="24" cy="24" rx="12" ry="16" fill="url(#' + id + 'p)"/>' +
+        '<g fill="none" stroke="#fff" stroke-linecap="round" stroke-opacity=".75" stroke-width="1.3">' +
+        '<path d="M24 12c6 1 9 6 7.5 11.5S24 32 19.5 29s-3-9 1.5-10.5 6.5 3 4 5"/><path d="M14 18c-2.5 6 0 13 5 16" stroke-opacity=".4"/><path d="M34 30c2-5 1-11-3-14.5" stroke-opacity=".4"/></g>';
+    };
+  }
+  var EMBLEMS = [
+    rank('E', '#a3adc8'), rank('D', '#45e08c'), rank('C', '#4fb8ff'), rank('B', '#b07bff'), rank('A', '#ffc94d'), rank('S', '#ff4d6d'),
+    gate('#7fe3ff', '#1a5cff'),                                                                                  /* blue gate */
+    gate('#ff8a8a', '#c4001f'),                                                                                  /* red gate */
+    function(id){                                                                                                /* twin shadow daggers */
+      var d = '<path d="M33.5 8.5 36 11 19 28l-2.5-.5-.5-2.5z" fill="url(#' + id + 'k)"/><path d="M15 25.5l7.5 7.5M14.5 30.5l3-3" stroke="#d9c8ff" stroke-width="2.2" stroke-linecap="round"/><path d="M14.8 30.2 11 34" stroke="#3a2470" stroke-width="3.2" stroke-linecap="round"/>';
+      return '<defs><linearGradient id="' + id + 'k" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c9a8ff"/><stop offset="1" stop-color="#6a2cff"/></linearGradient></defs>' +
+        '<circle cx="24" cy="24" r="15" fill="#7b3cff" opacity=".35" filter="url(#' + id + 'b)"/>' +
+        '<g filter="url(#' + id + 'g)">' + d + '<g transform="matrix(-1 0 0 1 48 0)">' + d + '</g></g>';
+    },
+    function(id){                                                                                                /* hooded shadow, glowing eyes */
+      return '<ellipse cx="24" cy="27" rx="15" ry="17" fill="#6a2cff" opacity=".45" filter="url(#' + id + 'b)"/>' +
+        '<path d="M24 7c-8 0-12.5 7-12.5 15 0 6-3 10-5.5 15 5 3 11 4.5 18 4.5S37 40 42 37c-2.5-5-5.5-9-5.5-15C36.5 14 32 7 24 7z" fill="#05040f"/>' +
+        '<path d="M24 12.5c-5 0-8 4.5-8 10s3.5 9 8 9 8-3.5 8-9-3-10-8-10z" fill="#000"/>' +
+        '<g fill="#8fe8ff" filter="url(#' + id + 'g)"><path d="M17.8 22.6l4.4 1.3-.4 1.3-4.3-.8z"/><path d="M30.2 22.6l-4.4 1.3.4 1.3 4.3-.8z"/></g>' +
+        '<path d="M24 7c-8 0-12.5 7-12.5 15" fill="none" stroke="#9b7bff" stroke-opacity=".6" stroke-width=".9"/>';
+    },
+    function(id){                                                                                                /* horned shadow knight */
+      return '<ellipse cx="24" cy="26" rx="15" ry="16" fill="#3b6bff" opacity=".4" filter="url(#' + id + 'b)"/>' +
+        '<path d="M10 9c1 6 4 9 8 10.5M38 9c-1 6-4 9-8 10.5" fill="none" stroke="#5a4bb0" stroke-width="3.4" stroke-linecap="round" filter="url(#' + id + 'g)"/>' +
+        '<path d="M24 12c-6.5 0-10.5 4.5-10.5 11v9l4 7h13l4-7v-9C34.5 16.5 30.5 12 24 12z" fill="#070a1e" stroke="#5b74c9" stroke-width="1.1"/>' +
+        '<path d="M24 12v27" stroke="#5b74c9" stroke-opacity=".5" stroke-width=".8"/>' +
+        '<path d="M16.5 24.5h15l-1.5 2.6h-12z" fill="#000"/>' +
+        '<g fill="#8fe8ff" filter="url(#' + id + 'g)"><rect x="18" y="24.8" width="4.6" height="1.5" rx=".7"/><rect x="25.4" y="24.8" width="4.6" height="1.5" rx=".7"/></g>';
+    },
+    function(id){                                                                                                /* the System window */
+      return '<rect x="8" y="11" width="32" height="26" rx="2" fill="#4fd8ff" opacity=".25" filter="url(#' + id + 'b)"/>' +
+        '<rect x="8.5" y="11.5" width="31" height="25" rx="2" fill="#071a3e" fill-opacity=".9" stroke="#6fe4ff" stroke-width="1.4"/>' +
+        '<path d="M8.5 16.5h31" stroke="#6fe4ff" stroke-opacity=".6" stroke-width=".9"/>' +
+        '<circle cx="24" cy="26.5" r="6.2" fill="none" stroke="#fff" stroke-width="1.6" filter="url(#' + id + 'g)"/>' +
+        '<path d="M24 23v4.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="29.6" r="1" fill="#fff"/>';
+    }
   ];
-  var PAL = [['#5fe1ff', '#1640d8'], ['#c3a4ff', '#5420d0'], ['#ffd36b', '#c8650c'], ['#ff7a95', '#a50f35'], ['#6bffc8', '#08785a'], ['#eaf4ff', '#4a5c9c']];
   var PHOTO = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
-  function avatarOk(a){ return typeof a === 'string' && (/^p:\d{1,2}$/.test(a) ? +a.slice(2) < GLYPHS.length : a.length < 60000 && PHOTO.test(a)); }
+  function avatarOk(a){ return typeof a === 'string' && (/^p:\d{1,2}$/.test(a) ? +a.slice(2) < EMBLEMS.length : a.length < 60000 && PHOTO.test(a)); }
   function presetSvg(i){
-    var c = PAL[i % PAL.length], id = 'avg' + i;
-    return '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient></defs>' +
-      '<rect width="48" height="48" fill="url(#' + id + ')"/><g transform="translate(12 12)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + GLYPHS[i] + '</g></svg>';
+    var id = 'em' + i;
+    return '<svg viewBox="0 0 48 48" aria-hidden="true"><defs>' +
+      '<radialGradient id="' + id + 'bg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#14204e"/><stop offset="1" stop-color="#02030a"/></radialGradient>' +
+      '<filter id="' + id + 'b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2"/></filter>' +
+      '<filter id="' + id + 'g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+      '</defs><rect width="48" height="48" fill="url(#' + id + 'bg)"/>' + EMBLEMS[i](id) + '</svg>';
   }
   /* av: 'p:<n>' (a ready-made emblem), a photo (data URL) or nothing (the first letter of the name) */
   function avatarHtml(av, name, cls){
@@ -63,7 +105,7 @@
     return '<span class="av' + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + inner + '</span>';
   }
   function avatarPicker(cur, name){
-    var cells = GLYPHS.map(function(_, i){
+    var cells = EMBLEMS.map(function(_, i){
       var v = 'p:' + i;
       return '<button type="button" class="avp" data-act="av-pick" data-id="' + v + '" aria-pressed="' + (cur === v) + '" aria-label="' + esc(T('Эмблема {0}', i + 1)) + '">' + avatarHtml(v) + '</button>';
     }).join('');

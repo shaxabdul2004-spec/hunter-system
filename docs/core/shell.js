@@ -306,8 +306,27 @@
       if (!$('#ach').hidden) S.renderAch();
     }
   }
+  /* testing on this computer only (file://, never the website): index.html#lv=75 lifts the signed-in
+     hunter to that level, like tools/set-level.html, and lets both parts make today's gates again */
+  function devLevel(){
+    var m = location.protocol === 'file:' && user && /(?:^#|&)lv=(\d{1,3})\b/.exec(location.hash);
+    if (!m) return false;
+    try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+    var lv = Math.min(200, Math.max(2, +m[1])), wk = dataKey('workout', user.id), w = get(wk), sk = dataKey('study', user.id), st = get(sk);
+    if (!w || typeof w !== 'object'){ setTimeout(function(){ toast(T('Сначала открой Тренировки один раз.'), true); }, 600); return false; }
+    var need = function(l){ return 150 * (l - 1) + 20 * (l - 1) * (l - 2); };
+    var have = Math.max(0, +(st && st.xp) || 0) + Math.max(0, +w.totalXp || 0);
+    if (have >= need(lv)) return false;
+    w.totalXp = Math.max(0, +w.totalXp || 0) + need(lv) - have;
+    if ((+w.level || 0) < lv){ w.level = lv; w.xp = 0; }
+    if (Array.isArray(w.gates) && !w.gates.some(function(g){ return g && g.st === 'cleared'; })) w.gates = [];
+    put(wk, w);
+    if (st && st.gates && Array.isArray(st.gates.list) && !st.gates.list.some(function(g){ return g && g.done; })){ st.gates.list = []; put(sk, st); }
+    return true;
+  }
   function showApp(){
     $('#screen').hidden = true; $('#screen').innerHTML = '';
+    if (devLevel()) resetFrames();
     HS.heroes.apply(profile && profile.hero);
     $('#bar').hidden = false;
     updateMe();

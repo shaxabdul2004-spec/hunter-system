@@ -1256,12 +1256,16 @@ def test_heroes_colour_the_interface_and_ranks_have_emblems(browser):
     sf = frame(page, "study"); close_popups(sf)
     go(sf, "tasks")
     assert sf.evaluate("() => document.documentElement.dataset.hero") == "owl"
-    assert "owl.webp" in sf.eval_on_selector(".artcard .art-bg", "e => getComputedStyle(e).backgroundImage")
     # a themed colour really changes: Study's glow colour is the hero's green, not the old blue
     assert sf.evaluate("() => getComputedStyle(document.documentElement).getPropertyValue('--glow').trim()") == "rgb(47,232,140)"
     wf = open_part(page, "workout"); close_popups(wf)
     wgo(wf, "status")
-    assert "owl.webp" in wf.eval_on_selector(".bgimg.im-status", "e => getComputedStyle(e).backgroundImage")
+    # the whole hero is shown (contain), with a blurred copy behind it
+    after = wf.eval_on_selector(".bgimg.im-status", "e => { const s = getComputedStyle(e, '::after'); return [s.backgroundImage, s.backgroundSize] }")
+    assert "owl.webp" in after[0] and after[1] == "contain"
+    assert "owl.webp" in sf.eval_on_selector(".artcard .art-bg", "e => getComputedStyle(e, '::after').backgroundImage")
+    # the dark panels take the hero's hue too (where the browser has relative colours)
+    assert wf.evaluate("() => getComputedStyle(document.querySelector('.win')).getPropertyValue('--hh') || getComputedStyle(document.documentElement).getPropertyValue('--hh')").strip() == "155"
     assert wf.eval_on_selector(".rb img", "e => e.complete && e.naturalWidth > 0")
     # change the hero in Settings: the open part follows without a reload
     settings(page)
@@ -1281,6 +1285,20 @@ def test_heroes_colour_the_interface_and_ranks_have_emblems(browser):
     page.wait_for_timeout(300)
     assert page.evaluate("() => document.documentElement.style.getPropertyValue('--ha')") == ""
     assert wf.evaluate("() => document.documentElement.style.getPropertyValue('--ha')") == ""
+    assert not errors
+
+
+def test_level_link_on_this_computer(browser):
+    """index.html#lv=75 (only when opened from the folder) lifts the signed-in hunter to level 75 once."""
+    page, errors = open_page(browser, "index.html", locale="en-US")
+    as_guest(page, name="Hunter", goals=("strength", "study"), push=8)
+    wf = open_part(page, "workout"); close_popups(wf)
+    page.goto((DOCS / "index.html").as_uri() + "#lv=75")
+    page.reload(); page.wait_for_timeout(1500)
+    assert "75" in page.inner_text("#meChip")
+    assert "lv=" not in page.url                       # used once: the link is cleaned
+    xp = store(page, f"sys-train-v1:{uid(page)}")["totalXp"]
+    assert xp >= 119140
     assert not errors
 
 

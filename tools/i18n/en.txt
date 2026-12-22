@@ -1597,3 +1597,121 @@ j79ll2|Add a friend
 wsrs1x|Study {0} · Workouts {1}
 19gtwzt|Clear gates to earn these emblems. Tap one you've earned to make it your avatar.
 1u88dae|Cleared before ranks were counted: {0}.
+inzqsa|LV {0} · rank {1} · {2} mana
+1qy024c|Mana
+1me3xvn|New rank: {0}! Level {1}
+tscyvi|Level up: LV {0}
+gcnpwx|{0}: buy for {1} mana
+xpk5hk|Mana: {0}
+5zy89x|Mana is the System's one currency. You get it from Workouts tasks, from studying (+1 for every {0} XP) and from friends who joined through your link (+{1}).
+gti2ij|Not enough mana: you need {0} and have {1}.
+mjzax|“{0}” for {1} mana. Tap again to buy.
+1ckl9w9|Activity over 12 weeks: Study and Workouts
+6au3is|less
+1e5grmy|more
+pb7i6a|Hunter status
+1ydfnpl|rank
+z0m1aw|Level
+6uc95b|XP {0} / {1}
+1w0zll|to LV {0}
+1y5hck9|Total XP: {0}. One level for the whole System: Study and Workouts together.
+1960t56|Rank {0} starts at level {1}.
+1x657n9|Activity · 12 weeks
+bl4vyb|on top of the plan
+fjryja|HOURS
+rh8s4y|MINUTES
+1visf4m|SECONDS
+h4naa|Rank {0} hunter · level {1}
+4wwn2h|XP 
+131t0go|Intelligence · INT
+xmzddk|Tasks of the day
+bffzva|<button class="btn solid" data-act="tab" data-tab="tasks">Open tasks</button>
+xb614i|<article class="sys"><div class="sys-h">Study stats<span class="r">since 
+1a9hb9t|<article class="sys"><div class="sys-h">Rank</div><div class="sys-b"><div class="ladder">
+1y859t3|<article class="sys"><div class="sys-h">Titles<span class="r">
+dzd7sj|Goal
+v3qfme|Main quest · study<span class="r">
+1jyi4a8|Study · {0}
+17nncgm|<article class="sys"><div class="sys-h">Grimoire · review<span class="r">today 
+1o9ctnv|GRIMOIRE
+2j7o94|QUIZ
+1r8tjlw|Weekly raid
+1xslqww|<p class="note">There are no tasks in this week's plan, so there is nothing to hit the boss with. Add tasks in “Set up plan” on the Tasks tab.</p>
+1y0kaql|<article class="sys"><div class="sys-h">Dungeon of the day<span class="r">cleared 
+xg6oo4|Clear the gate
+n92zil|<p class="note">Do the task and tap “Clear the gate” to take the reward.</p></div></article>
+l3qs1a|<article class="sys"><div class="sys-h">Day reset<span class="r">midnight</span></div><div class="sys-b">
+17evz1s|ACTIVE
+en62pj|SAFE
+1y8gghj|AT RISK
+beuvcv|<li>If even one is not checked, the penalty zone opens and the way into the system closes.</li>
+1bfhob7|Level up!
+ggbr04|NEW RANK
+hwtc87|Rank {0} hunter
+zxgqlx|NOTIFICATION · NEW RANK
+134t6iq|Raid cleared!
+bg1pdx|NOTIFICATION · WEEKLY RAID
+r1nvza|XP +
+e0gswd|DAY CLEARED
+el5qku|FRIENDS
+1ko2ut5|MAIN QUEST
+16e0y9t|Focus block · 
+ycxvw7|BLOCK DONE
+1fwutvz|BREAK
+ya65t3|FOCUS
+1wk4f5o|CLEARED
+1onlkuo|PLAN
+1qtj34e|<span class="note">Each screen has its own music: Home, Tasks, Cards, Dungeon, Penalty, plus focus and break in the timer.</span></div>
+17ifqdu|IMPORT
+rb8v9c|RESET
+1acirjp|SYSTEM UPDATE
+124fc86|Daily quest has arrived
+jggtbs|The System has evolved
+1egxk0d|Your goal plan is ready: it's on the Tasks tab. You can change it in “Set up plan”.
+1qljanq|<div>Cards are in Cards, gates and the raid boss in Dungeon, stats on Home.</div>
+8ui107|<div class="gold">Leave anything undone by midnight and the penalty zone opens.</div>
+zjlvzd|SYNC
+jbhhqv|GATE
+1huo6cl|MISSED
+1kmp7c5|SOUND
+194tezl|Home
+1rejxdo|Tasks
+vkvqbk|Cards
+u9qq4f|Dungeon
+18y69ux|Penalty
+1lnmogq|Focus block
+1gtyta0|Start
+d6k9z4|Reset
+hnb7t|System menu
+1sl4zto|Day plan · settings
+1qg8jrp|NOTIFICATION
+etcgar|Penalty zone
+r1b229|<section class="win mq"><div class="wh">MAIN QUEST · TRAINING</div><p class="sub">There are no exercises for your goal yet. Add them yourself or pick the “Strength”, “Weight loss” or “Endurance” goal in settings.</p><div class="row2"><button class="btn" data-a="mqEdit">Add exercises</button><button class="btn" data-a="mqGoal">Change goal</button></div></section>
+1df7dc1|MAIN QUEST · TRAINING
+1otxs3m|The exercises of your goal. You can do them in sets during the day. Tick each one when its target is done.
+1uqd0ev|goal: {0}
+chll42|today's target
+1usxe2l|Undo
+vue102|Main quest done. Today's training target is complete.
+otw0fj|Reward for all: +{0} XP, +{1} mana, the daily training target
+zprrro|Claim reward
+wziglc|Edit exercises
+1hzm9cd|Remove: 
+a7s0l3|MAIN QUEST · EXERCISES
+tqq5hr|How much to do every day. Changes start today; the week-by-week growth towards your goal stops.
+169dvsr|Nothing here yet.
+1i4ctqt|New exercise
+xdhg8m|How many times
+i9piql|Stat points received: 
+1oyp8e9|<p class="sub" style="margin:6px 0 0">One level for the whole System: Study and Workouts XP together.</p>
+1s9969g|<section class="win"><div class="wh">RECORDS</div><div class="kv"><div><b>
+ryhvqw|<section class="win"><div class="wh">ACTIVITY MAP<span>12 weeks</span></div>
+p0uqf3|Main quest done: +{0} XP, +{1} mana
+1hv40sd|Type the exercise and how many times
+qpi521|Exercises saved
+6tm5c0|1st-year subjects
+7ngoa4|2 study blocks a day
+oo6tcg|<li>At midnight all of the day's study blocks are checked.</li>
+1yi6sgf|<li>The penalty is two extra focus blocks.</li>
+3v8hvn|<p class="note">Your own plan: study blocks for each day of the week. Changes start today; past days stay as they were.</p>
+i7polt|<div>You have been chosen as a Player. Every day the System gives you quests: study blocks on a schedule.</div>

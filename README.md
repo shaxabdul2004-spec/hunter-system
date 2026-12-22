@@ -1,13 +1,15 @@
 # Hunter System
 
-A self-improvement app in the style of the *Solo Leveling* "System": you get daily quests, earn XP, level up from rank E to S, and face a Penalty Zone if you skip a day. It has two parts, **Study** and **Workouts**, plus **Friends**: invite people, battle them on a weekly leaderboard and get bonus XP for every friend who joins. On a phone a bar at the top switches between them; on a laptop it becomes a panel on the left. Each part keeps its own level and progress. It runs entirely in the browser.
+A self-improvement app in the style of the *Solo Leveling* "System": you get daily quests, earn XP, level up from rank E to S, and face a Penalty Zone if you skip a day. It has two parts, **Study** and **Workouts**, plus **Friends**: invite people, battle them on a weekly leaderboard and get bonus XP for every friend who joins. On a phone a bar at the top switches between them; on a laptop it becomes a panel on the left. Both parts feed **one level and rank**: XP from Study and from Workouts adds up. It runs entirely in the browser.
 
 **Live:** https://shaxabdul2004-spec.github.io/hunter-system/ (add `#study`, `#workout` or `#friends` to open a part directly)
 
 | Part | What it does |
 |---|---|
-| **Study** (`docs/study/`) | Your own daily plan (workout + study blocks per weekday) with a focus timer, a "main quest" of the 1–3 things that matter most today, flashcards with spaced repetition and quiz mode, your own decks, gates and a weekly raid boss, a Penalty Zone for missed days, and activity stats (bar chart and heatmap). |
-| **Workouts** (`docs/workout/`), "System" | Daily workout quests with sets and reps, XP, levels and hunter ranks, gates, pets you look after, skins and a shop, and a penalty zone. |
+| **Study** (`docs/study/`) | Study only: your study blocks for each weekday with a focus timer, a study "main quest" of the 1–3 things that matter most today, flashcards with spaced repetition and quiz mode, your own decks, gates and a weekly raid boss, a Penalty Zone for missed days, and study stats. If you picked only training goals at the start, the Study tab is hidden. |
+| **Workouts** (`docs/workout/`), "System" | A training **main quest** at the top of the Quest tab with your goal's exercises for today, plus daily workout quests with sets and reps, gates, pets you look after, skins and a shop, and a penalty zone. |
+
+**Mana** is the one currency of the whole System. You get it from Workouts tasks, from the training main quest, from studying (+1 for every 4 XP) and from friends who join through your link (+100). You spend it in the Workouts shop and on exclusive emblems.
 
 ## Languages
 
@@ -49,24 +51,26 @@ How the numbers stay fresh depends on the accounts:
 Tap your avatar (top left on a phone, in the side panel on a laptop). Settings has:
 
 - **Profile.** Pick an emblem or upload a photo (it is cropped to a small square), change your name in both parts at once, and link an email to a guest account.
-- **Exclusive emblems.** Under the avatars there are 8 exclusive emblems (150 to 1000 credits). You earn 10 credits for every finished daily target (a Study day or a Workouts quest) and 100 for every friend who joined through your link. Tap a locked emblem once to see its price and again to buy it. Bought emblems stay yours even after a progress reset. The balance is also shown in the side panel on a laptop.
+- **Exclusive emblems.** Under the avatars there are 8 exclusive emblems, bought with mana. Tap a locked emblem once to see its price and again to buy it. Bought emblems stay yours even after a progress reset. Your mana is also shown in the side panel on a laptop.
 - **Gate emblems.** 8 more emblems can't be bought: you earn them by clearing gates in Study or Workouts. There is one for a gate of each rank E to S (that rank or higher), one for a red gate and one for 50 gates.
-
-### Achievements
-
-The 4th tab shows your achievements: 20 of them (gates, daily targets, streaks, XP, friends, emblems), each with its progress. It also shows how many gates you cleared of each rank, plus red gates, and the gate emblems you have earned. Tap an earned emblem to make it your avatar. When you earn something new, a short message says so.
 - **Goal and plan.** See your goal and deadline, change the goal and plan, or retake the fitness test. A new plan starts today; past days and XP stay.
 - **Language.**
 - **Sound.** Sound effects and music for both parts.
-- **Study.** The default focus timer and new flashcards per day.
+- **Study.** The default focus timer (25/5, 50/10 and so on) and new flashcards per day. You can also switch a block's timer in Tasks at any moment, even while it runs: the time already done is kept.
 - **Data.** Download or load a backup file, or reset progress (the profile and plan stay).
 - **Account.** Log out, or delete the account and all its data.
 
 Both parts also open these Settings from their own menus.
 
-## Make it yours (Study app)
+## Achievements and status
 
-- **Daily plan.** Tasks → **Edit plan**. Start from the plan made from your goal, a template (medical student, universal, or empty), or build your own: exercises with reps, and study blocks for each weekday. A change starts today; past days keep the plan they had, so your history and streaks stay correct. Ticks on a task you remove give their XP back.
+The 4th tab starts with your **hunter status**: one level and rank for the whole System, the rank ladder, and **one activity map** of the last 12 weeks (Study and Workouts together; a gold frame marks a day you hit your target).
+
+Below it are your achievements: 20 of them (gates, daily targets, streaks, XP, friends, emblems), each with its progress. It also shows how many gates you cleared of each rank, plus red gates, and the gate emblems you have earned. Tap an earned emblem to make it your avatar. When you earn something new, a short message says so.
+
+## Make it yours
+
+- **Daily plan.** Tasks → **Edit plan**. Start from the plan made from your goal, a template (medical student, universal, or empty), or build your own study blocks for each weekday. Exercises are changed in Workouts → main quest → **Edit exercises**. A change starts today; past days keep the plan they had, so your history and streaks stay correct. Ticks on a task you remove give their XP back.
 - **Main quest.** Pick the 1–3 most important things for today from your plan, or type your own.
 - **Decks.** Cards → **Create or hide**. Create your own decks (name and colour), rename or delete them, and hide any ready-made deck you don't need. Your own cards can be edited.
 
@@ -188,11 +192,11 @@ python -m pytest -v
 The tests open every page in a real browser (Chromium, phone-sized) and fail on any JavaScript error. They cover:
 
 - **Accounts:** email sign-up and log-in (wrong password, an unknown email, an email used twice), guest log-in, and two accounts on one device keeping separate progress. Also reset, logout (with the guest warning), and deleting an account with all its data.
-- **First run:** the questions build a plan that grows towards the goal and shows up in Tasks and on Home.
+- **First run:** the questions build a plan that grows towards the goal: study blocks in Study, exercises in the Workouts main quest. A player who chose only training goals doesn't see Study.
 - **Settings:** a new name and the sound setting reach both parts.
-- **Avatars and friends:** choosing an emblem or a photo, an invite link from one player to another, the leaderboard, the duel, the +10% bonus on a finished day (and taking it back), buying an exclusive emblem with credits (and being refused without enough), the achievements page with gates counted by rank and gate emblems earned by clearing gates, removing a friend, and the same with online accounts (against a stand-in for Firebase).
+- **Avatars and friends:** choosing an emblem or a photo, an invite link from one player to another, the leaderboard, the duel, the +10% bonus on a finished day (and taking it back), buying an exclusive emblem with mana (and being refused without enough), the achievements page with gates counted by rank and gate emblems earned by clearing gates, removing a friend, and the same with online accounts (against a stand-in for Firebase).
 - **Languages:** switching language, following the browser's language, and no Russian left in any tab in English, Spanish, Chinese and Hindi. Every phrase must have every translation.
-- **The two parts:** every tab, a custom plan, past days and old saves keeping their plan, and decks (create, edit, hide, delete).
+- **The two parts:** every tab, a custom plan, past days and old saves keeping their plan, decks (create, edit, hide, delete), and switching the focus timer while it runs.
 - **Phones and files:** nothing scrolls sideways on a 360 px phone (also in Spanish and Hindi), and the phone-install and offline files are complete.
 - **Changing the language** keeps everything typed so far (sign-in form, questions, open Settings).
 

@@ -97,7 +97,8 @@
       '<filter id="' + id + 'g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
       '</defs><rect width="48" height="48" fill="url(#' + id + 'bg)"/>' + EMBLEMS[i](id) + '</svg>';
   }
-  /* exclusive emblems, bought with credits (+10 for every finished daily target, +100 for every friend
+  /* exclusive emblems, bought with mana, the one currency of the platform (see core/hunter.js; once it was
+     credits: +10 for every finished daily target, +100 for every friend
      who joined through your link). What a player owns is kept in their profile: {owned: ['x:0', ...], spent}. */
   var EXCL = [
     {price: 150, name: function(){ return T('Корона тени'); }, draw: function(id){
@@ -201,13 +202,10 @@
     });
   }
   function gatesWon(uid){ return gateProg(stats(uid).g).map(function(x, i){ return x[0] >= x[1] ? 'g:' + i : ''; }).filter(Boolean); }
-  var CREDITS_TARGET = 10, CREDITS_FRIEND = 100;
+
   function owned(p){ return (p && Array.isArray(p.owned) ? p.owned : []).filter(function(x){ return /^x:\d$/.test(x) && +x.slice(2) < EXCL.length; }); }
-  function credits(uid, p){
-    var st = stats(uid), s = load(uid);
-    var earned = st.tt * CREDITS_TARGET + s.friends.filter(function(f){ return f.inv; }).length * CREDITS_FRIEND;
-    return Math.max(0, earned - Math.max(0, +(p && p.spent) || 0));
-  }
+  /* the wallet: Workouts' own mana + mana from Study XP + friends who joined, minus emblems bought */
+  function credits(uid){ return HS.hunter ? HS.hunter.mana(uid) : 0; }
   /* av: 'p:<n>' (a ready-made emblem), 'x:<n>' (an exclusive one), a photo (data URL) or nothing (the first letter of the name) */
   function avatarHtml(av, name, cls){
     var inner;
@@ -224,11 +222,11 @@
     var shop = EXCL.map(function(x, i){
       var v = 'x:' + i, mine = have.indexOf(v) >= 0, nm = x.name();
       return mine ? '<button type="button" class="avp ex" data-act="av-pick" data-id="' + v + '" aria-pressed="' + (cur === v) + '" aria-label="' + esc(nm) + '" title="' + esc(nm) + '">' + avatarHtml(v) + '<small>' + esc(nm) + '</small></button>'
-        : '<button type="button" class="avp ex locked' + (bal >= x.price ? ' can' : '') + '" data-act="av-buy" data-id="' + v + '" aria-label="' + esc(T('{0}: купить за {1} кредитов', nm, x.price)) + '" title="' + esc(nm) + '">' + avatarHtml(v) +
+        : '<button type="button" class="avp ex locked' + (bal >= x.price ? ' can' : '') + '" data-act="av-buy" data-id="' + v + '" aria-label="' + esc(T('{0}: купить за {1} маны', nm, x.price)) + '" title="' + esc(nm) + '">' + avatarHtml(v) +
           '<small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v10h-13z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>' + HS.num(x.price) + '</small></button>';
     }).join('');
-    var excl = '<div class="exhead"><span class="lb">' + T('Эксклюзивные') + '</span><b class="cr">' + esc(T('Кредиты: {0}', HS.num(bal))) + '</b></div>' +
-      '<p class="note">' + esc(T('Кредиты даются за каждую выполненную дневную цель (+{0}) и за каждого друга, который пришёл по твоей ссылке (+{1}).', CREDITS_TARGET, CREDITS_FRIEND)) + '</p>' +
+    var excl = '<div class="exhead"><span class="lb">' + T('Эксклюзивные') + '</span><b class="cr">' + esc(T('Мана: {0}', HS.num(bal))) + '</b></div>' +
+      '<p class="note">' + esc(T('Мана — общая валюта Системы. Её дают задания Тренировок, учёба (+1 за каждые {0} XP) и друзья, которые пришли по твоей ссылке (+{1}).', HS.hunter ? HS.hunter.STUDY_MANA_XP : 4, HS.hunter ? HS.hunter.FRIEND_MANA : 100)) + '</p>' +
       '<div class="avpick shop" role="group" aria-label="' + esc(T('Эксклюзивные')) + '">' + shop + '</div><div class="msg" id="shopMsg" role="status"></div>';
     var cells = FREE.map(function(i, n){
       var v = 'p:' + i;
@@ -257,10 +255,10 @@
   function buy(btn, v){
     var u = me(), p = prof(), i = +v.slice(2), x = EXCL[i]; if (!u || !x || !ctx.buy) return;
     var bal = credits(u.id, p), msg = $('#shopMsg');
-    if (bal < x.price){ if (msg){ msg.textContent = T('Не хватает кредитов: нужно {0}, у тебя {1}.', HS.num(x.price), HS.num(bal)); msg.className = 'msg bad'; } return; }
+    if (bal < x.price){ if (msg){ msg.textContent = T('Не хватает маны: нужно {0}, у тебя {1}.', HS.num(x.price), HS.num(bal)); msg.className = 'msg bad'; } return; }
     if (!(btn.dataset.armed && Date.now() - +btn.dataset.armed < 4000)){
       btn.dataset.armed = Date.now();
-      if (msg){ msg.textContent = T('«{0}» за {1} кредитов. Нажми ещё раз, чтобы купить.', x.name(), HS.num(x.price)); msg.className = 'msg'; }
+      if (msg){ msg.textContent = T('«{0}» за {1} маны. Нажми ещё раз, чтобы купить.', x.name(), HS.num(x.price)); msg.className = 'msg'; }
       return;
     }
     ctx.buy(v, x.price, x.name());
@@ -304,9 +302,9 @@
     (Array.isArray(w.history) ? w.history : []).forEach(function(h){
       if (!h || !isKey(h.d) || h.d === w.day) return;
       if (inWeek(h.d)) wx += +h.xp || 0;
-      if (h.q) hit(h.d);
+      if (h.q || h.m) hit(h.d);
     });
-    if (isKey(w.day)){ if (inWeek(w.day)) wx += +w.todayXp || 0; if (w.quest && w.quest.claimed) hit(w.day); }
+    if (isKey(w.day)){ if (inWeek(w.day)) wx += +w.todayXp || 0; if ((w.quest && w.quest.claimed) || (w.mq && w.mq.d === w.day && w.mq.claimed)) hit(w.day); }
     var st = 0, k = done[t] ? t : addDays(t, -1);
     while (done[k] && st < 4000){ st++; k = addDays(k, -1); }
     var best = 0, run = 0, prev = '';
@@ -626,6 +624,45 @@
     if (!Array.isArray(seen)) return [];
     return got.filter(function(x){ return seen.indexOf(x) < 0; }).map(function(x){ return {id: x, n: names[x], gate: x.charAt(0) === 'g'}; });
   }
+  /* activity: 12 weeks of both parts. Level by the day's XP (Study + Workouts), a frame when a daily target was met */
+  function activity(uid){
+    var s = get(STUDY + ':' + uid) || {}, w = get(WORK + ':' + uid) || {}, t = today(), xp = {}, hit = {};
+    var xl = s.xpLog && typeof s.xpLog === 'object' ? s.xpLog : {};
+    Object.keys(xl).forEach(function(k){ if (isKey(k)) xp[k] = (xp[k] || 0) + Math.max(0, +xl[k] || 0); });
+    var sd = s.days && typeof s.days === 'object' ? s.days : {};
+    Object.keys(sd).forEach(function(k){ if (sd[k] && sd[k].bonus && isKey(k)) hit[k] = 1; });
+    (Array.isArray(w.history) ? w.history : []).forEach(function(h){
+      if (!h || !isKey(h.d) || h.d === w.day) return;
+      xp[h.d] = (xp[h.d] || 0) + Math.max(0, +h.xp || 0); if (h.q || h.m) hit[h.d] = 1;
+    });
+    if (isKey(w.day)){ xp[w.day] = (xp[w.day] || 0) + Math.max(0, +w.todayXp || 0); if ((w.quest && w.quest.claimed) || (w.mq && w.mq.d === w.day && w.mq.claimed)) hit[w.day] = 1; }
+    var start = addDays(weekStart(t), -7 * 11), cols = '', prevM = -1;
+    for (var c = 0; c < 12; c++){
+      var first = addDays(start, c * 7), m = +first.split('-')[1];
+      cols += '<div class="acol"><span class="am">' + (m !== prevM ? esc(HS.dayMonth ? HS.dayMonth(first, 'short').replace(/^\d+\s*/, '').replace(/\.$/, '') : m) : '') + '</span>';
+      prevM = m;
+      for (var d = 0; d < 7; d++){
+        var k = addDays(first, d), v = xp[k] || 0, lv = k > t ? 'fut' : v >= 300 ? 'l4' : v >= 150 ? 'l3' : v >= 60 ? 'l2' : v > 0 ? 'l1' : '';
+        cols += '<i class="ac ' + lv + (hit[k] ? ' hit' : '') + (k === t ? ' now' : '') + '" title="' + esc((HS.dayMonth ? HS.dayMonth(k, 'short') : k) + ' · ' + v + ' XP' + (hit[k] ? ' · ' + T('цель выполнена') : '')) + '"></i>';
+      }
+      cols += '</div>';
+    }
+    return '<div class="amap" role="img" aria-label="' + esc(T('Активность за 12 недель: Учёба и Тренировки')) + '">' + cols + '</div>' +
+      '<div class="aleg"><span>' + T('меньше') + '</span><i class="ac"></i><i class="ac l1"></i><i class="ac l2"></i><i class="ac l3"></i><i class="ac l4"></i><span>' + T('больше') + '</span><span class="r"><i class="ac l2 hit"></i>' + T('цель выполнена') + '</span></div>';
+  }
+  function statusHtml(uid){
+    var H = HS.hunter; if (!H) return '';
+    var h = H.info(uid), R = H.RANKS, ladder = R.map(function(x, i){
+      return '<span class="rk' + (i === h.ri ? ' now' : i < h.ri ? ' past' : '') + '" style="--c:' + x.c + '"><b>' + x.k + '</b><small>' + x.min + '+</small></span>';
+    }).join('');
+    return '<section class="win hstat" style="--rc:' + h.rank.c + '"><div class="win-h"><span class="tt">' + T('Статус охотника') + '</span><span class="r">' + esc(T('Мана: {0}', HS.num(H.mana(uid)))) + '</span></div><div class="win-b">' +
+      '<div class="hs-top"><div class="hs-rank"><b>' + h.rank.k + '</b><small>' + T('ранг') + '</small></div><div class="hs-lv"><span>' + T('Уровень') + '</span><b>' + h.level + '</b></div>' +
+      '<div class="hs-xp"><div class="barmeta"><span>' + esc(T('Опыт {0} / {1}', HS.num(h.cur), HS.num(h.need))) + '</span><span>' + esc(T('до LV {0}', h.level + 1)) + '</span></div><i class="meter"><i style="width:' + Math.round(h.pct * 100) + '%"></i></i>' +
+      '<small class="note">' + esc(T('Всего опыта: {0}. Один уровень на всю Систему: Учёба и Тренировки вместе.', HS.num(h.xp))) + (h.next ? ' ' + esc(T('Ранг {0} — с уровня {1}.', h.next.k, h.next.min)) : '') + '</small></div></div>' +
+      '<div class="ladder2">' + ladder + '</div>' +
+      '<div class="exhead"><span class="lb">' + T('Активность · 12 недель') + '</span></div>' + activity(uid) +
+      '</div></section>';
+  }
   function renderAch(){
     var el = $('#ach'), u = me(); if (!el || !u) return;
     var st = stats(u.id), g = st.g, groups = ACH(u.id), all = 0, ok = 0, cur = prof().avatar;
@@ -643,7 +680,7 @@
           '<span class="av2">' + (x.ok ? '<svg viewBox="0 0 24 24" aria-label="' + esc(T('Получено')) + '"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : HS.num(x.v) + '/' + HS.num(x.goal)) + '</span></li>';
       }).join('') + '</ul>';
     }).join('');
-    el.innerHTML = '<div class="fr achs">' +
+    el.innerHTML = '<div class="fr achs">' + statusHtml(u.id) +
       '<section class="win top"><div class="win-h"><span class="tt">' + T('Достижения') + '</span><span class="r">' + ok + '/' + all + '</span></div><div class="win-b">' +
         '<i class="meter big"><i style="width:' + Math.round(ok / all * 100) + '%"></i></i>' +
         '<div class="kpis"><div><b>' + HS.num(g.t) + '</b><span>' + T('врат пройдено') + '</span></div><div><b>' + HS.num(st.tt) + '</b><span>' + T('дневных целей') + '</span></div>' +
@@ -662,7 +699,7 @@
   HS.social = {
     init: function(c){ ctx = c; },
     avatarHtml: avatarHtml, avatarPicker: avatarPicker, avatarOk: avatarOk, photoAvatar: photoAvatar,
-    owns: function(p, v){ var u = me(); return /^g:/.test(v) ? !!u && gatesWon(u.id).indexOf(v) >= 0 : owned(p).indexOf(v) >= 0; }, credits: credits,
+    owns: function(p, v){ var u = me(); return /^g:/.test(v) ? !!u && gatesWon(u.id).indexOf(v) >= 0 : owned(p).indexOf(v) >= 0; }, credits: credits, mana: credits,
     renderAch: renderAch, fresh: fresh,
     stats: stats, bonus: function(uid){ return bonusOf(load(uid)); }, load: load, save: save,
     render: render, sync: sync, publish: publish, accept: accept,

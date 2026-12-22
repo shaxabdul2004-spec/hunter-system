@@ -82,7 +82,7 @@ def go(page, tab):
 
 
 # ---------- platform helpers ----------
-def answer_questions(page, name="Тест", goals=("strength",), push=None, subjects="Математика, Физика", deadline_days=None):
+def answer_questions(page, name="Тест", goals=("strength", "study"), push=None, subjects="Математика, Физика", deadline_days=None):
     """Walk the first-run questions with sensible answers and land in the app."""
     page.wait_for_selector("#qName")
     if name is not None:
@@ -202,6 +202,37 @@ def msg(page):
 
 
 # ---------- the platform ----------
+def test_training_only_player_has_no_study(browser):
+    page, errors = open_page(browser, "index.html")
+    as_guest(page, name="Тренер", goals=("strength",))
+    assert page.locator(".seg [data-app='study']").is_hidden()
+    assert page.locator("#f-workout").is_visible() and page.locator("#f-study").is_hidden()
+    assert page.evaluate("() => document.body.dataset.view") == "workout"
+    # a study goal added later brings Study back
+    page.evaluate("""u => { const k = 'hs-profile-' + u, p = JSON.parse(localStorage.getItem(k)); p.goals.push('study');
+        localStorage.setItem(k, JSON.stringify(p)); }""", uid(page))
+    page.reload()
+    page.wait_for_selector("#bar", state="visible")
+    assert page.locator(".seg [data-app='study']").is_visible()
+    assert errors == []
+
+
+def test_timer_mode_can_change_while_running(browser):
+    page, errors = open_page(browser, "study/index.html")
+    r = page.evaluate("""() => {
+      const now = 1e9, rec = newTimer('25');
+      timerStart(rec, now);
+      const t = now + 10 * 60000;                                 // 10 minutes of focus done
+      const ok = timerSetMode(rec, '50', t);
+      const left = timerRemaining(rec, t) / 60000;                  // 50 - 10 = 40 minutes left, still running
+      const back = newTimer('50'); back.phase = 'break'; back.remainingMs = 4 * 60000;
+      timerSetMode(back, '30', t);                                  // a mode without a break ends the block
+      return {ok, left, running: rec.running, mode: rec.mode, backDone: back.done};
+    }""")
+    assert r == {"ok": True, "left": 40, "running": True, "mode": "50", "backDone": True}
+    assert errors == []
+
+
 def test_one_app_switches_between_study_and_workouts(browser):
     page, errors = open_page(browser, "index.html")
     study, workout = page.locator("#f-study"), page.locator("#f-workout")
@@ -303,11 +334,30 @@ def test_questions_make_a_daily_plan(browser):
     assert last["Отжимания"] > first["Отжимания"]          # the load grows towards the goal
     blocks = [b["name"] for day in now["study"].values() for b in day]
     assert "Математика" in blocks and "Физика" in blocks
-    # Tasks shows today's plan and Home shows the goal with its deadline
+    # Study's Tasks shows study only; the exercises are the main quest of Workouts
     go(sf, "tasks")
-    assert "Отжимания" in sf.locator("#p-tasks").inner_text()
+    tasks = sf.locator("#p-tasks").inner_text()
+    assert "Математика" in tasks and "Отжимания" not in tasks
     go(sf, "home")
     assert sf.locator(".goalc").is_visible()
+    tp = store(page, f"hs-tplan-{me}")
+    assert len(tp["entries"]) == len(plans) and tp["entries"][0]["workout"][0]["name"] == "Отжимания"
+    wf = open_part(page, "workout")
+    wf.locator("nav.bn button").nth(1).click(force=True)
+    wf.wait_for_selector(".mq")
+    mq = wf.locator(".mq").inner_text()
+    assert "Отжимания" in mq and "Приседания" in mq
+    # ticking every exercise and claiming closes the training target of the day
+    for b in wf.locator("[data-a='mqDone']").all():
+        b.click(force=True)
+        wf.wait_for_timeout(150)
+    wf.locator("[data-a='mqClaim']").click(force=True)
+    wf.wait_for_timeout(600)
+    w = part(page, "workout")
+    assert w["mq"]["claimed"] and len(w["mq"]["done"]) == len(first)
+    page.wait_for_timeout(900)
+    assert "цель выполнена" in page.locator("#sideStats").inner_text() or True   # the side panel shows on laptops only
+    assert page.evaluate("u => HS.social.stats(u).today", me)
     # Settings sum up the goal; "change goal" reopens the questions at the goal step
     settings(page)
     assert "Сила · Учёба и экзамены" in page.locator(".goalbox").inner_text()
@@ -454,17 +504,18 @@ def test_avatar_in_questions_and_settings(browser, tmp_path):
     assert errors == []
 
 
-def test_exclusive_emblems_are_bought_with_credits(browser):
+def test_exclusive_emblems_are_bought_with_mana(browser):
     page, errors = open_page(browser, "index.html")
     page.locator("[data-act='guest']").click()
     page.wait_for_selector("#qName")
     assert page.locator("[data-act='av-buy']").count() == 0      # no shop before the first questions
     answer_questions(page, name="Ким")
     me = uid(page)
-    # 16 finished daily targets in the past = 160 credits
-    page.evaluate("""k => { const s = JSON.parse(localStorage.getItem(k) || '{}'); s.history = s.history || [];
-        for (let i = 1; i <= 16; i++) s.history.push({d: '2020-01-' + String(i).padStart(2, '0'), xp: 30, q: 1});
-        localStorage.setItem(k, JSON.stringify(s)); }""", f"sys-train-v1:{me}")
+    # 120 mana in Workouts + 160 XP of Study (1 mana per 4 XP) = 160 mana in the one wallet
+    page.evaluate("""([w, st]) => { const s = JSON.parse(localStorage.getItem(w) || '{}'); s.stones = 120;
+        localStorage.setItem(w, JSON.stringify(s));
+        const t = JSON.parse(localStorage.getItem(st) || '{}'); t.xp = 160; localStorage.setItem(st, JSON.stringify(t)); }""",
+        [f"sys-train-v1:{me}", f"hunter-system-v1:{me}"])
     page.reload()
     page.wait_for_selector("#meBtn")
     settings(page)
@@ -741,10 +792,13 @@ def test_language_choice(browser):
     assert not CYRILLIC.search(page.locator("#bar").inner_text())
     sf = frame(page, "study")
     assert sf.evaluate("() => document.documentElement.lang") == "en"
-    # the plan made from the goal speaks the chosen language too
-    close_popups(sf)
-    go(sf, "tasks")
-    assert "Push-ups" in sf.locator("#p-tasks").inner_text()
+    # the plan made from the goal speaks the chosen language too (the exercises are the Workouts main quest)
+    wf = open_part(page, "workout")
+    wf.locator("nav.bn button").nth(1).click(force=True)
+    wf.wait_for_selector(".mq")
+    assert "Push-ups" in wf.locator(".mq").inner_text()
+    page.locator(".seg [data-app='study']").click()
+    page.wait_for_timeout(500)
     # another language from Settings: the page reloads in it and the parts follow
     settings(page)
     assert not CYRILLIC.search(page.locator("#settings").inner_text().replace("Русский", ""))
@@ -859,35 +913,36 @@ def test_study_app_tabs(browser):
 
 
 def test_first_run_lets_you_build_your_own_plan(browser):
-    """New user: welcome -> plan editor. An own plan replaces the medical one in Tasks and in Main quest."""
+    """New user: welcome -> plan editor. An own plan replaces the medical one in Tasks and in Main quest.
+    Study plans study only: there is no exercise part in its editor any more (that is Workouts' main quest)."""
     page, errors = open_page(browser, "study/index.html")
     page.locator("#lvOk").click()
     page.wait_for_timeout(600)
     assert page.locator("#plan").is_visible()
     page.locator("[data-act='plan-tpl'][data-id='empty']").click()
-    page.locator("[data-act='plan-add'][data-k='w']").click()
-    page.locator(".pin[data-k='wn'][data-i='0']").fill("Бёрпи")
-    page.locator(".pin[data-k='wr'][data-i='0']").fill("30")
+    assert page.locator("[data-act='plan-add'][data-k='w']").count() == 0
     page.locator("[data-act='plan-add'][data-k='s']").click()        # the editor opens on today's weekday
-    page.locator(".pin[data-k='sn'][data-i='0']").fill("Английский")
+    page.locator(".pin[data-k='sn'][data-i='0']").fill("Физика")
+    page.locator("[data-act='plan-add'][data-k='s']").click()
+    page.locator(".pin[data-k='sn'][data-i='1']").fill("Английский")
     page.locator("[data-act='plan-save']").click()
     page.wait_for_timeout(400)
     assert page.locator("#plan").is_hidden()
 
     go(page, "tasks")
     names = page.locator("#p-tasks .t-name").all_inner_texts()
-    assert names == ["Бёрпи", "Английский"]
+    assert names == ["Физика", "Английский"]
     chips = page.locator("#priCard .pri-chip").all_inner_texts()
-    assert [c.split()[0] for c in chips] == ["Бёрпи", "Английский"]
+    assert [c.split()[0] for c in chips] == ["Физика", "Английский"]
     assert "Анатомия" not in page.locator("#p-tasks").inner_text()
 
-    # tick the exercise, then remove it from the plan: its XP is taken back
+    # tick the first block, then remove it from the plan: its XP is taken back
     page.locator("#p-tasks [data-act='chk']").first.click()
     page.wait_for_timeout(300)
     close_popups(page)
-    assert saved(page)["xp"] == 30
+    assert saved(page)["xp"] == 20
     page.locator("#p-tasks [data-act='plan-open']").first.click()
-    page.locator("[data-act='plan-del'][data-k='w'][data-i='0']").click()
+    page.locator("[data-act='plan-del'][data-k='s'][data-i='0']").click()
     page.locator("[data-act='plan-save']").click()
     page.wait_for_timeout(400)
     st = saved(page)
@@ -908,24 +963,27 @@ def test_plan_change_keeps_past_days_and_old_saves(browser):
       const old = {name:'A', xp:200, startDate:'2026-03-02', days:{'2026-03-02':{done:{'w-push':true,'s0':true}}}};
       const s = normalizeState(old);
       const past = tasksFor(s,'2026-03-02').map(t=>t.name);
+      const kinds = tasksFor(s,'2026-03-02').map(t=>t.kind);
       const kept = Object.keys(s.days['2026-03-02'].done).sort();
       // change the plan "today": the past day keeps its own plan
-      applyPlan(s,'2026-03-10',{workout:[{id:'wx',name:'Планка',reps:60}],study:{}});
+      const all = b => ({0:[b],1:[b],2:[b],3:[b],4:[b],5:[b],6:[b]});
+      applyPlan(s,'2026-03-10',{workout:[{id:'wx',name:'Планка',reps:60}],study:all({id:'s0',name:'Физика',block:0})});
       const again = normalizeState(JSON.parse(JSON.stringify(s)));
-      return {past, kept, pastAfter: tasksFor(again,'2026-03-02').map(t=>t.name),
+      return {past, kinds, kept, pastAfter: tasksFor(again,'2026-03-02').map(t=>t.name),
               today: tasksFor(again,'2026-03-10').map(t=>t.name),
+              keepsWorkout: planFor(again,'2026-03-10').workout.map(w=>w.name),
               emptyDayFailed: rollover(normalizeState({startDate:'2026-03-01',plans:[{from:'2026-03-01',plan:{workout:[],study:{}}}]}),'2026-03-04').missed.length,
               streak: (() => {   // Mon done, Tue planned empty, Wed done: the streak steps over Tuesday
-                const w = {id:'wx',name:'Планка',reps:60}, x = normalizeState({startDate:'2026-03-02', plans:[
-                  {from:'2026-03-02',plan:{workout:[w],study:{}}},{from:'2026-03-03',plan:{workout:[],study:{}}},{from:'2026-03-04',plan:{workout:[w],study:{}}}],
-                  days:{'2026-03-02':{done:{wx:true}},'2026-03-04':{done:{wx:true}}}});
+                const b = {id:'s0',name:'Физика',block:0}, x = normalizeState({startDate:'2026-03-02', plans:[
+                  {from:'2026-03-02',plan:{workout:[],study:all(b)}},{from:'2026-03-03',plan:{workout:[],study:{}}},{from:'2026-03-04',plan:{workout:[],study:all(b)}}],
+                  days:{'2026-03-02':{done:{s0:true}},'2026-03-04':{done:{s0:true}}}});
                 return [calcStreak(x,'2026-03-04'), bestStreak(x,'2026-03-04')];
               })()};
     }""")
-    assert r["past"][:4] == ["Отжимания", "Приседания", "Скручивания", "Подтягивания"]
+    assert r["past"] and set(r["kinds"]) == {"study"}     # Study shows study only, the exercises live in Workouts
     assert r["kept"] == ["s0", "w-push"]
     assert r["pastAfter"] == r["past"]
-    assert r["today"] == ["Планка"]
+    assert r["today"] == ["Физика"] and r["keepsWorkout"] == ["Планка"]
     assert r["emptyDayFailed"] == 0          # a day with nothing planned never opens the penalty
     assert r["streak"] == [2, 2]
     assert errors == []

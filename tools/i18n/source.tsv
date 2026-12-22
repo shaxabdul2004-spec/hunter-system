@@ -53,13 +53,16 @@ x4owtv	Учёба
 f2jt1r	Тренировки
 qpeywe	Друзья
 1rhz5dh	Достижения
-16ba1ef	Серия: {0} · {1} XP за неделю
+inzqsa	LV {0} · ранг {1} · {2} маны
 h7dkd2	Сегодня
 ggme1r	цель выполнена
 1j7k8fo	цель ждёт
 1nzvm62	Целей за неделю
 lt6w6z	Бонус друзей
-575955	Кредиты
+1vhslek	Серия
+1qy024c	Мана
+1me3xvn	Новый ранг: {0}! Уровень {1}
+tscyvi	Уровень повышен: LV {0}
 iye8ol	Новая эмблема врат: {0}
 e00zbr	Достижение получено: {0}
 1ycaxl9	(и ещё {0})
@@ -205,23 +208,22 @@ l77cag	Золотой S-ранг
 16luv3y	Пройди врата ранга {0} или выше
 mugjns	Пройди красные врата в Тренировках
 102vwuv	Пройди {0} врат
-wh0564	{0}: купить за {1} кредитов
+gcnpwx	{0}: купить за {1} маны
 ltwfmq	Эксклюзивные
-1m1j5if	Кредиты: {0}
-3ectrr	Кредиты даются за каждую выполненную дневную цель (+{0}) и за каждого друга, который пришёл по твоей ссылке (+{1}).
+xpk5hk	Мана: {0}
+5zy89x	Мана — общая валюта Системы. Её дают задания Тренировок, учёба (+1 за каждые {0} XP) и друзья, которые пришли по твоей ссылке (+{1}).
 1m4a4nd	Эмблема {0}
 1ku52y2	Эмблемы врат
 o04t60	Первая буква имени
 vzqaoz	Своё фото
 xssm83	Фото
-jwfday	Не хватает кредитов: нужно {0}, у тебя {1}.
-gsq0hs	«{0}» за {1} кредитов. Нажми ещё раз, чтобы купить.
+gti2ij	Не хватает маны: нужно {0}, у тебя {1}.
+mjzax	«{0}» за {1} маны. Нажми ещё раз, чтобы купить.
 8m9vu	Опыт за неделю
 16b3gq8	XP за неделю
 vq65i	Цели за неделю
 1rxbh1r	Цели
 ql2wil	Серия дней
-1vhslek	Серия
 1qxix56	Опыт за всё время
 pymhry	Всего XP
 1mihcip	обновлено сегодня
@@ -300,6 +302,17 @@ j79ll2	Добавь друга
 1m2z8p0	Друг пришёл по твоей ссылке
 510h92	Коллекционер
 1jknyzw	Купи эксклюзивную эмблему
+1ckl9w9	Активность за 12 недель: Учёба и Тренировки
+6au3is	меньше
+1e5grmy	больше
+pb7i6a	Статус охотника
+1ydfnpl	ранг
+z0m1aw	Уровень
+6uc95b	Опыт {0} / {1}
+1w0zll	до LV {0}
+1y5hck9	Всего опыта: {0}. Один уровень на всю Систему: Учёба и Тренировки вместе.
+1960t56	Ранг {0} — с уровня {1}.
+1x657n9	Активность · 12 недель
 1mgibs9	Получено
 1lp7qp1	врат пройдено
 12ijnww	дневных целей
@@ -376,14 +389,14 @@ ips4b1	Биология
 88xoxc	Отдых и медитация восстанавливающей маны
 wv764g	Скручивания
 17bp1ph	Студент-медик
-1mbc2vv	тренировка + предметы 1 курса
+6tm5c0	предметы 1 курса
 17594h7	Универсальный
-n4b7xv	лёгкая тренировка + 2 блока учёбы
+7ngoa4	2 блока учёбы в день
 1lgfdyx	Пустой
 18yd8bm	всё с нуля
 1arzkge	отдых|медитац
 hzvhlk	Фокус-блоки по 30 минут
-1xpbsbl	вместо тренировки
+bl4vyb	дополнительно к плану
 1wf2m26	Новичок-охотник
 zn1ddz	Пробуждённый
 1e2oe0r	Закалённый ежедневкой
@@ -459,6 +472,9 @@ gaioqt	Это не файл прогресса.
 1iyqo0d	Не удалось прочитать JSON. Проверь, что вставлен весь текст.
 2klk6u	сегодня
 df80vi	1 день
+fjryja	ЧАСЫ
+rh8s4y	МИНУТЫ
+1visf4m	СЕКУНДЫ
 nntjw7	Звук: 
 x6qwjt	эффекты и музыка
 1awy5al	только эффекты
@@ -468,6 +484,9 @@ pk9a57	<div class="chart" role="img" aria-label="Опыт по дням за 14 
 12wdyoy	 из 
 1y12eeq	<div class="heatwrap"><div class="hdays"><span>Пн</span><span></span><span>Ср</span><span></span><span>Пт</span><span></span><span>Вс</span></div><div class="heat" role="img" aria-label="Выполнение заданий по дням за 12 недель">
 189vtzp	<div class="hlegend">Меньше <i class="hc"></i><i class="hc l1"></i><i class="hc l2"></i><i class="hc l3"></i><i class="hc l4"></i> полный день</div>
+7jegll	РАНГ
+h4naa	Охотник ранга {0} · уровень {1}
+4wwn2h	Опыт 
 1l0nuzg	</span><span>до LV 
 14zmi5c	<p class="hdesc">Всего опыта: 
 1growy7	 XP. Полных дней подряд: 
@@ -475,22 +494,21 @@ njuclf	Следующий ранг —
 1m7ejrd	 на уровне 
 18t3xd8	Высший ранг достигнут.
 1df4fk9	" title="Уровень 
-1fbq7gn	</b><span>уровень силы</span></div>
-193ai18	 XP</span><span>тренировки и врата</span></div></div></article>
+131t0go	Интеллект · INT
 1ajgcpd	</b><span>уровень интеллекта</span></div>
 1b3yrth	 XP</span><span>учёба и карточки</span></div></div></article>
+xmzddk	Задания дня
 xmxf33	Выполнено 
 cw84lk	На сегодня заданий нет
 jtxkjm	 XP за полный день</span></div>
 hh2s4b	<div class="note">До полуночи: <b data-cd>--:--:--</b></div></div>
-17ce8wd	<button class="btn solid" data-act="tab" data-tab="tasks">Открыть Tasks</button>
+bffzva	<button class="btn solid" data-act="tab" data-tab="tasks">Открыть задания</button>
 1xr7vd	<button class="btn solid" data-act="plan-open">Настроить план</button>
-1ck1fyv	<article class="sys"><div class="sys-h">Status<span class="r">с 
+xb614i	<article class="sys"><div class="sys-h">Статистика учёбы<span class="r">с 
 jz5yvu	дней подряд
 1a51imh	полных дней
 1cgx56s	учебных блоков
 18fpzp7	часов фокуса
-ax4ekb	повторений
 3lkr75	повторений карточек
 1qdzhdz	врат закрыто
 1ay3r9v	главное сделано 
@@ -498,7 +516,9 @@ bqjqtz	 · боссов
 131djey	 · штрафов 
 8fxh0p	<article class="sys"><div class="sys-h">Опыт за 14 дней<span class="r">
 11ojuff	<article class="sys"><div class="sys-h">Активность<span class="r">12 недель</span></div><div class="sys-b" style="display:flex;flex-direction:column;gap:10px">
-1xpzq6r	цель
+1a9hb9t	<article class="sys"><div class="sys-h">Ранг</div><div class="sys-b"><div class="ladder">
+1y859t3	<article class="sys"><div class="sys-h">Титулы<span class="r">
+dzd7sj	Цель
 g1ohu7	осталось {0} {1}
 1xqevql	срок прошёл
 1pfzmes	Старт: {0}
@@ -524,7 +544,7 @@ scrjxw	<div class="pri-bot"><span class="muted small">Выбрано
 1113xsh	 XP получено
 eagwg8	Сделай всё главное: +
 184eoaz	<button class="lnk" data-act="pri-edit">Изменить</button></div></div>
-92j56i	Main quest · главное<span class="r">
+v3qfme	Главный квест · учёба<span class="r">
 1ebkkhy	не выбрано
 u0lc4n	<span>Готово</span>
 e46mio	повторений · STR +
@@ -540,10 +560,10 @@ il2y8s	Бонус +
 1bres39	 XP получен
 1vupcn0	Бонус за полный день +
 wpbaki	Настроить план</button></div></div></article>
-yri5qy	<li class="task moved"><span class="note">Тренировки в плане нет. Добавить упражнения можно в «Настроить план».</span></li>
+1ckzskl	День отдыха
+1jyi4a8	Учёба · {0}
 18go819	<div class="rest"><b>День без учёбы</b><span class="note">Учебных блоков на этот день нет. Добавить их можно в «Настроить план».</span></div>
 abqnn	<div class="rest"><b>День отдыха</b><span class="note">Без учебных блоков.
-1b9ab6f	 Тренировка остаётся.
 nr1kll	 Отдых можно засечь таймером.</span></div>
 1u4ccf5	<p class="note">Режим таймера: 
 1l1adsv	). Сменить можно в таймере или в меню. Когда фокус закончится, блок отметится сам.</p>
@@ -582,7 +602,7 @@ sykucg	" autocomplete="off" aria-label="Вопрос">
 y0l39m	">Сохранить</button><button class="btn sm" data-act="card-cancel">Отмена</button></div></div></div>
 aqhoop	" aria-label="Изменить карточку">
 16ezdsm	" aria-label="Удалить карточку">
-1tio1be	<article class="sys"><div class="sys-h">Grimoire · повторение<span class="r">сегодня 
+17nncgm	<article class="sys"><div class="sys-h">Гримуар · повторение<span class="r">сегодня 
 1xoxzyi	ответ
 1qvzkzy	ответа
 2p48a2	ответов
@@ -613,8 +633,10 @@ iib6j1	Колода «
 1wmwz3a	» создана. Добавь в неё карточки выше.
 10iqe27	Название пустое или уже занято.
 113x5ed	<span style="font-size:11px;font-weight:800;color:#ff9aa8">Да?</span>
+1o9ctnv	ГРИМУАР
 jialz6	» удалена
 hhz8a2	На сегодня карточек больше нет
+2j7o94	КВИЗ
 kfh1nl	Для квиза нужно минимум 4 карточки с разными ответами
 fea21z	Квиз · 
 16qshcx	Все колоды
@@ -656,9 +678,10 @@ dld8q4	 · врат
 2k5m8h	Повержен
 zaa07f	последний день
 1nliomy	ещё 
+1r8tjlw	Недельный рейд
 br8ppe	<div class="boss-top"><button class="ib" data-act="boss-poke" aria-label="Ударить босса" style="width:auto;height:auto">
 1w8kz6w	" aria-label="Здоровье босса"><i style="width:
-e9ff01	<p class="note">В плане этой недели нет заданий, поэтому бить босса нечем. Добавь задания в «Настроить план» на вкладке Tasks.</p>
+1xslqww	<p class="note">В плане этой недели нет заданий, поэтому бить босса нечем. Добавь задания в «Настроить план» на вкладке «Задания».</p>
 z514q	<p class="note">Босс недели повержен. Награда получена: +
 1ypqiyu	 XP. Новый босс придёт в понедельник.</p>
 11s4v8d	<p class="note">Каждое выполненное задание наносит 
@@ -669,21 +692,24 @@ x0ed4q	 INT опыта и титул «Покоритель рейда».</p>
 1fpfsjy	" aria-label="Врата 
 102uxzz	, зачищены
 1m179ar	Зачищены
-2nyiuo	<article class="sys"><div class="sys-h">Instance dungeon<span class="r">зачищено 
+1y0kaql	<article class="sys"><div class="sys-h">Подземелье дня<span class="r">зачищено 
 1b3g6pm	<div class="gpick" role="group" aria-label="Врата дня">
 leuxq9	</span><span class="rw">босс −
 3fico3	Врата зачищены
-hvb1bb	<p class="note">Выполни задание и нажми «Gate cleared», чтобы забрать награду.</p></div></article>
-1tetvz6	<article class="sys"><div class="sys-h">Reset<span class="r">полночь</span></div><div class="sys-b">
+xg6oo4	Зачистить врата
+n92zil	<p class="note">Выполни задание и нажми «Зачистить врата», чтобы забрать награду.</p></div></article>
+l3qs1a	<article class="sys"><div class="sys-h">Сброс дня<span class="r">полночь</span></div><div class="sys-b">
 1ypugk5	<p class="note">Новые врата и штрафная проверка приходят одновременно, когда счётчик дойдёт до нуля. Не зачищенные врата сгорают.</p>
+17evz1s	АКТИВНА
+en62pj	НЕ ГРОЗИТ
+1y8gghj	ГРОЗИТ
 1iulg15	Все задания выполнены
 5wrxc9	Осталось заданий: 
 ufxwa4	</span><span>до полуночи</span></div>
 13bwy4a	<article class="sys danger"><div class="sys-h">Если не успеть</div><div class="sys-b"><ul class="rules">
-xtqayb	<li>В полночь проверяются все задания дня: тренировка и учебные блоки.</li>
-leq5mq	<li>Если хоть одно не отмечено, откроется Penalty Zone, а вход в систему закроется.</li>
-1o4cp7h	В штрафе упражнения тренировки удваиваются.
-bg7405	Тренировки в плане нет, поэтому штраф — два дополнительных фокус-блока.
+oo6tcg	<li>В полночь проверяются все учебные блоки дня.</li>
+beuvcv	<li>Если хоть одно не отмечено, откроется штрафная зона, а вход в систему закроется.</li>
+1yi6sgf	<li>Штраф — два дополнительных фокус-блока.</li>
 1mt8il4	<li>День, в плане которого нет заданий, не проверяется.</li>
 1mzty3v	<li>Пока все пункты штрафа не отмечены, остальные разделы недоступны.</li></ul></div></article>
 h8bjld	<article class="sys danger"><div class="sys-h">Штраф, если сработает</div><div class="sys-b"><div class="pcards">
@@ -698,30 +724,46 @@ lsm1pl	Это предпросмотр. Он ничего не меняет в �
 1g79vuq	" aria-label="Штраф: 
 16yly2c	<button class="btn" data-act="pz-close">Закрыть предпросмотр</button>
 1trluud	>Войти в систему</button>
-1juvkun	Сила выросла до уровня 
 1khmz3r	Интеллект вырос до уровня 
-1n1slj1	</div><div>Новый ранг: 
+1bfhob7	Уровень повышен!
+ggbr04	НОВЫЙ РАНГ
+hwtc87	Охотник ранга {0}
+zxgqlx	УВЕДОМЛЕНИЕ · НОВЫЙ РАНГ
+9spt6u	Новый титул
+134t6iq	Рейд пройден!
+bg1pdx	УВЕДОМЛЕНИЕ · НЕДЕЛЬНЫЙ РЕЙД
 10mq3td	 повержен</div><div>+
 arb8y8	 INT опыта</div>
 zft9tl	<div>Новый титул: <b>
+r1nvza	ОПЫТ +
 a66uqo	 · блок 
+e0gswd	ДЕНЬ ЗАКРЫТ
 u036ec	Все задания дня выполнены: +
+el5qku	ДРУЗЬЯ
 7m7p8m	Бонус друзей: +
+1ko2ut5	ГЛАВНОЕ
 1e9357a	Всё главное на сегодня сделано: +
 1u6wgpy	Осталось 
 dcqx8e	 мин 
 1csb0ed	 сек
 n338s9	 — Блок 
 1tc60un	Перерыв
+16e0y9t	Фокус-блок · 
+ycxvw7	БЛОК ЗАКРЫТ
+1umh6v0	Пауза
+1kpmy5f	Продолжить
 1sncr73	ОТДЫХАЙ. ВСТАНЬ, РАЗОМНИСЬ
 pu1x0s	ПЕРЕРЫВ НА ПАУЗЕ
 1njp7s3	ФОКУС...
 3lbwos	ПАУЗА
 x2ymrs	 · блок закрыт таймером
+1fwutvz	ПЕРЕРЫВ
 1rwdo5y	Фокус закончен. Перерыв 
 1ks3huy	 мин
+ya65t3	ФОКУС
 1p03y78	Перерыв окончен. Можно браться за следующий блок
 j34h0h	Врата зачищены: 
+1wk4f5o	ЗАЧИЩЕНО
 1djspv6	Штраф выполнен. Доступ к системе восстановлен.
 1ljktwo	" placeholder="Упражнение" autocomplete="off" aria-label="Упражнение 
 10q7ckp	" aria-label="Сколько раз: 
@@ -734,12 +776,9 @@ va5c8d	" data-d="-1" aria-label="Номер блока меньше"
 1l2zpge	без №
 e70iti	" data-d="1" aria-label="Номер блока больше"
 1q1l0qo	" aria-label="Убрать блок 
-k4le8a	<p class="note">Свой план: тренировка на каждый день и учебные блоки по дням недели. Изменения начнут действовать сегодня, прошлые дни останутся как были.</p>
+3v8hvn	<p class="note">Свой план: учебные блоки по дням недели. Изменения начнут действовать сегодня, прошлые дни останутся как были.</p>
 fwiu80	Сейчас план растёт по неделям к твоей цели. Если сохранить изменения, рост остановится и план останется таким, как здесь. Вернуть рост: Настройки → «Изменить цель и план».
 1f6s33y	<div class="fld"><span class="lb">Начать с шаблона</span><div class="tpls">
-1vws0kk	<div class="fld"><span class="lb">Тренировка · каждый день</span><div class="plist">
-1peeegk	<p class="note">Упражнений нет: тренировки в плане не будет.</p>
-1co2at0	Упражнение</button></div></div>
 1fb3hix	<div class="fld"><span class="lb">Учёба · 
 znzsih	</span><div class="wdays" role="group" aria-label="День недели">
 1v9htd3	<p class="note">На этот день блоков нет: это будет день без учёбы.</p>
@@ -758,6 +797,7 @@ dl6cnp	Шаблон «
 1r6mo8u	» подставлен. Поправь под себя и нажми «Сохранить».
 17ry9km	Укажи, сколько раз делать «
 1ob866d	Не получилось сохранить: сегодняшний день уже закрыт.
+1onlkuo	ПЛАН
 12sysaa	План сохранён: сегодня 
 73hbre	задание
 1ywvpp8	задания
@@ -771,7 +811,7 @@ h1i0j9	Музыка: выключена
 18780w4	<div class="fld"><span class="lb">Звук</span><div class="row"><button class="btn" data-act="snd-master" id="sndM"></button><button class="btn" data-act="amb-toggle" id="ambT"></button></div>
 6vggad	<label for="volSfx">Громкость эффектов</label><input type="range" id="volSfx" min="0" max="100" step="1" value="
 1falm2	<label for="volAmb">Громкость музыки</label><input type="range" id="volAmb" min="0" max="100" step="1" value="
-6i9hfn	<span class="note">Своя музыка у каждого экрана: Home, Tasks, Cards, Dungeon, Penalty, а ещё фокус и перерыв в таймере.</span></div>
+1qtj34e	<span class="note">Своя музыка у каждого экрана: «Главная», «Задания», «Карточки», «Подземелье», «Штраф», а ещё фокус и перерыв в таймере.</span></div>
 19987un	<div class="fld"><span class="lb">Режим таймера по умолчанию</span><div class="row">
 y7ej6p	<div class="fld"><label for="npd">Новых карточек в день</label><select id="npd">
 1eutm6v	<div class="fld"><label for="exOut">Экспорт прогресса</label><textarea id="exOut" readonly spellcheck="false"></textarea>
@@ -794,32 +834,51 @@ ldwo2s	, уровень
 4sdze0	. Текущий прогресс будет заменён.
 1blze18	<button class="btn solid" data-act="im-go">Заменить прогресс</button><button class="btn" data-act="im-cancel">Отмена</button>
 gt6puh	Не удалось импортировать.
+17ifqdu	ИМПОРТ
 a0qicn	Прогресс загружен
 1ohhydd	Нажми ещё раз для сброса
+rb8v9c	СБРОС
 10sq1zi	Прогресс сброшен
-11w0bot	<div>Ты выбран Игроком. Каждый день система выдаёт задания: тренировка и учебные блоки по расписанию.</div>
-1bnd4ou	Твой план по цели уже готов: он во вкладке Tasks. Поменять его можно в «Настроить план».
+1acirjp	ОБНОВЛЕНИЕ СИСТЕМЫ
+124fc86	Ежедневный квест прибыл
+jggtbs	Система обновилась
+i7polt	<div>Ты выбран Игроком. Каждый день система выдаёт задания: учебные блоки по расписанию.</div>
+1egxk0d	Твой план по цели уже готов: он во вкладке «Задания». Поменять его можно в «Настроить план».
 dc5fjr	<div>Сейчас откроется настройка плана: выбери шаблон или впиши своё. Поменять план можно когда угодно: Tasks → «Настроить план».</div>
 1wh7z0n	<div>Отмечай галочки, получай опыт, повышай уровень и ранг от E до S.</div>
-xrzkjq	<div>Карточки в Cards, врата и рейд-босс в Dungeon, статистика на Home.</div>
-1kdm7qa	<div class="gold">Не выполнишь всё до полуночи — откроется Penalty Zone.</div>
+1qljanq	<div>Карточки в «Карточках», врата и рейд-босс в «Подземелье», статистика на «Главной».</div>
+8ui107	<div class="gold">Не выполнишь всё до полуночи — откроется штрафная зона.</div>
 210drc	<div>Свой план дня (Tasks → «Настроить план») и свои колоды карточек.</div>
 zal0ee	<div>Таймер: режимы 30, 25 + 5 и 50 + 10 с перерывами.</div>
 h7s7vp	<div>Dungeon: еженедельный рейд-босс. Home: серии, график опыта, карта активности.</div>
 191ybnm	<div class="gold">Новая музыка у каждого экрана. Громкость в меню.</div>
-1jmimmk	Принять
 7z1m49	Сохранение: этот браузер ✓
 1yocn4v	 · облако ✓
 iec5g	 · облако недоступно
+zjlvzd	СИНХРОНИЗАЦИЯ
 1wh5xm0	Загружен прогресс из облака
+jbhhqv	ВРАТА
 962yxd	Новые врата открылись вместе с новым днём
+1huo6cl	ПРОПУСК
 rwa387	Вчерашний день не закрыт полностью
+1kmp7c5	ЗВУК
 fcv52h	Эффекты и музыка
 km5izx	Только эффекты
 1s3c92	Звук выключен
 1wgyrbu	План обновлён по твоей цели
+194tezl	Главная
+1rejxdo	Задания
+vkvqbk	Карточки
+u9qq4f	Подземелье
+18y69ux	Штраф
+1lnmogq	Фокус-блок
+1gtyta0	Старт
+d6k9z4	Сброс
 1phh4qd	Пропустить перерыв
-19u3cv9	Daily plan · настройка
+hnb7t	Меню Системы
+1sl4zto	План дня · настройка
+1qg8jrp	УВЕДОМЛЕНИЕ
+1jmimmk	Принять
 11ggefh	Меню: звук, таймер, сохранение
 x13f5b	Разделы
 1hgwxxv	Теневой рыцарь с красным плюмажем
@@ -833,6 +892,7 @@ smuz11	Повторение карточек
 adr755	Настройка плана
 u9egqu	Закрыть без сохранения
 vjoq6l	Уведомление системы
+etcgar	Штрафная зона
 u5uzh5	Альпинист
 11zntdd	Армейские отжимания
 va5qwu	Бег на месте
@@ -1068,6 +1128,25 @@ aj2iai	<section class="win"><div class="wh">ОБЪЁМ НЕДЕЛИ<span>
 nmvo7i	 подходов</span></div>
 1pfo5v1	<p class="sub" style="margin:10px 0 0">Пн — спина и трицепс, Ср — ноги и плечи, Чт — спина и грудь, Пт — грудь и бицепс, Сб — бицепс и пресс. Каждый подход — 8–12 повторений: жёлтая клетка — меньше 8, фиолетовая — больше 12, пора усложнять.</p></section>
 160aw0g	Характеристика повышена: 
+r1b229	<section class="win mq"><div class="wh">ГЛАВНЫЙ КВЕСТ · ТРЕНИРОВКА</div><p class="sub">Упражнений твоей цели пока нет. Добавь их сам или выбери цель «Сила», «Похудение» или «Выносливость» в настройках.</p><div class="row2"><button class="btn" data-a="mqEdit">Добавить упражнения</button><button class="btn" data-a="mqGoal">Изменить цель</button></div></section>
+1df7dc1	ГЛАВНЫЙ КВЕСТ · ТРЕНИРОВКА
+1otxs3m	Упражнения твоей цели. Можно делать подходами в течение дня. Отметь, когда норма сделана.
+1uqd0ev	к цели: {0}
+chll42	норма на сегодня
+1oi9jpn	 маны
+k8t12z	<span class="stamp">ГОТОВО</span>
+1usxe2l	Отменить
+vue102	Главный квест выполнен. Дневная цель тренировки закрыта.
+otw0fj	Награда за всё: +{0} опыта, +{1} маны, дневная цель тренировки
+zprrro	Получить награду
+wziglc	Изменить упражнения
+1hzm9cd	Убрать: 
+a7s0l3	ГЛАВНЫЙ КВЕСТ · УПРАЖНЕНИЯ
+tqq5hr	Сколько делать каждый день. Изменения начнут действовать сегодня; рост нагрузки по неделям к цели при этом остановится.
+169dvsr	Пока пусто.
+1i4ctqt	Новое упражнение
+xdhg8m	Сколько раз
+i9piql	Получено очков характеристик: 
 1llmdfl	<div class="wh">УВЕДОМЛЕНИЕ</div><div class="ctr"><div class="sub">Уровень повышен</div><div class="lvup">
 v25gfd	<p class="rew">Новый ранг охотника: <b>
 3k8xy5	</b> (+5 очков)</p>
@@ -1105,8 +1184,6 @@ x2fjdq	</p><p class="sub" style="margin:8px 0 0">Штрафов нет — пр�
 vvzg60	 ч 
 1ziaco	Ошибка: 
 wmzeto	</div><div class="row"><button class="btn" id="tmp">Пауза</button><button class="btn" id="tmx">Стоп</button></div>
-1kpmy5f	Продолжить
-1umh6v0	Пауза
 6he3cu	<svg class="ring" width="84" height="84" viewBox="0 0 64 64" aria-label="Прогресс 
 d68b0l	" viewBox="0 0 40 44" aria-label="Ранг 
 2h56xi	Каждый ранг S когда-то был рангом E.
@@ -1139,7 +1216,6 @@ v0vao9	Архидемон бездны
 1x0f207	Титан из камня
 1y0looo	Хозяин багровой башни
 weu27x	Рейд-босс повержен! Забери награду во Вратах
-1oi9jpn	 маны
 8i7unr	<svg class="radar" viewBox="-40 0 300 210" aria-label="Диаграмма характеристик">
 194p7mx	 опыта"></i>
 1qw3rzc	</div><div class="gfx-t">ВХОД ВО ВРАТА РАНГА 
@@ -1322,7 +1398,6 @@ p271od	Заходи в Систему
 1wecl8y	С И С Т Е М А
 tpy57q	КАРТОЧКА ОХОТНИКА
 xluct4	УРОВЕНЬ
-7jegll	РАНГ
 1tbhnwv	БОЕВАЯ МОЩЬ
 1u2pen0	СЕРИЯ
 msq6f1	ВРАТ
@@ -1339,6 +1414,7 @@ blucil	</div><div class="tt">Титул:
 hkk1dd	</div><div class="rk">Ранг охотника: <b style="--rc:
 5c6zvm	%"></i></div><div class="xpn"><span>Опыт 
 1molh5a	</span><span>до LV.
+1oyp8e9	<p class="sub" style="margin:6px 0 0">Один уровень на всю Систему: опыт Учёбы и Тренировок вместе.</p>
 16mb3ne	</b><small>серия дней</small></div><div><b>
 1ctytn5	</b><small>опыт сегодня</small></div><div><b>
 1641lvk	</b><small>опыт всего</small></div></div><button class="btn full" style="margin-top:12px" data-a="card">Карточка охотника</button></section>
@@ -1371,7 +1447,6 @@ slfsa1	 подх.
 1j1ka11	</span></div><div class="qh" style="margin-top:14px"><b>Ежедневный уход</b><span class="
 z5igs3	 / 2</span></div><div class="row" style="margin-top:12px"><button class="btn pri" data-a="go" data-x="quest">К квесту</button><button class="btn" data-a="go" data-x="gates">К вратам</button><button class="btn" data-a="settings">Настройки</button></div></section>
 ftkhf0	 подх. + пресс
-1ckzskl	День отдыха
 xsr55s	</span><span class="chip">Осталось 
 3kxo02	ТРЕНИРОВКА · 
 gujije	ДЕНЬ ВОССТАНОВЛЕНИЯ
@@ -1387,7 +1462,6 @@ zjqid9	<div class="warn">Внимание: если квест не будет �
 1hs4qdd	>Получить награду</button>
 1o1c0dp	<section class="win care"><div class="wh">ЕЖЕДНЕВНЫЙ УХОД<span>бонус</span></div><p class="sub">Маленькие ритуалы охотника. Штрафа нет — только приятные награды.</p>
 1rkk45b	 маны</small></div><div class="ca">
-k8t12z	<span class="stamp">ГОТОВО</span>
 10jy7to	" aria-label="Таймер 2 минуты"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>2:00</button>
 yzhagp	">Готово</button>
 hkzq9p	Ритуал дня завершён
@@ -1457,7 +1531,8 @@ q1614k	<section class="win"><div class="wh">ПУТЬ ОХОТНИКА<span>LV
 h3begb	<p class="sub" style="margin:12px 0 0">До ранга 
 17dpk2c	 осталось 
 1pnfvdh	 ур.</p>
-aazgm2	</section><section class="win"><div class="wh">КАРТА АКТИВНОСТИ<span>12 недель</span></div>
+1s9969g	<section class="win"><div class="wh">РЕКОРДЫ</div><div class="kv"><div><b>
+ryhvqw	<section class="win"><div class="wh">КАРТА АКТИВНОСТИ<span>12 недель</span></div>
 ce3kth	<div class="hleg"><span>меньше</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>больше</span><span style="margin-left:auto">рамка — квест закрыт</span></div><div class="kv"><div><b>
 ze8uxk	</b><small>рекорд опыта за день</small></div><div><b>
 cws3fl	</b><small>лучшая серия</small></div><div><b>
@@ -1481,6 +1556,9 @@ vdnzux	синхронизация
 1nhvobr	</span></div><p class="sub">Прогресс хранится в облаке Системы и на устройстве, раз в неделю — ещё и в самой странице. Каждый день сами создаются резервные копии. Экспорт — твоя личная копия на всякий случай.</p><div class="row"><button class="btn pri" data-a="backups">Резервные копии</button><button class="btn" data-a="export">Экспорт</button><button class="btn" data-a="import">Импорт</button><button class="btn" data-a="settings">Настройки</button><button class="btn" data-a="repair">Проверить</button><button class="btn" data-a="reset">Сброс</button></div></section>
 3yniru	<section class="win red"><div class="wh">СБОЙ ОТОБРАЖЕНИЯ</div><p>Этот раздел не смог открыться. Прогресс в безопасности.</p><div class="row"><button class="btn pri" data-a="repair">Починить</button><button class="btn" data-a="export">Экспорт</button>
 2aoo0k	<button class="btn" data-a="go" data-x="status">На Статус</button>
+p0uqf3	Главный квест выполнен: +{0} опыта, +{1} маны
+1hv40sd	Впиши упражнение и сколько раз
+qpi521	Упражнения сохранены
 1slglrd	Вход закрыт. Сначала выполни штрафное задание.
 1fj82zq	<div class="wh">ПОДХОД 
 tyarn1	</p><p class="sub" style="margin:0 0 12px">Сколько повторений сделал?
@@ -1539,7 +1617,6 @@ k72qav	<div class="wh">НОВЫЙ СКИН</div><div class="ctr"><div class="lvu
 aylplz	Сиять
 80ca3o	Сначала пройди испытание
 fx2mm	Ты восстал из пепла
-9spt6u	Новый титул
 sj6nvg	Гореть вечно
 9gm0ua	Надеть с гордостью
 8lq2vh	Не хватает маны

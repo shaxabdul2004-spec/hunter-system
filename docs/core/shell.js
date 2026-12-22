@@ -24,6 +24,18 @@
 
   function pKey(uid){ return NS + '-profile-' + uid; }
   function boxKey(uid){ return NS + '-planbox-' + uid; }
+  function tplanKey(uid){ return NS + '-tplan-' + uid; }
+  function putPlan(uid, res){
+    var at = Date.now();
+    put(boxKey(uid), {at: at, entries: res.entries});
+    put(tplanKey(uid), {at: at, entries: res.entries.map(function(e){ return {from: e.from, workout: e.plan.workout}; })});
+  }
+  /* Study is shown only to players with a study goal (study, a language or discipline with its reading) */
+  function hasStudy(){
+    var g = profile && Array.isArray(profile.goals) ? profile.goals : null;
+    return !g || !g.length || g.some(function(x){ return x === 'study' || x === 'language' || x === 'discipline'; });
+  }
+  function views(){ return VIEWS.filter(function(v){ return v !== 'study' || hasStudy(); }); }
   function prefKey(uid){ return NS + '-prefs-' + uid; }
   function dataKey(app, uid){ return BASES[app] + ':' + uid; }
   function extraKeys(app, uid){ return app === 'workout' ? ['-bk', '-snap', '-cbk', '-view'].map(function(s){ return dataKey(app, uid) + s; }) : []; }
@@ -241,11 +253,13 @@
     return f.dataset.src + '?u=' + encodeURIComponent(user.id) + '&lang=' + HS.lang + '&ns=' + NS;
   }
   function pickApp(){
-    var h = location.hash.slice(1); if (VIEWS.indexOf(h) >= 0) return h;
-    var s = raw(KEY_APP); return VIEWS.indexOf(s) >= 0 ? s : 'study';
+    var V = views(), h = location.hash.slice(1); if (V.indexOf(h) >= 0) return h;
+    var s = raw(KEY_APP); return V.indexOf(s) >= 0 ? s : V[0];
   }
   function show(app, push){
-    if (VIEWS.indexOf(app) < 0) app = 'study';
+    var V = views(); if (V.indexOf(app) < 0) app = V[0];
+    VIEWS.forEach(function(v){ $('.seg [data-app="' + v + '"]').hidden = V.indexOf(v) < 0; });
+    document.body.classList.toggle('no-study', V.indexOf('study') < 0);
     APPS.forEach(function(a){
       var f = $('#f-' + a), on = a === app;
       if (on && !f.dataset.loaded){ f.dataset.loaded = '1'; f.src = frameUrl(a); }   /* load each part the first time it is opened */
@@ -268,11 +282,19 @@
     var name = profile.name || user.name || '', st = S.stats(user.id), b = S.bonus(user.id);
     $('#meBtn').innerHTML = S.avatarHtml(profile.avatar, name);
     $('#meName').textContent = name;
-    $('#meSub').textContent = T('Серия: {0} · {1} XP за неделю', st.st, HS.num(st.wx));
+    var hu = HS.hunter.info(user.id), mana = HS.hunter.mana(user.id);
+    $('#meSub').textContent = T('LV {0} · ранг {1} · {2} маны', hu.level, hu.rank.k, HS.num(mana));
     $('#sideStats').innerHTML = '<div class="ss"><span>' + T('Сегодня') + '</span><b class="' + (st.today ? 'ok' : '') + '">' + (st.today ? T('цель выполнена') : T('цель ждёт')) + '</b></div>' +
       '<div class="ss"><span>' + T('Целей за неделю') + '</span><b>' + st.wt + '</b></div>' +
       '<div class="ss"><span>' + T('Бонус друзей') + '</span><b class="gold">+' + b + '%</b></div>' +
-      '<div class="ss"><span>' + T('Кредиты') + '</span><b class="gold">' + HS.num(S.credits(user.id, profile)) + '</b></div>';
+      '<div class="ss"><span>' + T('Серия') + '</span><b>' + st.st + '</b></div>' +
+      '<div class="ss"><span>' + T('Мана') + '</span><b class="gold">' + HS.num(mana) + '</b></div>';
+    /* one level for the whole platform: say so when it grows */
+    var lk = NS + '-lv-' + user.id, was = +raw(lk) || 0;
+    if (hu.level !== was) put(lk, hu.level);
+    if (was && hu.level > was){
+      toast(HS.hunter.rankIndex(was) < hu.ri ? T('Новый ранг: {0}! Уровень {1}', hu.rank.k, hu.level) : T('Уровень повышен: LV {0}', hu.level));
+    }
     /* something new earned: say so (one message, the newest first) */
     var nw = profile.done ? S.fresh() : [];
     if (nw.length){
@@ -446,7 +468,7 @@
     var first = !profile || !profile.done;
     profile = Object.assign({v: 1}, res.profile, {name: draft.name, avatar: draft.avatar || '', avatarSm: draft.avatarSm || '', done: true, planStart: today(), deadline: res.deadline, created: (profile && profile.created) || Date.now()});
     saveProfile();
-    put(boxKey(user.id), {at: Date.now(), entries: res.entries});
+    putPlan(user.id, res);
     A.rename(user.id, draft.name);
     showApp();
     tellAll({type: 'profile', name: profile.name});
@@ -559,7 +581,7 @@
   function resetProgress(){
     resetFrames();
     APPS.forEach(function(a){ del(dataKey(a, user.id)); extraKeys(a, user.id).forEach(del); });
-    if (profile){ var res = P.makePlan(profile, today()); profile.planStart = today(); profile.deadline = res.deadline; saveProfile(); put(boxKey(user.id), {at: Date.now(), entries: res.entries}); }
+    if (profile){ var res = P.makePlan(profile, today()); profile.planStart = today(); profile.deadline = res.deadline; saveProfile(); putPlan(user.id, res); }
     queuePush('study'); queuePush('workout');
     closeSettings(); showApp(); toast(T('Прогресс сброшен.'));
   }
@@ -572,7 +594,7 @@
     var uid = user.id;
     resetFrames();
     A.remove(uid).then(function(){
-      [pKey(uid), boxKey(uid), prefKey(uid)].forEach(del); S.forget(uid);
+      [pKey(uid), boxKey(uid), tplanKey(uid), prefKey(uid), NS + '-lv-' + uid].forEach(del); S.forget(uid);
       APPS.forEach(function(a){ del(dataKey(a, uid)); extraKeys(a, uid).forEach(del); });
       user = null; profile = null; closeSettings(); S.closeDuel(); $('#friends').hidden = true; $('#ach').hidden = true; authMode = 'home'; renderAuth(); toast(T('Аккаунт удалён.'));
     }).catch(function(e){ setMsg('dMsg', errText(e && e.code), 'bad'); showApp(); });

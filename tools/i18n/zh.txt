@@ -1597,3 +1597,121 @@ j79ll2|添加一位好友
 wsrs1x|学习 {0} · 训练 {1}
 19gtwzt|通关传送门即可获得这些徽章。点击已获得的徽章即可设为头像。
 1u88dae|开始统计等级前已通关：{0}。
+inzqsa|LV {0} · {1} 级 · {2} 法力
+1qy024c|法力
+1me3xvn|新等级：{0}！等级 {1}
+tscyvi|升级：LV {0}
+gcnpwx|{0}：花 {1} 法力购买
+xpk5hk|法力：{0}
+5zy89x|法力是系统唯一的货币。完成训练任务、学习（每 {0} 经验 +1）以及通过你的链接加入的好友（+{1}）都能获得。
+gti2ij|法力不足：需要 {0}，你有 {1}。
+mjzax|“{0}”需要 {1} 法力。再点一次即可购买。
+1ckl9w9|12 周活跃度：学习与训练
+6au3is|少
+1e5grmy|多
+pb7i6a|猎人状态
+1ydfnpl|等级
+z0m1aw|等级
+6uc95b|经验 {0} / {1}
+1w0zll|距 LV {0}
+1y5hck9|总经验：{0}。整个系统只有一个等级：学习和训练合在一起。
+1960t56|{0} 级从等级 {1} 开始。
+1x657n9|活跃度 · 12 周
+bl4vyb|计划之外额外完成
+fjryja|小时
+rh8s4y|分钟
+1visf4m|秒
+h4naa|{0} 级猎人 · 等级 {1}
+4wwn2h|经验 
+131t0go|智力 · INT
+xmzddk|今日任务
+bffzva|<button class="btn solid" data-act="tab" data-tab="tasks">打开任务</button>
+xb614i|<article class="sys"><div class="sys-h">学习统计<span class="r">自 
+1a9hb9t|<article class="sys"><div class="sys-h">等级</div><div class="sys-b"><div class="ladder">
+1y859t3|<article class="sys"><div class="sys-h">称号<span class="r">
+dzd7sj|目标
+v3qfme|主线任务 · 学习<span class="r">
+1jyi4a8|学习 · {0}
+17nncgm|<article class="sys"><div class="sys-h">魔典 · 复习<span class="r">今天 
+1o9ctnv|魔典
+2j7o94|测验
+1r8tjlw|每周突袭
+1xslqww|<p class="note">本周计划里没有任务，所以没法攻击首领。请在“任务”页的“设置计划”中添加任务。</p>
+1y0kaql|<article class="sys"><div class="sys-h">今日地下城<span class="r">已通关 
+xg6oo4|通关传送门
+n92zil|<p class="note">完成任务后点击“通关传送门”领取奖励。</p></div></article>
+l3qs1a|<article class="sys"><div class="sys-h">每日重置<span class="r">午夜</span></div><div class="sys-b">
+17evz1s|已开启
+en62pj|安全
+1y8gghj|有风险
+beuvcv|<li>只要有一项没打勾，惩罚区就会开启，系统入口也会关闭。</li>
+1bfhob7|升级了！
+ggbr04|新等级
+hwtc87|{0} 级猎人
+zxgqlx|通知 · 新等级
+134t6iq|突袭完成！
+bg1pdx|通知 · 每周突袭
+r1nvza|经验 +
+e0gswd|今日完成
+el5qku|好友
+1ko2ut5|主线
+16e0y9t|专注时段 · 
+ycxvw7|时段完成
+1fwutvz|休息
+ya65t3|专注
+1wk4f5o|已通关
+1onlkuo|计划
+1qtj34e|<span class="note">每个页面都有自己的音乐：主页、任务、卡片、地下城、惩罚，还有计时器里的专注和休息。</span></div>
+17ifqdu|导入
+rb8v9c|重置
+1acirjp|系统更新
+124fc86|每日任务已到达
+jggtbs|系统已进化
+1egxk0d|你的目标计划已经准备好了，在“任务”页。可以在“设置计划”里修改。
+1qljanq|<div>卡片在“卡片”页，传送门和突袭首领在“地下城”页，统计在“主页”。</div>
+8ui107|<div class="gold">午夜前没全部完成，惩罚区就会开启。</div>
+zjlvzd|同步
+jbhhqv|传送门
+1huo6cl|错过
+1kmp7c5|声音
+194tezl|主页
+1rejxdo|任务
+vkvqbk|卡片
+u9qq4f|地下城
+18y69ux|惩罚
+1lnmogq|专注时段
+1gtyta0|开始
+d6k9z4|重置
+hnb7t|系统菜单
+1sl4zto|每日计划 · 设置
+1qg8jrp|通知
+etcgar|惩罚区
+r1b229|<section class="win mq"><div class="wh">主线任务 · 训练</div><p class="sub">你的目标还没有练习项目。可以自己添加，或在设置中选择“力量”“减脂”或“耐力”目标。</p><div class="row2"><button class="btn" data-a="mqEdit">添加练习</button><button class="btn" data-a="mqGoal">修改目标</button></div></section>
+1df7dc1|主线任务 · 训练
+1otxs3m|这是你目标的练习。可以在一天中分组完成。完成定额后打勾。
+1uqd0ev|目标：{0}
+chll42|今天的定额
+1usxe2l|撤销
+vue102|主线任务完成。今天的训练目标已达成。
+otw0fj|全部完成奖励：+{0} 经验、+{1} 法力，以及每日训练目标
+zprrro|领取奖励
+wziglc|修改练习
+1hzm9cd|移除：
+a7s0l3|主线任务 · 练习
+tqq5hr|每天做多少。修改从今天开始生效；按周递增到目标的计划会停止。
+169dvsr|这里还是空的。
+1i4ctqt|新练习
+xdhg8m|多少次
+i9piql|获得属性点：
+1oyp8e9|<p class="sub" style="margin:6px 0 0">整个系统只有一个等级：学习和训练的经验合在一起。</p>
+1s9969g|<section class="win"><div class="wh">纪录</div><div class="kv"><div><b>
+ryhvqw|<section class="win"><div class="wh">活跃度地图<span>12 周</span></div>
+p0uqf3|主线任务完成：+{0} 经验，+{1} 法力
+1hv40sd|填写练习和次数
+qpi521|练习已保存
+6tm5c0|一年级课程
+7ngoa4|每天 2 个学习时段
+oo6tcg|<li>午夜时会检查当天的所有学习时段。</li>
+1yi6sgf|<li>惩罚是额外两个专注时段。</li>
+3v8hvn|<p class="note">你自己的计划：按星期安排学习时段。修改从今天开始生效，过去的日子保持不变。</p>
+i7polt|<div>你被选为玩家。系统每天都会发布任务：按计划进行的学习时段。</div>

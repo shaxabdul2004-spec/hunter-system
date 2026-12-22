@@ -1597,3 +1597,121 @@ j79ll2|Añade un amigo
 wsrs1x|Estudio {0} · Entrenamientos {1}
 19gtwzt|Supera portales para conseguir estos emblemas. Toca uno que ya tengas para ponerlo como avatar.
 1u88dae|Superados antes de contar los rangos: {0}.
+inzqsa|LV {0} · rango {1} · {2} de maná
+1qy024c|Maná
+1me3xvn|¡Nuevo rango: {0}! Nivel {1}
+tscyvi|Subiste de nivel: LV {0}
+gcnpwx|{0}: comprar por {1} de maná
+xpk5hk|Maná: {0}
+5zy89x|El maná es la moneda única del Sistema. Lo consigues con las tareas de Entrenamientos, estudiando (+1 por cada {0} XP) y con amigos que se unan con tu enlace (+{1}).
+gti2ij|No tienes suficiente maná: necesitas {0} y tienes {1}.
+mjzax|«{0}» por {1} de maná. Toca de nuevo para comprar.
+1ckl9w9|Actividad de 12 semanas: Estudio y Entrenamientos
+6au3is|menos
+1e5grmy|más
+pb7i6a|Estado del cazador
+1ydfnpl|rango
+z0m1aw|Nivel
+6uc95b|XP {0} / {1}
+1w0zll|hasta LV {0}
+1y5hck9|XP total: {0}. Un solo nivel para todo el Sistema: Estudio y Entrenamientos juntos.
+1960t56|El rango {0} empieza en el nivel {1}.
+1x657n9|Actividad · 12 semanas
+bl4vyb|además del plan
+fjryja|HORAS
+rh8s4y|MINUTOS
+1visf4m|SEGUNDOS
+h4naa|Cazador de rango {0} · nivel {1}
+4wwn2h|XP 
+131t0go|Inteligencia · INT
+xmzddk|Tareas del día
+bffzva|<button class="btn solid" data-act="tab" data-tab="tasks">Abrir tareas</button>
+xb614i|<article class="sys"><div class="sys-h">Estadísticas de estudio<span class="r">desde 
+1a9hb9t|<article class="sys"><div class="sys-h">Rango</div><div class="sys-b"><div class="ladder">
+1y859t3|<article class="sys"><div class="sys-h">Títulos<span class="r">
+dzd7sj|Objetivo
+v3qfme|Misión principal · estudio<span class="r">
+1jyi4a8|Estudio · {0}
+17nncgm|<article class="sys"><div class="sys-h">Grimorio · repaso<span class="r">hoy 
+1o9ctnv|GRIMORIO
+2j7o94|QUIZ
+1r8tjlw|Incursión semanal
+1xslqww|<p class="note">El plan de esta semana no tiene tareas, así que no hay con qué golpear al jefe. Añade tareas en «Configurar plan», en la pestaña Tareas.</p>
+1y0kaql|<article class="sys"><div class="sys-h">Mazmorra del día<span class="r">superadas 
+xg6oo4|Superar el portal
+n92zil|<p class="note">Haz la tarea y toca «Superar el portal» para llevarte la recompensa.</p></div></article>
+l3qs1a|<article class="sys"><div class="sys-h">Reinicio del día<span class="r">medianoche</span></div><div class="sys-b">
+17evz1s|ACTIVA
+en62pj|SIN PELIGRO
+1y8gghj|EN RIESGO
+beuvcv|<li>Si queda aunque sea una sin marcar, se abre la zona de castigo y se cierra la entrada al sistema.</li>
+1bfhob7|¡Subiste de nivel!
+ggbr04|NUEVO RANGO
+hwtc87|Cazador de rango {0}
+zxgqlx|AVISO · NUEVO RANGO
+134t6iq|¡Incursión superada!
+bg1pdx|AVISO · INCURSIÓN SEMANAL
+r1nvza|XP +
+e0gswd|DÍA COMPLETADO
+el5qku|AMIGOS
+1ko2ut5|LO PRINCIPAL
+16e0y9t|Bloque de enfoque · 
+ycxvw7|BLOQUE HECHO
+1fwutvz|DESCANSO
+ya65t3|ENFOQUE
+1wk4f5o|SUPERADO
+1onlkuo|PLAN
+1qtj34e|<span class="note">Cada pantalla tiene su propia música: Inicio, Tareas, Tarjetas, Mazmorra, Castigo, y también el enfoque y el descanso del temporizador.</span></div>
+17ifqdu|IMPORTAR
+rb8v9c|REINICIO
+1acirjp|ACTUALIZACIÓN DEL SISTEMA
+124fc86|Ha llegado la misión diaria
+jggtbs|El Sistema ha evolucionado
+1egxk0d|Tu plan para el objetivo ya está listo: está en la pestaña Tareas. Puedes cambiarlo en «Configurar plan».
+1qljanq|<div>Las tarjetas están en Tarjetas, los portales y el jefe de incursión en Mazmorra, las estadísticas en Inicio.</div>
+8ui107|<div class="gold">Si no lo terminas todo antes de medianoche, se abrirá la zona de castigo.</div>
+zjlvzd|SINCRONIZACIÓN
+jbhhqv|PORTAL
+1huo6cl|FALLADO
+1kmp7c5|SONIDO
+194tezl|Inicio
+1rejxdo|Tareas
+vkvqbk|Tarjetas
+u9qq4f|Mazmorra
+18y69ux|Castigo
+1lnmogq|Bloque de enfoque
+1gtyta0|Empezar
+d6k9z4|Reiniciar
+hnb7t|Menú del Sistema
+1sl4zto|Plan del día · ajustes
+1qg8jrp|AVISO
+etcgar|Zona de castigo
+r1b229|<section class="win mq"><div class="wh">MISIÓN PRINCIPAL · ENTRENAMIENTO</div><p class="sub">Todavía no hay ejercicios para tu objetivo. Añádelos tú o elige el objetivo «Fuerza», «Perder peso» o «Resistencia» en los ajustes.</p><div class="row2"><button class="btn" data-a="mqEdit">Añadir ejercicios</button><button class="btn" data-a="mqGoal">Cambiar objetivo</button></div></section>
+1df7dc1|MISIÓN PRINCIPAL · ENTRENAMIENTO
+1otxs3m|Los ejercicios de tu objetivo. Puedes hacerlos en series a lo largo del día. Márcalos cuando completes la meta.
+1uqd0ev|objetivo: {0}
+chll42|meta de hoy
+1usxe2l|Deshacer
+vue102|Misión principal hecha. El objetivo diario de entrenamiento está cumplido.
+otw0fj|Recompensa por todo: +{0} XP, +{1} de maná, el objetivo diario de entrenamiento
+zprrro|Recoger recompensa
+wziglc|Editar ejercicios
+1hzm9cd|Quitar: 
+a7s0l3|MISIÓN PRINCIPAL · EJERCICIOS
+tqq5hr|Cuánto hacer cada día. Los cambios empiezan hoy; el aumento semanal hacia tu objetivo se detiene.
+169dvsr|Todavía no hay nada.
+1i4ctqt|Nuevo ejercicio
+xdhg8m|Cuántas veces
+i9piql|Puntos de atributo recibidos: 
+1oyp8e9|<p class="sub" style="margin:6px 0 0">Un solo nivel para todo el Sistema: XP de Estudio y Entrenamientos juntos.</p>
+1s9969g|<section class="win"><div class="wh">RÉCORDS</div><div class="kv"><div><b>
+ryhvqw|<section class="win"><div class="wh">MAPA DE ACTIVIDAD<span>12 semanas</span></div>
+p0uqf3|Misión principal hecha: +{0} XP, +{1} de maná
+1hv40sd|Escribe el ejercicio y cuántas veces
+qpi521|Ejercicios guardados
+6tm5c0|asignaturas de 1.er curso
+7ngoa4|2 bloques de estudio al día
+oo6tcg|<li>A medianoche se revisan todos los bloques de estudio del día.</li>
+1yi6sgf|<li>El castigo son dos bloques de concentración extra.</li>
+3v8hvn|<p class="note">Tu propio plan: bloques de estudio para cada día de la semana. Los cambios empiezan hoy; los días pasados quedan como estaban.</p>
+i7polt|<div>Has sido elegido como Jugador. Cada día el Sistema te da misiones: bloques de estudio según el horario.</div>

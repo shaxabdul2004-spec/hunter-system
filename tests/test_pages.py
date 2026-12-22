@@ -1260,10 +1260,10 @@ def test_heroes_colour_the_interface_and_ranks_have_emblems(browser):
     assert sf.evaluate("() => getComputedStyle(document.documentElement).getPropertyValue('--glow').trim()") == "rgb(47,232,140)"
     wf = open_part(page, "workout"); close_popups(wf)
     wgo(wf, "status")
-    # the whole hero is shown (contain), with a blurred copy behind it
-    after = wf.eval_on_selector(".bgimg.im-status", "e => { const s = getComputedStyle(e, '::after'); return [s.backgroundImage, s.backgroundSize] }")
-    assert "owl.webp" in after[0] and after[1] == "contain"
-    assert "owl.webp" in sf.eval_on_selector(".artcard .art-bg", "e => getComputedStyle(e, '::after').backgroundImage")
+    # the hero fills its picture: the box has the picture's own shape, so nothing is cut and nothing is empty
+    pic = wf.eval_on_selector(".bgimg.im-status", "e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return [s.backgroundImage, s.backgroundSize, r.width / r.height] }")
+    assert "owl.webp" in pic[0] and pic[1] == "cover" and abs(pic[2] - 941 / 1672) < 0.02
+    assert "owl.webp" in sf.eval_on_selector(".artcard .art-bg", "e => getComputedStyle(e).backgroundImage")
     # the dark panels take the hero's hue too (where the browser has relative colours)
     assert wf.evaluate("() => getComputedStyle(document.querySelector('.win')).getPropertyValue('--hh') || getComputedStyle(document.documentElement).getPropertyValue('--hh')").strip() == "155"
     assert wf.eval_on_selector(".rb img", "e => e.complete && e.naturalWidth > 0")

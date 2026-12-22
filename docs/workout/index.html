@@ -167,13 +167,11 @@ nav.bn button.on::before{content:'';position:absolute;top:0;width:36px;height:2p
 .quest-ph .bgimg{background-position:50% 50%}
 /* the chosen hero (core/theme.js) on the Quest and Status pictures */
 html[data-hero]:not([data-hero=shadow]) .vio,html[data-hero]:not([data-hero=shadow]) .shopwin{--ln:rgb(var(--ha,165,128,255));--lnd:rgba(var(--ha,150,110,255),.4)}
-/* the whole hero is shown (contain) in a taller box; a blurred copy fills the sides */
-html[data-hero]:not([data-hero=shadow]) .st-ph,html[data-hero]:not([data-hero=shadow]) .quest-ph{aspect-ratio:3/4!important;max-height:78vh}
+/* the chosen hero fills the picture: the box takes the picture's own shape (941:1672), so nothing is cut and nothing is empty */
+html[data-hero]:not([data-hero=shadow]) .st-ph,html[data-hero]:not([data-hero=shadow]) .quest-ph{aspect-ratio:941/1672!important}
 html[data-hero]:not([data-hero=shadow]) #ov .artbox .st-ph{aspect-ratio:900/594!important}
-html[data-hero]:not([data-hero=shadow]):not([data-skin]) .stwin,html[data-hero]:not([data-hero=shadow])[data-skin=ice] .stwin{--ln:rgb(var(--ha,57,194,255))!important;--lnd:rgba(var(--ha,57,194,255),.35)!important}
-html[data-hero]:not([data-hero=shadow]) .bgimg.im-quest,html[data-hero]:not([data-hero=shadow]) .bgimg.im-status{background:none}
-html[data-hero]:not([data-hero=shadow]) .bgimg.im-quest::before,html[data-hero]:not([data-hero=shadow]) .bgimg.im-status::before{content:'';position:absolute;inset:-8%;background:var(--hero-img) 50% 30%/cover no-repeat;filter:blur(18px) brightness(.42) saturate(1.15)}
-html[data-hero]:not([data-hero=shadow]) .bgimg.im-quest::after,html[data-hero]:not([data-hero=shadow]) .bgimg.im-status::after{content:'';position:absolute;inset:0;background:var(--hero-img) 50% 50%/contain no-repeat}
+html[data-hero]:not([data-hero=shadow]) .bgimg.im-quest,html[data-hero]:not([data-hero=shadow]) .bgimg.im-status{background-image:var(--hero-img);background-size:cover;background-position:50% 50%}
+html[data-hero]:not([data-hero=shadow]) #ov .bgimg.im-status{background-position:50% 24%}
 @media(prefers-reduced-motion:reduce){.gport .gim,.gport .glow,.gport.zap::after,.spk i,.pen .sun{animation:none!important}}
 .btns{grid-template-columns:repeat(6,minmax(0,1fr))!important}
 .sto{display:inline-block;vertical-align:-3px;filter:drop-shadow(0 0 4px #9b6bff)}

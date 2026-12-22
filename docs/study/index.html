@@ -140,12 +140,10 @@ svg{display:block}
 /* ---------- art cards (Tasks, Dungeon) ---------- */
 .artcard{overflow:hidden;min-height:250px;display:flex;align-items:flex-end;isolation:isolate}
 .artcard .art-bg{position:absolute;top:0;right:0;bottom:0;width:min(74%,520px);z-index:0;background:url(assets/art-tasks.webp) 50% 4%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
-/* the chosen hero (core/theme.js): the whole picture on the right, a blurred copy behind it */
+/* the chosen hero (core/theme.js) fills the right side of the day card and fades into it */
 html[data-hero]:not([data-hero=shadow]) .artcard{min-height:330px}
-html[data-hero]:not([data-hero=shadow]) .artcard .art-scrim{background:linear-gradient(90deg,rgba(5,6,30,.88) 0,rgba(5,6,30,.6) 42%,rgba(5,6,30,0) 68%)}
-html[data-hero]:not([data-hero=shadow]) .artcard .art-bg{background:none}
-html[data-hero]:not([data-hero=shadow]) .artcard .art-bg::before{content:'';position:absolute;inset:-6%;background:var(--hero-img) 50% 30%/cover no-repeat;filter:blur(16px) brightness(.42)}
-html[data-hero]:not([data-hero=shadow]) .artcard .art-bg::after{content:'';position:absolute;inset:0;background:var(--hero-img) 100% 50%/contain no-repeat}
+html[data-hero]:not([data-hero=shadow]) .artcard .art-bg{background-image:var(--hero-img);background-size:cover;background-position:50% 22%}
+html[data-hero]:not([data-hero=shadow]) .artcard .art-scrim{background:linear-gradient(90deg,rgba(5,6,30,.88) 0,rgba(5,6,30,.55) 40%,rgba(5,6,30,0) 62%),linear-gradient(0deg,rgba(5,6,30,.6) 0,rgba(5,6,30,0) 40%)}
 .artcard .art-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(78,26,150,.26),rgba(32,10,86,.20) 60%,rgba(60,18,120,.28))}@supports (color: oklch(from red l c h)){.artcard .art-bg::after{background:linear-gradient(160deg,rgba(78,26,150,.26),oklch(from rgba(32,10,86,.20) l calc(c * var(--hk,1)) var(--hh,h) / alpha) 60%,rgba(60,18,120,.28))}}
 .artcard::before,.artcard::after{z-index:3}
 .artcard .art-scrim{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:linear-gradient(0deg,rgba(5,6,30,.94) 0,rgba(5,6,30,.72) 34%,rgba(5,6,30,0) 68%),linear-gradient(90deg,rgba(5,6,30,.75) 0,rgba(5,6,30,0) 52%)}@supports (color: oklch(from red l c h)){.artcard .art-scrim{background:linear-gradient(0deg,oklch(from rgba(5,6,30,.94) l calc(c * var(--hk,1)) var(--hh,h) / alpha) 0,oklch(from rgba(5,6,30,.72) l calc(c * var(--hk,1)) var(--hh,h) / alpha) 34%,oklch(from rgba(5,6,30,0) l calc(c * var(--hk,1)) var(--hh,h) / alpha) 68%),linear-gradient(90deg,oklch(from rgba(5,6,30,.75) l calc(c * var(--hk,1)) var(--hh,h) / alpha) 0,oklch(from rgba(5,6,30,0) l calc(c * var(--hk,1)) var(--hh,h) / alpha) 52%)}}

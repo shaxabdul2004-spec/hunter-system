@@ -7,7 +7,11 @@
      --hd          deep shade (panels)               --hv          background glow
      --hh / --hk   hue (OKLCH degrees) and colour strength for the dark navy panels and backgrounds:
                    those are written as oklch(from <navy> l calc(c * var(--hk,1)) var(--hh,h))
-   The default hero (the Shadow Hunter) sets nothing, so the look stays the original blue. */
+   The default hero (the Shadow Hunter) sets no colours, so the look stays the original blue.
+   Pictures: every hero sets --hero-img (and html[data-pic]); --pic-ar is the picture's shape and --pic-pos
+   the point to keep when a box cuts it. The Shadow Hunter has 6 portraits and 6 wide study scenes
+   (core/hunter/p0..p5, w0..w5): each time the platform opens it picks one of each at random (never the
+   same portrait twice in a row) and the parts use the same pick; its wide scene is --hero-wide (html[data-wide]). */
 (function(){
   'use strict';
   var HS = window.HS || (window.HS = {});
@@ -36,17 +40,46 @@
   function name(h){ return T(h.n); }
   function desc(h){ return T(h.d); }
   function thumb(id){ return BASE + get(id).id + '-s.webp'; }
-  function art(id){ var h = get(id); return h.id === 'shadow' ? '' : BASE + h.id + '.webp'; }
+
+  /* the Shadow Hunter's pictures, picked at random once per visit */
+  var HUNTER = BASE.replace(/heroes\/$/, 'hunter/');
+  var PORTRAITS = ['50% 8%', '50% 10%', '50% 16%', '45% 22%', '50% 8%', '50% 44%'];   /* where the face is */
+  var WIDES = ['82% 40%', '86% 30%', '64% 30%', '58% 34%', '90% 40%', '58% 30%'];      /* where the hunter sits */
+  var PICK_KEY = (HS.NS || 'hs') + '-pic';
+  function rnd(n, not){ var i = Math.floor(Math.random() * n); return n > 1 && i === not ? (i + 1 + Math.floor(Math.random() * (n - 1))) % n : i; }
+  var pick = (function(){
+    var old = null;
+    try{ old = JSON.parse(localStorage.getItem(PICK_KEY)); }catch(e){}
+    var ok = old && old.p >= 0 && old.p < PORTRAITS.length && old.w >= 0 && old.w < WIDES.length;
+    if (ok && window.parent !== window) return old;            /* a part inside the platform: the platform's pick */
+    var p = {p: rnd(PORTRAITS.length, ok ? old.p : -1), w: rnd(WIDES.length, ok ? old.w : -1)};
+    try{ localStorage.setItem(PICK_KEY, JSON.stringify(p)); }catch(e){}
+    return p;
+  })();
+  function art(id){ var h = get(id); return h.id === 'shadow' ? HUNTER + 'p' + pick.p + '.webp' : BASE + h.id + '.webp'; }
+  function wide(id){ return get(id).id === 'shadow' ? HUNTER + 'w' + pick.w + '.webp' : ''; }
   var cur = 'shadow';
   function apply(id){
-    var h = get(id), st = document.documentElement.style;
+    var h = get(id), root = document.documentElement, st = root.style, shadow = h.id === 'shadow';
     cur = h.id;
     VARS.forEach(function(v){ if (h[v]) st.setProperty('--' + v, h[v]); else st.removeProperty('--' + v); });
-    if (art(h.id)) st.setProperty('--hero-img', 'url("' + art(h.id) + '")'); else st.removeProperty('--hero-img');
-    document.documentElement.setAttribute('data-hero', h.id);
+    st.setProperty('--hero-img', 'url("' + art(h.id) + '")');
+    st.setProperty('--pic-ar', shadow ? '412/620' : '941/1672');
+    st.setProperty('--pic-pos', shadow ? PORTRAITS[pick.p] : '50% 22%');
+    if (shadow){ st.setProperty('--hero-wide', 'url("' + wide(h.id) + '")'); st.setProperty('--wide-pos', WIDES[pick.w]); root.setAttribute('data-wide', ''); }
+    else { st.removeProperty('--hero-wide'); st.removeProperty('--wide-pos'); root.removeAttribute('data-wide'); }
+    root.setAttribute('data-pic', '');
+    root.setAttribute('data-hero', h.id);
+    pics();
     return h;
   }
-  HS.heroes = {list: HEROES, get: get, name: name, desc: desc, thumb: thumb, art: art, apply: apply,
+  /* <img data-hero-pic> shows the hero's picture */
+  function pics(){
+    var src = art(cur);
+    [].forEach.call(document.querySelectorAll('img[data-hero-pic]'), function(i){ if (i.getAttribute('src') !== src) i.src = src; });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pics);
+  HS.heroes = {list: HEROES, get: get, name: name, desc: desc, thumb: thumb, art: art, wide: wide, apply: apply, pick: pick,
     current: function(){ return cur; }, ok: function(id){ return HEROES.some(function(h){ return h.id === id; }); }};
 
   /* inside a part: take the hero from the player's profile, and follow changes from the platform */
@@ -57,5 +90,5 @@
       var d = e.data;
       if (e.source === window.parent && d && d.hs && d.type === 'hero') apply(d.id);
     });
-  }
+  } else apply('shadow');                                      /* the platform and a part on its own start with the Shadow Hunter */
 })();

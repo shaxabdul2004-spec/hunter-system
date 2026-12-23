@@ -11,7 +11,7 @@ const CORE = [
   'core/heroes/deer-s.webp', 'core/heroes/deer.webp', 'core/heroes/dragon-s.webp', 'core/heroes/dragon.webp', 'core/heroes/golem-s.webp', 'core/heroes/golem.webp', 'core/heroes/owl-s.webp', 'core/heroes/owl.webp', 'core/heroes/phoenix-s.webp', 'core/heroes/phoenix.webp', 'core/heroes/shadow-s.webp', 'core/heroes/tiger-s.webp', 'core/heroes/tiger.webp', 'core/heroes/whale-s.webp', 'core/heroes/whale.webp',
   'core/ranks/r0.webp', 'core/ranks/r1.webp', 'core/ranks/r2.webp', 'core/ranks/r3.webp', 'core/ranks/r4.webp', 'core/ranks/r5.webp', 'core/ranks/r6.webp',
   'study/index.html', 'workout/index.html',
-  'study/assets/knight.webp', 'study/assets/art-tasks.webp',
+  'core/hunter/p0.webp', 'core/hunter/p1.webp', 'core/hunter/p2.webp', 'core/hunter/p3.webp', 'core/hunter/p4.webp', 'core/hunter/p5.webp', 'core/hunter/w0.webp', 'core/hunter/w1.webp', 'core/hunter/w2.webp', 'core/hunter/w3.webp', 'core/hunter/w4.webp', 'core/hunter/w5.webp',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'
 ];
 

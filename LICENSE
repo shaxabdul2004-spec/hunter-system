@@ -23,15 +23,15 @@ SOFTWARE.
 ---------------------------------------------------------------------------
 Parts of this repository that are NOT covered by the licence above:
 
-- All pictures: docs/study/assets/*.webp and docs/core/**/*.webp (logo, gates,
-  heroes, ranks)
-  and the images embedded in docs/workout/index.html. Most are original artwork made for this project.
-  The logo (docs/core/logo.webp and the app icons in docs/icons/) and the
-  hunter picture (docs/study/assets/art-tasks.webp and the Quest and Status
-  pictures in docs/workout/index.html), the gate pictures
-  (docs/core/gates/), the hero pictures (docs/core/heroes/) and the rank
-  emblems (docs/core/ranks/) are AI-generated fan art in the
-  style of Solo Leveling, whose characters belong to their rights holders;
-  they are used here for a non-commercial fan project only.
+- All pictures: docs/core/**/*.webp (logo, hunter, gates, heroes, ranks),
+  the app icons in docs/icons/ and the images embedded in
+  docs/workout/index.html. Most are original artwork made for this project.
+  The logo (docs/core/logo.webp and the app icons) and the Shadow Hunter
+  pictures (docs/core/hunter/) are original AI-generated art made for this
+  project. The gate pictures (docs/core/gates/), the other hero pictures
+  (docs/core/heroes/) and the rank emblems (docs/core/ranks/) are
+  AI-generated fan art in the style of Solo Leveling, whose characters belong
+  to their rights holders; they are used here for a non-commercial fan
+  project only.
 - Fonts loaded from Google Fonts (Montserrat, Rajdhani, Anton):
   SIL Open Font License 1.1.

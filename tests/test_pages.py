@@ -1371,11 +1371,40 @@ def test_level_tool_and_gate_pictures(browser):
 
 
 def test_study_images_load(browser):
-    page, _ = open_page(browser, "study/index.html")
-    ok = page.evaluate("() => { const i = document.querySelector('img.art'); return i.complete && i.naturalWidth > 0 }")
-    assert ok
-    for name in ["art-tasks.webp", "knight.webp"]:
-        assert (DOCS / "study" / "assets" / name).stat().st_size > 1000
+    page, errors = open_page(browser, "study/index.html")
+    page.wait_for_function("() => { const i = document.querySelector('img.art'); return i.complete && i.naturalWidth > 0 }")
+    assert "core/hunter/p" in page.evaluate("() => document.querySelector('img.art').src")
+    for k in "pw":
+        for i in range(6):
+            assert (DOCS / "core" / "hunter" / f"{k}{i}.webp").stat().st_size > 5000
+    assert errors == []
+
+
+def test_default_hero_pictures_change_every_visit(browser):
+    """The Shadow Hunter has 6 portraits and 6 study scenes: each visit picks one of each at random,
+    never the same portrait twice in a row, and both parts show the platform's pick."""
+    page, errors = open_page(browser, "index.html")
+    as_guest(page, name="Охотник", land=False)
+    picks = [page.evaluate("() => HS.heroes.pick")]
+    for _ in range(6):
+        page.reload(); page.wait_for_selector("#bar", state="visible")
+        picks.append(page.evaluate("() => HS.heroes.pick"))
+    assert all(a["p"] != b["p"] for a, b in zip(picks, picks[1:]))
+    assert len({x["p"] for x in picks}) >= 3
+    now = picks[-1]
+    sf = open_part(page, "study")
+    go(sf, "tasks")
+    bg = sf.eval_on_selector(".artcard .art-bg", "e => getComputedStyle(e).backgroundImage")
+    assert f"core/hunter/w{now['w']}.webp" in bg
+    wf = open_part(page, "workout")
+    wgo(wf, "quest")
+    pic = wf.eval_on_selector(".bgimg.im-quest", "e => { const r = e.getBoundingClientRect(); return [getComputedStyle(e).backgroundImage, r.width / r.height] }")
+    assert f"core/hunter/p{now['p']}.webp" in pic[0] and abs(pic[1] - 412 / 620) < 0.02   # the box takes the picture's shape
+    # the default hero still sets no colours: the original blue
+    assert wf.evaluate("() => document.documentElement.style.getPropertyValue('--ha')") == ""
+    # the logo is the new gate, the same everywhere
+    assert page.eval_on_selector("#bar .brand use", "e => e.getAttribute('href')") == "#hs-mark"
+    assert errors == []
 
 
 def test_public_pages_hold_no_personal_progress():

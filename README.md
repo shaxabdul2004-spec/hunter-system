@@ -1,6 +1,6 @@
 # Hunter System
 
-A self-improvement app that works like the "System" of a game: you get daily quests, earn XP, level up from rank E to N, and face a Penalty Zone if you skip a day. It has two parts, **Study** and **Workouts**, plus **Today**, one list of everything due today, and **Friends**: invite people, compare progress on a weekly table and get bonus XP for every friend who joins. On a phone one bar at the bottom switches between the parts, and each part shows its sections as tabs along the top; on a laptop the bar becomes a panel on the left. The logo, a **grinning stone face**, and the name **Hunter System** are the same on every screen and on the app icon. Both parts feed **one level and rank**: XP from Study and from Workouts adds up. It runs entirely in the browser.
+A self-improvement app that works like the "System" of a game: you get daily quests, earn XP, level up from rank E to N, and face a Penalty Zone if you skip a day. It has two parts, **Study** and **Workouts**, plus **Today**, one list of everything due today, and **Friends**: invite people, compare progress on a weekly table and get bonus XP for every friend who joins. On a phone one bar at the bottom switches between the parts, and each part shows its sections as tabs along the top; on a laptop the bar becomes a panel on the left. The logo, a **glowing gate shaped like an H**, and the name **Hunter System** are the same on every screen and on the app icon. Both parts feed **one level and rank**: XP from Study and from Workouts adds up. It runs entirely in the browser.
 
 **Live:** https://shaxabdul2004-spec.github.io/hunter-system/ (add `#today`, `#study`, `#workout` or `#friends` to open a part directly)
 
@@ -97,7 +97,7 @@ Pick one of 8 heroes in the first questions or later in Settings → Profile. Th
 
 | Hero | Colour |
 |---|---|
-| Shadow Hunter (default) | the original blue |
+| Shadow Hunter (default) | the original blue; 6 pictures and 6 study scenes, a new one picked at random each time you open the app |
 | Emerald Healer (owl) | green |
 | Thunder Fist (tiger) | yellow |
 | Fire Dancer (phoenix) | red |
@@ -269,10 +269,10 @@ docs/                 the website (GitHub Pages serves this folder)
   core/               shared code: shell.js (screens, settings), social.js (avatars, friends, leaderboard),
                       shell.css (the look), auth.js (accounts), plan.js (goal → daily plan),
                       i18n.js (languages), lang/*.js (dictionaries, generated), firebase-config.js,
-                      theme.js (heroes and their colours), logo.webp, gates/*.webp (one gate picture per rank colour),
+                      theme.js (heroes and their colours), logo.webp, hunter/*.webp (the Shadow Hunter: 6 portraits p0-p5, 6 study scenes w0-w5), gates/*.webp (one gate picture per rank colour),
                       heroes/*.webp (hero pictures, -s = picker card), ranks/r0..r6.webp (rank emblems E..N)
   manifest.webmanifest, sw.js, icons/   phone install and offline support
-  study/              Study part + its pictures in assets/
+  study/              Study part
   workout/            Workouts part (one self-contained file)
 tools/                i18n.py, i18n_wrap.py and the translation files in i18n/;
                       set-level.html (testing: lifts the signed-in local account to any level)
@@ -283,4 +283,4 @@ tests/                browser tests
 
 Code: MIT, see [LICENSE](LICENSE). The artwork is **not** covered by the MIT licence; see the LICENSE file.
 
-Most pictures are original to this project. The logo (the stone face), the hunter picture on the Quest, Status and Tasks cards and the gate pictures (`docs/core/gates/`), the heroes (`docs/core/heroes/`) and the rank emblems (`docs/core/ranks/`) are AI-generated fan art in the style of *Solo Leveling*; this is a non-commercial fan project, not affiliated with or endorsed by the creators or publishers of *Solo Leveling*.
+Most pictures are original to this project. The logo (`docs/core/logo.webp` and the app icons) and the Shadow Hunter pictures (`docs/core/hunter/`) are original AI-generated art made for this project. The gate pictures (`docs/core/gates/`), the other heroes (`docs/core/heroes/`) and the rank emblems (`docs/core/ranks/`) are AI-generated fan art in the style of *Solo Leveling*; this is a non-commercial fan project, not affiliated with or endorsed by the creators or publishers of *Solo Leveling*.

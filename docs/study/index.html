@@ -10,7 +10,7 @@ const LANG=window.HS&&HS.lang||'ru';
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap">
 <style>
 /* Concept: one System window UI. Sticky tab bar on top, one scrolling panel below.
-   Every block is a framed blue "window" with corner brackets. The shadow knight and the
+   Every block is a framed blue "window" with corner brackets. The hero picture and the
    7-segment clock are the two big moments; everything else stays quiet. */
 :root{
   --void:#03040d; --ink:#060822; --panel:#0b1038; --panel-2:rgb(var(--hd,16,24,106));
@@ -84,7 +84,6 @@ svg{display:block}
 /* ---------- hero ---------- */
 .hero{overflow:hidden;background:linear-gradient(150deg,rgb(var(--hd,20,26,116)) 0%,#0a0f45 45%,#070a2c 100%)}@supports (color: oklch(from red l c h)){.hero{background:linear-gradient(150deg,rgb(var(--hd,20,26,116)) 0%,oklch(from #0a0f45 l calc(c * var(--hk,1)) var(--hh,h) / alpha) 45%,oklch(from #070a2c l calc(c * var(--hk,1)) var(--hh,h) / alpha) 100%)}}
 .hero-art{position:relative;height:min(104vw,470px);display:flex;justify-content:center;align-items:flex-end;overflow:hidden;background:radial-gradient(60% 55% at 50% 52%,rgba(var(--hv,90,70,230),.30),transparent 72%)}
-.knight{height:100%;width:auto;max-width:100%;overflow:visible}
 .hero-info{padding:4px 18px 20px;display:flex;flex-direction:column;gap:6px}
 @media(min-width:760px){
   .hero{display:grid;grid-template-columns:1.05fr 1fr}
@@ -139,11 +138,13 @@ svg{display:block}
 /* ---------- tasks ---------- */
 /* ---------- art cards (Tasks, Dungeon) ---------- */
 .artcard{overflow:hidden;min-height:250px;display:flex;align-items:flex-end;isolation:isolate}
-.artcard .art-bg{position:absolute;top:0;right:0;bottom:0;width:min(74%,520px);z-index:0;background:url(assets/art-tasks.webp) 50% 4%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
+.artcard .art-bg{position:absolute;top:0;right:0;bottom:0;width:min(74%,520px);z-index:0;background:url(../core/hunter/w0.webp) 82% 40%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
 /* the chosen hero (core/theme.js) fills the right side of the day card and fades into it */
-html[data-hero]:not([data-hero=shadow]) .artcard{min-height:330px}
-html[data-hero]:not([data-hero=shadow]) .artcard .art-bg{background-image:var(--hero-img);background-size:cover;background-position:50% 22%}
-html[data-hero]:not([data-hero=shadow]) .artcard .art-scrim{background:linear-gradient(90deg,rgba(5,6,30,.88) 0,rgba(5,6,30,.55) 40%,rgba(5,6,30,0) 62%),linear-gradient(0deg,rgba(5,6,30,.6) 0,rgba(5,6,30,0) 40%)}
+html[data-pic]:not([data-wide]) .artcard{min-height:330px}
+html[data-pic]:not([data-wide]) .artcard .art-bg{background-image:var(--hero-img);background-size:cover;background-position:50% 22%}
+/* the Shadow Hunter has wide study scenes of its own, one picked at random per visit */
+html[data-wide] .artcard .art-bg{background-image:var(--hero-wide);background-size:cover;background-position:var(--wide-pos,82% 40%)}
+html[data-pic]:not([data-wide]) .artcard .art-scrim{background:linear-gradient(90deg,rgba(5,6,30,.88) 0,rgba(5,6,30,.55) 40%,rgba(5,6,30,0) 62%),linear-gradient(0deg,rgba(5,6,30,.6) 0,rgba(5,6,30,0) 40%)}
 .artcard .art-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(78,26,150,.26),rgba(32,10,86,.20) 60%,rgba(60,18,120,.28))}@supports (color: oklch(from red l c h)){.artcard .art-bg::after{background:linear-gradient(160deg,rgba(78,26,150,.26),oklch(from rgba(32,10,86,.20) l calc(c * var(--hk,1)) var(--hh,h) / alpha) 60%,rgba(60,18,120,.28))}}
 .artcard::before,.artcard::after{z-index:3}
 .artcard .art-scrim{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:linear-gradient(0deg,rgba(5,6,30,.94) 0,rgba(5,6,30,.72) 34%,rgba(5,6,30,0) 68%),linear-gradient(90deg,rgba(5,6,30,.75) 0,rgba(5,6,30,0) 52%)}@supports (color: oklch(from red l c h)){.artcard .art-scrim{background:linear-gradient(0deg,oklch(from rgba(5,6,30,.94) l calc(c * var(--hk,1)) var(--hh,h) / alpha) 0,oklch(from rgba(5,6,30,.72) l calc(c * var(--hk,1)) var(--hh,h) / alpha) 34%,oklch(from rgba(5,6,30,0) l calc(c * var(--hk,1)) var(--hh,h) / alpha) 68%),linear-gradient(90deg,oklch(from rgba(5,6,30,.75) l calc(c * var(--hk,1)) var(--hh,h) / alpha) 0,oklch(from rgba(5,6,30,0) l calc(c * var(--hk,1)) var(--hh,h) / alpha) 52%)}}
@@ -319,19 +320,15 @@ input[type=file]{font-size:12.5px;color:var(--soft);max-width:100%}
 .fx{position:fixed;z-index:95;pointer-events:none;font:700 17px var(--f-sys);color:#bfe6ff;text-shadow:0 0 12px rgb(var(--hb,58,168,255));animation:fxUp .95s ease-out forwards}
 @keyframes fxUp{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-54px)}}
 
-/* ---------- knight artwork ---------- */
-.stage{position:relative;height:100%;aspect-ratio:760/928;max-width:100%;isolation:isolate}
-.art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:2;
-  filter:drop-shadow(0 0 10px rgba(130,110,255,.65)) drop-shadow(0 0 34px rgba(var(--hb,60,120,255),.45));
+/* ---------- the hero's picture (core/theme.js picks it; the Shadow Hunter's changes every visit) ---------- */
+.stage{position:relative;height:100%;aspect-ratio:var(--pic-ar,412/620);max-width:100%;isolation:isolate}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pic-pos,50% 20%);z-index:2;border-radius:14px 14px 0 0;
+  filter:drop-shadow(0 0 18px rgba(var(--hb,60,120,255),.45));
   -webkit-mask-image:linear-gradient(180deg,#000 0,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 86%,transparent 100%)}
 .art-aura{position:absolute;z-index:1;border-radius:50%;pointer-events:none}
 .art-aura.a1{left:-12%;right:-12%;top:12%;bottom:-6%;background:radial-gradient(closest-side,rgba(var(--hv,122,92,255),.62),rgba(var(--hb,47,107,255),.26) 58%,transparent 100%);animation:apulse 3.8s ease-in-out infinite}
 .art-aura.a2{left:14%;right:14%;top:4%;height:48%;background:radial-gradient(closest-side,rgba(var(--ha,110,225,255),.5),transparent 100%);animation:apulse 3.8s ease-in-out -1.9s infinite}
 @keyframes apulse{0%,100%{transform:scale(.94);opacity:.72}50%{transform:scale(1.07);opacity:1}}
-.eye{position:absolute;z-index:3;width:6.6%;height:2.7%;border-radius:50%;background:radial-gradient(closest-side,#f2feff 0,rgb(var(--hal,141,239,255)) 42%,rgba(var(--ha,60,190,255),0) 100%);mix-blend-mode:screen;filter:blur(.6px) drop-shadow(0 0 8px rgb(var(--ha,95,227,255)));animation:eyeglow 3s ease-in-out infinite;pointer-events:none}
-.eye.e1{left:53.4%;top:24.2%;transform:rotate(16deg)}
-.eye.e2{left:59.2%;top:24.6%;transform:rotate(-16deg)}
-@keyframes eyeglow{0%,100%{opacity:.85}45%{opacity:1}50%{opacity:.45}55%{opacity:1}}
 .embers{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
 .k-ember{transform-box:fill-box;animation:kember var(--d,6s) linear var(--dl,0s) infinite;opacity:0}
 @keyframes kember{0%{opacity:0;transform:translate(0,0)}12%{opacity:.95}100%{opacity:0;transform:translate(var(--dx,0),-380px)}}
@@ -648,10 +645,9 @@ input[type=number]:focus-visible,select:focus-visible{outline:2px solid var(--gl
   <section class="panel" id="p-home" role="tabpanel" aria-label="Прогресс">
     <article class="sys hero">
       <div class="hero-art">
-        <div class="stage" role="img" aria-label="Рыцарь в тёмных доспехах с рогатым шлемом">
+        <div class="stage" aria-hidden="true">
           <div class="art-aura a1"></div><div class="art-aura a2"></div>
-          <img class="art" alt="" src="assets/knight.webp" width="760" height="928" decoding="async">
-          <i class="eye e1"></i><i class="eye e2"></i>
+          <img class="art" alt="" data-hero-pic src="../core/hunter/p0.webp" width="412" height="620" decoding="async">
           <svg class="embers" viewBox="0 0 400 488" aria-hidden="true"><g id="kEmbers"></g></svg>
         </div>
       </div>

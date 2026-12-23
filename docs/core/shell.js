@@ -285,14 +285,18 @@
   function loadFrame(a){ var f = $('#f-' + a); if (f && !f.dataset.loaded){ f.dataset.loaded = '1'; f.src = frameUrl(a); } }
 
   /* ---------- keeping progress safe: a guest, or any account without online accounts, lives on this device only.
-     After 2 days Today reminds the player to download a copy (or, as a guest, to link an email). ---------- */
+     A guest sees the reminder on Today from the first visit (link an email or download a copy); an email account
+     on this device only, after 2 days. "Later" or a downloaded copy hides it for 2 days. ---------- */
   var SAFE_DAYS = 2;
   function safeKey(){ return NS + '-safe-' + user.id; }
   function deviceOnly(){ return !!user && (user.kind === 'guest' || !A.online); }
   function safeDue(){
     if (!deviceOnly()) return false;
     var k = safeKey(), v = get(k);
-    if (!v || typeof v !== 'object' || !(v.last > 0)){ put(k, {last: Date.now()}); return false; }
+    if (!v || typeof v !== 'object' || !(v.last > 0)){
+      if (user.kind === 'guest') return true;
+      put(k, {last: Date.now()}); return false;
+    }
     return Date.now() - v.last >= SAFE_DAYS * 864e5;
   }
   function safeDone(){ if (user) put(safeKey(), {last: Date.now()}); }

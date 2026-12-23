@@ -765,7 +765,7 @@ def test_invite_link_friends_board_duel_and_bonus(browser):
     sb = store(b, f"hs-social-{b_id}")
     assert sb["invitedBy"] == a_id and sb["bonus"] == 10
     assert [f["id"] for f in sb["friends"]] == [a_id]
-    assert b.locator(".win.alert").count() == 1             # on one device: send your link back
+    assert b.locator("#friends .win.alert").count() == 1             # on one device: send your link back
     back = b.input_value("#frLink")
     # Аня adds Боря from his link; he came through her invite, so her bonus grows too
     a.fill("#frPaste", back)
@@ -775,7 +775,7 @@ def test_invite_link_friends_board_duel_and_bonus(browser):
     assert sa["bonus"] == 10 and sa["friends"][0]["inv"] is True
     assert a.locator(".board .brow").count() == 2
     assert a.input_value("#frPaste") == ""                  # the box empties after adding
-    assert a.locator(".win.alert").count() == 0             # Боря has her already: nothing to send back
+    assert a.locator("#friends .win.alert").count() == 0             # Боря has her already: nothing to send back
     assert "+10%" in a.locator("#sideStats").inner_html()   # the side panel shows the new bonus
     a.fill("#frPaste", link)                                # her own link is refused
     a.locator("[data-act='fr-add']").click()
@@ -916,7 +916,7 @@ def test_online_friends_fill_the_board_by_themselves(browser):
     b_id = uid(b)
     b.wait_for_timeout(500)
     assert server[f"users/{a_id}/friends/{b_id}"]["inv"] is True and f"users/{b_id}/friends/{a_id}" in server
-    assert b.locator(".win.alert").count() == 0             # online there is nothing to send back
+    assert b.locator("#friends .win.alert").count() == 0             # online there is nothing to send back
     # Аня opens Friends: Боря is there without any link, and her invite bonus counts
     a.locator(".seg [data-app='study']").click()
     a.locator(".seg [data-app='friends']").click()
@@ -1609,8 +1609,13 @@ def test_study_xp_full_with_timer_half_by_hand(browser):
 def test_device_only_progress_reminder(browser):
     page, errors = open_page(browser, "index.html")
     as_guest(page, name="Гость", goals=("strength", "study"), land=False)
-    assert page.locator(".tdsafe").count() == 0              # not on the first days
-    page.evaluate("u => localStorage.setItem(HS.NS + '-safe-' + u, JSON.stringify({last: Date.now() - 4 * 864e5}))", uid(page))
+    page.wait_for_selector(".tdsafe", timeout=10000)          # a guest sees it on Today from the first visit
+    assert page.locator(".tdsafe [data-act='safe-link']").count() == 1
+    page.locator(".tdsafe [data-act='safe-later']").click(); page.wait_for_timeout(300)
+    assert page.locator(".tdsafe").count() == 0
+    page.reload(); page.wait_for_selector("#bar", state="visible"); page.wait_for_timeout(800)
+    assert page.locator(".tdsafe").count() == 0              # "Later" holds for 2 days
+    page.evaluate("u => localStorage.setItem(HS.NS + '-safe-' + u, JSON.stringify({last: Date.now() - 3 * 864e5}))", uid(page))
     page.reload(); page.wait_for_selector("#bar", state="visible")
     page.wait_for_selector(".tdsafe", timeout=10000)
     assert page.locator(".tdsafe [data-act='safe-export']").count() == 1

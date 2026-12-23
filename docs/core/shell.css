@@ -311,7 +311,9 @@ iframe[hidden],.pane[hidden]{display:none}
 .tdi.done .bx{border-color:var(--ok);background:rgba(75,227,154,.16);color:var(--ok)}
 .tdi.done .tx b{color:var(--soft);text-decoration:line-through;text-decoration-color:rgba(75,227,154,.6)}
 .tdw .warn{margin:0}
-.td .tdpen,.td .tdsafe{grid-column:1 / -1}.tdsafe .row .btn{flex:1 1 auto}.tdpen .row .btn{flex:1}
+.td .tdpen,.td .tdsafe{grid-column:1 / -1}
+/* the keep-it-safe reminder: one small banner */
+.tdsafe .win-b{padding:10px 12px;gap:8px}.tdsafe p{font-size:13px;line-height:1.4}.tdsafe .row{gap:6px;flex-wrap:wrap}.tdsafe .row .btn{flex:1 1 auto;min-height:38px;padding:0 10px;font-size:13px}.tdpen .row .btn{flex:1}
 .tdw p.ok{margin:0;color:var(--ok);font-weight:700}
 .tdw .row .btn{flex:1}
 .seg button[data-app="today"][aria-selected="true"]{--c:var(--ln)}

@@ -354,6 +354,8 @@ nav.bn{grid-template-columns:repeat(5,minmax(0,1fr))}nav.bn button{font-size:12p
 .cr .ci{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#c9f6ff;background:radial-gradient(circle at 30% 25%,rgba(var(--ha,126,232,250),.32),rgba(var(--ha,126,232,250),.04) 70%);border:1px solid rgba(var(--ha,126,232,250),.45);box-shadow:0 0 16px rgba(var(--ha,126,232,250),.22),inset 0 0 10px rgba(var(--ha,126,232,250),.12)}
 .cr .ct small{display:block;color:var(--dim);font-size:13px;line-height:1.35}.cr .ct .crw{color:#9fe8f5;margin-top:2px}
 .cr .ca{grid-column:2;display:flex;gap:8px;justify-content:flex-end}
+/* the daily quest: the Done button on the right of the exercise, so more exercises fit on the screen */
+.mqr{grid-template-columns:46px minmax(0,1fr) auto}.mqr .ca{grid-column:3}.mqr .ca .btn{min-height:44px;padding:0 14px}
 .cr .tmb{display:inline-flex;align-items:center;gap:6px;border-color:rgb(var(--ha,126,232,250));color:#c9f6ff}
 .cr.dn .ct b{opacity:.55;text-decoration:line-through}.cr.dn .ci{border-color:var(--ok);color:var(--ok);box-shadow:0 0 16px rgba(75,227,154,.3)}
 .crb{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding:10px 12px;border:1px dashed rgba(var(--ha,126,232,250),.4);border-radius:10px;font-size:14px;color:var(--dim)}.crb{align-items:center}.crb span{min-width:0}.crb b{color:#9fe8f5;white-space:nowrap;flex:none}

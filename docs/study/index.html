@@ -3942,7 +3942,8 @@ function renderPenalty(){
   const pe=state.penalty.active,all=pe&&items.every(p=>state.penalty.items[p.id]);
   $('#p-penalty').innerHTML=
     (pe?'<article class="sys danger"><div class="sys-h">'+$t('Штрафное задание')+'</div><div class="sys-b"><p class="note">'+$t('Сделай штраф, когда сможешь. Сегодняшние задания открыты и без этого.')+' '+esc(penaltyReason())+'</p></div></article>'+
-      penaltyQuestHTML(false)+'<div class="btnrow"><button class="btn solid" data-act="pz-enter"'+(all?'':' disabled')+'>'+$t('Штраф выполнен')+'</button></div>':'')+
+      penaltyQuestHTML(false)+'<div class="btnrow"><button class="btn solid" data-act="pz-enter"'+(all?'':' disabled')+'>'+$t('Штраф выполнен')+'</button>'+
+      '<button class="btn" data-act="pz-skip">'+$t('Болею или травма — пропустить')+'</button></div>'+(pzAsk?'<p class="note" data-pz-ask>'+$t('Точно пропустить? Нажми ещё раз. Опыта не будет, но и штрафа тоже.')+'</p>':'')+'<p class="note">'+$t('Это не медицинский совет. Если у тебя есть болезнь или травма, сначала спроси врача. Почувствовал боль, головокружение или сильную одышку — сразу остановись.')+'</p>':'')+
     '<article class="sys danger"><div class="sys-h">'+$t('Штрафная зона')+'<span class="r">'+(state.penalty.active?$t('АКТИВНА'):left===0?$t('НЕ ГРОЗИТ'):$t('ГРОЗИТ'))+'</span></div>'+
       '<div class="pclock"><div id="pClock"></div></div>'+
       '<div class="sys-b"><div class="barmeta"><span>'+(!tasks.length?$t('На сегодня заданий нет'):left===0?$t('Все задания выполнены'):$t('Осталось заданий: ')+left+$t(' из ')+tasks.length)+$t('</span><span>до полуночи</span></div>')+
@@ -4302,6 +4303,14 @@ function penaltyToggle(id){
   if(pzPreview){const on=!pzPreview.items[id];if(on)pzPreview.items[id]=true;else delete pzPreview.items[id];Snd.play(on?'pcheck':'uncheck');renderPenaltyOverlay();return;}
   const on=!state.penalty.items[id];togglePenaltyItem(state,id,on);touch();Snd.play(on?'pcheck':'uncheck');renderPenaltyOverlay();
   const el=$('[data-act="pchk"][data-id="'+id+'"]');if(el)el.focus({preventScroll:true});
+}
+/* sick or injured: the penalty goes away after a second tap, with no XP and without counting as served */
+let pzAsk=false;
+function skipPenalty(){
+  if(!state.penalty.active)return;
+  if(!pzAsk){pzAsk=true;renderAll();return;}
+  pzAsk=false;state.penalty={active:false,forDate:null,missed:0,items:{},served:state.penalty.served||0};
+  touch();toast($t('ЗАЧИЩЕНО'),$t('Штраф снят. Выздоравливай!'),'gold');renderAll();
 }
 function enterSystem(){
   if(!penaltyItems(state).every(p=>state.penalty.items[p.id]))return;
@@ -4704,6 +4713,7 @@ document.addEventListener('click',e=>{
     case 'lv-ok':Snd.play('click');lvOk();break;
     case 'pchk':penaltyToggle(id);break;
     case 'pz-enter':enterSystem();break;
+    case 'pz-skip':skipPenalty();break;
     case 'pz-preview':Snd.play('penalty');pzPreview={items:{}};renderPenaltyOverlay();refreshMood();break;
     case 'pz-close':Snd.play('close');pzPreview=null;renderPenaltyOverlay();refreshMood();break;
     case 'ex-copy':Snd.play('click');copyExport();break;

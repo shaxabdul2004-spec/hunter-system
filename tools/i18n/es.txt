@@ -1889,3 +1889,21 @@ py1spd|Tu progreso solo se guarda en este dispositivo. Descarga una copia para n
 aufl1o|con el temporizador serían +{0}
 jo1mak|Progreso
 vlzqyh|Registro de 2 semanas
+7m6pfy|Al continuar, confirmas que tienes {0} años o más y aceptas los {1} y la {2}.
+1hl51jj|Términos de uso
+1p0nze|Política de privacidad
+1j5cojr|Informar de un problema
+1749mh1|Problema: 
+w9rt0u|¿Olvidaste la contraseña?
+aqo01c|Una cuenta de este dispositivo no se puede recuperar: aquí no hay ningún servidor que envíe un correo. Si descargaste una copia de tu progreso, crea una cuenta nueva y carga la copia en Ajustes.
+153623a|Escribe tu correo arriba y te enviaremos un enlace para crear una contraseña nueva.
+100k53h|Si esa cuenta existe, llegará a {0} un correo con un enlace para crear una contraseña nueva.
+6v23ja|Te enviamos un correo: confirma tu dirección para que cuenten las invitaciones a amigos.
+17mi8x5|Esto no es un consejo médico. Si tienes una enfermedad o una lesión, consulta primero a un médico. Si sientes dolor o mareo, para enseguida.
+1y9umvl|Política de privacidad
+16romhl|Hay una nueva versión de Hunter System.
+prk9zr|Actualizar
+1gyeb33|Enfermo o lesionado: saltar
+1lz2r3a|¿Seguro que quieres saltarlo? Toca otra vez. No ganarás XP, pero tampoco habrá castigo.
+1t4f6n9|Esto no es un consejo médico. Si tienes una enfermedad o una lesión, consulta primero a un médico. Si sientes dolor, mareo o te falta mucho el aire, para enseguida.
+15r7zs1|Castigo retirado. ¡Que te mejores!

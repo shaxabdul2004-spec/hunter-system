@@ -1889,3 +1889,21 @@ py1spd|Your progress is kept only on this device. Download a copy so you don't l
 aufl1o|with the timer it would be +{0}
 jo1mak|Progress
 vlzqyh|Log for 2 weeks
+7m6pfy|By continuing, you confirm that you are {0} or older and accept the {1} and the {2}.
+1hl51jj|Terms of Use
+1p0nze|Privacy Policy
+1j5cojr|Report a problem
+1749mh1|Problem: 
+w9rt0u|Forgot password?
+aqo01c|An account on this device can't be recovered: there is no server here to send an email. If you downloaded a copy of your progress, create a new account and load the copy in Settings.
+153623a|Type your email above and we'll send you a link to set a new password.
+100k53h|If this account exists, an email with a link to set a new password will arrive at {0}.
+6v23ja|We sent you an email: confirm your address so that your friend invites count.
+17mi8x5|This is not medical advice. If you have an illness or injury, ask a doctor first. If you feel pain or dizziness, stop right away.
+1y9umvl|Privacy Policy
+16romhl|A new version of Hunter System is out.
+prk9zr|Update
+1gyeb33|Sick or injured — skip
+1lz2r3a|Skip for sure? Tap again. You get no XP, but no penalty either.
+1t4f6n9|This is not medical advice. If you have an illness or injury, ask a doctor first. If you feel pain, dizziness or very short of breath, stop right away.
+15r7zs1|Penalty removed. Get well soon!

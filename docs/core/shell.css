@@ -312,6 +312,13 @@ iframe[hidden],.pane[hidden]{display:none}
 .tdi.done .tx b{color:var(--soft);text-decoration:line-through;text-decoration-color:rgba(75,227,154,.6)}
 .tdw .warn{margin:0}
 .td .tdpen,.td .tdsafe{grid-column:1 / -1}
+/* sign-in: the age, terms and privacy line; Forgot password */
+.note.legal{font-size:12.5px;line-height:1.5;margin-top:4px}.note.legal a,.sec .note a{color:var(--acc2,#7fdcff)}
+.linkbtn{align-self:flex-start;background:none;border:0;padding:6px 0;color:var(--acc2,#7fdcff);font:600 14px/1.3 inherit;text-decoration:underline;cursor:pointer}
+.note.safe{color:#ffd58a}
+/* a new version is ready */
+.updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav,62px) + 12px + env(safe-area-inset-bottom));z-index:200;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);padding:10px 12px 10px 16px;border-radius:12px;border:1px solid rgba(var(--ha,79,216,255),.55);background:rgba(4,10,28,.96);box-shadow:0 8px 30px rgba(0,0,0,.5);font-size:14px}
+.updbar .btn{min-height:38px;padding:0 14px}
 /* the keep-it-safe reminder: one small banner */
 .tdsafe .win-b{padding:10px 12px;gap:8px}.tdsafe p{font-size:13px;line-height:1.4}.tdsafe .row{gap:6px;flex-wrap:wrap}.tdsafe .row .btn{flex:1 1 auto;min-height:38px;padding:0 10px;font-size:13px}.tdpen .row .btn{flex:1}
 .tdw p.ok{margin:0;color:var(--ok);font-weight:700}

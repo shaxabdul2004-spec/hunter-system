@@ -47,8 +47,9 @@ def _close_windows():
             pass
 
 
-def open_page(browser, rel, viewport=PHONE, locale="ru-RU", query=""):
-    ctx = browser.new_context(viewport=viewport, has_touch=True, locale=locale)  # fresh storage
+def open_page(browser, rel, viewport=PHONE, locale="ru-RU", query="", tz=None):
+    extra = {"timezone_id": tz} if tz else {}
+    ctx = browser.new_context(viewport=viewport, has_touch=True, locale=locale, **extra)  # fresh storage
     _contexts.append(ctx)
     page = ctx.new_page()
     errors = []
@@ -838,11 +839,14 @@ export class GoogleAuthProvider {}
 export class GithubAuthProvider {}
 export class OAuthProvider { addScope(){} }
 export const EmailAuthProvider = {credential(){ return {}; }};
+export async function sendPasswordResetEmail(a, mail){ window.__reset = mail; }
+export async function sendEmailVerification(u){ window.__verify = (window.__verify || 0) + 1; }
 export const signInWithPopup = no, signInWithRedirect = no, createUserWithEmailAndPassword = no, signInWithEmailAndPassword = no, linkWithCredential = no;
 """
 FAKE_FS = r"""
 const call = (op, path, data) => window.__fs(op, path, data === undefined ? null : data);
 export function getFirestore(){ return {}; }
+export function serverTimestamp(){ return Date.now(); }
 export function doc(db, ...p){ return {path: p.join('/'), id: p[p.length - 1]}; }
 export function collection(db, ...p){ return {path: p.join('/')}; }
 export async function getDoc(r){ const d = await call('get', r.path); return {exists: () => d != null, data: () => d, id: r.id, ref: r}; }
@@ -889,6 +893,7 @@ def online_window(browser, server):
         return route.fulfill(status=200, body=f.read_bytes(), headers={"Content-Type": TYPES.get(f.suffix, "application/octet-stream")})
 
     ctx.expose_binding("__fs", fs)
+    ctx.add_init_script("window.__hsCardGap = 0")
     ctx.route("http://hunter.test/**", serve)
     ctx.route("https://www.gstatic.com/firebasejs/**", serve)
     ctx.route("https://fonts.googleapis.com/**", lambda r: r.fulfill(status=200, body="", headers={"Content-Type": "text/css"}))
@@ -915,8 +920,27 @@ def test_online_friends_fill_the_board_by_themselves(browser):
     b.wait_for_selector("#friends:not([hidden]) .board")
     b_id = uid(b)
     b.wait_for_timeout(500)
-    assert server[f"users/{a_id}/friends/{b_id}"]["inv"] is True and f"users/{b_id}/friends/{a_id}" in server
+    # a guest can't count as an invite: the friendship is there, the invite bonus for Аня is not (yet)
+    assert server[f"users/{a_id}/friends/{b_id}"]["inv"] is False and f"users/{b_id}/friends/{a_id}" in server
+    assert f"invites/{b_id}" not in server
     assert b.locator("#friends .win.alert").count() == 0             # online there is nothing to send back
+    # the board reads the checked numbers stored next to the card
+    card = server[f"cards/{b_id}"]
+    assert all(isinstance(card[k], int) for k in ("wx", "wt", "st", "tx")) and card["vf"] is False
+    # Боря confirms his email: the invite now counts, once, for Аня only
+    b.evaluate("() => { const k = 'fake-firebase-user', u = JSON.parse(localStorage.getItem(k)); u.isAnonymous = false; u.emailVerified = true; u.email = 'b@example.com'; localStorage.setItem(k, JSON.stringify(u)); }")
+    b.reload()
+    b.wait_for_selector("#bar")
+    b.locator(".seg [data-app='friends']").click()
+    b.wait_for_function("() => true")
+    for _ in range(40):
+        if server.get(f"users/{a_id}/friends/{b_id}", {}).get("inv"):
+            break
+        b.wait_for_timeout(250)
+    assert server[f"users/{a_id}/friends/{b_id}"]["inv"] is True
+    assert server[f"invites/{b_id}"]["to"] == a_id
+    b.wait_for_timeout(500)
+    assert server[f"cards/{b_id}"]["vf"] is True
     # Аня opens Friends: Боря is there without any link, and her invite bonus counts
     a.locator(".seg [data-app='study']").click()
     a.locator(".seg [data-app='friends']").click()
@@ -1723,4 +1747,129 @@ def test_workouts_shop_has_no_skins_and_bought_skins_give_mana_back(browser):
         return {stones: a.stones, skins: a.skins, skin: a.skin, again: b.stones, html: document.documentElement.dataset.skin} }""")
     assert r["stones"] == 5 + 650 + 450 and r["again"] == r["stones"]
     assert r["skins"] == ["ice"] and r["skin"] == "ice" and r["html"] == "ice"
+    assert errors == []
+
+
+# ---------- before launch: legal, safety, feedback, time zones ----------
+def test_sign_in_shows_age_terms_privacy_and_forgot_password(browser):
+    page, errors = open_page(browser, "index.html")
+    note = page.locator("#authCard .note.legal")
+    assert "13" in note.inner_text()
+    hrefs = [a.get_attribute("href") for a in note.locator("a").all()]
+    assert any(h.startswith("terms.html") for h in hrefs) and any(h.startswith("privacy.html") for h in hrefs)
+    assert any(h.startswith("https://github.com/shaxabdul2004-spec/hunter-system/issues/new") for h in hrefs)
+    # the pages exist in all five languages and open in the chosen one
+    for name in ("privacy", "terms"):
+        doc = (DOCS / f"{name}.html").read_text(encoding="utf-8")
+        assert all(f'data-l="{l}"' in doc for l in ("ru", "en", "es", "zh", "hi")) and "13" in doc
+    legal, legal_errors = open_page(browser, "terms.html", query="?lang=en")
+    shown = legal.locator("article:visible")
+    assert shown.count() == 1 and not CYRILLIC.search(shown.inner_text())
+    assert "medical" in shown.inner_text().lower()
+    # forgot password: an account on this device has no server to send an email, and says so
+    email_form(page, "login")
+    page.locator("[data-act='forgot']").click()
+    assert "нельзя восстановить" in msg(page)
+    # the profile remembers that the terms were accepted, and Settings has feedback and both pages
+    page.reload(); page.wait_for_selector("#authCard")           # back to the first sign-in screen
+    as_guest(page, name="Тест")
+    terms = store(page, f"hs-profile-{uid(page)}")["terms"]
+    assert terms["age"] == 13 and terms["at"] > 0
+    settings(page)
+    assert page.locator("#settings [data-act='feedback']").count() == 1
+    assert page.locator("#settings a[href^='privacy.html']").count() == 1 and page.locator("#settings a[href^='terms.html']").count() == 1
+    assert errors == [] and legal_errors == []
+
+
+def test_online_forgot_password_sends_the_email(browser):
+    server = {}
+    page, errors = online_window(browser, server)
+    page.goto("http://hunter.test/index.html")
+    page.wait_for_selector("#authCard")
+    email_form(page, "login")
+    page.locator("[data-act='forgot']").click()
+    assert "почту" in msg(page)                                  # no email typed yet
+    page.fill("#eMail", "who@example.com")
+    page.locator("[data-act='forgot']").click()
+    assert "who@example.com" in msg(page)
+    assert page.evaluate("() => window.__reset") == "who@example.com"
+    assert errors == []
+
+
+def test_workout_safety_note_sick_skip_and_live_time_left(browser):
+    page, errors = open_page(browser, "index.html")
+    as_guest(page, name="Воин", goals=("strength",), push=8)
+    set_rest(page, [])
+    page.reload(); page.wait_for_selector("#bar", state="visible"); page.wait_for_timeout(1200)
+    wf = open_part(page, "workout")
+    wgo(wf, "quest")
+    wf.wait_for_selector(".mq .lft")
+    assert "медицинский совет" in wf.locator(".mq .safe").inner_text()
+    # "Left" counts down by itself, without a new render
+    wf.evaluate("() => document.querySelectorAll('.lft').forEach(e => e.textContent = 'x')")
+    wf.wait_for_timeout(1600)
+    assert wf.locator(".mq .lft").first.inner_text() not in ("x", "")
+    assert wf.locator(".mq .lft").first.inner_text() == wf.evaluate("() => untilMidS()")
+    # sick or injured: two taps clear the penalty, with no XP
+    key = f"{WORKOUT_KEY}:{uid(page)}"
+    xp = part(page, "workout")["totalXp"]
+    page.evaluate("""k => { const s = JSON.parse(localStorage.getItem(k)); s.penalty = {tasks: [{n: 'Отжимания', t: 6, p: 0, st: 'str'}]};
+        s.updated = Date.now(); localStorage.setItem(k, JSON.stringify(s)); }""", key)
+    page.reload(); page.wait_for_selector("#bar", state="visible"); page.wait_for_timeout(1200)
+    wf = open_part(page, "workout")
+    wgo(wf, "quest")
+    wf.locator("[data-a='go'][data-x='penalty']").click(force=True); wf.wait_for_timeout(300)
+    assert "медицинский совет" in wf.locator(".win.red .safe").last.inner_text()
+    wf.locator("[data-a='penSkip']").click()
+    assert "Нажми ещё раз" in wf.locator("body").inner_text()
+    assert part(page, "workout").get("penalty")
+    wf.locator("[data-a='penSkip']").click()
+    wf.wait_for_timeout(400)
+    w = part(page, "workout")
+    assert not w.get("penalty") and w["totalXp"] == xp and w["penSkipped"] == 1
+    assert errors == []
+
+
+def test_study_penalty_can_be_skipped_when_sick(browser):
+    page, errors = open_page(browser, "study/index.html")
+    close_popups(page)
+    page.evaluate(f"""() => {{ const s = JSON.parse(localStorage.getItem('{STUDY_KEY}')), d = new Date(); d.setDate(d.getDate() - 1);
+        s.penalty = {{active: true, forDate: d.toISOString().slice(0, 10), missed: 1, items: {{}}, served: 0}}; s.intro = true; s.seenV = 2;
+        localStorage.setItem('{STUDY_KEY}', JSON.stringify(s)); }}""")
+    page.reload(); page.wait_for_timeout(1200)
+    close_popups(page)
+    xp = store(page, STUDY_KEY)["xp"]
+    go(page, "tasks")
+    page.locator("#p-tasks [data-act='tab'][data-tab='penalty']").click()
+    page.wait_for_timeout(300)
+    assert "медицинский совет" in page.locator("#p-penalty").inner_text()
+    page.locator("#p-penalty [data-act='pz-skip']").click()
+    page.wait_for_selector("#p-penalty [data-pz-ask]")
+    page.locator("#p-penalty [data-act='pz-skip']").click()
+    page.wait_for_timeout(400)
+    s = store(page, STUDY_KEY)
+    assert s["penalty"]["active"] is False and s["penalty"]["served"] == 0 and s["xp"] == xp
+    assert errors == []
+
+
+@pytest.mark.parametrize("tz", ["Pacific/Kiritimati", "Pacific/Pago_Pago"])
+def test_days_and_friend_weeks_follow_the_local_time_zone(browser, tz):
+    """UTC+14 and UTC-11: the day and the week start at the player's own midnight, and a friend's
+    numbers from an older week count as 0 on this week's board."""
+    from zoneinfo import ZoneInfo
+    page, errors = open_page(browser, "index.html", tz=tz)
+    as_guest(page, name="Тест")
+    now = datetime.datetime.now(ZoneInfo(tz))
+    assert today_key(page) == now.strftime("%Y-%m-%d")
+    st = page.evaluate("id => HS.social.stats(id)", uid(page))
+    monday = (now - datetime.timedelta(days=now.weekday())).strftime("%Y-%m-%d")
+    assert st["wk"] == monday
+    old = (now - datetime.timedelta(days=now.weekday() + 7)).strftime("%Y-%m-%d")
+    page.evaluate("""([id, wk, old]) => { const s = HS.social.load(id);
+        const c = (fid, w, wx) => ({id: fid, card: {v: 1, id: fid, n: fid, a: '', wk: w, wx: wx, wt: 3, st: 2, tx: 9000, at: Date.now(), inv: ''}, since: Date.now(), inv: false, owe: false});
+        s.friends = [c('fresh1', wk, 555), c('stale1', old, 777)]; HS.social.save(id, s); }""", [uid(page), monday, old])
+    page.locator(".seg [data-app='friends']").click()
+    page.wait_for_selector(".brow[data-id='stale1']")
+    assert "555" in page.locator(".brow[data-id='fresh1']").inner_text()
+    assert "777" not in page.locator(".brow[data-id='stale1']").inner_text()
     assert errors == []

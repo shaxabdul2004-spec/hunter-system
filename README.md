@@ -34,6 +34,12 @@ The ready-made flashcard decks are in Russian (see below). In the other language
 
 Each account has its own progress, profile and plan. Several people can use the same device.
 
+You must be **13 or older** to use Hunter System (in the EU and UK, under 16 only with a parent's permission). The sign-in screen links the [Terms of Use](docs/terms.html) and the [Privacy Policy](docs/privacy.html), in all five languages; the profile remembers when they were accepted.
+
+**Forgot your password?** The sign-in form has a **Forgot password?** link. With online accounts it sends a reset email. An account kept only on this device can't be recovered, because there is no server to send the email, and the link says so.
+
+**Health and safety.** The workouts are general exercise suggestions, not medical advice. If you have an illness or injury, ask a doctor first, and stop at once if you feel pain or dizziness. The plan screen and each day's workout say this too.
+
 ## Friends
 
 - **Invite.** Friends → **Invite** shares your link (or **Copy** it). Whoever opens it sees that you invited them.
@@ -60,6 +66,7 @@ Tap your avatar (top left on a phone, in the side panel on a laptop). Settings h
 - **Study.** The default focus timer (25 + 5 to start with, or 50 + 10, or 30 minutes) and new flashcards per day. You can also switch a block's timer in Tasks at any moment, even while it runs: the time already done is kept.
 - **Data.** Download or load a backup file, or reset progress (the profile and plan stay).
 - **Account.** Log out, or delete the account and all its data.
+- **About.** **Report a problem** opens a new GitHub issue with the app version, language, screen size and browser already filled in (nothing personal). The Privacy Policy and Terms are linked here too.
 
 Both parts also open these Settings from their own menus.
 
@@ -78,6 +85,13 @@ The same rule in both parts. Miss a day's quest and that part gives you a **pena
 - **Study:** two extra focus blocks.
 - **Workouts:** half of the missed day's exercises. No XP for the penalty, and the streak starts again.
 - Rest days and your **first 3 days** are never punished.
+- **Sick or injured?** Both penalties have a **Sick or injured — skip** button. Tap it twice and the penalty is gone, with no XP. Rest first.
+
+Days end at **your own midnight**, in your phone's time zone, and weeks start on Monday. On the friends board, numbers from an older week count as 0 until that friend plays this week. Workouts' **Time left** chip counts down live.
+
+## Updates
+
+The app works offline once it has been opened. When a new version is published, the page shows **A new version of Hunter System is out** with an **Update** button; tapping it reloads into the new version. Nothing you have saved is lost.
 
 ## Unlocks in Workouts
 
@@ -166,34 +180,75 @@ Sign-in with Google, Apple or GitHub, and syncing between devices, need a free [
    rules_version = '2';
    service cloud.firestore {
      match /databases/{database}/documents {
+       function signedIn() { return request.auth != null; }
+       function verified() { return request.auth.token.email_verified == true; }
+
        match /users/{uid}/data/{doc} {
-         allow read, delete: if request.auth != null && request.auth.uid == uid;
-         allow create, update: if request.auth != null && request.auth.uid == uid
+         allow read, delete: if signedIn() && request.auth.uid == uid;
+         allow create, update: if signedIn() && request.auth.uid == uid
            && doc in ['profile', 'study', 'workout']
            && request.resource.data.keys().hasOnly(['json', 'at'])
            && request.resource.data.json is string
            && request.resource.data.json.size() < 900000;
        }
-       match /cards/{uid} {
-         allow read: if request.auth != null;
-         allow delete: if request.auth != null && request.auth.uid == uid;
-         allow create, update: if request.auth != null && request.auth.uid == uid
-           && request.resource.data.keys().hasOnly(['json', 'at'])
-           && request.resource.data.json is string
-           && request.resource.data.json.size() < 40000;
+
+       // The friend card. The board reads wx, wt, st and tx from these checked fields,
+       // not from the text in json, so a changed number in the page is refused here.
+       function cardOk(d) {
+         return d.keys().hasOnly(['json', 'at', 'ts', 'wx', 'wt', 'st', 'tx', 'vf'])
+           && d.keys().hasAll(['json', 'at', 'ts', 'wx', 'wt', 'st', 'tx', 'vf'])
+           && d.json is string && d.json.size() < 40000
+           && d.at is int
+           && d.ts == request.time
+           && d.wx is int && d.wx >= 0 && d.wx <= 25000
+           && d.wt is int && d.wt >= 0 && d.wt <= 14
+           && d.st is int && d.st >= 0
+           && d.tx is int && d.tx >= d.wx
+           && d.vf == (verified() && request.auth.token.firebase.sign_in_provider != 'anonymous');
        }
+       // XP may grow by at most 3000 at once plus 1200 an hour, the streak by one a day.
+       function growthOk(n, o) {
+         return !('ts' in o)
+           || (request.time > o.ts + duration.value(20, 's')
+               && n.tx <= o.tx + 3000 + (request.time.toMillis() - o.ts.toMillis()) / 3000
+               && n.st <= o.st + 1 + (request.time.toMillis() - o.ts.toMillis()) / 86400000);
+       }
+       match /cards/{uid} {
+         allow read: if signedIn();
+         allow delete: if signedIn() && request.auth.uid == uid;
+         allow create: if signedIn() && request.auth.uid == uid
+           && cardOk(request.resource.data)
+           && request.resource.data.tx <= 300000 && request.resource.data.st <= 400;
+         allow update: if signedIn() && request.auth.uid == uid
+           && cardOk(request.resource.data) && growthOk(request.resource.data, resource.data);
+       }
+
+       // Each confirmed account can be counted as an invite once, for one friend only.
+       match /invites/{uid} {
+         allow read: if signedIn() && request.auth.uid == uid;
+         allow create: if signedIn() && request.auth.uid == uid && verified()
+           && request.auth.token.firebase.sign_in_provider != 'anonymous'
+           && request.resource.data.keys().hasOnly(['to', 'at'])
+           && request.resource.data.to is string && request.resource.data.to != uid;
+       }
+
        match /users/{uid}/friends/{fid} {
-         allow read: if request.auth != null && request.auth.uid == uid;
-         allow delete: if request.auth != null && (request.auth.uid == uid || request.auth.uid == fid);
-         allow create, update: if request.auth != null && (request.auth.uid == uid || request.auth.uid == fid)
+         allow read: if signedIn() && request.auth.uid == uid;
+         allow delete: if signedIn() && (request.auth.uid == uid || request.auth.uid == fid);
+         allow create, update: if signedIn() && (request.auth.uid == uid || request.auth.uid == fid)
            && request.resource.data.keys().hasOnly(['at', 'by', 'inv'])
            && request.resource.data.by == request.auth.uid
-           && request.resource.data.inv is bool;
+           && request.resource.data.inv is bool
+           && (request.resource.data.inv == false
+               || (request.auth.uid == fid && verified()
+                   && get(/databases/$(database)/documents/invites/$(fid)).data.to == uid));
        }
      }
    }
    ```
 
+   What these rules protect, and what they can't: a player can't write other people's data, can't give themself a huge XP number or a long streak at once, and can't fake invites from made-up or guest accounts, because an invite counts only from a confirmed email, once per account. They can't stop a patient cheater who raises their numbers slowly, a little at a time, because the game runs on the player's own device. Stopping that would need the server to check each finished task (Cloud Functions, a paid Firebase plan). The `invites` record keeps only two random account ids and stays after an account is deleted, so the same email can't be used to claim a second invite.
+   Also, in **Authentication → Templates**, you can change the language and text of the confirmation and password reset emails.
 5. Open **Project settings** (⚙) → **Your apps** → the web icon `</>`, register the app, and copy the values from `firebaseConfig`.
 6. Paste them into `docs/core/firebase-config.js` in place of `null`:
 
@@ -259,6 +314,7 @@ The tests open every page in a real browser (Chromium, phone-sized) and fail on 
 - **The two parts:** every tab, a custom plan, past days and old saves keeping their plan, decks (create, edit, hide, delete), and switching the focus timer while it runs.
 - **Phones and files:** nothing scrolls sideways on a 360 px phone (also in Spanish and Hindi), and the phone-install and offline files are complete.
 - **Changing the language** keeps everything typed so far (sign-in form, questions, open Settings).
+- **Before launch:** the age, Terms and Privacy links on the sign-in screen (and both pages in every language), Forgot password on this device and online, the feedback button, the safety notes, skipping a penalty when sick in both parts, the live **Time left** chip, guests not counting as invites, a confirmed email counting once, the checked numbers on the friend card, and days and friend weeks in the UTC+14 and UTC−11 time zones.
 
 GitHub Actions runs them on every push.
 
@@ -284,4 +340,4 @@ tests/                browser tests
 
 Code: MIT, see [LICENSE](LICENSE). The artwork is **not** covered by the MIT licence; see the LICENSE file.
 
-Most pictures are original to this project. The logo (`docs/core/logo.webp` and the app icons) and the Shadow Hunter pictures (`docs/core/hunter/`) are original AI-generated art made for this project. The gate pictures (`docs/core/gates/`), the other heroes (`docs/core/heroes/`) and the rank emblems (`docs/core/ranks/`) are AI-generated fan art in the style of *Solo Leveling*; this is a non-commercial fan project, not affiliated with or endorsed by the creators or publishers of *Solo Leveling*.
+All pictures are original AI-generated art made by the author for this project: the logo (`docs/core/logo.webp` and the app icons), the Shadow Hunter pictures (`docs/core/hunter/`), the gates (`docs/core/gates/`), the other heroes (`docs/core/heroes/`) and the rank emblems (`docs/core/ranks/`). All sounds are made by the code with the Web Audio API; no recorded sound files are used.

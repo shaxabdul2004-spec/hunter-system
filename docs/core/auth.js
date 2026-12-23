@@ -125,6 +125,7 @@
       if (kind === 'apple'){ var p = new A.OAuthProvider('apple.com'); p.addScope('email'); p.addScope('name'); return p; }
       throw err('failed');
     }
+    var cardLast = 0, cardWait = null, cardNext = null;
     var fb = {
       online: true,
       current: function(){
@@ -139,8 +140,17 @@
         email = cleanEmail(email);
         if (!emailOk(email)) return Promise.reject(err('bad-email'));
         return load().then(function(){ return mods.auth.createUserWithEmailAndPassword(auth, email, pass); })
-          .then(function(c){ return (name ? mods.auth.updateProfile(c.user, {displayName: cleanName(name)}) : Promise.resolve()).then(function(){ return pub(c.user); }); }, mapErr);
+          .then(function(c){
+            if (mods.auth.sendEmailVerification) mods.auth.sendEmailVerification(c.user).catch(function(){});
+            return (name ? mods.auth.updateProfile(c.user, {displayName: cleanName(name)}) : Promise.resolve()).then(function(){ return pub(c.user); });
+          }, mapErr);
       },
+      reset: function(email){
+        return load().then(function(){ return mods.auth.sendPasswordResetEmail(auth, cleanEmail(email)); })
+          .catch(function(e){ if (String(e && e.code).indexOf('user-not-found') >= 0) return; mapErr(e); });   /* never tell whether an account exists */
+      },
+      /* a confirmed email (Google accounts are confirmed already); guests never are */
+      verified: function(){ return !!(auth && auth.currentUser && auth.currentUser.emailVerified && !auth.currentUser.isAnonymous); },
       login: function(email, pass){
         return load().then(function(){ return mods.auth.signInWithEmailAndPassword(auth, cleanEmail(email), pass); }).then(function(c){ return pub(c.user); }, mapErr);
       },
@@ -187,7 +197,21 @@
          Adding a friend writes both lists (the rules allow a player to add themself to someone's list);
          inv = true with by = the friend means the friend joined through this player's invite. */
       cardPut: function(uid, json){
-        return load().then(function(){ return mods.fs.setDoc(mods.fs.doc(db, 'cards', uid), {json: json, at: Date.now()}); });
+        /* the server accepts a card at most every 20 s: a newer one waits and only the latest is sent */
+        var gap = (typeof window.__hsCardGap === 'number' ? window.__hsCardGap : 21000) - (Date.now() - cardLast);   /* tests set 0 */
+        if (gap > 0){
+          cardNext = [uid, json];
+          if (!cardWait) cardWait = setTimeout(function(){ cardWait = null; var x = cardNext; cardNext = null; if (x) fb.cardPut(x[0], x[1]).catch(function(){}); }, gap);
+          return Promise.resolve();
+        }
+        cardLast = Date.now();
+        return load().then(function(){
+          var c = {}; try{ c = JSON.parse(json) || {}; }catch(e){}
+          var n = function(v, max){ v = Math.round(+v || 0); return v < 0 ? 0 : v > max ? max : v; };
+          var u = auth.currentUser;
+          return mods.fs.setDoc(mods.fs.doc(db, 'cards', uid), {json: json, at: Date.now(), ts: mods.fs.serverTimestamp(),
+            wx: Math.min(n(c.wx, 25000), n(c.tx, 1e10)), wt: n(c.wt, 14), st: n(c.st, 1e6), tx: n(c.tx, 1e10), vf: !!(u && u.emailVerified && !u.isAnonymous)});
+        });
       },
       cardGet: function(fid){
         return load().then(function(){ return mods.fs.getDoc(mods.fs.doc(db, 'cards', fid)); })
@@ -202,11 +226,16 @@
       },
       friendAdd: function(uid, fid, inv){
         return load().then(function(){
-          var at = Date.now(), mine = mods.fs.doc(db, 'users', uid, 'friends', fid);
-          return mods.fs.getDoc(mine).then(function(s){
+          var at = Date.now(), mine = mods.fs.doc(db, 'users', uid, 'friends', fid), ref = mods.fs.doc(db, 'invites', uid);
+          /* an invite counts once per confirmed account, for one friend only: invites/{uid} is written once and never changed */
+          var claim = !(inv && fb.verified()) ? Promise.resolve(false) : mods.fs.getDoc(ref).then(function(s){
+            if (s.exists()) return (s.data() || {}).to === fid;
+            return mods.fs.setDoc(ref, {to: fid, at: at}).then(function(){ return true; });
+          }).catch(function(){ return false; });
+          return Promise.all([mods.fs.getDoc(mine), claim]).then(function(r){
             return Promise.all([
-              s.exists() ? null : mods.fs.setDoc(mine, {at: at, by: uid, inv: false}),
-              mods.fs.setDoc(mods.fs.doc(db, 'users', fid, 'friends', uid), {at: at, by: uid, inv: !!inv})
+              r[0].exists() ? null : mods.fs.setDoc(mine, {at: at, by: uid, inv: false}),
+              mods.fs.setDoc(mods.fs.doc(db, 'users', fid, 'friends', uid), {at: at, by: uid, inv: r[1]})
             ]);
           });
         });

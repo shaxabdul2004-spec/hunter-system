@@ -7,7 +7,23 @@
   var BASES = {study: 'hunter-system-v1', workout: 'sys-train-v1'};
   var APPS = ['study', 'workout'], VIEWS = ['today', 'study', 'workout', 'friends', 'ach'], NAV = ['today', 'study', 'workout', 'friends'];   /* Achievements opens from the profile */
   var KEY_APP = NS + '-app', KEY_LEGACY = NS + '-legacy-claimed';
-  var VERSION = '2.0';
+  var VERSION = '2.1';
+  var ISSUES = 'https://github.com/shaxabdul2004-spec/hunter-system/issues';
+  var MIN_AGE = 13;
+  /* Privacy Policy and Terms (docs/privacy.html, docs/terms.html), in the reader's language */
+  function legalLink(file, text){ return '<a href="' + file + '?lang=' + HS.lang + '" target="_blank" rel="noopener">' + esc(text) + '</a>'; }
+  function legalNote(){
+    return '<p class="note legal">' + esc(T('Продолжая, ты подтверждаешь, что тебе {0} лет или больше, и принимаешь {1} и {2}.', MIN_AGE, '\u0001', '\u0002'))
+      .replace('\u0001', legalLink('terms.html', T('Условия использования'))).replace('\u0002', legalLink('privacy.html', T('Политику конфиденциальности'))) +
+      ' <a href="' + feedbackUrl() + '" target="_blank" rel="noopener">' + esc(T('Сообщить о проблеме')) + '</a></p>';
+  }
+  /* the feedback button: a new GitHub issue with the app's version, language and screen filled in (no personal data) */
+  function feedbackUrl(){
+    var body = 'App: Hunter System ' + VERSION + '\nLanguage: ' + HS.lang + '\nScreen: ' + innerWidth + 'x' + innerHeight +
+      '\nBrowser: ' + navigator.userAgent + '\nAccounts: ' + (A.online ? 'online' : 'this device') +
+      '\n\nWhat happened:\n\n\nWhat did you expect:\n\n\nSteps to repeat it:\n1.\n';
+    return ISSUES + '/new?title=' + encodeURIComponent(T('Проблема: ')) + '&body=' + encodeURIComponent(body);
+  }
 
   var $ = function(s, r){ return (r || document).querySelector(s); };
   var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -107,6 +123,7 @@
         '<div class="fld"><label for="ePass">' + T('Пароль') + '</label><input type="password" id="ePass" maxlength="128" autocomplete="' + (reg ? 'new-password' : 'current-password') + '"></div>' +
         (reg ? '<div class="fld"><label for="ePass2">' + T('Повтори пароль') + '</label><input type="password" id="ePass2" maxlength="128" autocomplete="new-password"></div>' : '') +
         '<button class="btn solid" type="submit" id="eGo">' + (reg ? T('Создать аккаунт') : T('Войти')) + '</button></form>' +
+        (reg ? '' : '<button class="linkbtn" data-act="forgot">' + T('Забыли пароль?') + '</button>') +
         '<p class="note">' + (online ? T('Пароль хранится у Firebase (Google), мы его не видим.') : T('Аккаунт хранится на этом устройстве. Пароль сохраняется только в виде защищённого хеша.')) + '</p>';
     } else {
       body = '<h2>' + T('Вход в систему') + '</h2><p class="sub">' + T('Выбери способ входа. Цель, план и прогресс будут привязаны к аккаунту.') + '</p>' +
@@ -126,12 +143,21 @@
     showScreen('<div class="wrap auth"><div class="topline"><span class="sysmark">' + MARK + '<span translate="no">Hunter <b>System</b></span></span>' + langSelect() + '</div>' +
       '<div class="auth-grid"><div class="hero"><div class="logo"><svg class="bigmk" aria-hidden="true"><use href="#hs-mark"/></svg><small>' + T('Пробуждение игрока') + '</small><b translate="no">HUNTER <br>SYSTEM</b><span>' + T('Учёба и тренировки как в игре: квесты, опыт, ранги') + '</span></div>' +
       '<ul class="feats">' + feats.map(function(f){ return '<li><i aria-hidden="true">' + f[0] + '</i><span><b>' + esc(f[1]) + '</b><small>' + esc(f[2]) + '</small></span></li>'; }).join('') + '</ul></div>' +
-      '<div class="authcol">' + invite + '<div class="card stack" id="authCard"><div class="sys-title"><i aria-hidden="true">!</i>' + T('Уведомление') + '</div>' + body + '<div class="msg" id="aMsg" role="alert"></div></div></div></div></div>');
+      '<div class="authcol">' + invite + '<div class="card stack" id="authCard"><div class="sys-title"><i aria-hidden="true">!</i>' + T('Уведомление') + '</div>' + body + '<div class="msg" id="aMsg" role="alert"></div>' + legalNote() + '</div></div></div></div>');
     var f = $('#eForm');
     if (f){ f.addEventListener('submit', function(e){ e.preventDefault(); emailGo(); }); var first = $('#eName') || $('#eMail'); if (first) first.focus({preventScroll: true}); }
   }
   var MARK = '<svg class="mk" aria-hidden="true"><use href="#hs-mark"/></svg>';   /* the logo, drawn once in index.html */
   function lockAuth(on){ $$('#authCard button').forEach(function(b){ b.disabled = on; }); }
+  /* "Forgot password?": online accounts get a reset email; an account on this device has no server to send one */
+  function forgot(){
+    if (!A.reset){ setMsg('aMsg', T('Аккаунт на этом устройстве нельзя восстановить: здесь нет сервера, который пришлёт письмо. Если ты скачивал копию прогресса, создай новый аккаунт и загрузи её в Настройках.'), 'bad'); return; }
+    var mail = $('#eMail').value;
+    if (!A.emailOk(mail)){ setMsg('aMsg', T('Впиши свою почту выше, и мы пришлём ссылку для нового пароля.'), 'bad'); $('#eMail').focus(); return; }
+    setMsg('aMsg', T('Проверяю…'));
+    A.reset(mail).then(function(){ setMsg('aMsg', T('Если такой аккаунт есть, на {0} придёт письмо со ссылкой для нового пароля.', mail), 'good'); })
+      .catch(function(e){ setMsg('aMsg', errText(e && e.code), 'bad'); });
+  }
   function emailGo(){
     var reg = emailTab === 'register', mail = $('#eMail').value, pass = $('#ePass').value;
     if (!A.emailOk(mail)){ setMsg('aMsg', errText('bad-email'), 'bad'); $('#eMail').focus(); return; }
@@ -139,7 +165,10 @@
     if (reg && pass !== $('#ePass2').value){ setMsg('aMsg', errText('mismatch'), 'bad'); $('#ePass2').focus(); return; }
     lockAuth(true); setMsg('aMsg', T('Проверяю…'));
     var p = reg ? A.register(mail, pass, $('#eName').value) : A.login(mail, pass);
-    p.then(function(u){ enter(u, reg ? A.cleanName($('#eName') ? $('#eName').value : '') : ''); })
+    p.then(function(u){
+      if (reg && A.online) toast(T('Мы отправили письмо: подтверди почту, чтобы засчитывались приглашения друзей.'));
+      enter(u, reg ? A.cleanName($('#eName') ? $('#eName').value : '') : '');
+    })
      .catch(function(e){ lockAuth(false); setMsg('aMsg', errText(e && e.code), 'bad'); });
   }
 
@@ -565,7 +594,8 @@
       var hasStudy = res.studyBlocksWeek > 0;
       body = '<div><div class="lb">' + T('Дни тренировок') + '</div>' + days + '</div>' +
         '<div><div class="lb">' + T('Сколько всего за тренировочный день: сейчас → к сроку') + '</div><div class="plist">' + rows + '</div>' +
-        '<p class="note">' + esc(T('Это сумма за весь день, а не за один раз: раздели её на подходы с отдыхом 1–2 минуты между ними.')) + '</p></div>' + warn +
+        '<p class="note">' + esc(T('Это сумма за весь день, а не за один раз: раздели её на подходы с отдыхом 1–2 минуты между ними.')) + '</p>' +
+        '<p class="note safe">' + esc(T('Это не медицинский совет. Если есть болезни или травмы, сначала посоветуйся с врачом. Почувствовал боль или головокружение — сразу остановись.')) + '</p></div>' + warn +
         (hasStudy ? '<div><div class="lb">' + T('Учебные блоки по дням (по 30 минут)') + '</div>' + wk +
           (draft.goals.indexOf('study') >= 0 ? '<p class="note">' + esc(T('Пн–пт: {0} ч в день, как ты выбрал. Суббота легче (около 60%), воскресенье — отдых и прогулка, чтобы не выгореть. Блоки любого дня можно поменять в «Изменить план».', HS.num(draft.study.hours))) + '</p>' : '') +
           '</div>' : '') +
@@ -599,7 +629,7 @@
   function finishQuestions(){
     var res = draft._res || P.makePlan(fitProfile(), today());
     var first = !profile || !profile.done;
-    profile = Object.assign({v: 1}, res.profile, {name: draft.name, avatar: draft.avatar || '', avatarSm: draft.avatarSm || '', hero: draft.hero || 'shadow', done: true, planStart: today(), deadline: res.deadline, created: (profile && profile.created) || Date.now()});
+    profile = Object.assign({v: 1}, res.profile, {name: draft.name, avatar: draft.avatar || '', avatarSm: draft.avatarSm || '', hero: draft.hero || 'shadow', done: true, terms: (profile && profile.terms) || {age: MIN_AGE, at: Date.now()}, planStart: today(), deadline: res.deadline, created: (profile && profile.created) || Date.now()});
     saveProfile();
     putPlan(user.id, res);
     A.rename(user.id, draft.name);
@@ -698,7 +728,9 @@
       '<div class="sec"><h3>' + T('Аккаунт') + '</h3><div class="row"><button class="btn grow" data-act="s-logout">' + T('Выйти') + '</button>' +
         '<button class="btn warn grow" data-act="s-delete" id="sDelete">' + T('Удалить аккаунт') + '</button></div>' +
         (user.kind === 'guest' ? '<p class="note">' + T('Гость: после выхода вернуться в этот аккаунт будет нельзя. Сначала привяжи почту в профиле.') + '</p>' : '') + '</div>' +
-      '<div class="sec"><h3>' + T('О приложении') + '</h3><p class="note">Hunter System ' + VERSION + '. ' + T('На телефоне открой сайт и выбери «Добавить на главный экран»: приложение откроется на весь экран и будет работать без интернета.') + '</p></div>';
+      '<div class="sec"><h3>' + T('О приложении') + '</h3><p class="note">Hunter System ' + VERSION + '. ' + T('На телефоне открой сайт и выбери «Добавить на главный экран»: приложение откроется на весь экран и будет работать без интернета.') + '</p>' +
+        '<button class="btn" data-act="feedback">' + T('Сообщить о проблеме') + '</button>' +
+        '<p class="note">' + legalLink('privacy.html', T('Политика конфиденциальности')) + ' · ' + legalLink('terms.html', T('Условия использования')) + '</p></div>';
     $('#setBody').innerHTML = html;
     $('#sNpd').addEventListener('change', function(e){ setPref({newPerDay: +e.target.value}); toast(T('Сохранено')); });
     $('#sImport').addEventListener('change', importFile);
@@ -774,6 +806,8 @@
       case 'td-pen': show(id, true); tell(id, id === 'study' ? {type: 'open', tab: 'penalty'} : {type: 'open', view: 'penalty'}); break;
       case 'auth-home': authMode = 'home'; renderAuth(); break;
       case 'etab': emailTab = id; renderAuth(); break;
+      case 'forgot': forgot(); break;
+      case 'feedback': window.open(feedbackUrl(), '_blank', 'noopener'); break;
       case 'guest': lockAuth(true); A.guest().then(function(u){ enter(u, ''); }).catch(function(x){ lockAuth(false); setMsg('aMsg', errText(x && x.code), 'bad'); }); break;
       case 'q-next': nextStep(); break;
       case 'q-back': if (stepI > 0){ stepI--; renderStep(); } else if (editing) showApp(); break;
@@ -894,7 +928,21 @@
   busy();
   A.current().then(function(u){ if (u) enter(u, u.name); else startAuth(); }).catch(function(){ startAuth(); });
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').then(function(reg){
+        document.addEventListener('visibilitychange', function(){ if (!document.hidden) reg.update().catch(function(){}); });
+      }).catch(function(){});
+    });
+    /* a new version took over this page: the code running now is the old one, so offer a reload */
+    var hadSw = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if (!hadSw){ hadSw = true; return; }
+      if ($('#updBar')) return;
+      var b = document.createElement('div'); b.id = 'updBar'; b.className = 'updbar'; b.setAttribute('role', 'status');
+      b.innerHTML = '<span>' + esc(T('Вышла новая версия Hunter System.')) + '</span><button class="btn solid" type="button">' + esc(T('Обновить')) + '</button>';
+      b.querySelector('button').addEventListener('click', function(){ location.reload(); });
+      document.body.appendChild(b);
+    });
   }
   HS.shell = {get user(){ return user; }, get profile(){ return profile; }, openSettings: openSettings};
 })();

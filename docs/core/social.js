@@ -393,9 +393,15 @@
     var u = me();
     if (!A.online || !A.friendsList || !u) return Promise.resolve(false);
     if (syncing) return syncing;
-    syncing = publish(true).then(function(){ return A.friendsList(u.id); }).then(function(list){
+    var s0 = load(u.id), claim = s0.invitedBy && !s0.invOk && A.verified && A.verified() && A.friendAdd
+      ? A.friendAdd(u.id, s0.invitedBy, true).then(function(){ var s1 = load(u.id); s1.invOk = true; save(u.id, s1); }).catch(function(){}) : Promise.resolve();
+    syncing = claim.then(function(){ return publish(true); }).then(function(){ return A.friendsList(u.id); }).then(function(list){
       return Promise.all(list.map(function(x){
-        return A.cardGet(x.id).then(function(d){ var c = null; try{ c = d && cleanCard(JSON.parse(d.json)); }catch(e){} return {x: x, card: c}; }).catch(function(){ return {x: x, card: null}; });
+        return A.cardGet(x.id).then(function(d){
+          var c = null; try{ c = d && cleanCard(JSON.parse(d.json)); }catch(e){}
+          if (c) ['wx', 'wt', 'st', 'tx'].forEach(function(k){ if (typeof d[k] === 'number') c[k] = d[k]; });   /* checked by the server rules */
+          return {x: x, card: c};
+        }).catch(function(){ return {x: x, card: null}; });
       }));
     }).then(function(rows){
       var s = load(u.id), old = {};

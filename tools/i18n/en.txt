@@ -1881,3 +1881,11 @@ snwemp|Yesterday's workout was missed. Do the penalty when you can: today's ques
 eialga|Not done by midnight, and a penalty task appears: half of these exercises. Today's tasks stay open.
 1uu1py8|A workout was missed and the streak was reset. Do half of its exercises when you can. Today's quest is open anyway. No XP for the penalty.
 16lww36|To today's quest
+wd8tq0|You are playing as a guest: your progress is kept only in this browser. Link an email or download a copy so you don't lose it.
+py1spd|Your progress is kept only on this device. Download a copy so you don't lose it if the browser is cleared.
+1q3h3mh|Link an email
+1lttevi|Guest progress is kept only in this browser. Link an email so you don't lose it.
+1vwz7wb|+{0} XP with the timer, +{1} by hand
+aufl1o|with the timer it would be +{0}
+jo1mak|Progress
+vlzqyh|Log for 2 weeks

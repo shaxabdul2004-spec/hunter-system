@@ -6,9 +6,9 @@ A self-improvement app that works like the "System" of a game: you get daily que
 
 | Part | What it does |
 |---|---|
-| **Today** (`docs/core/shell.js`) | The app always opens here (a link with `#study` and so on still opens that part): today's study blocks and today's exercises in one list. Tick them right there (the XP is the same as in the part), claim the Workouts reward once every exercise is done, or open a part for the timer and the details. On a rest day it says so and names the next workout. |
-| **Study** (`docs/study/`) | Study only: your study blocks for each weekday with a focus timer, a study "main quest" of the 1–3 things that matter most today, flashcards with spaced repetition and quiz mode, your own decks (the ready-made ones are in Russian and say so in other languages), gates and a weekly raid boss in **Trials**, a Penalty Zone for missed days, and study stats. If you picked only training goals at the start, the Study tab is hidden. |
-| **Workouts** (`docs/workout/`) | The **daily quest**: your plan's exercises for today, with real rest days, each number split into sets. Beginners start gently (no pull-ups yet means a few slow negatives, not daily pull-ups). An optional **dumbbell program** can be switched on in Workouts settings; it is scaled to your level. Gates, the shop, pets and more **unlock as your level grows**, so the first days stay simple. |
+| **Today** (`docs/core/shell.js`) | The app always opens here (a link with `#study` and so on still opens that part): today's study blocks and today's exercises in one list. Tick them right there (the XP is the same as in the part: a study block ticked by hand pays half, see **XP for study blocks** below), claim the Workouts reward once every exercise is done, or open a part for the timer and the details. On a rest day it says so and names the next workout. If your progress lives only on this device (a guest, or accounts without the online option), every 3 days Today reminds you to download a copy, and guests can link an email from there. |
+| **Study** (`docs/study/`) | Study only: your study blocks for each weekday with a focus timer, a study "main quest" of the 1–3 things that matter most today, flashcards with spaced repetition and quiz mode, your own decks (the ready-made ones are in Russian and say so in other languages), gates and a weekly raid boss in **Trials**, a Penalty Zone for missed days, and study stats. Inside the app it has four tabs: **Tasks** (where it opens), **Cards**, **Trials** and **Progress**; the Penalty tab appears only while a penalty is open. If you picked only training goals at the start, the Study tab is hidden. |
+| **Workouts** (`docs/workout/`) | The **daily quest**: your plan's exercises for today, with real rest days, each number split into sets. Beginners start gently (no pull-ups yet means a few slow negatives, not daily pull-ups). An optional **dumbbell program** can be switched on in Workouts settings; it is scaled to your level. Gates, the shop, pets and more **unlock as your level grows**, so the first days stay simple. Inside the app it has four tabs: **Quest**, **Gates**, **Shop** and **Status**; the two-week log opens from Status. |
 
 **Mana** is the one currency of the whole System. You get it from Workouts tasks, from the Workouts daily quest, from studying (+1 for every 4 XP) and from friends who join through your link (+100). You spend it in the Workouts shop and on exclusive emblems.
 
@@ -22,7 +22,7 @@ The ready-made flashcard decks are in Russian (see below). In the other language
 
 1. **Sign in.** Choose one way:
    - **Email and password.** Works everywhere. Without online accounts (see below) the account lives on this device and the password is stored only as a salted hash (PBKDF2).
-   - **Guest.** No email needed. You can link an email later in Settings so you don't lose your progress. A guest who logs out can't get back into that guest account, so the app warns first.
+   - **Guest.** No email needed. Your progress stays only in this browser, so link an email soon: it is the first thing in Settings, right under your name. A guest who logs out can't get back into that guest account, so the app warns first.
    - **Google, Apple, GitHub.** These buttons appear only once online accounts are switched on (see below), so there is never a button that does nothing.
 2. **Answer a few questions:**
    - your name or nickname, an avatar if you like (one of 10 emblems or your own photo) and your **hero**;
@@ -30,7 +30,7 @@ The ready-made flashcard decks are in Russian (see below). In the other language
    - up to three goals (strength, weight loss, endurance, study, a foreign language, discipline), plus an optional goal in your own words;
    - details: target numbers, **workouts per week** (2–6; the other days are rest days, and the app suggests a number for your level), study hours per day, subjects, the language you're learning;
    - a deadline.
-3. **Get your daily plan.** It starts near your current level and grows a little every week until it reaches the goal by the deadline. It won't ramp up faster than is safe; if the goal is too steep for the deadline, it says so. The plan screen shows your training days, and each number is the **total for a training day**, with a hint how to split it into sets (for example "4 sets of 4").
+3. **Get your daily plan.** It starts near your current level and grows a little every week until it reaches the goal by the deadline. It won't ramp up faster than is safe; if the goal is too steep for the deadline, it says so. The plan screen shows your training days, and each number is the **total for a training day**, with a hint how to split it into sets (for example "4 sets of 4"). The study row shows the blocks for each weekday; Sunday is a rest day with a walk, so it shows "rest", not a block.
 
 Each account has its own progress, profile and plan. Several people can use the same device.
 
@@ -62,6 +62,10 @@ Tap your avatar (top left on a phone, in the side panel on a laptop). Settings h
 - **Account.** Log out, or delete the account and all its data.
 
 Both parts also open these Settings from their own menus.
+
+## XP for study blocks
+
+A study block pays its **full XP when the focus timer finishes it**. Ticking it by hand, without the timer, pays **half**. If you tick it first and the timer finishes it later, the rest is added. Each block shows both numbers (for example "+20 XP with the timer, +10 by hand"). Finishing every block of the day still gives the day bonus.
 
 ## Gates
 
@@ -242,11 +246,12 @@ The tests open every page in a real browser (Chromium, phone-sized) and fail on 
 - **Accounts:** email sign-up and log-in (wrong password, an unknown email, an email used twice), guest log-in, and two accounts on one device keeping separate progress. Also reset, logout (with the guest warning), and deleting an account with all its data.
 - **First run:** the questions build a plan that grows towards the goal: study blocks in Study, exercises in the Workouts daily quest. A player who chose only training goals doesn't see Study.
 - **Beginners and rest days:** with 0 pull-ups the plan starts with a few negatives, the chosen number of training days leaves real rest days, the step counter never changes, and the plan screen explains that numbers are a day's total in sets.
-- **Today:** today's study blocks and exercises in one list; ticking one there counts in the part, the Workouts reward can be claimed there, and a rest day shows no exercises.
+- **Today:** today's study blocks and exercises in one list; ticking one there counts in the part, the Workouts reward can be claimed there, a rest day shows no exercises, and after 3 days a guest is reminded to save a copy or link an email.
+- **Study XP:** a block closed by the timer pays full XP, one ticked by hand pays half (topped up if the timer finishes it later); the plan screen shows Sunday as rest.
 - **Workouts:** a rest day asks nothing (no progress ring, no countdown), a missed training day (after the first 3 days) gives a penalty task with half of its exercises while today's quest stays open, and locked tabs say at which level they open.
 - **Heroes and ranks:** the hero chosen in the questions colours the platform and both parts and shows on the cards; changing it in Settings reaches an open part at once; the default hero changes nothing; rank emblems load.
 - **Gates and levels:** `tools/set-level.html` lifts a signed-in hunter to level 75, and then both parts show high-rank gates, each with its own picture.
-- **One menu style:** four sections in one bar at the bottom of the phone (Achievements opens from the profile), each part's sections as tabs at its top; the sign-in screen offers only ways in that work; an empty Cards tab offers to create the first deck.
+- **One menu style:** four sections in one bar at the bottom of the phone (Achievements opens from the profile), four tabs at the top of each part (Study opens on Tasks, Penalty appears only when needed); the sign-in screen offers only ways in that work; an empty Cards tab offers to create the first deck.
 - **Settings:** a new name and the sound setting reach both parts.
 - **Avatars and friends:** choosing an emblem or a photo, an invite link from one player to another, the leaderboard, the duel, the +10% bonus on a finished day (and taking it back), buying an exclusive emblem with mana (and being refused without enough), the achievements page with gates counted by rank and gate emblems earned by clearing gates, removing a friend, and the same with online accounts (against a stand-in for Firebase).
 - **Languages:** switching language, following the browser's language, and no Russian left in any tab in English, Spanish, Chinese and Hindi. Every phrase must have every translation.

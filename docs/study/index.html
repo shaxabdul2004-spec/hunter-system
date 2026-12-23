@@ -627,17 +627,17 @@ input[type=number]:focus-visible,select:focus-visible{outline:2px solid var(--gl
   <button class="ib" data-act="menu" aria-label="Меню: звук, таймер, сохранение"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
   <div class="brand"><b>HUNTER</b><span>SYSTEM</span></div>
   <nav class="tabs" role="tablist" aria-label="Разделы">
-    <button class="tab" role="tab" data-act="tab" data-tab="home">Главная</button>
     <button class="tab" role="tab" data-act="tab" data-tab="tasks">Задания</button>
     <button class="tab" role="tab" data-act="tab" data-tab="cards">Карточки<i class="ndot" data-due hidden></i></button>
     <button class="tab" role="tab" data-act="tab" data-tab="dungeon">Испытания</button>
+    <button class="tab" role="tab" data-act="tab" data-tab="home">Прогресс</button>
     <button class="tab" role="tab" data-act="tab" data-tab="penalty">Штраф<i class="pdot" data-pdot hidden></i></button>
   </nav>
   <button class="ib snd" data-act="snd" id="sndBtn" aria-label="Звук"></button>
 </div></header>
 
 <nav class="bnav" aria-label="Разделы">
-  <button class="tab" data-act="tab" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg>Главная</button>
+  <button class="tab" data-act="tab" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg>Прогресс</button>
   <button class="tab" data-act="tab" data-tab="tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l1.6 1.6L8.5 5M4 12.5l1.6 1.6 2.9-3.1M4 18.5l1.6 1.6 2.9-3.1M11.5 7h8.5M11.5 13h8.5M11.5 19h8.5"/></svg>Задания</button>
   <button class="tab" data-act="tab" data-tab="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10a1.5 1.5 0 0 1 1.5 1.5v14L12 16.5 5.5 20V6A1.5 1.5 0 0 1 7 4.5z"/></svg>Карточки<i class="ndot" data-due hidden></i></button>
   <button class="tab" data-act="tab" data-tab="dungeon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/></svg>Испытания</button>
@@ -645,7 +645,7 @@ input[type=number]:focus-visible,select:focus-visible{outline:2px solid var(--gl
 </nav>
 
 <main class="wrap">
-  <section class="panel" id="p-home" role="tabpanel" aria-label="Главная">
+  <section class="panel" id="p-home" role="tabpanel" aria-label="Прогресс">
     <article class="sys hero">
       <div class="hero-art">
         <div class="stage" role="img" aria-label="Рыцарь в тёмных доспехах с рогатым шлемом">
@@ -2259,20 +2259,25 @@ function dayBonus(state,day,key,tasks,complete){
   if(!complete&&day.bonus){const fb=Math.max(0,+day.fbx||0);day.bonus=false;delete day.fbx;addXp(state,-(DAILY_BONUS+fb),null,0,key);return{xp:-(DAILY_BONUS+fb),fb:-fb};}
   return{xp:0,fb:0};
 }
-function toggleTask(state,key,id,on){
+function manualXp(t){return Math.floor(t.xp/2);}
+function toggleTask(state,key,id,on,byTimer){
   const tasks=tasksFor(state,key), t=tasks.find(x=>x.id===id);
   if(!t)return null;
   const day=ensureDay(state,key);
   if(day.closed)return null;
-  if(!!day.done[id]===on)return null;
+  if(!day.tm)day.tm={};
+  const topUp=on&&byTimer&&day.done[id]&&!day.tm[id];
+  if(!!day.done[id]===on&&!topUp)return null;
   const before=snap(state,key);
-  if(on)day.done[id]=true;else delete day.done[id];
-  const sg=on?1:-1;
-  addXp(state,sg*t.xp,t.stat,sg*t.xp,key);
+  let gain;
+  if(topUp){gain=t.xp-manualXp(t);day.tm[id]=true;}
+  else if(on){day.done[id]=true;if(byTimer){day.tm[id]=true;gain=t.xp;}else gain=manualXp(t);}
+  else{gain=-(day.tm[id]?t.xp:manualXp(t));delete day.done[id];delete day.tm[id];}
+  addXp(state,gain,t.stat,gain,key);
   const complete=tasks.every(x=>day.done[x.id]);
   const db=dayBonus(state,day,key,tasks,complete),bonus=db.xp;
   const pri=syncPri(state,key);
-  return {task:t,on,bonus,fb:db.fb,pri,complete,done:tasks.filter(x=>day.done[x.id]).length,before,after:snap(state,key)};
+  return {task:t,on,gain,byTimer:!!(day.tm&&day.tm[id]),bonus,fb:db.fb,pri,complete,done:tasks.filter(x=>day.done[x.id]).length,before,after:snap(state,key)};
 }
 /* Close every finished day. Unfinished ones open the Penalty Zone. */
 function rollover(state,today){
@@ -2315,8 +2320,9 @@ function applyPlan(state,key,raw){
   old.forEach(t=>{
     if(!day.done[t.id])return;
     const n=byId[t.id];
-    if(!n||n.kind!==t.kind||n.name!==t.name){delete day.done[t.id];addXp(state,-t.xp,t.stat,-t.xp,key);xp-=t.xp;}
-    else if(n.xp!==t.xp){addXp(state,n.xp-t.xp,n.stat,n.xp-t.xp,key);xp+=n.xp-t.xp;}
+    const full=!!(day.tm&&day.tm[t.id]),paid=full?t.xp:manualXp(t);
+    if(!n||n.kind!==t.kind||n.name!==t.name){delete day.done[t.id];if(day.tm)delete day.tm[t.id];addXp(state,-paid,t.stat,-paid,key);xp-=paid;}
+    else if(n.xp!==t.xp){const d=(full?n.xp:manualXp(n))-paid;addXp(state,d,n.stat,d,key);xp+=d;}
   });
   Object.keys(day.done).forEach(id=>{if(!byId[id])delete day.done[id];});
   Object.keys(state.timers||{}).forEach(k=>{const i=k.indexOf('|');if(k.slice(0,i)===key&&!byId[k.slice(i+1)])delete state.timers[k];});
@@ -2664,6 +2670,7 @@ function normalizeState(raw){
     const all=tasksFor(s,k).every(t=>done[t.id]);
     s.days[k]={done,bonus:!!r.bonus&&all,closed:!!r.closed};
     if(r.fm>0)s.days[k].fm=Math.floor(num(r.fm,1440));
+    if(isObj(r.tm)){const tm={};Object.keys(r.tm).forEach(id=>{if(r.tm[id]===true&&done[id])tm[id]=true;});if(Object.keys(tm).length)s.days[k].tm=tm;}
     if(Array.isArray(r.pri)){
       const ids=new Set(tasksFor(s,k).map(t=>t.id)),pri=[];
       r.pri.forEach(p=>{
@@ -3460,6 +3467,7 @@ function renderHeader(){
   {const on=document.querySelector('.top .tab[aria-selected="true"]'),row=on&&on.parentNode;   /* narrow phones: keep the open tab in sight */
    if(row&&row.scrollWidth>row.clientWidth)row.scrollLeft=Math.max(0,on.offsetLeft-(row.clientWidth-on.offsetWidth)/2);}
   $$('[data-pdot]').forEach(e=>e.hidden=!state.penalty.active);
+  $$('.tab[data-tab="penalty"]').forEach(e=>e.hidden=!state.penalty.active&&tab!=='penalty');   /* fewer tabs: Penalty appears only when there is one */
   const due=dueCards(state,currentKey).length;
   $$('[data-due]').forEach(e=>e.hidden=due===0);
   const sm=soundMode();
@@ -3602,7 +3610,7 @@ function taskRow(t,day){
   else{
     const tl=timerLabel(t.id),rec=state.timers[tKey(t.id)],mode=TIMER_MODES[rec?rec.mode:state.timerMode];
     mid='<button class="tbtn '+tl.cls+'" data-act="timer" data-id="'+t.id+$t('" aria-label="Таймер: ')+esc(t.name)+'">'+tl.html+'</button>';
-    meta=(t.block?$t('Блок ')+t.block+' · ':'')+mode.label+' · INT +'+t.xp+' XP';
+    meta=(t.block?$t('Блок ')+t.block+' · ':'')+mode.label+' · '+(done?'+'+(day.tm&&day.tm[t.id]?t.xp:manualXp(t))+' XP':$t('+{0} XP с таймером, +{1} вручную',t.xp,manualXp(t)));
   }
   return '<li class="task'+(done?' done':'')+'"><div class="t-main"><div class="t-name">'+esc(t.name)+'</div><div class="t-meta">'+meta+'</div></div>'+mid+
     '<button class="chk" data-act="chk" data-id="'+t.id+'" role="checkbox" aria-checked="'+done+$t('" aria-label="Отметить: ')+esc(t.name)+(t.block?$t(', блок ')+t.block:'')+'">'+ICON.check+'</button></li>';
@@ -4060,7 +4068,7 @@ function doToggle(id,on,anchor){
   if(!r)return;
   touch();
   Snd.play(on?'check':'uncheck',r.done);
-  if(on){floatText(anchor,'+'+r.task.xp+' XP');toast($t('ОПЫТ +')+r.task.xp,r.task.name+(r.task.block?$t(' · блок ')+r.task.block:''));}
+  if(on){floatText(anchor,'+'+r.gain+' XP');toast($t('ОПЫТ +')+r.gain,r.task.name+(r.task.block?$t(' · блок ')+r.task.block:'')+' · '+$t('с таймером было бы +{0}',r.task.xp));}
   if(r.bonus>0)setTimeout(()=>{toast($t('ДЕНЬ ЗАКРЫТ'),$t('Все задания дня выполнены: +')+DAILY_BONUS+' XP','gold');Snd.play('daily');},350);
   if(r.fb>0)setTimeout(()=>toast($t('ДРУЗЬЯ'),$t('Бонус друзей: +')+r.fb+' XP','gold'),1500);
   if(r.pri>0)priClearFx(r.bonus>0?1300:350);
@@ -4254,8 +4262,8 @@ function onTimerEvents(k,ev,rec){
     if(e==='focusDone'){
       addFocus(dk,TIMER_MODES[rec.mode].focus);
       let r=null;
-      if(!(state.days[dk]&&(state.days[dk].done[id]||state.days[dk].closed)))r=toggleTask(state,dk,id,true);
-      if(r){toast($t('ОПЫТ +')+r.task.xp,r.task.name+$t(' · блок закрыт таймером'));if(r.bonus>0)setTimeout(()=>toast($t('ДЕНЬ ЗАКРЫТ'),$t('Все задания дня выполнены: +')+DAILY_BONUS+' XP','gold'),350);if(r.fb>0)setTimeout(()=>toast($t('ДРУЗЬЯ'),$t('Бонус друзей: +')+r.fb+' XP','gold'),1500);}
+      if(!(state.days[dk]&&state.days[dk].closed))r=toggleTask(state,dk,id,true,true);
+      if(r){toast($t('ОПЫТ +')+r.gain,r.task.name+$t(' · блок закрыт таймером'));if(r.bonus>0)setTimeout(()=>toast($t('ДЕНЬ ЗАКРЫТ'),$t('Все задания дня выполнены: +')+DAILY_BONUS+' XP','gold'),350);if(r.fb>0)setTimeout(()=>toast($t('ДРУЗЬЯ'),$t('Бонус друзей: +')+r.fb+' XP','gold'),1500);}
       Snd.play(TIMER_MODES[rec.mode].brk>0&&!rec.done?'phaseBreak':'alarm');
       if(TIMER_MODES[rec.mode].brk>0)toast($t('ПЕРЕРЫВ'),$t('Фокус закончен. Перерыв ')+TIMER_MODES[rec.mode].brk+$t(' мин'),'gold');
       buzz([200,100,200]);
@@ -4566,7 +4574,7 @@ function creditQuiet(k,ev,rec){
   const parts=k.split('|'),dk=parts[0],id=parts[1];
   ev.forEach(e=>{
     if(e==='focusDone'){addFocus(dk,TIMER_MODES[rec.mode].focus);
-      if(!(state.days[dk]&&(state.days[dk].done[id]||state.days[dk].closed)))toggleTask(state,dk,id,true);}
+      if(!(state.days[dk]&&state.days[dk].closed))toggleTask(state,dk,id,true,true);}
     else if(e==='breakDone')state.stats.breaks=(state.stats.breaks||0)+1;
   });
 }
@@ -4784,7 +4792,7 @@ var todayT=0,todaySent='';
 function todayInfo(){
   const tasks=tasksFor(state,currentKey),day=ensureDay(state,currentKey),mode=TIMER_MODES[state.timerMode];
   return {day:currentKey,pen:!!state.penalty.active,closed:!!day.closed,
-    items:tasks.map(t=>({id:t.id,n:t.name,s:(t.block?$t('Блок ')+t.block+' · ':'')+(t.rest?'':mode.label+' · ')+'+'+t.xp+' XP',done:!!day.done[t.id]}))};
+    items:tasks.map(t=>({id:t.id,n:t.name,s:(t.block?$t('Блок ')+t.block+' · ':'')+(t.rest?'':mode.label+' · ')+(day.done[t.id]?'+'+(day.tm&&day.tm[t.id]?t.xp:manualXp(t))+' XP':$t('+{0} XP с таймером, +{1} вручную',t.xp,manualXp(t))),done:!!day.done[t.id]}))};
 }
 function sendToday(force){
   try{if(!EMBED)return;}catch(e){return;}
@@ -4803,7 +4811,7 @@ function sendToday(force){
   saveLocal();
   initEmbers();
   let start=(location.hash||'').replace('#','');
-  if(!TABS.includes(start))start='home';
+  if(!TABS.includes(start))start=EMBED?'tasks':'home';   /* inside the platform the day's tasks come first */
   setTab(start,true);
   advanceTimers();
   setInterval(tick,250);

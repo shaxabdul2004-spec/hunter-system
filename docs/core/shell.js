@@ -284,6 +284,28 @@
   /* load each part the first time it is needed */
   function loadFrame(a){ var f = $('#f-' + a); if (f && !f.dataset.loaded){ f.dataset.loaded = '1'; f.src = frameUrl(a); } }
 
+  /* ---------- keeping progress safe: a guest, or any account without online accounts, lives on this device only.
+     After 3 days Today reminds the player to download a copy (or, as a guest, to link an email). ---------- */
+  var SAFE_DAYS = 3;
+  function safeKey(){ return NS + '-safe-' + user.id; }
+  function deviceOnly(){ return !!user && (user.kind === 'guest' || !A.online); }
+  function safeDue(){
+    if (!deviceOnly()) return false;
+    var k = safeKey(), v = get(k);
+    if (!v || typeof v !== 'object' || !(v.last > 0)){ put(k, {last: Date.now()}); return false; }
+    return Date.now() - v.last >= SAFE_DAYS * 864e5;
+  }
+  function safeDone(){ if (user) put(safeKey(), {last: Date.now()}); }
+  function safeHtml(){
+    if (!safeDue()) return '';
+    var guest = user.kind === 'guest';
+    return '<section class="win alert tdsafe"><div class="win-b"><p>' + (guest ? T('Ты играешь как гость: прогресс хранится только в этом браузере. Привяжи почту или скачай копию, чтобы не потерять его.') :
+        T('Прогресс хранится только на этом устройстве. Скачай копию, чтобы не потерять его, если браузер очистится.')) + '</p><div class="row">' +
+      '<button class="btn solid" data-act="safe-export">' + T('Скачать копию') + '</button>' +
+      (guest ? '<button class="btn" data-act="safe-link">' + T('Привязать почту') + '</button>' : '') +
+      '<button class="btn ghost" data-act="safe-later">' + T('Позже') + '</button></div></div></section>';
+  }
+
   /* ---------- Today: the day's study blocks and exercises in one list; the parts send them ({type:'today'}) ---------- */
   var TODAY = {};
   function dayKey(){ var d = new Date(), p = function(n){ return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
@@ -330,7 +352,7 @@
       pens.map(function(a){ return '<button class="btn warn" data-act="td-pen" data-id="' + a + '">' + (pens.length > 1 ? (a === 'study' ? T('Пройти штраф Учёбы') : T('Пройти штраф Тренировок')) : T('Пройти штраф')) + '</button>'; }).join('') + '</div></div></section>' : '';
     el.innerHTML = '<div class="td"><section class="win tdh"><div class="win-b"><h2>' + T('Сегодня') + '<small>' + esc(day) + '</small></h2>' +
       '<i class="meter"><i style="width:' + pc + '%"></i></i><p class="note">' + (all ? T('Сделано {0} из {1}. Отмечай здесь или открой нужную часть, там таймер и подробности.', got, all) : T('Задания дня появятся здесь.')) + '</p></div></section>' +
-      penHtml + parts.join('') + '</div>';
+      safeHtml() + penHtml + parts.join('') + '</div>';
     el.scrollTop = top;
   }
   /* the player card in the bar: avatar, name, this week's numbers */
@@ -530,7 +552,9 @@
       var wdShort = HS.weekdays('short'), order = [1, 2, 3, 4, 5, 6, 0];
       var days = '<div class="wk days">' + order.map(function(d){ var r = res.rest.indexOf(d) >= 0;
         return '<div class="' + (r ? 'off' : 'on') + '"><span>' + esc(wdShort[d]) + '</span><b>' + (r ? '–' : '✓') + '</b><small>' + esc(r ? T('отдых') : T('трен.')) + '</small></div>'; }).join('') + '</div>';
-      var wk = '<div class="wk">' + order.map(function(d){ return '<div><span>' + esc(wdShort[d]) + '</span><b>' + first.study[d].length + '</b></div>'; }).join('') + '</div>';
+      var restName = T('Отдых и прогулка');   /* "rest and a walk" is not a study block: Sunday shows rest, not 1 */
+      var wk = '<div class="wk">' + order.map(function(d){ var n = first.study[d].filter(function(e){ return e.name !== restName; }).length;
+        return '<div class="' + (n ? 'on' : 'off') + '"><span>' + esc(wdShort[d]) + '</span><b>' + (n || '–') + '</b>' + (n ? '' : '<small>' + esc(T('отдых')) + '</small>') + '</div>'; }).join('') + '</div>';
       var warn = res.warnings.map(function(x){
         return '<div class="warn">' + esc(T('«{0}»: цель {1} к сроку слишком резкая. План растёт безопасно, до {2} в день. Продли срок, если хочешь больше.', x.name, HS.num(Math.round(x.wanted / (x.unit === 'sec' ? 1.5 : 2))), HS.num(x.safe))) + '</div>';
       }).join('');
@@ -646,12 +670,12 @@
     var html =
       '<div class="sec"><h3>' + T('Профиль') + '</h3><button class="btn solid ach-open" data-act="ach">' + T('Статус и достижения') + '</button><div class="prof">' + S.avatarHtml(profile && profile.avatar, name, 'lg') +
         '<div class="who"><b>' + esc(name || T('Без имени')) + '</b><small>' + esc(kindLabel(user.kind) + (user.email ? ' · ' + user.email : '') + (A.online ? ' · ' + T('онлайн') : ' · ' + T('на этом устройстве'))) + '</small></div></div>' +
+        (user.kind === 'guest' ? '<div class="warn">' + T('Гостевой прогресс хранится только в этом браузере. Привяжи почту, чтобы не потерять его.') + '</div><details open><summary class="note" style="cursor:pointer">' + T('Привязать почту, чтобы не потерять прогресс') + '</summary><div class="stack" style="margin-top:10px">' +
+          '<input type="email" id="uMail" placeholder="' + esc(T('Почта')) + '" autocomplete="email"><input type="password" id="uPass" placeholder="' + esc(T('Пароль (минимум 6 символов)')) + '" autocomplete="new-password">' +
+          '<button class="btn" data-act="s-upgrade">' + T('Привязать') + '</button></div></details>' : '') +
         '<div class="fld"><span class="lb">' + T('Аватар') + '</span>' + S.avatarPicker(profile && profile.avatar, name) + '</div>' +
         '<div class="fld"><span class="lb">' + T('Герой') + '</span>' + heroPicker(profile && profile.hero) + '</div>' +
         '<div class="fld"><label for="sName">' + T('Имя или ник') + '</label><div class="row"><input class="grow" type="text" id="sName" maxlength="24" value="' + esc(name) + '"><button class="btn" data-act="s-name">' + T('Сохранить') + '</button></div></div>' +
-        (user.kind === 'guest' ? '<details><summary class="note" style="cursor:pointer">' + T('Привязать почту, чтобы не потерять прогресс') + '</summary><div class="stack" style="margin-top:10px">' +
-          '<input type="email" id="uMail" placeholder="' + esc(T('Почта')) + '" autocomplete="email"><input type="password" id="uPass" placeholder="' + esc(T('Пароль (минимум 6 символов)')) + '" autocomplete="new-password">' +
-          '<button class="btn" data-act="s-upgrade">' + T('Привязать') + '</button></div></details>' : '') +
         '<div class="msg" id="sMsg"></div></div>' +
       '<div class="sec"><h3>' + T('Цель и план') + '</h3>' + goalSummary() +
         '<div class="row"><button class="btn solid grow" data-act="s-goal">' + T('Изменить цель и план') + '</button><button class="btn grow" data-act="s-test">' + T('Пройти тест заново') + '</button></div>' +
@@ -685,6 +709,8 @@
     a.href = url; a.download = 'hunter-system-' + today() + '.json'; document.body.appendChild(a); a.click();
     setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1000);
     setMsg('dMsg', T('Файл сохранён в загрузки.'), 'good');
+    safeDone();
+    if ($('#settings').hidden) toast(T('Файл сохранён в загрузки.'));
   }
   function importFile(e){
     var f = e.target.files && e.target.files[0]; if (!f) return;
@@ -720,7 +746,7 @@
     var uid = user.id;
     resetFrames();
     A.remove(uid).then(function(){
-      [pKey(uid), boxKey(uid), tplanKey(uid), prefKey(uid), NS + '-lv-' + uid].forEach(del); S.forget(uid);
+      [pKey(uid), boxKey(uid), tplanKey(uid), prefKey(uid), NS + '-lv-' + uid, NS + '-safe-' + uid].forEach(del); S.forget(uid);
       APPS.forEach(function(a){ del(dataKey(a, uid)); extraKeys(a, uid).forEach(del); });
       user = null; profile = null; closeSettings(); S.closeDuel(); $('#friends').hidden = true; $('#ach').hidden = true; authMode = 'home'; renderAuth(); toast(T('Аккаунт удалён.'));
     }).catch(function(e){ setMsg('dMsg', errText(e && e.code), 'bad'); showApp(); });
@@ -788,6 +814,9 @@
         setPref(id === 'sound' ? {sound: on} : {music: on}); break; }
       case 's-timer': setPref({timerMode: id}); $$('[data-act="s-timer"]').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.id === id ? 'true' : 'false'); }); toast(T('Сохранено')); break;
       case 's-export': exportAll(); break;
+      case 'safe-export': exportAll(); renderToday(); break;
+      case 'safe-later': safeDone(); renderToday(); break;
+      case 'safe-link': openSettings(); setTimeout(function(){ var m = $('#uMail'); if (m){ m.scrollIntoView({block: 'center'}); m.focus({preventScroll: true}); } }, 60); break;
       case 's-reset': if (arm('reset', b, T('Нажми ещё раз, чтобы сбросить'))) resetProgress(); break;
       case 's-logout': if (user.kind !== 'guest' || arm('logout', b, T('Нажми ещё раз, чтобы выйти'))) logout(); break;
       case 's-delete': if (arm('delete', b, T('Нажми ещё раз: удалить навсегда'))) removeAccount(); break;

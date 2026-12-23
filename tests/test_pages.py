@@ -77,8 +77,13 @@ def saved(page):
 
 
 def go(page, tab):
-    """Open a Study tab: the bottom bar on its own page, the row of tabs on top inside the platform."""
-    page.locator(f".tab[data-tab='{tab}']:visible").first.click()
+    """Open a Study tab: the bottom bar on its own page, the row of tabs on top inside the platform.
+    Penalty has no tab while there is no penalty: it opens by its address then."""
+    btn = page.locator(f".tab[data-tab='{tab}']:visible")
+    if btn.count():
+        btn.first.click()
+    else:
+        page.evaluate("t => { location.hash = t }", tab)
     page.wait_for_timeout(300)
 
 
@@ -283,13 +288,16 @@ def test_one_app_switches_between_study_and_workouts(browser):
     bar = page.locator(".seg").bounding_box()
     assert bar["y"] + bar["height"] >= PHONE["height"] - 1 and bar["y"] > PHONE["height"] - 120
     wtop = page.frame_locator("#f-workout").locator("header.tb .tab")
-    assert wtop.count() == 5 and page.frame_locator("#f-workout").locator("nav.bn").count() == 0
+    assert wtop.count() == 4 and page.frame_locator("#f-workout").locator("nav.bn").count() == 0   # Quest, Gates, Shop, Status
+    assert wtop.first.get_attribute("data-x") == "quest"
     assert wtop.first.bounding_box()["y"] - workout.bounding_box()["y"] < 20   # right at the top of the part
     # Switching back keeps the Study app loaded (timers keep running)
     page.get_by_role("tab", name="Учёба").click()
     assert study.is_visible()
-    stabs = page.frame_locator("#f-study").locator(".top .tabs .tab")
-    assert stabs.count() == 5 and stabs.first.is_visible() and stabs.first.bounding_box()["y"] - study.bounding_box()["y"] < 20
+    stabs = page.frame_locator("#f-study").locator(".top .tabs .tab:visible")   # Penalty shows only when there is one
+    assert [stabs.nth(i).get_attribute("data-tab") for i in range(stabs.count())] == ["tasks", "cards", "dungeon", "home"]
+    assert page.frame_locator("#f-study").locator("#p-tasks").is_visible()          # inside the platform Study opens on Tasks
+    assert stabs.first.is_visible() and stabs.first.bounding_box()["y"] - study.bounding_box()["y"] < 20
     assert page.frame_locator("#f-study").locator(".bnav").is_hidden()
     # the same name and mark everywhere
     assert page.locator("#bar .brand").inner_text().lower() == "hunter system" and page.locator("#bar .brand use").count() == 1
@@ -1083,11 +1091,11 @@ def test_first_run_lets_you_build_your_own_plan(browser):
     assert [c.split()[0] for c in chips] == ["Физика", "Английский"]
     assert "Анатомия" not in page.locator("#p-tasks").inner_text()
 
-    # tick the first block, then remove it from the plan: its XP is taken back
+    # tick the first block by hand (half of its 20 XP), then remove it from the plan: its XP is taken back
     page.locator("#p-tasks [data-act='chk']").first.click()
     page.wait_for_timeout(300)
     close_popups(page)
-    assert saved(page)["xp"] == 20
+    assert saved(page)["xp"] == 10
     page.locator("#p-tasks [data-act='plan-open']").first.click()
     page.locator("[data-act='plan-del'][data-k='s'][data-i='0']").click()
     page.locator("[data-act='plan-save']").click()
@@ -1351,7 +1359,7 @@ def test_level_tool_and_gate_pictures(browser):
     wgo(wf, "gates"); wf.wait_for_timeout(500)
     pics = wf.eval_on_selector_all(".gport", "els => els.map(e => getComputedStyle(e.querySelector('.gim')).backgroundImage)")
     assert pics and all("core/gates/" in x for x in pics)
-    assert any("red.webp" in x for x in pics) and any("yellow.webp" in x for x in pics)   # rank N / S at level 75
+    assert any("red.webp" in x or "yellow.webp" in x for x in pics)   # rank N or S at level 75 (the gates are random)
     ok = wf.evaluate("""() => new Promise(r => { const i = new Image(); i.onload = () => r(i.naturalWidth > 0); i.onerror = () => r(false);
         i.src = getComputedStyle(document.querySelector('.gport .gim')).backgroundImage.slice(5, -2) })""")
     assert ok
@@ -1534,3 +1542,77 @@ def test_welcome_popup_closes_by_button_key_or_backdrop(browser):
         assert page.locator("#lv").is_hidden(), how
         assert errors == []
         page.context.close()
+
+
+def test_study_xp_full_with_timer_half_by_hand(browser):
+    page, errors = open_page(browser, "study/index.html")
+    r = page.evaluate("""() => {
+      const key = '2026-03-10', b = {id:'s0', name:'Латынь', block:1}, c = {id:'s1', name:'Физика', block:1}, e = {id:'s2', name:'Химия', block:1};
+      const all = {0:[b,c,e],1:[b,c,e],2:[b,c,e],3:[b,c,e],4:[b,c,e],5:[b,c,e],6:[b,c,e]};   // s2 stays open: no day bonus
+      const s = normalizeState({startDate: key, plans: [{from: key, plan: {workout: [], study: all}}]});
+      const full = tasksFor(s, key)[0].xp;
+      const x0 = s.xp;
+      toggleTask(s, key, 's0', true);                            // ticked by hand: half
+      const x1 = s.xp;
+      toggleTask(s, key, 's0', true, true);                      // the timer closes it later: topped up to full
+      const x2 = s.xp;
+      const timer = toggleTask(s, key, 's1', true, true);        // closed by the timer: full
+      const x3 = s.xp;
+      toggleTask(s, key, 's1', false);                           // unticking gives back what was paid
+      const again = normalizeState(JSON.parse(JSON.stringify(s)));
+      return {full, hand: x1 - x0, top: x2 - x1, timerGain: timer.gain, untick: s.xp - x3, kept: !!(again.days[key].tm && again.days[key].tm.s0)};
+    }""")
+    assert r["full"] > 0
+    assert r["hand"] == r["full"] // 2 and r["hand"] + r["top"] == r["full"] and r["timerGain"] == r["full"]
+    assert r["untick"] == -r["full"] and r["kept"] is True
+    # the row says what each way pays
+    close_popups(page)
+    go(page, "tasks")
+    assert "вручную" in page.locator("#p-tasks").inner_text()
+    assert errors == []
+
+
+def test_device_only_progress_reminder(browser):
+    page, errors = open_page(browser, "index.html")
+    as_guest(page, name="Гость", goals=("strength", "study"), land=False)
+    assert page.locator(".tdsafe").count() == 0              # not on the first days
+    page.evaluate("u => localStorage.setItem(HS.NS + '-safe-' + u, JSON.stringify({last: Date.now() - 4 * 864e5}))", uid(page))
+    page.reload(); page.wait_for_selector("#bar", state="visible")
+    page.wait_for_selector(".tdsafe", timeout=10000)
+    assert page.locator(".tdsafe [data-act='safe-export']").count() == 1
+    page.locator(".tdsafe [data-act='safe-link']").click()
+    page.wait_for_selector("#settings", state="visible")
+    page.wait_for_timeout(300)
+    assert page.locator("#uMail").is_visible()                # linking an email is near the top of Settings
+    page.locator("[data-act='s-close']").first.click()
+    page.wait_for_timeout(300)
+    page.locator(".tdsafe [data-act='safe-later']").click()    # "Later" hides it for another 3 days
+    page.wait_for_timeout(300)
+    assert page.locator(".tdsafe").count() == 0
+    assert errors == []
+
+
+def test_plan_preview_shows_sunday_as_rest(browser):
+    """Sunday's "rest and a walk" is not a study block: the week table shows rest, not 1."""
+    page, errors = open_page(browser, "index.html")
+    page.locator("[data-act='guest']").click()
+    page.wait_for_selector("#qName")
+    page.fill("#qName", "План")
+    nxt = page.locator("[data-act='q-next']")
+    nxt.click()
+    page.wait_for_selector("input[data-k='f.push']")
+    nxt.click()
+    page.locator("[data-act='goal'][data-id='study']").click()
+    nxt.click()
+    for _ in range(4):
+        page.wait_for_timeout(150)
+        if page.locator("#qSubj").count() and not page.input_value("#qSubj"):
+            page.fill("#qSubj", "Математика, Физика")
+        if page.locator(".plist").count():
+            break
+        nxt.click()
+    study_week = page.locator(".wk:not(.days)").last
+    sunday = study_week.locator("> div").nth(6)
+    assert sunday.get_attribute("class") == "off" and "–" in sunday.inner_text()
+    assert study_week.locator("> div.on").count() >= 5
+    assert errors == []

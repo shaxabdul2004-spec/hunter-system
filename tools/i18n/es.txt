@@ -1881,3 +1881,11 @@ snwemp|Te saltaste el entrenamiento de ayer. Haz el castigo cuando puedas: la mi
 eialga|Si no terminas antes de medianoche, aparece una tarea de castigo: la mitad de estos ejercicios. Las tareas de hoy siguen abiertas.
 1uu1py8|Te saltaste un entrenamiento y la racha se reinició. Haz la mitad de sus ejercicios cuando puedas. La misión de hoy está abierta de todos modos. El castigo no da experiencia.
 16lww36|A la misión de hoy
+wd8tq0|Juegas como invitado: tu progreso solo se guarda en este navegador. Vincula un correo o descarga una copia para no perderlo.
+py1spd|Tu progreso solo se guarda en este dispositivo. Descarga una copia para no perderlo si se borra el navegador.
+1q3h3mh|Vincular correo
+1lttevi|El progreso de invitado solo se guarda en este navegador. Vincula un correo para no perderlo.
+1vwz7wb|+{0} XP con el temporizador, +{1} a mano
+aufl1o|con el temporizador serían +{0}
+jo1mak|Progreso
+vlzqyh|Registro de 2 semanas

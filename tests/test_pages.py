@@ -1338,12 +1338,14 @@ def test_level_tool_and_gate_pictures(browser):
     page, errors = open_page(browser, "index.html", locale="en-US")
     as_guest(page, name="Hunter", goals=("strength", "study"), push=8)
     wf = open_part(page, "workout"); close_popups(wf)
+    app = page.url
+    page.goto("about:blank")                                # close the app first, so no open part saves over the tool
     tool = page.context.new_page()
     tool.goto((DOCS.parent / "tools" / "set-level.html").as_uri())
     tool.click("#go")
     assert "level 75" in tool.inner_text("#out")
     tool.close()
-    page.reload(); page.wait_for_timeout(1500)
+    page.goto(app); page.wait_for_selector("#bar", state="visible"); page.wait_for_timeout(1500)
     assert "75" in page.inner_text("#meChip")
     wf = open_part(page, "workout"); close_popups(wf); close_popups(page)
     wgo(wf, "gates"); wf.wait_for_timeout(500)
@@ -1515,3 +1517,20 @@ def test_timer_starts_at_25_and_decks_say_russian(browser):
     page2.wait_for_timeout(400)
     assert page2.locator("#p-cards .rutag").count() >= 1 and "Russian only" in page2.locator("#p-cards").inner_text()
     assert errors == [] and errors2 == []
+
+
+def test_welcome_popup_closes_by_button_key_or_backdrop(browser):
+    for how in ["button", "enter", "backdrop"]:
+        page, errors = open_page(browser, "study/index.html")
+        page.wait_for_selector("#lv:not([hidden])")
+        if how == "button":
+            page.locator("#lvOk").click()
+        elif how == "enter":
+            page.wait_for_timeout(200)
+            page.keyboard.press("Enter")
+        else:
+            page.mouse.click(5, 5)                          # beside the notice
+        page.wait_for_timeout(400)
+        assert page.locator("#lv").is_hidden(), how
+        assert errors == []
+        page.context.close()

@@ -653,7 +653,6 @@ a0qicn|Progress loaded
 11w0bot|<div>You have been chosen as a Player. Every day the System gives you quests: a workout and study blocks on a schedule.</div>
 1bnd4ou|Your goal-based plan is ready: it's in the Tasks tab. You can change it in “Edit plan”.
 dc5fjr|<div>The plan setup opens now: pick a template or write your own. You can change the plan any time: Tasks → “Edit plan”.</div>
-1wh7z0n|<div>Check things off, earn XP, raise your level and rank from E to S.</div>
 xrzkjq|<div>Flashcards in Cards, gates and the raid boss in Dungeon, stats on Home.</div>
 1kdm7qa|<div class="gold">Don't finish everything by midnight and the Penalty Zone opens.</div>
 210drc|<div>Your own daily plan (Tasks → “Edit plan”) and your own card decks.</div>
@@ -1459,7 +1458,6 @@ wh90g3|Tap again to log out
 1bj487b|{0} invites you to Hunter System. Sign up: you can compete with each other, and you both get +10% XP for daily targets.
 1gsq7zl|Daily quests
 yr0s4c|A workout and study plan for every day
-1wmbwut|Ranks from E to S
 1elv65c|XP, levels and rewards for everything you do
 mld3q5|Battles with friends
 19vx12z|A weekly leaderboard and one-on-one duels
@@ -1855,3 +1853,31 @@ wlwra|<div class="gold">Miss the midnight deadline and the Penalty Zone opens.</
 1nmnr6z|<div>Your own day plan, your own flashcard decks and a timer with breaks.</div>
 khpm0c|Trials
 11kcsfy|</g><path d="M28 28L72 72M72 28L28 72" stroke="currentColor" stroke-width="3" opacity=".55"/><text x="50" y="55" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="13" fill="#fff" letter-spacing="1">SEAL</text></svg></div>
+ws4a1e|You have a penalty task for a missed day. Today's tasks are open, and you can do the penalty whenever it suits you.
+1s6p0xe|Clear the Study penalty
+vi749h|Clear the Workouts penalty
+qz1ueb|Clear penalty
+1g17ga4|Status and achievements
+1th873y|Quiz: answer {0} questions correctly
+zu98if|Flashcards: review {0} cards
+ejnzzv|Focus: {0} minutes on the timer
+hly5ha|<li class="task moved"><span class="note">Everything from here is in the “main quest” below.</span></li>
+1msrnxc|Penalty task
+1k7aypl|Yesterday's blocks weren't done. Do the penalty when you can: today's tasks are open.
+2hxjf7|Fewer blocks than on weekdays today: the weekend is lighter so you don't burn out.
+f408nu|Russian only
+f0vx02|Start a quiz
+1uu92bu|Review cards
+6r4khh|To tasks and the timer
+1sk7v7|<p class="note">The reward unlocks once the task is done: the counter above counts today's quiz, flashcards and timer.</p></div></article>
+iohtz7|Do the penalty when you can. Today's tasks are open anyway.
+1exvccz|Penalty done
+12arl78|<li>If even one isn't ticked, a penalty task appears. Today's tasks stay open.</li>
+fl4tkf|<li>No penalties in the first 3 days after you start.</li></ul></div></article>
+13tl3hl|PENALTY
+231g4a|A penalty task appeared. Today's tasks are open.
+khxfm5|<div class="gold">No penalties for the first 3 days. After that, a missed day gives a penalty task.</div>
+snwemp|Yesterday's workout was missed. Do the penalty when you can: today's quest is open.
+eialga|Not done by midnight, and a penalty task appears: half of these exercises. Today's tasks stay open.
+1uu1py8|A workout was missed and the streak was reset. Do half of its exercises when you can. Today's quest is open anyway. No XP for the penalty.
+16lww36|To today's quest

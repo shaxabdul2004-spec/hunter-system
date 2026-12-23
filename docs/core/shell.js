@@ -5,7 +5,7 @@
   'use strict';
   var HS = window.HS, T = HS.T, P = HS.plan, A = HS.auth, NS = HS.NS, S = HS.social;
   var BASES = {study: 'hunter-system-v1', workout: 'sys-train-v1'};
-  var APPS = ['study', 'workout'], VIEWS = ['today', 'study', 'workout', 'friends', 'ach'];
+  var APPS = ['study', 'workout'], VIEWS = ['today', 'study', 'workout', 'friends', 'ach'], NAV = ['today', 'study', 'workout', 'friends'];   /* Achievements opens from the profile */
   var KEY_APP = NS + '-app', KEY_LEGACY = NS + '-legacy-claimed';
   var VERSION = '2.0';
 
@@ -256,11 +256,11 @@
   }
   function pickApp(){
     var V = views(), h = location.hash.slice(1); if (V.indexOf(h) >= 0) return h;
-    var s = raw(KEY_APP); return V.indexOf(s) >= 0 ? s : V[0];
+    return V[0];   /* the app always starts on Today; a link with #study and so on still opens that part */
   }
   function show(app, push){
     var V = views(); if (V.indexOf(app) < 0) app = V[0];
-    VIEWS.forEach(function(v){ $('.seg [data-app="' + v + '"]').hidden = V.indexOf(v) < 0; });
+    NAV.forEach(function(v){ $('.seg [data-app="' + v + '"]').hidden = V.indexOf(v) < 0; });
     document.body.classList.toggle('no-study', V.indexOf('study') < 0);
     APPS.forEach(function(a){
       var f = $('#f-' + a), on = a === app;
@@ -269,7 +269,8 @@
     });
     var td = $('#today'); td.hidden = app !== 'today';
     if (app === 'today'){ renderToday(); tellAll({type: 'today-get'}); }
-    VIEWS.forEach(function(v){ var b = $('.seg [data-app="' + v + '"]'), on = v === app; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+    NAV.forEach(function(v){ var b = $('.seg [data-app="' + v + '"]'), on = v === app; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on || (app === 'ach' && v === 'today') ? 0 : -1; });
+    $$('[data-act="ach"]').forEach(function(b){ b.setAttribute('aria-pressed', app === 'ach' ? 'true' : 'false'); });
     var fr = $('#friends'); fr.hidden = app !== 'friends';
     if (app === 'friends'){ S.render(); S.sync().then(function(changed){ if (changed && !fr.hidden) S.render(); updateMe(); }); }
     else S.closeDuel();
@@ -302,8 +303,7 @@
       if (!s) sh = '<p class="note">' + T('Загрузка…') + '</p>';
       else {
         var sd = s.items.filter(function(x){ return x.done; }).length; all += s.items.length; got += sd;
-        sh = (s.pen ? '<p class="warn">' + T('Открыта штрафная зона Учёбы. Сначала пройди её, потом задания дня.') + '</p>' : '') +
-          (s.items.length ? '<ul class="tdl">' + s.items.map(function(x){ return tdRow('study', x, s.pen || s.closed); }).join('') + '</ul>' : '<p class="note">' + T('На сегодня учебных блоков нет.') + '</p>');
+        sh = (s.items.length ? '<ul class="tdl">' + s.items.map(function(x){ return tdRow('study', x, s.closed); }).join('') + '</ul>' : '<p class="note">' + T('На сегодня учебных блоков нет.') + '</p>');
         sh = '<div class="win-h"><span class="tt">' + T('Учёба') + '</span><span class="r">' + sd + ' / ' + s.items.length + '</span></div><div class="win-b">' + sh;
       }
       if (!s) sh = '<div class="win-h"><span class="tt">' + T('Учёба') + '</span></div><div class="win-b">' + sh;
@@ -315,20 +315,22 @@
       var wd = w.items.filter(function(x){ return x.done; }).length, full = w.items.length > 0 && wd === w.items.length;
       all += w.items.length; got += wd;
       wh = '<div class="win-h"><span class="tt">' + T('Тренировки') + '</span><span class="r">' + (w.rest ? T('день отдыха') : wd + ' / ' + w.items.length) + '</span></div><div class="win-b">' +
-        (w.pen ? '<p class="warn">' + T('Открыта штрафная зона Тренировок. Пройди её в Тренировках.') + '</p>' : '') +
         (w.rest ? '<p class="note">' + T('Сегодня отдых: мышцы растут, пока ты отдыхаешь. Серия не собьётся. Следующая тренировка: {0}.', w.next) + '</p>'
-          : w.items.length ? '<p class="note">' + T('Число — норма на весь день. Отметь, когда сделал.') + '</p><ul class="tdl">' + w.items.map(function(x){ return tdRow('workout', x, w.pen || w.claimed); }).join('') + '</ul>' +
+          : w.items.length ? '<p class="note">' + T('Число — норма на весь день. Отметь, когда сделал.') + '</p><ul class="tdl">' + w.items.map(function(x){ return tdRow('workout', x, w.claimed); }).join('') + '</ul>' +
             (w.claimed ? '<p class="ok">' + T('Квест дня выполнен. Награда получена.') + '</p>'
-              : full && !w.pen ? '<p class="note">' + esc(w.reward) + '</p><button class="btn solid" data-act="td-claim">' + T('Получить награду') + '</button>' : '')
+              : full ? '<p class="note">' + esc(w.reward) + '</p><button class="btn solid" data-act="td-claim">' + T('Получить награду') + '</button>' : '')
           : '<p class="note">' + T('Упражнений на сегодня нет. Добавь их в Тренировках.') + '</p>');
     }
     parts.push('<section class="win tdw">' + wh + '<div class="row">' + tdOpen('workout') + '</div></div></section>');
     var day = '';
     try{ day = new Intl.DateTimeFormat(HS.locale, {weekday: 'long', day: 'numeric', month: 'long'}).format(new Date()); }catch(e){}
     var pc = all ? Math.round(got / all * 100) : 0, top = el.scrollTop;
+    var pens = [s && s.pen ? 'study' : '', w && w.pen ? 'workout' : ''].filter(Boolean);
+    var penHtml = pens.length ? '<section class="win alert tdpen"><div class="win-b"><p>' + T('Есть штрафное задание за пропущенный день. Сегодняшние задания открыты, а штраф можно сделать когда удобно.') + '</p><div class="row">' +
+      pens.map(function(a){ return '<button class="btn warn" data-act="td-pen" data-id="' + a + '">' + (pens.length > 1 ? (a === 'study' ? T('Пройти штраф Учёбы') : T('Пройти штраф Тренировок')) : T('Пройти штраф')) + '</button>'; }).join('') + '</div></div></section>' : '';
     el.innerHTML = '<div class="td"><section class="win tdh"><div class="win-b"><h2>' + T('Сегодня') + '<small>' + esc(day) + '</small></h2>' +
       '<i class="meter"><i style="width:' + pc + '%"></i></i><p class="note">' + (all ? T('Сделано {0} из {1}. Отмечай здесь или открой нужную часть, там таймер и подробности.', got, all) : T('Задания дня появятся здесь.')) + '</p></div></section>' +
-      parts.join('') + '</div>';
+      penHtml + parts.join('') + '</div>';
     el.scrollTop = top;
   }
   /* the player card in the bar: avatar, name, this week's numbers */
@@ -623,7 +625,7 @@
   }
   function prefs(){ var p = get(prefKey(user.id)) || {}; var s = get(dataKey('study', user.id)) || {};
     return {sound: p.sound != null ? p.sound : s.sound !== false, music: p.music != null ? p.music : s.ambient !== false,
-            timerMode: p.timerMode || s.timerMode || '30', newPerDay: p.newPerDay || (s.cards && s.cards.newPerDay) || 10}; }
+            timerMode: p.timerMode || s.timerMode || '25', newPerDay: p.newPerDay || (s.cards && s.cards.newPerDay) || 10}; }
   function setPref(patch){
     var p = Object.assign(get(prefKey(user.id)) || {}, patch, {at: Date.now()});
     put(prefKey(user.id), p); tellAll({type: 'prefs', prefs: p});
@@ -640,9 +642,9 @@
   function renderSettings(){
     var pr = prefs(), name = (profile && profile.name) || user.name || '';
     var sw = function(id, on, label){ return '<div class="tgl"><span id="' + id + 'L">' + esc(label) + '</span><button class="sw" role="switch" data-act="pref" data-id="' + id + '" aria-checked="' + on + '" aria-labelledby="' + id + 'L"></button></div>'; };
-    var modes = [['30', T('30 мин')], ['25', '25 + 5'], ['50', '50 + 10']];
+    var modes = [['25', '25 + 5'], ['50', '50 + 10'], ['30', T('30 мин')]];
     var html =
-      '<div class="sec"><h3>' + T('Профиль') + '</h3><div class="prof">' + S.avatarHtml(profile && profile.avatar, name, 'lg') +
+      '<div class="sec"><h3>' + T('Профиль') + '</h3><button class="btn solid ach-open" data-act="ach">' + T('Статус и достижения') + '</button><div class="prof">' + S.avatarHtml(profile && profile.avatar, name, 'lg') +
         '<div class="who"><b>' + esc(name || T('Без имени')) + '</b><small>' + esc(kindLabel(user.kind) + (user.email ? ' · ' + user.email : '') + (A.online ? ' · ' + T('онлайн') : ' · ' + T('на этом устройстве'))) + '</small></div></div>' +
         '<div class="fld"><span class="lb">' + T('Аватар') + '</span>' + S.avatarPicker(profile && profile.avatar, name) + '</div>' +
         '<div class="fld"><span class="lb">' + T('Герой') + '</span>' + heroPicker(profile && profile.hero) + '</div>' +
@@ -738,6 +740,8 @@
       case 'td-tick': tell(b.dataset.app, {type: 'today-tick', id: id}); break;
       case 'td-claim': tell('workout', {type: 'today-claim'}); break;
       case 'td-open': show(id, true); break;
+      case 'ach': if (!$('#settings').hidden) closeSettings(); show('ach', true); break;
+      case 'td-pen': show(id, true); tell(id, id === 'study' ? {type: 'open', tab: 'penalty'} : {type: 'open', view: 'penalty'}); break;
       case 'auth-home': authMode = 'home'; renderAuth(); break;
       case 'etab': emailTab = id; renderAuth(); break;
       case 'guest': lockAuth(true); A.guest().then(function(u){ enter(u, ''); }).catch(function(x){ lockAuth(false); setMsg('aMsg', errText(x && x.code), 'bad'); }); break;
@@ -809,7 +813,8 @@
   $('.seg').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) show(b.dataset.app, true); });
   $('.seg').addEventListener('keydown', function(e){
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    var cur = $('.seg [aria-selected="true"]').dataset.app, step = e.key === 'ArrowLeft' ? VIEWS.length - 1 : 1, next = VIEWS[(VIEWS.indexOf(cur) + step) % VIEWS.length];
+    var N = NAV.filter(function(v){ return views().indexOf(v) >= 0; }), sel = $('.seg [aria-selected="true"]'), cur = sel ? sel.dataset.app : N[0];
+    var step = e.key === 'ArrowLeft' ? N.length - 1 : 1, next = N[(Math.max(0, N.indexOf(cur)) + step) % N.length];
     show(next, true); $('.seg [data-app="' + next + '"]').focus();
   });
   window.addEventListener('hashchange', function(){

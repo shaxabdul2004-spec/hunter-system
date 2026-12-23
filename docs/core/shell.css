@@ -127,6 +127,10 @@ input:focus,textarea:focus,select:focus{border-color:var(--ln);outline:none;box-
 .me .av{--s:38px}
 .me:hover .av{box-shadow:0 0 0 2px var(--ln),0 0 20px var(--ln)}
 .me-t{display:none;min-width:0}
+button.me-t,button.me-c{background:none;border:0;padding:4px 6px;margin:-4px -6px;border-radius:8px;color:inherit;text-align:left;cursor:pointer;font-family:inherit}
+button.me-t:hover,button.me-c:hover,button.me-t[aria-pressed="true"],button.me-c[aria-pressed="true"]{background:rgba(var(--ha,79,216,255),.12)}
+button.me-t small::after{content:" ›";color:var(--ln)}
+.ach-open{min-height:44px}
 .me-t b{display:block;font:700 18px/1.1 var(--fh);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .me-t small{display:block;font-size:12.5px;line-height:1.35;color:var(--soft);overflow-wrap:anywhere}
 .me-c{order:-1;display:flex;align-items:center;gap:10px;font:700 16px/1 var(--fh);letter-spacing:.04em;white-space:nowrap}
@@ -303,6 +307,7 @@ iframe[hidden],.pane[hidden]{display:none}
 .tdi.done .bx{border-color:var(--ok);background:rgba(75,227,154,.16);color:var(--ok)}
 .tdi.done .tx b{color:var(--soft);text-decoration:line-through;text-decoration-color:rgba(75,227,154,.6)}
 .tdw .warn{margin:0}
+.td .tdpen{grid-column:1 / -1}.tdpen .row .btn{flex:1}
 .tdw p.ok{margin:0;color:var(--ok);font-weight:700}
 .tdw .row .btn{flex:1}
 .seg button[data-app="today"][aria-selected="true"]{--c:var(--ln)}

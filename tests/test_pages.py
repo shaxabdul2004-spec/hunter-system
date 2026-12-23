@@ -82,6 +82,12 @@ def go(page, tab):
     page.wait_for_timeout(300)
 
 
+def open_ach(page):
+    """Achievements is not a tab: it opens from the profile (the level chip on a phone, the name on a laptop)."""
+    page.locator("#meChip:visible, .me-t:visible").first.click()
+    page.wait_for_timeout(300)
+
+
 def wgo(f, view):
     """Open a Workouts section inside the platform (the row of tabs on top)."""
     f.locator(f"header.tb .tab[data-x='{view}']").click(force=True)
@@ -269,10 +275,11 @@ def test_one_app_switches_between_study_and_workouts(browser):
     # Today opens first; both parts load behind it so Today can list their tasks
     assert page.locator("#today").is_visible() and not study.is_visible() and not workout.is_visible()
     assert page.locator(".seg button").first.get_attribute("data-app") == "today"
+    assert page.locator(".seg button:visible").count() == 4 and page.locator(".seg [data-app='ach']").count() == 0
     page.get_by_role("tab", name="Тренировки").click()
     page.wait_for_timeout(1500)
     assert workout.is_visible() and not study.is_visible()
-    # one menu style: the five sections in one bar at the bottom of the phone, each part's sections as tabs on top
+    # one menu style: the four sections in one bar at the bottom of the phone, each part's sections as tabs on top
     bar = page.locator(".seg").bounding_box()
     assert bar["y"] + bar["height"] >= PHONE["height"] - 1 and bar["y"] > PHONE["height"] - 120
     wtop = page.frame_locator("#f-workout").locator("header.tb .tab")
@@ -352,15 +359,19 @@ def test_workouts_rest_day_penalty_and_unlocks(browser):
     wf.wait_for_timeout(300)
     assert "Откроется на уровне 3" in wf.locator("#toasts").inner_text()
     assert wf.locator("header.tb .tab.on").get_attribute("data-x") != "gates"
-    # a missed training day: the penalty zone with half of that day's exercises, Workouts closed until done
-    set_rest(page, [], back_days=3)
+    # a missed training day (after the 3 grace days): a penalty task with half of that day's exercises
+    set_rest(page, [], back_days=6)
     page.evaluate("""k => { const s = JSON.parse(localStorage.getItem(k)); const d = new Date(); d.setDate(d.getDate() - 1);
         const y = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
         s.day = y; s.quest = {kind: 'plan', claimed: false}; s.mq = {d: y, done: {}, claimed: false}; s.updated = Date.now();
         localStorage.setItem(k, JSON.stringify(s)); }""", f"{WORKOUT_KEY}:{me}")
-    page.locator(".seg [data-app='friends']").click()
-    page.reload(); page.wait_for_selector("#bar", state="visible"); page.wait_for_timeout(1200)
-    wf = open_part(page, "workout")
+    page.goto(page.url.split("#")[0])                       # a fresh start opens on Today
+    page.wait_for_selector("#bar", state="visible")
+    assert page.evaluate("() => document.body.dataset.view") == "today"
+    page.wait_for_selector("[data-act='td-pen'][data-id='workout']", timeout=15000).click()   # "Clear penalty"
+    page.wait_for_timeout(1500)
+    assert page.evaluate("() => document.body.dataset.view") == "workout"
+    wf = frame(page, "workout"); close_popups(wf)
     pen = part(page, "workout")["penalty"]
     assert pen and len(pen["tasks"]) >= 3
     plan = {w["name"]: w["reps"] for w in store(page, f"hs-tplan-{me}")["entries"][0]["workout"]}
@@ -368,6 +379,10 @@ def test_workouts_rest_day_penalty_and_unlocks(browser):
         if t["n"] in plan:
             assert t["t"] <= max(1, (plan[t["n"]] + 1) // 2)
     assert "ШТРАФНАЯ ЗОНА" in wf.locator("body").inner_text()
+    # nothing is locked: today's quest still opens and can be ticked
+    wgo(wf, "quest")
+    assert wf.locator(".mq [data-a='mqDone']").count() > 0 and wf.locator("[data-a='go'][data-x='penalty']").count() == 1
+    wf.locator("[data-a='go'][data-x='penalty']").click(force=True); wf.wait_for_timeout(300)
     for _ in range(80):
         btn = wf.locator("[data-a='p']:not([disabled])").filter(has_text="+").last
         if btn.count() == 0:
@@ -681,7 +696,7 @@ def test_achievements_and_gate_emblems(browser):
     assert page.locator("#settings [data-act='av-pick'][data-id='p:6']").count() == 0
     assert page.locator("#settings [data-act='av-gate']").count() == 8      # all gate emblems locked
     page.keyboard.press("Escape")
-    page.locator(".seg [data-app='ach']").click()
+    open_ach(page)
     page.wait_for_selector("#ach .alist")
     assert page.locator("#ach .ach.ok").count() == 0
     # cleared gates in Workouts (2 of rank C, 1 red), and 3 finished days in a row
@@ -1288,7 +1303,7 @@ def test_heroes_colour_the_interface_and_ranks_have_emblems(browser):
     assert wf.evaluate("() => document.documentElement.style.getPropertyValue('--ha')") == "255,90,60"
     page.locator("[data-act='s-close']").first.click()
     # Achievements: the status card shows the rank emblem
-    page.locator("[data-app='ach']").click()
+    open_ach(page)
     page.wait_for_timeout(400)
     assert page.eval_on_selector(".hs-rank .emb img", "e => e.complete && e.naturalWidth > 0")
     assert page.locator(".ladder2 .emb").count() == 7
@@ -1426,3 +1441,77 @@ def test_plan_sets_add_up_to_the_total(browser):
             s = page.evaluate("([t, u]) => HS.plan.sets(t, u)", [total, unit])
             assert sum(s["list"]) == total and s["n"] == len(s["list"]) and max(s["list"]) - min(s["list"]) <= 1
     assert page.evaluate("() => HS.plan.sets(3, '')")["list"] == [2, 1]   # 3 negatives: 2 + 1, never "2 sets of 2"
+
+
+def test_study_gates_pay_only_when_the_task_is_done(browser):
+    page, errors = open_page(browser, "study/index.html")
+    r = page.evaluate("""() => {
+      const key = '2026-03-10', s = normalizeState({startDate: key});
+      s.gates.day = key;
+      s.gates.list = [{id:'g0', rank:2, kind:'int', name:'A', text:'', goal:'quiz', n:10, xp:65, done:false},
+                      {id:'g1', rank:0, kind:'int', name:'B', text:'', goal:'focus', n:25, xp:30, done:false}];
+      const xp0 = s.xp, early = claimGate(s, 'g0');
+      const d = cardDaily(s, key); d.quizOk = 9;
+      const nine = claimGate(s, 'g0');
+      d.quizOk = 10;
+      const ten = claimGate(s, 'g0');
+      const noFocus = claimGate(s, 'g1');
+      s.days[key] = Object.assign(s.days[key] || {done: {}}, {fm: 25});
+      const focus = claimGate(s, 'g1');
+      const old = normalizeState({startDate: key, gates: {day: key, list: [{rank: 1, kind: 'int', name: 'C', text: 'old', done: false}]}});
+      return {early: !!early, nine: !!nine, ten: !!ten, noFocus: !!noFocus, focus: !!focus, gained: s.xp - xp0,
+              oldGoal: old.gates.list[0].goal, oldN: old.gates.list[0].n, text: gateGoalText({goal: 'quiz', n: 10})};
+    }""")
+    assert r["early"] is False and r["nine"] is False and r["noFocus"] is False   # no XP before the task is done
+    assert r["ten"] is True and r["focus"] is True and r["gained"] == 65 + 30
+    assert r["oldGoal"] == "focus" and r["oldN"] == 25         # older saved gates become timer gates
+    assert "10" in r["text"]
+    # on screen: the reward button waits for the task, and the gate offers a way to start it
+    close_popups(page)
+    go(page, "dungeon")
+    assert page.locator("#p-dungeon [data-act='gate-clear']").is_disabled()
+    assert page.locator("#p-dungeon [data-act='gate-go']").count() == 1
+    assert re.search(r"0 / \d+", page.locator("#p-dungeon .gprog").inner_text())
+    assert errors == []
+
+
+def test_penalty_grace_days_and_no_lock(browser):
+    page, errors = open_page(browser, "study/index.html")
+    r = page.evaluate("""() => {
+      const b = {id:'s0', name:'Физика', block:0}, all = {0:[b],1:[b],2:[b],3:[b],4:[b],5:[b],6:[b]};
+      const plan = [{from:'2026-03-01', plan:{workout:[], study:all}}];
+      const fresh = normalizeState({startDate:'2026-03-01', plans: plan});
+      const early = rollover(fresh, '2026-03-04');             // days 1-3 missed: still the grace days
+      const late = normalizeState({startDate:'2026-03-01', plans: plan});
+      const after = rollover(late, '2026-03-06');              // days 4 and 5 missed: the penalty
+      const t = toggleTask(late, '2026-03-06', 's0', true);    // today's block still counts during the penalty
+      return {early: early.missed.length, earlyPen: fresh.penalty.active, late: after.missed, latePen: late.penalty.active, tick: !!t};
+    }""")
+    assert r["early"] == 0 and r["earlyPen"] is False
+    assert r["late"] == ["2026-03-04", "2026-03-05"] and r["latePen"] is True
+    assert r["tick"] is True
+    # an open penalty no longer covers the app: Tasks offers it, the Penalty tab holds it
+    close_popups(page)
+    page.evaluate(f"""() => {{ const s = JSON.parse(localStorage.getItem('{STUDY_KEY}')), d = new Date(); d.setDate(d.getDate() - 1);
+        s.penalty = {{active: true, forDate: d.toISOString().slice(0, 10), missed: 1, items: {{}}, served: 0}}; s.intro = true; s.seenV = 2;
+        localStorage.setItem('{STUDY_KEY}', JSON.stringify(s)); }}""")
+    page.reload(); page.wait_for_timeout(1200)
+    close_popups(page)
+    assert page.locator("#pz").is_hidden()
+    go(page, "tasks")
+    page.locator("#p-tasks [data-act='tab'][data-tab='penalty']").click()
+    page.wait_for_timeout(300)
+    assert page.locator("#p-penalty [data-act='pchk']").count() >= 1
+    assert errors == []
+
+
+def test_timer_starts_at_25_and_decks_say_russian(browser):
+    page, errors = open_page(browser, "study/index.html")
+    assert page.evaluate("() => defaultState('2026-03-10').timerMode") == "25"
+    page2, errors2 = open_page(browser, "study/index.html", locale="en-US")
+    close_popups(page2)
+    go(page2, "cards")
+    page2.locator("[data-act='decks-showall']").click()
+    page2.wait_for_timeout(400)
+    assert page2.locator("#p-cards .rutag").count() >= 1 and "Russian only" in page2.locator("#p-cards").inner_text()
+    assert errors == [] and errors2 == []

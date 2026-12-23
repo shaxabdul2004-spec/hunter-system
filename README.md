@@ -6,8 +6,8 @@ A self-improvement app that works like the "System" of a game: you get daily que
 
 | Part | What it does |
 |---|---|
-| **Today** (`docs/core/shell.js`) | The first tab: today's study blocks and today's exercises in one list. Tick them right there (the XP is the same as in the part), claim the Workouts reward once every exercise is done, or open a part for the timer and the details. On a rest day it says so and names the next workout. |
-| **Study** (`docs/study/`) | Study only: your study blocks for each weekday with a focus timer, a study "main quest" of the 1–3 things that matter most today, flashcards with spaced repetition and quiz mode, your own decks, gates and a weekly raid boss in **Trials**, a Penalty Zone for missed days, and study stats. If you picked only training goals at the start, the Study tab is hidden. |
+| **Today** (`docs/core/shell.js`) | The app always opens here (a link with `#study` and so on still opens that part): today's study blocks and today's exercises in one list. Tick them right there (the XP is the same as in the part), claim the Workouts reward once every exercise is done, or open a part for the timer and the details. On a rest day it says so and names the next workout. |
+| **Study** (`docs/study/`) | Study only: your study blocks for each weekday with a focus timer, a study "main quest" of the 1–3 things that matter most today, flashcards with spaced repetition and quiz mode, your own decks (the ready-made ones are in Russian and say so in other languages), gates and a weekly raid boss in **Trials**, a Penalty Zone for missed days, and study stats. If you picked only training goals at the start, the Study tab is hidden. |
 | **Workouts** (`docs/workout/`) | The **daily quest**: your plan's exercises for today, with real rest days, each number split into sets. Beginners start gently (no pull-ups yet means a few slow negatives, not daily pull-ups). An optional **dumbbell program** can be switched on in Workouts settings; it is scaled to your level. Gates, the shop, pets and more **unlock as your level grows**, so the first days stay simple. |
 
 **Mana** is the one currency of the whole System. You get it from Workouts tasks, from the Workouts daily quest, from studying (+1 for every 4 XP) and from friends who join through your link (+100). You spend it in the Workouts shop and on exclusive emblems.
@@ -53,23 +53,27 @@ Tap your avatar (top left on a phone, in the side panel on a laptop). Settings h
 
 - **Profile.** Pick an emblem or upload a photo (it is cropped to a small square), change your name in both parts at once, and link an email to a guest account.
 - **Exclusive emblems.** Under the avatars there are 8 exclusive emblems, bought with mana. Tap a locked emblem once to see its price and again to buy it. Bought emblems stay yours even after a progress reset. Your mana is also shown in the side panel on a laptop.
-- **Gate emblems.** 8 more emblems can't be bought: you earn them by clearing gates in Study or Workouts. There is one for a gate of each rank E to S (that rank or higher), one for a red gate and one for 50 gates.
+- **Gate emblems.** 8 more emblems can't be bought: you earn them by clearing gates in Study or Workouts. There is one for a gate of each rank E to S (that rank or higher; an N gate counts as S), one for a red gate and one for 50 gates.
 - **Goal and plan.** See your goal and deadline, change the goal and plan, or retake the fitness test. A new plan starts today; past days and XP stay.
 - **Language.**
 - **Sound.** Sound effects and music for both parts.
-- **Study.** The default focus timer (25/5, 50/10 and so on) and new flashcards per day. You can also switch a block's timer in Tasks at any moment, even while it runs: the time already done is kept.
+- **Study.** The default focus timer (25 + 5 to start with, or 50 + 10, or 30 minutes) and new flashcards per day. You can also switch a block's timer in Tasks at any moment, even while it runs: the time already done is kept.
 - **Data.** Download or load a backup file, or reset progress (the profile and plan stay).
 - **Account.** Log out, or delete the account and all its data.
 
 Both parts also open these Settings from their own menus.
 
+## Gates
+
+A gate pays its XP only once its task is done. In Study (Trials) each gate is a task the app can count: right answers in a quiz, flashcards reviewed, or minutes on the focus timer, all for today. The gate shows how far you are (for example 6 / 10) and a button that starts the task; **Clear the gate** unlocks when the number is reached. In Workouts you enter a gate, tick each of its exercises, and then clear it.
+
 ## Penalty Zone
 
-The same rule in both parts. Miss a day's quest and that part opens a **penalty task**; the part stays locked until it is done.
+The same rule in both parts. Miss a day's quest and that part gives you a **penalty task**. Nothing gets locked: today's tasks stay open, and you can do the penalty whenever it suits you. Today shows a **Clear penalty** button that goes straight to it.
 
 - **Study:** two extra focus blocks.
 - **Workouts:** half of the missed day's exercises. No XP for the penalty, and the streak starts again.
-- Rest days and your first day are never punished.
+- Rest days and your **first 3 days** are never punished.
 
 ## Unlocks in Workouts
 
@@ -104,7 +108,7 @@ How it works: the heroes are listed in `docs/core/theme.js`. The styles write th
 
 ## Achievements and status
 
-The 4th tab starts with your **hunter status**: one level and rank for the whole System, the rank ladder (each rank has its own emblem: E bronze, D silver, C gold, B amethyst, A sapphire, S legend, N crimson), and **one activity map** of the last 12 weeks, or half a year on a laptop so it fills the card (Study and Workouts together; a gold frame marks a day you hit your target).
+Tap your name or your level (in the profile card, or the LV chip on a phone), or **Status and achievements** in Settings. This page starts with your **hunter status**: one level and rank for the whole System, the rank ladder (each rank has its own emblem: E bronze, D silver, C gold, B amethyst, A sapphire, S legend, N crimson), and **one activity map** of the last 12 weeks, or half a year on a laptop so it fills the card (Study and Workouts together; a gold frame marks a day you hit your target).
 
 Below it are your achievements: 20 of them (gates, daily targets, streaks, XP, friends, emblems), each with its progress. It also shows how many gates you cleared of each rank, plus red gates, and the gate emblems you have earned. Tap an earned emblem to make it your avatar. When you earn something new, a short message says so.
 
@@ -239,10 +243,10 @@ The tests open every page in a real browser (Chromium, phone-sized) and fail on 
 - **First run:** the questions build a plan that grows towards the goal: study blocks in Study, exercises in the Workouts daily quest. A player who chose only training goals doesn't see Study.
 - **Beginners and rest days:** with 0 pull-ups the plan starts with a few negatives, the chosen number of training days leaves real rest days, the step counter never changes, and the plan screen explains that numbers are a day's total in sets.
 - **Today:** today's study blocks and exercises in one list; ticking one there counts in the part, the Workouts reward can be claimed there, and a rest day shows no exercises.
-- **Workouts:** a rest day asks nothing (no progress ring, no countdown), a missed training day opens the penalty zone with half of its exercises (and finishing it opens Workouts again), and locked tabs say at which level they open.
+- **Workouts:** a rest day asks nothing (no progress ring, no countdown), a missed training day (after the first 3 days) gives a penalty task with half of its exercises while today's quest stays open, and locked tabs say at which level they open.
 - **Heroes and ranks:** the hero chosen in the questions colours the platform and both parts and shows on the cards; changing it in Settings reaches an open part at once; the default hero changes nothing; rank emblems load.
 - **Gates and levels:** `tools/set-level.html` lifts a signed-in hunter to level 75, and then both parts show high-rank gates, each with its own picture.
-- **One menu style:** the five sections in one bar at the bottom of the phone, each part's sections as tabs at its top; the sign-in screen offers only ways in that work; an empty Cards tab offers to create the first deck.
+- **One menu style:** four sections in one bar at the bottom of the phone (Achievements opens from the profile), each part's sections as tabs at its top; the sign-in screen offers only ways in that work; an empty Cards tab offers to create the first deck.
 - **Settings:** a new name and the sound setting reach both parts.
 - **Avatars and friends:** choosing an emblem or a photo, an invite link from one player to another, the leaderboard, the duel, the +10% bonus on a finished day (and taking it back), buying an exclusive emblem with mana (and being refused without enough), the achievements page with gates counted by rank and gate emblems earned by clearing gates, removing a friend, and the same with online accounts (against a stand-in for Firebase).
 - **Languages:** switching language, following the browser's language, and no Russian left in any tab in English, Spanish, Chinese and Hindi. Every phrase must have every translation.

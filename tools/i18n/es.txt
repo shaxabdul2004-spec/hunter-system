@@ -653,7 +653,6 @@ a0qicn|Progreso cargado
 11w0bot|<div>Has sido elegido como Jugador. Cada día el Sistema te da misiones: entrenamiento y bloques de estudio según el horario.</div>
 1bnd4ou|Tu plan según tu objetivo ya está listo: está en la pestaña Tasks. Puedes cambiarlo en «Ajustar plan».
 dc5fjr|<div>Ahora se abrirá el ajuste del plan: elige una plantilla o escribe el tuyo. Puedes cambiar el plan cuando quieras: Tasks → «Ajustar plan».</div>
-1wh7z0n|<div>Marca las casillas, gana XP, sube de nivel y de rango de E a S.</div>
 xrzkjq|<div>Tarjetas en Cards, portales y el jefe de incursión en Dungeon, estadísticas en Home.</div>
 1kdm7qa|<div class="gold">Si no lo terminas todo antes de medianoche, se abrirá la Penalty Zone.</div>
 210drc|<div>Tu propio plan del día (Tasks → «Ajustar plan») y tus propios mazos de tarjetas.</div>
@@ -1459,7 +1458,6 @@ wh90g3|Toca otra vez para salir
 1bj487b|{0} te invita a Hunter System. Regístrate: podréis competir entre vosotros y los dos recibiréis +10 % de XP por los objetivos diarios.
 1gsq7zl|Misiones diarias
 yr0s4c|Un plan de entrenamiento y estudio para cada día
-1wmbwut|Rangos de E a S
 1elv65c|XP, niveles y recompensas por cada tarea
 mld3q5|Batallas con amigos
 19vx12z|Clasificación semanal y duelos uno contra uno
@@ -1855,3 +1853,31 @@ wlwra|<div class="gold">Si no terminas antes de medianoche, se abre la Zona de c
 1nmnr6z|<div>Tu propio plan del día, tus propios mazos de tarjetas y un temporizador con descansos.</div>
 khpm0c|Pruebas
 11kcsfy|</g><path d="M28 28L72 72M72 28L28 72" stroke="currentColor" stroke-width="3" opacity=".55"/><text x="50" y="55" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="13" fill="#fff" letter-spacing="1">SELLO</text></svg></div>
+ws4a1e|Tienes una tarea de castigo por un día perdido. Las tareas de hoy están abiertas y puedes hacer el castigo cuando te venga bien.
+1s6p0xe|Cumplir el castigo de Estudio
+vi749h|Cumplir el castigo de Entrenamiento
+qz1ueb|Cumplir el castigo
+1g17ga4|Estado y logros
+1th873y|Quiz: responde bien {0} preguntas
+zu98if|Tarjetas: repasa {0} tarjetas
+ejnzzv|Enfoque: {0} minutos con el temporizador
+hly5ha|<li class="task moved"><span class="note">Todo lo de aquí está en «lo principal», abajo.</span></li>
+1msrnxc|Tarea de castigo
+1k7aypl|Los bloques de ayer no se hicieron. Haz el castigo cuando puedas: las tareas de hoy están abiertas.
+2hxjf7|Hoy hay menos bloques que entre semana: el fin de semana es más ligero para no agotarte.
+f408nu|solo en ruso
+f0vx02|Empezar un quiz
+1uu92bu|Repasar tarjetas
+6r4khh|Ir a tareas y temporizador
+1sk7v7|<p class="note">La recompensa se abre cuando la tarea está hecha: el contador de arriba cuenta el quiz, las tarjetas y el temporizador de hoy.</p></div></article>
+iohtz7|Haz el castigo cuando puedas. Las tareas de hoy están abiertas de todos modos.
+1exvccz|Castigo cumplido
+12arl78|<li>Si falta marcar aunque sea uno, aparece una tarea de castigo. Las tareas de hoy siguen abiertas.</li>
+fl4tkf|<li>Sin castigos durante los primeros 3 días desde que empiezas.</li></ul></div></article>
+13tl3hl|CASTIGO
+231g4a|Apareció una tarea de castigo. Las tareas de hoy están abiertas.
+khxfm5|<div class="gold">Sin castigos los primeros 3 días. Después, un día perdido trae una tarea de castigo.</div>
+snwemp|Te saltaste el entrenamiento de ayer. Haz el castigo cuando puedas: la misión de hoy está abierta.
+eialga|Si no terminas antes de medianoche, aparece una tarea de castigo: la mitad de estos ejercicios. Las tareas de hoy siguen abiertas.
+1uu1py8|Te saltaste un entrenamiento y la racha se reinició. Haz la mitad de sus ejercicios cuando puedas. La misión de hoy está abierta de todos modos. El castigo no da experiencia.
+16lww36|A la misión de hoy

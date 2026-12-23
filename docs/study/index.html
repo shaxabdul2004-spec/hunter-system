@@ -189,7 +189,9 @@ html[data-hero]:not([data-hero=shadow]) .artcard .art-scrim{background:linear-gr
 .vstage.off .vlet{color:#cfd8f0;text-shadow:0 2px 6px #000}
 .vstage.off .p-letter{fill:#e8f3ff;stroke:rgba(7,16,58,.6)}@supports (color: oklch(from red l c h)){.vstage.off .p-letter{stroke:oklch(from rgba(7,16,58,.6) l calc(c * var(--hk,1)) var(--hh,h) / alpha)}}
 .gname{font:700 20px/1.25 var(--f-sys);margin-top:4px}
+.rutag{display:inline-block;margin-left:8px;padding:2px 7px;border:1px solid var(--line);border-radius:99px;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--mute);vertical-align:middle}
 .gtext{font-size:14.5px;font-weight:600;max-width:40ch;margin-top:2px}
+.gprog{display:flex;align-items:center;gap:10px;width:100%;max-width:320px;margin:4px auto 0}.gprog .bar{flex:1}.gprog span{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rewards{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 4px}
 .rw{padding:5px 10px;border-radius:99px;border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--soft)}
 .rw.xp{color:#cfc2ff;border-color:rgba(143,123,255,.6)}
@@ -1879,7 +1881,7 @@ STARTER_DECKS.splice(2,0,
 
 /* ===== Hunter System v2: pure game logic, no DOM ===== */
 const STATE_VERSION = 2;
-const DAILY_BONUS = 50, STUDY_XP = 20, GATES_PER_DAY = 3;
+const DAILY_BONUS = 50, STUDY_XP = 20, GATES_PER_DAY = 3, GRACE_DAYS = 3;   /* new players: the first 3 days never open the penalty */
 const BOSS_HP_PER_TASK = 10, BOSS_GATE_DMG = 10, BOSS_XP_STR = 150, BOSS_XP_INT = 150;
 const QUIZ_BACK_MAX = 160;
 const PRI_MAX = 3, PRI_BONUS = 30, PRI_TEXT_MAX = 60;
@@ -2011,6 +2013,20 @@ const GATE_MULT = [1,1.25,1.5,1.75,2,2.5];
 const GATE_NOUN = [$t('Пещера'),$t('Склеп'),$t('Цитадель'),$t('Бездна'),$t('Шпиль'),$t('Катакомбы'),$t('Бастион'),$t('Гробница'),$t('Чертог'),$t('Лабиринт')];
 const GATE_OF   = [$t('Пепла'),$t('Шёпота'),$t('Ржавых клинков'),$t('Бледной луны'),$t('Забытых королей'),$t('Тихих теней'),$t('Чёрного льда'),$t('Эха'),$t('Багровой ночи'),$t('Мёртвых звёзд')];
 function r5(x){return Math.max(5,Math.round(x/5)*5);}
+/* a gate is a task the app can check: right quiz answers, flashcards reviewed or focus minutes on the timer, today.
+   Its reward is paid only when the number is reached. */
+const GATE_GOALS={quiz:[5,8,10,12,15,20],cards:[10,15,20,25,30,40],focus:[25,25,50,50,75,100]};
+function gateGoalText(g){return g.goal==='quiz'?$t('Квиз: ответь верно на {0} вопросов',g.n):g.goal==='cards'?$t('Карточки: повтори {0} карточек',g.n):$t('Фокус: {0} минут по таймеру',g.n);}
+function gateHave(state,g){
+  const key=state.gates.day,d=state.cards.daily[key]||{},day=state.days[key]||{};
+  return Math.min(g.n,g.goal==='quiz'?(d.quizOk||0):g.goal==='cards'?(d.rev||0):(day.fm||0));
+}
+function gateGoalsFor(state,key){
+  const out=['focus'];
+  if(makeQuiz(state,null,1).length)out.push('quiz');
+  if(sessionQueue(state,key,null).length>=GATE_GOALS.cards[0])out.push('cards');
+  return out;
+}
 const GATE_STR = [
   m=>$t('Бёрпи: ')+r5(10*m)+$t(' раз'),
   m=>$t('Планка: ')+r5(60*m)+$t(' секунд'),
@@ -2074,7 +2090,7 @@ function rankIndex(level){return RANKS.indexOf(rankFor(level));}
 /* ---------- state ---------- */
 function defaultState(today){
   return {v:STATE_VERSION,name:$t('Охотник'),startDate:today,xp:0,strXp:0,intXp:0,title:null,intro:false,seenV:0,
-    sound:true,ambient:true,vol:{sfx:.8,amb:.5},timerMode:'30',
+    sound:true,ambient:true,vol:{sfx:.8,amb:.5},timerMode:'25',
     days:{},penalty:{active:false,forDate:null,missed:0,items:{},served:0},
     gates:{day:null,list:[],total:0,hist:{},rk:[0,0,0,0,0,0]},timers:{},xpLog:{},
     stats:{focusMin:0,breaks:0},boss:{claimed:{},defeated:0},
@@ -2264,7 +2280,7 @@ function rollover(state,today){
   let k=state.startDate,guard=0;
   while(k<today&&guard++<4000){
     const d=ensureDay(state,k);
-    if(!d.closed){d.closed=true;if(!tasksFor(state,k).every(t=>d.done[t.id]))missed.push(k);}
+    if(!d.closed){d.closed=true;if(k>=addDays(state.startDate,GRACE_DAYS)&&!tasksFor(state,k).every(t=>d.done[t.id]))missed.push(k);}
     k=addDays(k,1);
   }
   let activated=false;
@@ -2343,7 +2359,7 @@ function genDailyGates(state,key,rng){
   let pool=subs;
   if(!pool.length){const p=planFor(state,key);for(let wd=0;wd<7;wd++)(p.study[wd]||[]).forEach(e=>{if(!isRestName(e.name))pool.push(e.name.replace(/\s*\(повтор\)/,''));});}
   if(!pool.length)pool=[$t('текущая тема')];
-  const usedName={},usedText={};
+  const usedName={},usedText={},goals=gateGoalsFor(state,key),g0=Math.floor(rng()*goals.length);
   return ranks.map((rank,i)=>{
     const kind=kinds[i],m=GATE_MULT[rank],bank=kind==='str'?GATE_STR:GATE_INT;
     let name,text,guard=0;
@@ -2351,7 +2367,8 @@ function genDailyGates(state,key,rng){
     guard=0;
     do{text=bank[Math.floor(rng()*bank.length)](m,pool[Math.floor(rng()*pool.length)]);}while(usedText[text]&&guard++<20);
     usedName[name]=usedText[text]=true;
-    return {id:'g'+i,rank,kind,name,text,xp:GATE_XP[rank],done:false};
+    const goal=goals[(g0+i)%goals.length];
+    return {id:'g'+i,rank,kind,name,text,goal,n:GATE_GOALS[goal][rank],xp:GATE_XP[rank],done:false};
   });
 }
 function ensureGates(state,key,rng){
@@ -2363,6 +2380,7 @@ function ensureGates(state,key,rng){
 function claimGate(state,id){
   const g=state.gates.list.find(x=>x.id===id);
   if(!g||g.done)return null;
+  if(gateHave(state,g)<g.n)return null;            /* the task first, then the reward */
   const key=state.gates.day;
   const before=snap(state,key);
   addXp(state,g.xp,g.kind,g.xp,key);
@@ -2645,6 +2663,7 @@ function normalizeState(raw){
     if(isObj(r.done))Object.keys(r.done).forEach(id=>{if(r.done[id]===true&&/^[\w-]{1,16}$/.test(id))done[id]=true;});
     const all=tasksFor(s,k).every(t=>done[t.id]);
     s.days[k]={done,bonus:!!r.bonus&&all,closed:!!r.closed};
+    if(r.fm>0)s.days[k].fm=Math.floor(num(r.fm,1440));
     if(Array.isArray(r.pri)){
       const ids=new Set(tasksFor(s,k).map(t=>t.id)),pri=[];
       r.pri.forEach(p=>{
@@ -2674,7 +2693,8 @@ function normalizeState(raw){
         if(!isObj(c)||!Number.isInteger(c.rank)||c.rank<0||c.rank>5)return null;
         if(c.kind!=='str'&&c.kind!=='int')return null;
         if(typeof c.text!=='string'||typeof c.name!=='string')return null;
-        return {id:'g'+i,rank:c.rank,kind:c.kind,name:c.name.slice(0,60),text:c.text.slice(0,200),xp:GATE_XP[c.rank],done:c.done===true};
+        const goal=GATE_GOALS[c.goal]?c.goal:'focus';
+        return {id:'g'+i,rank:c.rank,kind:c.kind,name:c.name.slice(0,60),text:c.text.slice(0,200),goal,n:GATE_GOALS[goal][c.rank],xp:GATE_XP[c.rank],done:c.done===true};
       }).filter(Boolean);
     }
     if(isObj(g.hist))newest(g.hist,HISTORY_MAX).forEach(k=>{s.gates.hist[k]=Math.floor(num(g.hist[k],GATES_PER_DAY));});
@@ -3590,26 +3610,31 @@ function taskRow(t,day){
 function renderTasks(){
   const tasks=tasksFor(state,currentKey),day=ensureDay(state,currentKey),wd=keyWeekday(currentKey);
   const w=tasks.filter(t=>t.kind==='workout'),s=tasks.filter(t=>t.kind==='study');
-  const top=t=>priHas(state,currentKey,t.id),rest=a=>{const r=a.filter(t=>!top(t));return r.length?r.map(t=>taskRow(t,day)).join(''):$t('<li class="task moved"><span class="note">Всё отсюда стоит в «главном» наверху.</span></li>');};
+  const top=t=>priHas(state,currentKey,t.id),rest=a=>{const r=a.filter(t=>!top(t));return r.length?r.map(t=>taskRow(t,day)).join(''):$t('<li class="task moved"><span class="note">Всё отсюда стоит в «главном» ниже.</span></li>');};
   const done=tasks.filter(t=>day.done[t.id]).length,wdn=w.filter(t=>day.done[t.id]).length,sd=s.filter(t=>day.done[t.id]).length;
   const p=keyParts(currentKey),n=tasks.length,full=n>0&&done===n,restDay=!s.length||s.every(t=>t.rest);
+  const pl=planFor(state,currentKey),most=Math.max(0,...[1,2,3,4,5].map(d=>(pl.study[d]||[]).length)),lighter=(wd===6||wd===0)&&s.length>0&&!restDay&&s.length<most;
   $('#p-tasks').innerHTML=
+    (state.penalty.active?'<article class="sys danger"><div class="sys-h">'+$t('Штрафное задание')+'</div><div class="sys-b"><p class="note">'+$t('Вчерашние блоки не выполнены. Сделай штраф, когда сможешь: сегодняшние задания открыты.')+'</p><div class="btnrow" style="justify-content:flex-start"><button class="btn solid" data-act="tab" data-tab="penalty">'+$t('Пройти штраф')+'</button></div></div></article>':'')+
+    '<article class="sys"><div class="sys-h">'+(restDay?$t('День отдыха'):$t('Учёба · {0}',WEEKDAYS[wd]))+'<span class="r">'+sd+'/'+s.length+'</span></div>'+
+      (lighter?'<p class="note" style="margin:10px 14px 0">'+$t('Сегодня блоков меньше, чем в будни: выходной день легче, чтобы не выгореть.')+'</p>':'')+
+      (!s.length?$t('<div class="rest"><b>День без учёбы</b><span class="note">Учебных блоков на этот день нет. Добавить их можно в «Изменить план».</span></div>'):
+        restDay?$t('<div class="rest"><b>День отдыха</b><span class="note">Без учебных блоков.')+$t(' Отдых можно засечь таймером.</span></div>'):'')+
+      '<ul class="tasks">'+(s.length?rest(s):'')+'</ul></article>'+
     '<article class="sys artcard"><div class="art-bg" aria-hidden="true"></div><div class="art-scrim" aria-hidden="true"></div><div class="sys-b daybar"><div class="dayhead"><h2>'+WEEKDAYS[wd]+', '+p[2]+' '+MONTHS[p[1]-1]+'</h2><span class="muted small">'+(n?$t('Квесты обновляются сами каждый день'):$t('План на сегодня пуст'))+'</span></div>'+
     barHTML(n?done/n:0,full?'ok':'')+
     '<div class="barmeta"><span>'+(n?done+$t(' из ')+n+$t(' выполнено'):$t('Нет заданий: серия не прервётся, штрафа не будет'))+'</span><span>'+(full?$t('Бонус +')+DAILY_BONUS+$t(' XP получен'):$t('Бонус за полный день +')+DAILY_BONUS+' XP')+'</span></div>'+
     '<div class="row"><button class="btn sm" data-act="plan-open">'+ICON.pen+$t('Изменить план</button></div></div></article>')+
     priCardHTML()+
-    '<article class="sys"><div class="sys-h">'+(restDay?$t('День отдыха'):$t('Учёба · {0}',WEEKDAYS[wd]))+'<span class="r">'+sd+'/'+s.length+'</span></div>'+
-      (!s.length?$t('<div class="rest"><b>День без учёбы</b><span class="note">Учебных блоков на этот день нет. Добавить их можно в «Изменить план».</span></div>'):
-        restDay?$t('<div class="rest"><b>День отдыха</b><span class="note">Без учебных блоков.')+$t(' Отдых можно засечь таймером.</span></div>'):'')+
-      '<ul class="tasks">'+(s.length?rest(s):'')+'</ul></article>'+
     $t('<p class="note">Режим таймера: ')+TIMER_MODES[state.timerMode].label+' ('+TIMER_MODES[state.timerMode].hint+$t('). Сменить можно в таймере или в меню. Когда фокус закончится, блок отметится сам.</p>');
 }
 
 /* ---------- cards ---------- */
+/* the ready-made decks are written in Russian: other languages say so */
+const RU_ONLY=!!(window.HS&&HS.lang&&HS.lang!=='ru');
 function deckCardHTML(dk){
   const st=deckStats(state,currentKey,dk.id),q=sessionQueue(state,currentKey,dk.id).length;
-  return '<div class="deck" style="--dc:'+dk.color+'"><div class="deck-top"><i></i><div class="deck-name">'+esc(dk.name)+'</div><div class="deck-total">'+st.total+' '+plural(st.total,$t('карточка'),$t('карточки'),$t('карточек'))+'</div></div>'+
+  return '<div class="deck" style="--dc:'+dk.color+'"><div class="deck-top"><i></i><div class="deck-name">'+esc(dk.name)+(dk.starter&&RU_ONLY?'<span class="rutag">'+$t('только на русском')+'</span>':'')+'</div><div class="deck-total">'+st.total+' '+plural(st.total,$t('карточка'),$t('карточки'),$t('карточек'))+'</div></div>'+
     (st.total?'<div class="dcount"><span class="due"><b>'+st.due+$t('</b>к повторению</span><span class="new"><b>')+st.fresh+$t('</b>новых</span><span class="lrn"><b>')+st.learned+$t('</b>в памяти</span></div>')+barHTML((st.learned+st.due)/st.total,'int')
       :$t('<p class="note">Пустая колода. Добавь карточки ниже, в «Добавить свои карточки».</p>'))+
     '<div class="row"><button class="btn solid" data-act="study" data-id="'+dk.id+'"'+(q?'':' disabled')+'>'+(q?$t('Учить · ')+q:(st.total?$t('На сегодня всё'):$t('Нет карточек')))+'</button><button class="btn" data-act="quiz" data-id="'+dk.id+'"'+(makeQuiz(state,dk.id,1).length?'':' disabled')+$t('>Квиз</button></div></div>');
@@ -3621,7 +3646,7 @@ function deckMgrHTML(hiddenN){
     if(deckEdit===dk.id)return '<div class="dmrow" style="--dc:'+dk.color+'"><i></i><input type="text" id="dRen" maxlength="'+DECK_NAME_MAX+'" value="'+esc(dk.name)+$t('" autocomplete="off" aria-label="Новое название колоды"><button class="btn sm solid" data-act="deck-ren-ok" data-id="')+dk.id+$t('">OK</button><button class="btn sm" data-act="deck-ren-no">Отмена</button></div>');
     const tools=(dk.id==='my'?'':'<button class="ib" data-act="deck-hide" data-id="'+dk.id+'" aria-pressed="'+hid+'" aria-label="'+(hid?$t('Показать'):$t('Скрыть'))+$t(' колоду «')+esc(dk.name)+'»">'+(hid?ICON.eyeOff:ICON.eye)+'</button>')+
       (own?'<button class="ib" data-act="deck-ren" data-id="'+dk.id+$t('" aria-label="Переименовать колоду «')+esc(dk.name)+'»">'+ICON.pen+'</button><button class="ib" data-act="deck-del" data-id="'+dk.id+$t('" aria-label="Удалить колоду «')+esc(dk.name)+'»">'+ICON.trash+'</button>':'');
-    return '<div class="dmrow'+(hid?' off':'')+'" style="--dc:'+dk.color+'"><i></i><div class="nm">'+esc(dk.name)+'<small>'+n+' '+plural(n,$t('карточка'),$t('карточки'),$t('карточек'))+(dk.starter?$t(' · готовая'):own?$t(' · твоя'):'')+(hid?$t(' · скрыта'):'')+'</small></div>'+tools+'</div>';
+    return '<div class="dmrow'+(hid?' off':'')+'" style="--dc:'+dk.color+'"><i></i><div class="nm">'+esc(dk.name)+'<small>'+n+' '+plural(n,$t('карточка'),$t('карточки'),$t('карточек'))+(dk.starter?$t(' · готовая')+(RU_ONLY?' · '+$t('только на русском'):''):own?$t(' · твоя'):'')+(hid?$t(' · скрыта'):'')+'</small></div>'+tools+'</div>';
   }).join('');
   const col=deckColor||DECK_COLORS[(state.cards.decks||[]).length%DECK_COLORS.length];
   const sw=DECK_COLORS.map(c=>'<button class="sw" style="--dc:'+c+'" data-act="deck-color" data-id="'+c+'" aria-pressed="'+(c===col)+$t('" aria-label="Цвет колоды ')+c+'"></button>').join('');
@@ -3718,8 +3743,8 @@ function openStudy(deck){
   study={mode:'review',deck:deck||null,queue,idx:0,flipped:false,res:[0,0,0,0],xp:0,done:0};
   showStudy();
 }
-function openQuiz(deck){
-  const q=makeQuiz(state,deck||null,8);
+function openQuiz(deck,n){
+  const q=makeQuiz(state,deck||null,n||8);
   if(!q.length){toast($t('КВИЗ'),$t('Для квиза нужно минимум 4 карточки с разными ответами'));Snd.play('error');return;}
   study={mode:'quiz',deck:deck||null,quiz:q,qi:0,ok:0,answered:-1,xp:0};
   showStudy();
@@ -3880,10 +3905,13 @@ function renderDungeon(){
       portalSVG(sel.rank,!sel.done,sel.done?'✓':'')+
       $t('<div class="gpick" role="group" aria-label="Врата дня">')+pick+'</div>'+
       '<div class="gname">'+esc($t('Врата ранга {0}',R.k))+' · '+esc(sel.name)+'</div>'+
-      '<div class="gtext">'+esc(sel.text)+'</div>'+
+      '<div class="gtext">'+esc(gateGoalText(sel))+'</div>'+
+      (()=>{const h=gateHave(state,sel);return '<div class="gprog"><div class="bar'+(h>=sel.n?' ok':'')+'"><i style="width:'+Math.round(h/sel.n*100)+'%"></i></div><span>'+h+' / '+sel.n+'</span></div>';})()+
       '<div class="rewards"><span class="rw xp">+'+sel.xp+' XP</span><span class="rw '+(sel.kind==='str'?'s':'i')+'">'+(sel.kind==='str'?'STR':'INT')+' +'+sel.xp+$t('</span><span class="rw">босс −')+BOSS_GATE_DMG+' HP</span></div>'+
-      '<div class="btnrow"><button class="btn solid" data-act="gate-clear" data-id="'+sel.id+'"'+(sel.done?' disabled':'')+'>'+(sel.done?$t('Врата зачищены'):$t('Зачистить врата'))+'</button></div>'+
-      $t('<p class="note">Выполни задание и нажми «Зачистить врата», чтобы забрать награду.</p></div></article>');
+      (()=>{const ready=gateHave(state,sel)>=sel.n;
+        const go=sel.done||ready?'':'<button class="btn" data-act="gate-go" data-id="'+sel.id+'">'+(sel.goal==='quiz'?$t('Начать квиз'):sel.goal==='cards'?$t('Повторять карточки'):$t('К заданиям и таймеру'))+'</button>';
+        return '<div class="btnrow">'+go+'<button class="btn solid" data-act="gate-clear" data-id="'+sel.id+'"'+(sel.done||!ready?' disabled':'')+'>'+(sel.done?$t('Врата зачищены'):$t('Зачистить врата'))+'</button></div>';})()+
+      $t('<p class="note">Награда открывается, когда задание выполнено: счётчик выше считает квиз, карточки и таймер за сегодня.</p></div></article>');
   }
   $('#p-dungeon').innerHTML=gates+bossHTML()+
     $t('<article class="sys"><div class="sys-h">Сброс дня<span class="r">полночь</span></div><div class="sys-b">')+
@@ -3899,26 +3927,43 @@ function renderPenalty(){
   const tasks=tasksFor(state,currentKey),day=ensureDay(state,currentKey),left=tasks.filter(t=>!day.done[t.id]).length;
   const items=penaltyItems(state,currentKey),hasW=planFor(state,currentKey).workout.length>0;
   const cards=items.map(p=>'<div class="pcard"><b>'+p.reps+'</b><span>'+esc(p.name)+(p.doubled?' · ×2':'')+'</span></div>').join('');
+  const pe=state.penalty.active,all=pe&&items.every(p=>state.penalty.items[p.id]);
   $('#p-penalty').innerHTML=
+    (pe?'<article class="sys danger"><div class="sys-h">'+$t('Штрафное задание')+'</div><div class="sys-b"><p class="note">'+$t('Сделай штраф, когда сможешь. Сегодняшние задания открыты и без этого.')+' '+esc(penaltyReason())+'</p></div></article>'+
+      penaltyQuestHTML(false)+'<div class="btnrow"><button class="btn solid" data-act="pz-enter"'+(all?'':' disabled')+'>'+$t('Штраф выполнен')+'</button></div>':'')+
     '<article class="sys danger"><div class="sys-h">'+$t('Штрафная зона')+'<span class="r">'+(state.penalty.active?$t('АКТИВНА'):left===0?$t('НЕ ГРОЗИТ'):$t('ГРОЗИТ'))+'</span></div>'+
       '<div class="pclock"><div id="pClock"></div></div>'+
       '<div class="sys-b"><div class="barmeta"><span>'+(!tasks.length?$t('На сегодня заданий нет'):left===0?$t('Все задания выполнены'):$t('Осталось заданий: ')+left+$t(' из ')+tasks.length)+$t('</span><span>до полуночи</span></div>')+
       barHTML(tasks.length?(tasks.length-left)/tasks.length:1,left===0?'ok':'red')+'</div></article>'+
     $t('<article class="sys danger"><div class="sys-h">Если не успеть</div><div class="sys-b"><ul class="rules">')+
       $t('<li>В полночь проверяются все учебные блоки дня.</li>')+
-      $t('<li>Если хоть одно не отмечено, откроется штрафная зона, а вход в систему закроется.</li>')+
+      $t('<li>Если хоть одно не отмечено, появится штрафное задание. Сегодняшние задания при этом не закрываются.</li>')+
       $t('<li>Штраф — два дополнительных фокус-блока.</li>')+
       $t('<li>День, в плане которого нет заданий, не проверяется.</li>')+
-      $t('<li>Пока все пункты штрафа не отмечены, остальные разделы недоступны.</li></ul></div></article>')+
+      $t('<li>Первые 3 дня после начала штрафов нет.</li></ul></div></article>')+
     $t('<article class="sys danger"><div class="sys-h">Штраф, если сработает</div><div class="sys-b"><div class="pcards">')+cards+'</div>'+
       $t('<p class="note" style="margin-top:12px">Штрафов выполнено: ')+(state.penalty.served||0)+'.</p>'+
       '</div></article>';
   pClock=buildClock($('#pClock'),'sm red glowy');
   updateCountdowns(true);
 }
+function penaltyQuestHTML(preview){
+  const items=preview?pzPreview.items:state.penalty.items,list=penaltyItems(state,currentKey);
+  const n=list.filter(p=>items[p.id]).length;
+  return '<article class="sys danger"><div class="sys-h">Penalty quest<span class="r">'+n+'/'+list.length+'</span></div><ul class="tasks">'+
+    list.map(p=>{const d=!!items[p.id];
+      return '<li class="task'+(d?' done':'')+'"><div class="t-main"><div class="t-name">'+esc(p.name)+'</div><div class="t-meta">'+(p.note||(p.doubled?$t('×2 от обычных ')+p.base:$t('как обычно')))+'</div></div><div class="reps">'+p.reps+'</div>'+
+        '<button class="chk" data-act="pchk" data-id="'+p.id+'" role="checkbox" aria-checked="'+d+$t('" aria-label="Штраф: ')+esc(p.name)+' '+p.reps+'">'+ICON.check+'</button></li>';}).join('')+'</ul></article>'+
+    barHTML(list.length?n/list.length:0,'red');
+}
+function penaltyReason(){
+  const pe=state.penalty;if(!pe.forDate)return '';
+  const tl=tasksFor(state,pe.forDate),d=state.days[pe.forDate]||{done:{}},miss=tl.filter(t=>!d.done[t.id]).length;
+  return $t('Не выполнено за ')+prettyKey(pe.forDate)+': '+miss+$t(' из ')+tl.length+'.'+(pe.missed>1?$t(' Пропущено дней: ')+pe.missed+'.':'');
+}
 function renderPenaltyOverlay(){
   const pz=$('#pz'),preview=!!pzPreview;
-  if(!state.penalty.active&&!preview){pz.hidden=true;lockScroll();return;}
+  if(!preview){pz.hidden=true;lockScroll();if(tab==='penalty')renderPenalty();return;}
   const items=preview?pzPreview.items:state.penalty.items,list=penaltyItems(state,currentKey);
   const n=list.filter(p=>items[p.id]).length,all=n===list.length;
   let reason='';
@@ -4202,11 +4247,12 @@ function timerMode(m){const rec=ensureTimer(timerUi.id);if(timerSetMode(rec,m,Da
 /* the default mode from the menu also applies to today's blocks that have not been started */
 function applyDefaultMode(m){Object.keys(state.timers).forEach(k=>{const r=state.timers[k];if(timerFresh(r)&&r.mode!==m){r.mode=m;r.remainingMs=timerFull(m,'focus');}});}
 function timerSkip(){const rec=ensureTimer(timerUi.id);if(timerSkipBreak(rec)){touch();Snd.play('phaseFocus');renderTimerUi();refreshMood();}}
+function addFocus(dk,min){state.stats.focusMin=(state.stats.focusMin||0)+min;const d=ensureDay(state,dk);d.fm=(d.fm||0)+min;}
 function onTimerEvents(k,ev,rec){
   const parts=k.split('|'),dk=parts[0],id=parts[1];
   ev.forEach(e=>{
     if(e==='focusDone'){
-      state.stats.focusMin=(state.stats.focusMin||0)+TIMER_MODES[rec.mode].focus;
+      addFocus(dk,TIMER_MODES[rec.mode].focus);
       let r=null;
       if(!(state.days[dk]&&(state.days[dk].done[id]||state.days[dk].closed)))r=toggleTask(state,dk,id,true);
       if(r){toast($t('ОПЫТ +')+r.task.xp,r.task.name+$t(' · блок закрыт таймером'));if(r.bonus>0)setTimeout(()=>toast($t('ДЕНЬ ЗАКРЫТ'),$t('Все задания дня выполнены: +')+DAILY_BONUS+' XP','gold'),350);if(r.fb>0)setTimeout(()=>toast($t('ДРУЗЬЯ'),$t('Бонус друзей: +')+r.fb+' XP','gold'),1500);}
@@ -4224,6 +4270,12 @@ function onTimerEvents(k,ev,rec){
 
 /* gates & boss */
 function pickGate(id){if(gateSel===id)return;gateSel=id;Snd.play('gatePick');renderDungeon();}
+function gateGo(id){
+  const g=state.gates.list.find(x=>x.id===id);if(!g)return;
+  if(g.goal==='quiz')openQuiz(null,Math.min(20,Math.max(8,g.n-gateHave(state,g)+2)));
+  else if(g.goal==='cards')openStudy(null);
+  else setTab('tasks');
+}
 function clearGate(id){
   const r=claimGate(state,id);if(!r)return;
   touch();Snd.play('gateClear');buzz(60);
@@ -4241,17 +4293,16 @@ function penaltyToggle(id){
 }
 function enterSystem(){
   if(!penaltyItems(state).every(p=>state.penalty.items[p.id]))return;
-  clearPenalty(state);touch();Snd.play('relief');toast($t('ЗАЧИЩЕНО'),$t('Штраф выполнен. Доступ к системе восстановлен.'),'gold');renderAll();
+  clearPenalty(state);touch();Snd.play('relief');toast($t('ЗАЧИЩЕНО'),$t('Штраф выполнен'),'gold');renderAll();
   if(state.intro&&(state.seenV||0)<2)setTimeout(()=>showNotice('update'),900);
 }
-function activatePenaltyUi(){Snd.play('penalty');buzz([300,120,300]);if(timerUi.open)closeTimer();if(study)closeStudy();closeSheet();closePlan();renderAll();}
+function activatePenaltyUi(){Snd.play('penalty');buzz([300,120,300]);toast($t('ШТРАФ'),$t('Появилось штрафное задание. Сегодняшние задания открыты.'),'bad');renderAll();}
 
 /* ---------- plan editor ---------- */
 const WD_ORDER=[1,2,3,4,5,6,0];
 function planIds(p){const u=new Set();p.workout.forEach(w=>u.add(w.id));for(let wd=0;wd<7;wd++)(p.study[wd]||[]).forEach(e=>u.add(e.id));return u;}
 function newPlanId(prefix,used){let id;do{id=prefix+Math.random().toString(36).slice(2,9);}while(id.length<5||used.has(id));used.add(id);return id;}
 function openPlan(){
-  if(state.penalty.active)return;
   planDraft={plan:clonePlan(planFor(state,currentKey)),wd:keyWeekday(currentKey)};
   renderPlan();
   $('#plan').hidden=false;lockScroll();Snd.play('open');
@@ -4430,7 +4481,7 @@ function showNotice(kind){
   $('#lvStack').innerHTML='<div class="lv-line" style="font-size:clamp(26px,8vw,40px)">'+(kind==='intro'?$t('Ежедневный квест прибыл'):$t('Система обновилась'))+'</div>';
   $('#lvInfo').innerHTML=kind==='intro'?
     $t('<div>Каждый день система выдаёт задания по твоему плану. Отмечай их — получай опыт и ранги от E до N.</div>')+
-    $t('<div class="gold">Не успел до полуночи — откроется штрафная зона.</div>')
+    $t('<div class="gold">Первые 3 дня без штрафов. Потом пропущенный день даёт штрафное задание.</div>')
     :
     $t('<div>Свой план дня, свои колоды карточек и таймер с перерывами.</div>')+
     $t('<div class="gold">Новая музыка у каждого экрана. Громкость в меню.</div>');
@@ -4513,7 +4564,7 @@ function advanceTimers(quiet){
 function creditQuiet(k,ev,rec){
   const parts=k.split('|'),dk=parts[0],id=parts[1];
   ev.forEach(e=>{
-    if(e==='focusDone'){state.stats.focusMin=(state.stats.focusMin||0)+TIMER_MODES[rec.mode].focus;
+    if(e==='focusDone'){addFocus(dk,TIMER_MODES[rec.mode].focus);
       if(!(state.days[dk]&&(state.days[dk].done[id]||state.days[dk].closed)))toggleTask(state,dk,id,true);}
     else if(e==='breakDone')state.stats.breaks=(state.stats.breaks||0)+1;
   });
@@ -4597,6 +4648,7 @@ document.addEventListener('click',e=>{
     case 'timer-close':Snd.play('close');closeTimer();break;
     case 'gate-pick':pickGate(id);break;
     case 'gate-clear':clearGate(id);break;
+    case 'gate-go':gateGo(id);break;
     case 'boss-poke':pokeBoss();break;
     case 'study':openStudy(id);break;
     case 'quiz':openQuiz(id);break;
@@ -4721,7 +4773,8 @@ window.addEventListener('message',e=>{
   if(d.type==='profile'&&typeof d.name==='string'&&d.name.trim()){state.name=d.name.trim().slice(0,24);touch();renderAll();}
   else if(d.type==='prefs'){if(applyPrefs(d.prefs)){touch();Snd.refresh();renderAll();}}
   else if(d.type==='today-get')sendToday(true);
-  else if(d.type==='today-tick'&&typeof d.id==='string'&&!state.penalty.active){const day=ensureDay(state,currentKey);doToggle(d.id,!day.done[d.id],null);}
+  else if(d.type==='open'&&typeof d.tab==='string'&&TABS.includes(d.tab))setTab(d.tab);
+  else if(d.type==='today-tick'&&typeof d.id==='string'){const day=ensureDay(state,currentKey);doToggle(d.id,!day.done[d.id],null);}
   else if(d.type==='plan'){const r=takePlanBox();if(r){touch();ensureGates(state,currentKey);celebrate(r.before,r.after);renderAll();toast($t('ПЛАН'),$t('План обновлён по твоей цели'),'gold');}}
 });
 
@@ -4752,8 +4805,7 @@ function sendToday(force){
   setTab(start,true);
   advanceTimers();
   setInterval(tick,250);
-  if(state.penalty.active)renderPenaltyOverlay();
-  else if(!state.intro)showNotice('intro');
+  if(!state.intro)showNotice('intro');
   else if((state.seenV||0)<2)showNotice('update');
   else checkBoss();
   initCloud();

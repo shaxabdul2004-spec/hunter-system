@@ -653,7 +653,6 @@ a0qicn|进度已导入
 11w0bot|<div>你被选为玩家。系统每天都会发布任务：按计划进行训练和学习。</div>
 1bnd4ou|根据你的目标制定的计划已经准备好了，就在 Tasks 标签页里。可以在“调整计划”中修改。
 dc5fjr|<div>现在会打开计划设置：选择一个模板，或者写下你自己的。随时可以修改计划：Tasks → “调整计划”。</div>
-1wh7z0n|<div>打勾，获得经验，提升等级，从 E 级升到 S 级。</div>
 xrzkjq|<div>卡片在 Cards，副本和团战首领在 Dungeon，统计在 Home。</div>
 1kdm7qa|<div class="gold">午夜前没完成全部任务，就会打开 Penalty Zone。</div>
 210drc|<div>你自己的每日计划（Tasks → “调整计划”）和你自己的卡组。</div>
@@ -1459,7 +1458,6 @@ wh90g3|再点一次即可退出
 1bj487b|{0} 邀请你加入 Hunter System。注册后你们可以一较高下，而且双方完成每日目标都能多得 +10% 经验。
 1gsq7zl|每日任务
 yr0s4c|每天的训练与学习计划
-1wmbwut|从 E 到 S 的等级
 1elv65c|每件事都有经验、等级和奖励
 mld3q5|与好友对战
 19vx12z|每周排行榜和一对一决斗
@@ -1855,3 +1853,31 @@ wlwra|<div class="gold">午夜前没完成，惩罚区就会开启。</div>
 1nmnr6z|<div>你自己的每日计划、你自己的卡片组，以及带休息的计时器。</div>
 khpm0c|试炼
 11kcsfy|</g><path d="M28 28L72 72M72 28L28 72" stroke="currentColor" stroke-width="3" opacity=".55"/><text x="50" y="55" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="13" fill="#fff" letter-spacing="1">封印</text></svg></div>
+ws4a1e|你有一项因错过一天而产生的惩罚任务。今天的任务照常开放，惩罚可以在方便时完成。
+1s6p0xe|完成学习惩罚
+vi749h|完成训练惩罚
+qz1ueb|完成惩罚
+1g17ga4|状态与成就
+1th873y|测验：答对 {0} 道题
+zu98if|卡片：复习 {0} 张卡片
+ejnzzv|专注：计时器 {0} 分钟
+hly5ha|<li class="task moved"><span class="note">这里的内容都在下方的“主线”里。</span></li>
+1msrnxc|惩罚任务
+1k7aypl|昨天的学习时段没有完成。有空时完成惩罚即可：今天的任务照常开放。
+2hxjf7|今天的时段比工作日少：周末更轻松，避免倦怠。
+f408nu|仅俄语
+f0vx02|开始测验
+1uu92bu|复习卡片
+6r4khh|前往任务和计时器
+1sk7v7|<p class="note">完成任务后才能领取奖励：上方计数器统计今天的测验、卡片和计时器。</p></div></article>
+iohtz7|有空时完成惩罚。今天的任务照常开放。
+1exvccz|惩罚已完成
+12arl78|<li>只要有一个没勾选，就会出现惩罚任务。今天的任务照常开放。</li>
+fl4tkf|<li>开始后的前 3 天没有惩罚。</li></ul></div></article>
+13tl3hl|惩罚
+231g4a|出现了惩罚任务。今天的任务照常开放。
+khxfm5|<div class="gold">前 3 天没有惩罚。之后，错过一天会产生惩罚任务。</div>
+snwemp|昨天的训练错过了。有空时完成惩罚：今天的任务照常开放。
+eialga|午夜前没完成，就会出现惩罚任务：这些练习的一半。今天的任务照常开放。
+1uu1py8|错过了一次训练，连续记录已重置。有空时完成其中一半的练习。今天的任务照常开放。惩罚不给经验。
+16lww36|前往今日任务

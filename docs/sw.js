@@ -2,7 +2,7 @@
    Network first: when online you always get the newest version; the copy in the cache is only
    used when there is no connection, so the app still opens on a plane or in the metro.
    Progress is not stored here: it lives in the browser's localStorage. */
-const CACHE = 'hunter-v13';
+const CACHE = 'hunter-v14';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'core/shell.css', 'core/shell.js', 'core/i18n.js', 'core/auth.js', 'core/plan.js', 'core/hunter.js', 'core/theme.js', 'core/social.js', 'core/firebase-config.js',

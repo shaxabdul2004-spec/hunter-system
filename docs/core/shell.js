@@ -285,8 +285,8 @@
   function loadFrame(a){ var f = $('#f-' + a); if (f && !f.dataset.loaded){ f.dataset.loaded = '1'; f.src = frameUrl(a); } }
 
   /* ---------- keeping progress safe: a guest, or any account without online accounts, lives on this device only.
-     After 3 days Today reminds the player to download a copy (or, as a guest, to link an email). ---------- */
-  var SAFE_DAYS = 3;
+     After 2 days Today reminds the player to download a copy (or, as a guest, to link an email). ---------- */
+  var SAFE_DAYS = 2;
   function safeKey(){ return NS + '-safe-' + user.id; }
   function deviceOnly(){ return !!user && (user.kind === 'guest' || !A.online); }
   function safeDue(){

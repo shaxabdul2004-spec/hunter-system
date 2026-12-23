@@ -153,6 +153,14 @@ html[data-pic]:not([data-wide]) .artcard .art-scrim{background:linear-gradient(9
 .artcard .dayhead h2{font-size:24px;text-shadow:0 2px 14px rgba(0,0,20,.8)}@supports (color: oklch(from red l c h)){.artcard .dayhead h2{text-shadow:0 2px 14px oklch(from rgba(0,0,20,.8) l calc(c * var(--hk,1)) var(--hh,h) / alpha)}}
 .artcard .dayhead .small{color:var(--soft);text-shadow:0 1px 8px rgba(0,0,20,.9)}@supports (color: oklch(from red l c h)){.artcard .dayhead .small{text-shadow:0 1px 8px oklch(from rgba(0,0,20,.9) l calc(c * var(--hk,1)) var(--hh,h) / alpha)}}
 @media(min-width:760px){.artcard{min-height:290px}.artcard .art-bg{width:min(56%,520px)}}
+/* the hero pictures live: a slow drift and zoom, a soft breathing light and a faint light sweep every few seconds */
+@keyframes hsDrift{0%{transform:scale(1.03) translate3d(0,0,0);filter:brightness(1) saturate(1)}50%{transform:scale(1.08) translate3d(-1.2%,-.9%,0);filter:brightness(1.07) saturate(1.08)}100%{transform:scale(1.04) translate3d(.9%,-.4%,0);filter:brightness(1) saturate(1)}}
+@keyframes hsSweep{0%,58%{transform:translateX(-130%) skewX(-18deg);opacity:0}64%{opacity:1}84%,100%{transform:translateX(260%) skewX(-18deg);opacity:0}}
+.artcard .art-bg{animation:hsDrift 24s ease-in-out infinite alternate;transform-origin:70% 40%}
+.artcard .art-scrim::after{content:"";position:absolute;top:-10%;bottom:-10%;left:30%;width:30%;pointer-events:none;z-index:1;background:linear-gradient(90deg,transparent,rgba(var(--hal,200,236,255),.17) 50%,transparent);mix-blend-mode:screen;animation:hsSweep 9s ease-in-out infinite}
+.stage .art{animation:hsDrift 22s ease-in-out infinite alternate}
+.hero-art{overflow:hidden}.stage::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:42%;pointer-events:none;z-index:1;background:linear-gradient(90deg,transparent,rgba(var(--hal,200,236,255),.17) 50%,transparent);mix-blend-mode:screen;animation:hsSweep 9s ease-in-out infinite;z-index:3;border-radius:14px 14px 0 0}
+@media(prefers-reduced-motion:reduce){.artcard .art-bg,.stage .art{animation:none}.artcard .art-scrim::after,.stage::after{display:none}}
 .daybar{display:flex;flex-direction:column;gap:10px}
 .dayhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .dayhead h2{font:800 20px/1.2 var(--f-ui)}
@@ -4053,8 +4061,8 @@ function checkBoss(){
   const r=claimBoss(state,currentKey);
   if(!r)return;
   touch();
-  lvQueue.unshift({type:'boss',info:r.info});
-  if($('#lv').hidden)showLv();
+  if(EMBED){Snd.play('bossDefeat');toast($t('Рейд пройден!'),r.info.boss.name+' · +'+(BOSS_XP_STR+BOSS_XP_INT)+' XP','gold');}
+  else{lvQueue.unshift({type:'boss',info:r.info});if($('#lv').hidden)showLv();}
   celebrate(r.before,r.after);
 }
 
@@ -4298,7 +4306,7 @@ function penaltyToggle(id){
 function enterSystem(){
   if(!penaltyItems(state).every(p=>state.penalty.items[p.id]))return;
   clearPenalty(state);touch();Snd.play('relief');toast($t('ЗАЧИЩЕНО'),$t('Штраф выполнен'),'gold');renderAll();
-  if(state.intro&&(state.seenV||0)<2)setTimeout(()=>showNotice('update'),900);
+  if(!EMBED&&state.intro&&(state.seenV||0)<2)setTimeout(()=>showNotice('update'),900);
 }
 function activatePenaltyUi(){Snd.play('penalty');buzz([300,120,300]);toast($t('ШТРАФ'),$t('Появилось штрафное задание. Сегодняшние задания открыты.'),'bad');renderAll();}
 
@@ -4811,7 +4819,11 @@ function sendToday(force){
   setTab(start,true);
   advanceTimers();
   setInterval(tick,250);
-  if(!state.intro)showNotice('intro');
+  if(EMBED){   /* inside the platform: no popup notice blocks the screen; the questions already explained the rules */
+    if(!state.intro||(state.seenV||0)<2){state.intro=true;state.seenV=2;touch();}
+    checkBoss();
+  }
+  else if(!state.intro)showNotice('intro');
   else if((state.seenV||0)<2)showNotice('update');
   else checkBoss();
   initCloud();

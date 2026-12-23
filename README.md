@@ -6,7 +6,7 @@ A self-improvement app that works like the "System" of a game: you get daily que
 
 | Part | What it does |
 |---|---|
-| **Today** (`docs/core/shell.js`) | The app always opens here (a link with `#study` and so on still opens that part): today's study blocks and today's exercises in one list. Tick them right there (the XP is the same as in the part: a study block ticked by hand pays half, see **XP for study blocks** below), claim the Workouts reward once every exercise is done, or open a part for the timer and the details. On a rest day it says so and names the next workout. If your progress lives only on this device (a guest, or accounts without the online option), every 3 days Today reminds you to download a copy, and guests can link an email from there. |
+| **Today** (`docs/core/shell.js`) | The app always opens here (a link with `#study` and so on still opens that part): today's study blocks and today's exercises in one list. Tick them right there (the XP is the same as in the part: a study block ticked by hand pays half, see **XP for study blocks** below), claim the Workouts reward once every exercise is done, or open a part for the timer and the details. On a rest day it says so and names the next workout. If your progress lives only on this device (a guest, or accounts without the online option), after 2 days (and every 2 days after that) Today reminds you to download a copy, and guests can link an email from there. |
 | **Study** (`docs/study/`) | Study only: your study blocks for each weekday with a focus timer, a study "main quest" of the 1–3 things that matter most today, flashcards with spaced repetition and quiz mode, your own decks (the ready-made ones are in Russian and say so in other languages), gates and a weekly raid boss in **Trials**, a Penalty Zone for missed days, and study stats. Inside the app it has four tabs: **Tasks** (where it opens), **Cards**, **Trials** and **Progress**; the Penalty tab appears only while a penalty is open. If you picked only training goals at the start, the Study tab is hidden. |
 | **Workouts** (`docs/workout/`) | The **daily quest**: your plan's exercises for today, with real rest days, each number split into sets. Beginners start gently (no pull-ups yet means a few slow negatives, not daily pull-ups). An optional **dumbbell program** can be switched on in Workouts settings; it is scaled to your level. Gates, the shop, pets and more **unlock as your level grows**, so the first days stay simple. Inside the app it has four tabs: **Quest**, **Gates**, **Shop** and **Status**; the two-week log opens from Status. |
 
@@ -65,7 +65,7 @@ Both parts also open these Settings from their own menus.
 
 ## XP for study blocks
 
-A study block pays its **full XP when the focus timer finishes it**. Ticking it by hand, without the timer, pays **half**. If you tick it first and the timer finishes it later, the rest is added. Each block shows both numbers (for example "+20 XP with the timer, +10 by hand"). Finishing every block of the day still gives the day bonus.
+A study block pays its **full XP when the focus timer finishes it**. Ticking it by hand, without the timer, pays **half**. If you tick it first and the timer finishes it later, the rest is added. The timer keeps counting while the phone is locked or the app is closed: when you come back, the finished block is closed and paid. Each block shows both numbers (for example "+20 XP with the timer, +10 by hand"). Finishing every block of the day still gives the day bonus.
 
 ## Gates
 
@@ -106,7 +106,7 @@ Pick one of 8 heroes in the first questions or later in Settings → Profile. Th
 | Lava Guardian (stone golem) | orange |
 | Star Sage (star whale) | purple |
 
-In Workouts, a skin bought in the shop keeps its own colours; the free starting skin follows the hero.
+The hero sets the colours everywhere, so the Workouts shop sells no skins (a skin bought before this change gave its mana back). Hero pictures move gently: a slow drift and zoom, a soft breathing light and a faint light sweep (switched off when the device asks for reduced motion). Rank emblems carry only a small letter in the corner; the emblem itself shows the rank.
 
 How it works: the heroes are listed in `docs/core/theme.js`. The styles write the blue accent colours as `var(--ha, 79,216,255)` and so on; a hero sets those variables on the page. The default hero sets none, so the original look stays exactly as it was.
 
@@ -246,10 +246,11 @@ The tests open every page in a real browser (Chromium, phone-sized) and fail on 
 - **Accounts:** email sign-up and log-in (wrong password, an unknown email, an email used twice), guest log-in, and two accounts on one device keeping separate progress. Also reset, logout (with the guest warning), and deleting an account with all its data.
 - **First run:** the questions build a plan that grows towards the goal: study blocks in Study, exercises in the Workouts daily quest. A player who chose only training goals doesn't see Study.
 - **Beginners and rest days:** with 0 pull-ups the plan starts with a few negatives, the chosen number of training days leaves real rest days, the step counter never changes, and the plan screen explains that numbers are a day's total in sets.
-- **Today:** today's study blocks and exercises in one list; ticking one there counts in the part, the Workouts reward can be claimed there, a rest day shows no exercises, and after 3 days a guest is reminded to save a copy or link an email.
-- **Study XP:** a block closed by the timer pays full XP, one ticked by hand pays half (topped up if the timer finishes it later); the plan screen shows Sunday as rest.
+- **Today:** today's study blocks and exercises in one list; ticking one there counts in the part, the Workouts reward can be claimed there, a rest day shows no exercises, and after 2 days a guest is reminded to save a copy or link an email.
+- **Study XP:** a block closed by the timer pays full XP, one ticked by hand pays half (topped up if the timer finishes it later); a 25-minute block pays +20 XP even when the page sleeps through the end (a locked phone); the plan screen shows Sunday as rest.
+- **Inside the platform:** Study opens on its tasks with no notice to accept, and the Workouts picture leaves the first exercise on screen.
 - **Workouts:** a rest day asks nothing (no progress ring, no countdown), a missed training day (after the first 3 days) gives a penalty task with half of its exercises while today's quest stays open, and locked tabs say at which level they open.
-- **Heroes and ranks:** the hero chosen in the questions colours the platform and both parts and shows on the cards; changing it in Settings reaches an open part at once; the default hero changes nothing; rank emblems load.
+- **Heroes and ranks:** the shop has no skins and a bought skin gives its mana back; rank letters stay small; the hero chosen in the questions colours the platform and both parts and shows on the cards; changing it in Settings reaches an open part at once; the default hero changes nothing; rank emblems load.
 - **Gates and levels:** `tools/set-level.html` lifts a signed-in hunter to level 75, and then both parts show high-rank gates, each with its own picture.
 - **One menu style:** four sections in one bar at the bottom of the phone (Achievements opens from the profile), four tabs at the top of each part (Study opens on Tasks, Penalty appears only when needed); the sign-in screen offers only ways in that work; an empty Cards tab offers to create the first deck.
 - **Settings:** a new name and the sound setting reach both parts.

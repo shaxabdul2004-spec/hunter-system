@@ -100,6 +100,10 @@ input:focus,textarea:focus,select:focus{border-color:var(--ln);outline:none;box-
 .hero-c::before{content:'';display:block;height:3px;margin:-1px 10% 0;border-radius:3px;background:var(--c);box-shadow:0 0 8px var(--c);order:2}
 .hero-c img{order:1}.hero-c span{order:3}
 .hero-c:hover{transform:translateY(-2px);border-color:var(--c)}
+/* the chosen hero's card breathes softly */
+@keyframes hsBreath{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.12) saturate(1.12)}}
+.hero-c[aria-pressed="true"] img{animation:hsBreath 3.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.hero-c[aria-pressed="true"] img{animation:none}}
 .hero-c[aria-pressed="true"]{border-color:var(--c);color:#fff;box-shadow:0 0 0 1px var(--c),0 0 18px color-mix(in srgb,var(--c) 45%,transparent)}
 .herodesc{margin-top:8px}
 @media(min-width:620px){.heropick{grid-template-columns:repeat(8,minmax(0,1fr))}}
@@ -477,8 +481,8 @@ iframe[hidden],.pane[hidden]{display:none}
 /* rank emblem (core/hunter.js emblem()): the picture with the rank letter on it */
 .emb{position:relative;display:inline-grid;place-items:center;width:34px;height:34px;flex:none}
 .emb img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--rc) 55%,transparent))}
-.emb b{position:absolute;right:-3px;bottom:-3px;min-width:15px;height:15px;padding:0 3px;display:grid;place-items:center;border-radius:4px;background:#050a1c;border:1px solid var(--rc);font:800 10px/1 var(--fh);color:#fff;letter-spacing:0}@supports (color: oklch(from red l c h)){.emb b{background:oklch(from #050a1c l calc(c * var(--hk,1)) var(--hh,h) / alpha)}}
-.emb.big{width:84px;height:84px}.emb.big b{min-width:26px;height:24px;font-size:16px;right:-2px;bottom:0;border-radius:6px;box-shadow:0 0 10px color-mix(in srgb,var(--rc) 60%,transparent)}
+.emb b{position:absolute;right:-1px;bottom:-2px;font:800 8.5px/1 var(--fh);color:rgba(255,255,255,.6);background:none!important;border:0;padding:0;min-width:0;letter-spacing:.02em;text-shadow:0 0 3px #000,0 0 6px color-mix(in srgb,var(--rc) 70%,transparent);pointer-events:none}@supports (color: oklch(from red l c h)){.emb b{background:oklch(from #050a1c l calc(c * var(--hk,1)) var(--hh,h) / alpha)}}
+.emb.big{width:84px;height:84px}.emb.big b{font-size:12px;right:0;bottom:0}
 .emb.sm{width:24px;height:24px}.emb.sm b{display:none}
 @media(max-width:400px){.me-c .emb{display:none}}
 .ladder2 .rk .emb{width:30px;height:30px}

@@ -1296,9 +1296,13 @@ def test_heroes_colour_the_interface_and_ranks_have_emblems(browser):
     assert sf.evaluate("() => getComputedStyle(document.documentElement).getPropertyValue('--glow').trim()") == "rgb(47,232,140)"
     wf = open_part(page, "workout"); close_popups(wf)
     wgo(wf, "status")
-    # the hero fills its picture: the box has the picture's own shape, so nothing is cut and nothing is empty
-    pic = wf.eval_on_selector(".bgimg.im-status", "e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return [s.backgroundImage, s.backgroundSize, r.width / r.height] }")
-    assert "owl.webp" in pic[0] and pic[1] == "cover" and abs(pic[2] - 941 / 1672) < 0.02
+    # the hero fills its picture, but the box is never taller than a third of the screen (the first exercise must show)
+    pic = wf.eval_on_selector(".bgimg.im-status", "e => { const s = getComputedStyle(e), r = e.parentNode.getBoundingClientRect(); return [s.backgroundImage, s.backgroundSize, r.height, innerHeight, s.animationName] }")
+    assert "owl.webp" in pic[0] and pic[1] == "cover" and pic[2] <= min(0.32 * pic[3], 260) + 1
+    assert pic[4] == "hsDrift"                                  # the picture moves gently
+    # the rank letter is small and quiet: the emblem speaks for itself
+    letter = wf.eval_on_selector(".rb b", "e => { const s = getComputedStyle(e); return [parseFloat(s.fontSize), e.parentNode.getBoundingClientRect().width, s.backgroundColor] }")
+    assert letter[0] <= 0.25 * letter[1] + 1 and letter[2] in ("rgba(0, 0, 0, 0)", "transparent")
     assert "owl.webp" in sf.eval_on_selector(".artcard .art-bg", "e => getComputedStyle(e).backgroundImage")
     # the dark panels take the hero's hue too (where the browser has relative colours)
     assert wf.evaluate("() => getComputedStyle(document.querySelector('.win')).getPropertyValue('--hh') || getComputedStyle(document.documentElement).getPropertyValue('--hh')").strip() == "155"
@@ -1314,6 +1318,7 @@ def test_heroes_colour_the_interface_and_ranks_have_emblems(browser):
     open_ach(page)
     page.wait_for_timeout(400)
     assert page.eval_on_selector(".hs-rank .emb img", "e => e.complete && e.naturalWidth > 0")
+    assert page.eval_on_selector(".hs-rank .emb b", "e => parseFloat(getComputedStyle(e).fontSize)") <= 13   # a small, quiet letter
     assert page.locator(".ladder2 .emb").count() == 7
     # the default hero sets no colours at all: the original look
     settings(page)
@@ -1398,8 +1403,8 @@ def test_default_hero_pictures_change_every_visit(browser):
     assert f"core/hunter/w{now['w']}.webp" in bg
     wf = open_part(page, "workout")
     wgo(wf, "quest")
-    pic = wf.eval_on_selector(".bgimg.im-quest", "e => { const r = e.getBoundingClientRect(); return [getComputedStyle(e).backgroundImage, r.width / r.height] }")
-    assert f"core/hunter/p{now['p']}.webp" in pic[0] and abs(pic[1] - 412 / 620) < 0.02   # the box takes the picture's shape
+    pic = wf.eval_on_selector(".bgimg.im-quest", "e => { const r = e.parentNode.getBoundingClientRect(); return [getComputedStyle(e).backgroundImage, r.width / r.height] }")
+    assert f"core/hunter/p{now['p']}.webp" in pic[0] and pic[1] >= 1   # a short box on a phone: the first exercise shows
     # the default hero still sets no colours: the original blue
     assert wf.evaluate("() => document.documentElement.style.getPropertyValue('--ha')") == ""
     # the logo is the new gate, the same everywhere
@@ -1644,4 +1649,73 @@ def test_plan_preview_shows_sunday_as_rest(browser):
     sunday = study_week.locator("> div").nth(6)
     assert sunday.get_attribute("class") == "off" and "–" in sunday.inner_text()
     assert study_week.locator("> div.on").count() >= 5
+    assert errors == []
+
+
+def test_focus_timer_pays_full_xp_after_25_minutes_even_while_asleep(browser):
+    """A 25-minute block pays its full XP. The clock jumps ahead the way it does when a phone is locked
+    (the page sleeps, then wakes up long after): the timer catches up and pays."""
+    ctx = browser.new_context(viewport=PHONE, has_touch=True, locale="ru-RU")
+    _contexts.append(ctx)
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.clock.install()
+    page.goto((DOCS / "study" / "index.html").as_uri())
+    page.wait_for_timeout(1500)
+    close_popups(page)
+    go(page, "tasks")
+    full = int(re.search(r"\+(\d+) XP с таймером", page.locator("#p-tasks").inner_text()).group(1))
+    page.locator("#p-tasks [data-act='timer']").first.click()
+    assert "25 + 5" in page.locator("#timer").inner_text()
+    page.locator("#timer [data-act='timer-toggle']").click()
+    page.locator("#timer [data-act='timer-close']").first.click()
+    x0 = saved(page)["xp"]
+    page.clock.fast_forward("24:00")                      # asleep for 24 minutes: not done yet
+    page.wait_for_timeout(800)
+    assert saved(page)["xp"] == x0
+    page.clock.fast_forward("01:30")                      # wakes up after the 25 minutes
+    page.wait_for_timeout(800)
+    st = saved(page)
+    day = st["days"][max(st["days"])]
+    assert st["xp"] - x0 == full == 20
+    assert any(day.get("tm", {}).values()) and day.get("fm") == 25
+    assert errors == []
+
+
+def test_platform_study_has_no_blocking_popup_and_workout_picture_is_short(browser):
+    """Inside the platform Study opens straight on its tasks: no notice to accept first.
+    Workouts' hero picture takes at most a third of the screen, so the first exercise shows without scrolling."""
+    page, errors = open_page(browser, "index.html")
+    as_guest(page, name="Новичок", land=False)
+    set_rest(page, [])                                    # a training day, whatever today is
+    page.reload(); page.wait_for_selector("#bar", state="visible")
+    page.locator(".seg [data-app='study']").click(); page.wait_for_timeout(2000)
+    sf = frame(page, "study")
+    sf.wait_for_timeout(800)
+    assert sf.locator("#lv").is_hidden()
+    assert sf.locator("#p-tasks").is_visible() and sf.locator("#p-tasks [data-act='timer']").count() > 0
+    assert part(page, "study")["intro"] is True
+    page.locator(".seg [data-app='workout']").click(); page.wait_for_timeout(2000)
+    wf = frame(page, "workout")
+    close_popups(wf)
+    wgo(wf, "quest"); wf.wait_for_timeout(500)
+    box = page.locator("#f-workout").bounding_box()
+    ph = wf.locator(".quest-ph").bounding_box()
+    assert ph["height"] <= min(0.32 * PHONE["height"], 260) + 1 and ph["width"] > 0.9 * box["width"]
+    first = wf.locator("[data-a='mqDone']").first.bounding_box()
+    assert first["y"] + first["height"] <= box["y"] + box["height"]     # visible without scrolling
+    assert errors == []
+
+
+def test_workouts_shop_has_no_skins_and_bought_skins_give_mana_back(browser):
+    """The hero sets the colours, so the shop sells no skins. A skin bought before gives its mana back, once."""
+    src = (DOCS / "workout" / "index.html").read_text(encoding="utf-8")
+    assert "['skins',$t('Скины')]" not in src
+    page, errors = open_page(browser, "workout/index.html")
+    r = page.evaluate("""() => { const a = norm({skins: ['ice', 'gold', 'crimson'], skin: 'gold', stones: 5});
+        const b = norm(JSON.parse(JSON.stringify(a)));
+        return {stones: a.stones, skins: a.skins, skin: a.skin, again: b.stones, html: document.documentElement.dataset.skin} }""")
+    assert r["stones"] == 5 + 650 + 450 and r["again"] == r["stones"]
+    assert r["skins"] == ["ice"] and r["skin"] == "ice" and r["html"] == "ice"
     assert errors == []

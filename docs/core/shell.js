@@ -5,7 +5,7 @@
   'use strict';
   var HS = window.HS, T = HS.T, P = HS.plan, A = HS.auth, NS = HS.NS, S = HS.social;
   var BASES = {study: 'hunter-system-v1', workout: 'sys-train-v1'};
-  var APPS = ['study', 'workout'], VIEWS = ['study', 'workout', 'friends', 'ach'];
+  var APPS = ['study', 'workout'], VIEWS = ['today', 'study', 'workout', 'friends', 'ach'];
   var KEY_APP = NS + '-app', KEY_LEGACY = NS + '-legacy-claimed';
   var VERSION = '2.0';
 
@@ -121,8 +121,8 @@
     var inv = S.pending();
     var invite = inv ? '<div class="invite-note">' + S.avatarHtml(inv.a, inv.n) + '<p>' + esc(T('{0} зовёт тебя в Hunter System. Зарегистрируйся: вы сможете соревноваться, и оба получите +10% опыта за дневные цели.', inv.n)) + '</p></div>' : '';
     var feats = [['<svg viewBox="0 0 24 24"><path d="M20 4l-9.5 9.5M20 4h-4l-8.5 8.5M20 4v4l-8.5 8.5M6 13l5 5M8.5 15.5L4 20"/></svg>', T('Ежедневные квесты'), T('План тренировок и учёбы на каждый день')],
-                 ['<svg viewBox="0 0 24 24"><path d="M12 3l7 9-7 9-7-9z"/><path d="M12 8l3 4-3 4-3-4z"/></svg>', T('Ранги от E до S'), T('Опыт, уровни и награды за каждое дело')],
-                 ['<svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>', T('Битвы с друзьями'), T('Таблица недели и дуэли один на один')]];
+                 ['<svg viewBox="0 0 24 24"><path d="M12 3l7 9-7 9-7-9z"/><path d="M12 8l3 4-3 4-3-4z"/></svg>', T('Ранги от E до N'), T('Опыт, уровни и награды за каждое дело')],
+                 ['<svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>', T('Сравни прогресс с друзьями'), T('Таблица недели и сравнение один на один')]];
     showScreen('<div class="wrap auth"><div class="topline"><span class="sysmark">' + MARK + '<span translate="no">Hunter <b>System</b></span></span>' + langSelect() + '</div>' +
       '<div class="auth-grid"><div class="hero"><div class="logo"><svg class="bigmk" aria-hidden="true"><use href="#hs-mark"/></svg><small>' + T('Пробуждение игрока') + '</small><b translate="no">HUNTER <br>SYSTEM</b><span>' + T('Учёба и тренировки как в игре: квесты, опыт, ранги') + '</span></div>' +
       '<ul class="feats">' + feats.map(function(f){ return '<li><i aria-hidden="true">' + f[0] + '</i><span><b>' + esc(f[1]) + '</b><small>' + esc(f[2]) + '</small></span></li>'; }).join('') + '</ul></div>' +
@@ -264,9 +264,11 @@
     document.body.classList.toggle('no-study', V.indexOf('study') < 0);
     APPS.forEach(function(a){
       var f = $('#f-' + a), on = a === app;
-      if (on && !f.dataset.loaded){ f.dataset.loaded = '1'; f.src = frameUrl(a); }   /* load each part the first time it is opened */
+      if (on || (app === 'today' && V.indexOf(a) >= 0)) loadFrame(a);   /* Today reads both parts, so they load behind it */
       f.hidden = !on;
     });
+    var td = $('#today'); td.hidden = app !== 'today';
+    if (app === 'today'){ renderToday(); tellAll({type: 'today-get'}); }
     VIEWS.forEach(function(v){ var b = $('.seg [data-app="' + v + '"]'), on = v === app; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
     var fr = $('#friends'); fr.hidden = app !== 'friends';
     if (app === 'friends'){ S.render(); S.sync().then(function(changed){ if (changed && !fr.hidden) S.render(); updateMe(); }); }
@@ -276,7 +278,58 @@
     document.body.dataset.view = app;
     put(KEY_APP, app);
     if (push && location.hash !== '#' + app) history.replaceState(null, '', '#' + app);
-    document.title = ({study: T('Учёба'), workout: T('Тренировки'), friends: T('Друзья'), ach: T('Достижения')})[app] + ' · Hunter System';
+    document.title = ({today: T('Сегодня'), study: T('Учёба'), workout: T('Тренировки'), friends: T('Друзья'), ach: T('Достижения')})[app] + ' · Hunter System';
+  }
+  /* load each part the first time it is needed */
+  function loadFrame(a){ var f = $('#f-' + a); if (f && !f.dataset.loaded){ f.dataset.loaded = '1'; f.src = frameUrl(a); } }
+
+  /* ---------- Today: the day's study blocks and exercises in one list; the parts send them ({type:'today'}) ---------- */
+  var TODAY = {};
+  function dayKey(){ var d = new Date(), p = function(n){ return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+  function todayFresh(a){ var d = TODAY[a]; return d && d.day === dayKey() ? d : null; }
+  function tdRow(a, it, locked){
+    return '<li><button class="tdi' + (it.done ? ' done' : '') + '" data-act="td-tick" data-app="' + a + '" data-id="' + esc(it.id) + '" role="checkbox" aria-checked="' + !!it.done + '"' + (locked ? ' disabled' : '') + '>' +
+      '<i class="bx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>' +
+      '<span class="tx"><b>' + esc(it.n) + '</b><small>' + esc(it.s || '') + '</small></span>' + (it.r ? '<span class="rp">' + esc(it.r) + '</span>' : '') + '</button></li>';
+  }
+  function tdOpen(a){ return '<button class="btn" data-act="td-open" data-id="' + a + '">' + (a === 'study' ? T('Открыть Учёбу') : T('Открыть Тренировки')) + '</button>'; }
+  function renderToday(){
+    var el = $('#today'); if (!el || el.hidden) return;
+    var V = views(), parts = [], all = 0, got = 0;
+    var s = V.indexOf('study') >= 0 ? todayFresh('study') : null, w = todayFresh('workout');
+    if (V.indexOf('study') >= 0){
+      var sh;
+      if (!s) sh = '<p class="note">' + T('Загрузка…') + '</p>';
+      else {
+        var sd = s.items.filter(function(x){ return x.done; }).length; all += s.items.length; got += sd;
+        sh = (s.pen ? '<p class="warn">' + T('Открыта штрафная зона Учёбы. Сначала пройди её, потом задания дня.') + '</p>' : '') +
+          (s.items.length ? '<ul class="tdl">' + s.items.map(function(x){ return tdRow('study', x, s.pen || s.closed); }).join('') + '</ul>' : '<p class="note">' + T('На сегодня учебных блоков нет.') + '</p>');
+        sh = '<div class="win-h"><span class="tt">' + T('Учёба') + '</span><span class="r">' + sd + ' / ' + s.items.length + '</span></div><div class="win-b">' + sh;
+      }
+      if (!s) sh = '<div class="win-h"><span class="tt">' + T('Учёба') + '</span></div><div class="win-b">' + sh;
+      parts.push('<section class="win tdw">' + sh + '<div class="row">' + tdOpen('study') + '</div></div></section>');
+    }
+    var wh;
+    if (!w) wh = '<div class="win-h"><span class="tt">' + T('Тренировки') + '</span></div><div class="win-b"><p class="note">' + T('Загрузка…') + '</p>';
+    else {
+      var wd = w.items.filter(function(x){ return x.done; }).length, full = w.items.length > 0 && wd === w.items.length;
+      all += w.items.length; got += wd;
+      wh = '<div class="win-h"><span class="tt">' + T('Тренировки') + '</span><span class="r">' + (w.rest ? T('день отдыха') : wd + ' / ' + w.items.length) + '</span></div><div class="win-b">' +
+        (w.pen ? '<p class="warn">' + T('Открыта штрафная зона Тренировок. Пройди её в Тренировках.') + '</p>' : '') +
+        (w.rest ? '<p class="note">' + T('Сегодня отдых: мышцы растут, пока ты отдыхаешь. Серия не собьётся. Следующая тренировка: {0}.', w.next) + '</p>'
+          : w.items.length ? '<p class="note">' + T('Число — норма на весь день. Отметь, когда сделал.') + '</p><ul class="tdl">' + w.items.map(function(x){ return tdRow('workout', x, w.pen || w.claimed); }).join('') + '</ul>' +
+            (w.claimed ? '<p class="ok">' + T('Квест дня выполнен. Награда получена.') + '</p>'
+              : full && !w.pen ? '<p class="note">' + esc(w.reward) + '</p><button class="btn solid" data-act="td-claim">' + T('Получить награду') + '</button>' : '')
+          : '<p class="note">' + T('Упражнений на сегодня нет. Добавь их в Тренировках.') + '</p>');
+    }
+    parts.push('<section class="win tdw">' + wh + '<div class="row">' + tdOpen('workout') + '</div></div></section>');
+    var day = '';
+    try{ day = new Intl.DateTimeFormat(HS.locale, {weekday: 'long', day: 'numeric', month: 'long'}).format(new Date()); }catch(e){}
+    var pc = all ? Math.round(got / all * 100) : 0, top = el.scrollTop;
+    el.innerHTML = '<div class="td"><section class="win tdh"><div class="win-b"><h2>' + T('Сегодня') + '<small>' + esc(day) + '</small></h2>' +
+      '<i class="meter"><i style="width:' + pc + '%"></i></i><p class="note">' + (all ? T('Сделано {0} из {1}. Отмечай здесь или открой нужную часть, там таймер и подробности.', got, all) : T('Задания дня появятся здесь.')) + '</p></div></section>' +
+      parts.join('') + '</div>';
+    el.scrollTop = top;
   }
   /* the player card in the bar: avatar, name, this week's numbers */
   function updateMe(){
@@ -334,6 +387,7 @@
   }
   /* a fresh frame: removing the old one lets it finish saving before we touch its data */
   function resetFrames(){
+    TODAY = {};
     APPS.forEach(function(a){
       var f = $('#f-' + a), n = f.cloneNode(false);
       n.removeAttribute('src'); delete n.dataset.loaded; n.hidden = true;
@@ -467,7 +521,8 @@
       title = T('Твой план готов'); sub = T('Каждую неделю нагрузка понемногу растёт. Поменять план можно в любой момент.');
       var rows = first.workout.map(function(wk, i){
         var end = last.workout[i] ? last.workout[i].reps : wk.reps, u = P.unitOf(wk.id), st = P.sets(wk.reps, u);
-        var how = !st ? '' : T('{0} {1} по {2}', st.n, HS.plural(st.n, 'подход', 'подхода', 'подходов'), u === 'sec' ? T('{0} сек', st.each) : st.each);
+        var how = !st ? '' : st.even ? T('{0} {1} по {2}', st.n, HS.plural(st.n, 'подход', 'подхода', 'подходов'), u === 'sec' ? T('{0} сек', st.each) : st.each)
+          : T('Подходы: {0}', st.list.join(' + ') + (u === 'sec' ? ' ' + T('сек') : ''));
         return '<div class="pl"><span class="n">' + esc(wk.name) + (how ? '<small>' + esc(how) + '</small>' : '') + '</span><span class="v">' + HS.num(wk.reps) + (end !== wk.reps ? ' <small>→ ' + HS.num(end) + '</small>' : '') + '</span></div>';
       }).join('');
       var wdShort = HS.weekdays('short'), order = [1, 2, 3, 4, 5, 6, 0];
@@ -481,7 +536,9 @@
       body = '<div><div class="lb">' + T('Дни тренировок') + '</div>' + days + '</div>' +
         '<div><div class="lb">' + T('Сколько всего за тренировочный день: сейчас → к сроку') + '</div><div class="plist">' + rows + '</div>' +
         '<p class="note">' + esc(T('Это сумма за весь день, а не за один раз: раздели её на подходы с отдыхом 1–2 минуты между ними.')) + '</p></div>' + warn +
-        (hasStudy ? '<div><div class="lb">' + T('Учебные блоки по дням (по 30 минут)') + '</div>' + wk + '</div>' : '') +
+        (hasStudy ? '<div><div class="lb">' + T('Учебные блоки по дням (по 30 минут)') + '</div>' + wk +
+          (draft.goals.indexOf('study') >= 0 ? '<p class="note">' + esc(T('Пн–пт: {0} ч в день, как ты выбрал. Суббота легче (около 60%), воскресенье — отдых и прогулка, чтобы не выгореть. Блоки любого дня можно поменять в «Изменить план».', HS.num(draft.study.hours))) + '</p>' : '') +
+          '</div>' : '') +
         '<p class="note">' + esc(T('Срок: {0} · недель: {1}', HS.fullDate(res.deadline), res.weeks)) + (draft.goalText ? ' · ' + esc(draft.goalText) : '') + '</p>';
     }
     var lastStep = s === 'plan', canBack = stepI > 0 || editing;
@@ -678,6 +735,9 @@
         A.oauth(id).then(function(u){ if (u) enter(u, u.name); }).catch(function(x){ lockAuth(false); setMsg('aMsg', errText(x && x.code), 'bad'); });
         break;
       case 'email': authMode = 'email'; renderAuth(); break;
+      case 'td-tick': tell(b.dataset.app, {type: 'today-tick', id: id}); break;
+      case 'td-claim': tell('workout', {type: 'today-claim'}); break;
+      case 'td-open': show(id, true); break;
       case 'auth-home': authMode = 'home'; renderAuth(); break;
       case 'etab': emailTab = id; renderAuth(); break;
       case 'guest': lockAuth(true); A.guest().then(function(u){ enter(u, ''); }).catch(function(x){ lockAuth(false); setMsg('aMsg', errText(x && x.code), 'bad'); }); break;
@@ -764,11 +824,18 @@
     clearTimeout(meT);
     meT = setTimeout(function(){ updateMe(); if (!$('#friends').hidden && $('#duel').hidden && !$('#friends').contains(document.activeElement)) S.render(); if (!$('#ach').hidden) S.renderAch(); S.publish(false); }, 700);
   });
+  /* the activity map shows more weeks on wide screens */
+  var wideNow = window.innerWidth >= 1024;
+  window.addEventListener('resize', function(){ var w = window.innerWidth >= 1024; if (w !== wideNow){ wideNow = w; if (!$('#ach').hidden) S.renderAch(); } });
   /* the parts ask for settings with {hs:1, type:'settings'} */
   window.addEventListener('message', function(e){
     var d = e.data; if (!d || d.hs !== 1 || !user) return;
     if (!APPS.some(function(a){ var f = $('#f-' + a); return f && f.contentWindow === e.source; })) return;
     if (d.type === 'settings') openSettings();
+    else if (d.type === 'today' && d.data && Array.isArray(d.data.items)){
+      APPS.forEach(function(a){ var f = $('#f-' + a); if (f && f.contentWindow === e.source) TODAY[a] = d.data; });
+      renderToday();
+    }
     else if (d.type === 'prefs-changed'){   /* sound changed inside one part: the other part follows */
       var p = get(prefKey(user.id));
       if (p) APPS.forEach(function(a){ var f = $('#f-' + a); if (f && f.contentWindow !== e.source) tell(a, {type: 'prefs', prefs: p}); });

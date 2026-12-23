@@ -1827,3 +1827,31 @@ b7t56j|Sabio Estelar
 16u18ah|Espíritu de la ballena estelar. Un universo de conocimiento.
 e11ziu|" aria-label="Rango 
 1uuy5ps|Primero abre Entrenamiento una vez.
+1t0h2u6|Rangos de E a N
+1vf2642|Compara tu progreso con amigos
+k7jy5r|Tabla semanal y comparación uno a uno
+95i6t7|Abrir Estudio
+xvtsuk|Abrir Entrenamiento
+1b7lni5|Cargando…
+1lhp8uj|La Zona de castigo de Estudio está abierta. Supérala primero y luego las tareas del día.
+1cieccc|Hoy no hay bloques de estudio.
+1y1karf|La Zona de castigo de Entrenamiento está abierta. Supérala en Entrenamiento.
+14sps7b|Día de descanso: los músculos crecen mientras descansas. Tu racha no se rompe. Próximo entrenamiento: {0}.
+bznu4a|El número es la meta de todo el día. Márcalo cuando lo hayas hecho.
+pja7un|Misión diaria completada. Recompensa recibida.
+143rsdc|No hay ejercicios para hoy. Añádelos en Entrenamiento.
+1jo1brz|Hecho {0} de {1}. Márcalos aquí o abre una parte para el temporizador y los detalles.
+tkb1xw|Las tareas de hoy aparecerán aquí.
+akczbi|Series: {0}
+1f3ht9w|Lun–vie: {0} h al día, como elegiste. El sábado es más ligero (cerca del 60 %), el domingo es descanso y paseo, para no agotarte. Puedes cambiar los bloques de cualquier día en «Ajustar plan».
+1sko7os|Compara el progreso
+pnj9e6|Los números de un amigo se actualizan cuando te envía un enlace nuevo.
+410p7h|Actividad de medio año: Estudio y Entrenamiento
+1s5vxnl|Actividad · medio año
+136igf0|<article class="sys"><div class="sys-h">Pruebas del día<span class="r">superadas 
+bjdw7h|<span class="note">Cada pantalla tiene su propia música: Inicio, Tareas, Tarjetas, Pruebas, Castigo, y también el enfoque y el descanso del temporizador.</span></div>
+bm3ndp|<div>Cada día el Sistema te da tareas según tu plan. Márcalas para ganar experiencia y rangos de E a N.</div>
+wlwra|<div class="gold">Si no terminas antes de medianoche, se abre la Zona de castigo.</div>
+1nmnr6z|<div>Tu propio plan del día, tus propios mazos de tarjetas y un temporizador con descansos.</div>
+khpm0c|Pruebas
+11kcsfy|</g><path d="M28 28L72 72M72 28L28 72" stroke="currentColor" stroke-width="3" opacity=".55"/><text x="50" y="55" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="13" fill="#fff" letter-spacing="1">SELLO</text></svg></div>

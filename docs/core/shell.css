@@ -281,6 +281,32 @@ iframe[hidden],.pane[hidden]{display:none}
 .wk b{font:700 19px/1 var(--fh);color:#fff}
 .big{font:700 24px/1 var(--fh);color:#fff}
 
+/* ---------- Today: the day's study blocks and exercises in one list ---------- */
+.td{max-width:1180px;margin:0 auto;display:grid;gap:16px;align-items:start}
+@media(min-width:900px){.td{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.td .tdh{grid-column:1 / -1}}
+.tdh h2{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font:700 26px/1.1 var(--fh);letter-spacing:.04em;text-transform:uppercase;color:#fff;text-shadow:0 0 12px var(--ln)}
+.tdh h2 small{font:600 14px/1.2 var(--f);letter-spacing:0;text-transform:none;color:var(--soft);text-shadow:none}
+.tdh .meter{height:8px}
+.tdl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tdi{width:100%;display:flex;align-items:center;gap:12px;min-height:56px;padding:9px 12px;border:1px solid var(--line);border-radius:var(--r);text-align:left;color:var(--ink);
+  background:linear-gradient(90deg,rgba(14,30,76,.6),rgba(6,12,34,.4));transition:border-color .15s,background .15s}
+@supports (color: oklch(from red l c h)){.tdi{background:linear-gradient(90deg,oklch(from rgba(14,30,76,.6) l calc(c * var(--hk,1)) var(--hh,h) / alpha),oklch(from rgba(6,12,34,.4) l calc(c * var(--hk,1)) var(--hh,h) / alpha))}}
+.tdi:hover{border-color:var(--lnd)}
+.tdi[disabled]{opacity:.6;cursor:default}
+.tdi .bx{flex:none;width:28px;height:28px;display:grid;place-items:center;border:2px solid var(--lnd);border-radius:7px;color:transparent}
+.tdi .bx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tdi .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tdi .tx b{font:700 17px/1.2 var(--fh);letter-spacing:.02em;overflow-wrap:anywhere}
+.tdi .tx small{font-size:12px;color:var(--soft)}
+.tdi .rp{flex:none;font:700 20px/1 var(--fh);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tdi.done{border-color:rgba(75,227,154,.45);background:linear-gradient(90deg,rgba(75,227,154,.1),rgba(6,12,34,.4))}
+.tdi.done .bx{border-color:var(--ok);background:rgba(75,227,154,.16);color:var(--ok)}
+.tdi.done .tx b{color:var(--soft);text-decoration:line-through;text-decoration-color:rgba(75,227,154,.6)}
+.tdw .warn{margin:0}
+.tdw p.ok{margin:0;color:var(--ok);font-weight:700}
+.tdw .row .btn{flex:1}
+.seg button[data-app="today"][aria-selected="true"]{--c:var(--ln)}
+
 /* ---------- Friends ---------- */
 .fr{max-width:1180px;margin:0 auto;display:grid;gap:16px;align-items:start}
 @media(min-width:900px){.fr{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.fr .battle{grid-row:span 3}}
@@ -463,7 +489,8 @@ iframe[hidden],.pane[hidden]{display:none}
 .ladder2 .rk small{font-size:11px;color:var(--dim)}
 .ladder2 .rk.past{opacity:.8}
 .ladder2 .rk.now{opacity:1;border-color:var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 45%,transparent)}
-.amap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:6px;max-width:400px}
+.amap{display:grid;grid-template-columns:repeat(var(--wk,12),minmax(0,1fr));gap:3px;margin-top:6px;max-width:400px}
+.amap.wide{max-width:none;gap:4px}.amap.wide .acol{gap:4px}
 .acol{display:grid;grid-template-rows:14px repeat(7,auto);gap:3px}
 .am{font-size:11px;color:var(--dim);white-space:nowrap;overflow:visible}
 .ac{display:block;aspect-ratio:1;border-radius:3px;background:rgba(var(--hb,120,150,255),.12)}

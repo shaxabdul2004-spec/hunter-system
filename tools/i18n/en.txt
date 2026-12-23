@@ -1827,3 +1827,31 @@ b7t56j|Star Sage
 16u18ah|Spirit of the star whale. A universe of knowledge.
 e11ziu|" aria-label="Rank 
 1uuy5ps|Open Workouts once first.
+1t0h2u6|Ranks from E to N
+1vf2642|Compare progress with friends
+k7jy5r|A weekly table and one-on-one comparison
+95i6t7|Open Study
+xvtsuk|Open Workouts
+1b7lni5|Loading…
+1lhp8uj|The Study Penalty Zone is open. Clear it first, then today's tasks.
+1cieccc|No study blocks today.
+1y1karf|The Workouts Penalty Zone is open. Clear it in Workouts.
+14sps7b|Rest day: muscles grow while you rest. Your streak is safe. Next workout: {0}.
+bznu4a|The number is the goal for the whole day. Tick it when it's done.
+pja7un|Daily quest complete. Reward received.
+143rsdc|No exercises for today. Add them in Workouts.
+1jo1brz|Done {0} of {1}. Tick them here, or open a part for the timer and details.
+tkb1xw|Today's tasks will show up here.
+akczbi|Sets: {0}
+1f3ht9w|Mon–Fri: {0} h a day, as you chose. Saturday is lighter (about 60%), Sunday is rest and a walk, so you don't burn out. You can change the blocks of any day in “Edit plan”.
+1sko7os|Compare progress
+pnj9e6|A friend's numbers update when they send you a new link.
+410p7h|Activity over half a year: Study and Workouts
+1s5vxnl|Activity · half a year
+136igf0|<article class="sys"><div class="sys-h">Trials of the day<span class="r">cleared 
+bjdw7h|<span class="note">Every screen has its own music: Home, Tasks, Cards, Trials, Penalty, plus focus and break in the timer.</span></div>
+bm3ndp|<div>Every day the System gives you tasks from your plan. Tick them to earn XP and ranks from E to N.</div>
+wlwra|<div class="gold">Miss the midnight deadline and the Penalty Zone opens.</div>
+1nmnr6z|<div>Your own day plan, your own flashcard decks and a timer with breaks.</div>
+khpm0c|Trials
+11kcsfy|</g><path d="M28 28L72 72M72 28L28 72" stroke="currentColor" stroke-width="3" opacity=".55"/><text x="50" y="55" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="13" fill="#fff" letter-spacing="1">SEAL</text></svg></div>

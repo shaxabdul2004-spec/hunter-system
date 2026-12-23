@@ -176,11 +176,14 @@
             level: p.level, trainDays: train, rest: rest};
   }
 
-  /* a sensible split of a day's total into sets, e.g. 16 push-ups → 4 × 4 */
+  /* a sensible split of a day's total into sets that add up to it exactly:
+     16 push-ups → 4 × 4, 3 negatives → 2 + 1 (list holds every set; even = all sets the same) */
   function sets(total, unit){
-    if (unit === 'min') return null;
+    if (unit === 'min' || !(total > 0)) return null;
     var n = unit === 'sec' ? (total <= 60 ? 2 : 3) : total <= 6 ? 2 : total <= 15 ? 3 : total <= 40 ? 4 : 5;
-    return {n: n, each: Math.ceil(total / n)};
+    var b = Math.floor(total / n), x = total % n, list = [];
+    for (var i = 0; i < n; i++){ var v = b + (i < x ? 1 : 0); if (v > 0) list.push(v); }
+    return {n: list.length, each: list[0], list: list, even: x === 0};
   }
   function unitOf(id){ return id === 'w-plank' ? 'sec' : id === 'w-cardio' || id === 'w-stretch' ? 'min' : 'reps'; }
 

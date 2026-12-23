@@ -473,11 +473,11 @@
     var bonus = bonusOf(r.s), invited = r.s.friends.filter(function(f){ return f.inv; }).length;
     view.link = myLink();
     el.innerHTML = '<div class="fr">' +
-      '<section class="win battle"><div class="win-h"><span class="tt">' + T('Битва недели') + '</span><span class="r">' + esc(T('Конец через {0}', weekLeft())) + '</span></div>' +
+      '<section class="win battle"><div class="win-h"><span class="tt">' + T('Сравни прогресс') + '</span><span class="r">' + esc(T('Конец через {0}', weekLeft())) + '</span></div>' +
         '<div class="win-b"><div class="chips sortby" role="group" aria-label="' + esc(T('Сортировка')) + '">' + ['wx', 'wt', 'st', 'tx'].map(function(m){
           return '<button class="chip" data-act="fr-sort" data-id="' + m + '" aria-pressed="' + (m === k) + '">' + esc(M[m].short) + '</button>'; }).join('') + '</div>' +
         '<ol class="board">' + board + '</ol>' +
-        (lonely ? '<p class="note empty">' + T('Пока здесь только ты. Пригласи друзей: кто наберёт больше опыта за неделю, тот и победил.') + '</p>' : '<p class="note">' + T('Нажми на друга, чтобы сравнить вас один на один.') + '</p>') +
+        (lonely ? '<p class="note empty">' + T('Пока здесь только ты. Пригласи друзей: кто наберёт больше опыта за неделю, тот и победил.') + '</p>' : '<p class="note">' + T('Нажми на друга, чтобы сравнить вас один на один.') + (A.online ? '' : ' ' + T('Цифры друга обновляются, когда он присылает новую ссылку.')) + '</p>') +
       '</div></section>' +
       (owe.length ? '<section class="win alert"><div class="win-b"><p>' + esc(T('Отправь свою ссылку: {0}. Тогда ты появишься и в их таблице.', owe.map(function(f){ return f.card.n; }).join(', '))) + '</p>' +
         '<div class="row"><button class="btn solid grow" data-act="fr-share">' + ICO.share + T('Отправить ссылку') + '</button><button class="btn" data-act="fr-owe-ok">' + T('Готово') + '</button></div></div></section>' : '') +
@@ -625,6 +625,7 @@
     return got.filter(function(x){ return seen.indexOf(x) < 0; }).map(function(x){ return {id: x, n: names[x], gate: x.charAt(0) === 'g'}; });
   }
   /* activity: 12 weeks of both parts. Level by the day's XP (Study + Workouts), a frame when a daily target was met */
+  function wideMap(){ return window.innerWidth >= 1024; }
   function activity(uid){
     var s = get(STUDY + ':' + uid) || {}, w = get(WORK + ':' + uid) || {}, t = today(), xp = {}, hit = {};
     var xl = s.xpLog && typeof s.xpLog === 'object' ? s.xpLog : {};
@@ -636,9 +637,10 @@
       xp[h.d] = (xp[h.d] || 0) + Math.max(0, +h.xp || 0); if (h.q || h.m) hit[h.d] = 1;
     });
     if (isKey(w.day)){ xp[w.day] = (xp[w.day] || 0) + Math.max(0, +w.todayXp || 0); if ((w.quest && w.quest.claimed) || (w.mq && w.mq.d === w.day && w.mq.claimed)) hit[w.day] = 1; }
-    var start = addDays(weekStart(t), -7 * 11), cols = '', prevM = -1;
-    for (var c = 0; c < 12; c++){
+    var N = wideMap() ? 26 : 12, start = addDays(weekStart(t), -7 * (N - 1)), cols = '', prevM = -1;   /* laptops: half a year fills the wide card */
+    for (var c = 0; c < N; c++){
       var first = addDays(start, c * 7), m = +first.split('-')[1];
+      if (c === 0 && +addDays(start, 7).split('-')[1] !== m) prevM = m;   /* no label squeezed against the next month's */
       cols += '<div class="acol"><span class="am">' + (m !== prevM ? esc(HS.dayMonth ? HS.dayMonth(first, 'short').replace(/^\d+\s*/, '').replace(/\.$/, '') : m) : '') + '</span>';
       prevM = m;
       for (var d = 0; d < 7; d++){
@@ -647,7 +649,7 @@
       }
       cols += '</div>';
     }
-    return '<div class="amap" role="img" aria-label="' + esc(T('Активность за 12 недель: Учёба и Тренировки')) + '">' + cols + '</div>' +
+    return '<div class="amap' + (N > 12 ? ' wide' : '') + '" style="--wk:' + N + '" role="img" aria-label="' + esc(N > 12 ? T('Активность за полгода: Учёба и Тренировки') : T('Активность за 12 недель: Учёба и Тренировки')) + '">' + cols + '</div>' +
       '<div class="aleg"><span>' + T('меньше') + '</span><i class="ac"></i><i class="ac l1"></i><i class="ac l2"></i><i class="ac l3"></i><i class="ac l4"></i><span>' + T('больше') + '</span><span class="r"><i class="ac l2 hit"></i>' + T('цель выполнена') + '</span></div>';
   }
   function statusHtml(uid){
@@ -660,7 +662,7 @@
       '<div class="hs-xp"><div class="barmeta"><span>' + esc(T('Опыт {0} / {1}', HS.num(h.cur), HS.num(h.need))) + '</span><span>' + esc(T('до LV {0}', h.level + 1)) + '</span></div><i class="meter"><i style="width:' + Math.round(h.pct * 100) + '%"></i></i>' +
       '<small class="note">' + esc(T('Всего опыта: {0}. Один уровень на всю Систему: Учёба и Тренировки вместе.', HS.num(h.xp))) + (h.next ? ' ' + esc(T('Ранг {0} — с уровня {1}.', h.next.k, h.next.min)) : '') + '</small></div></div>' +
       '<div class="ladder2">' + ladder + '</div>' +
-      '<div class="exhead"><span class="lb">' + T('Активность · 12 недель') + '</span></div>' + activity(uid) +
+      '<div class="exhead"><span class="lb">' + (wideMap() ? T('Активность · полгода') : T('Активность · 12 недель')) + '</span></div>' + activity(uid) +
       '</div></section>';
   }
   function renderAch(){

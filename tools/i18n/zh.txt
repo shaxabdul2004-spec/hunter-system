@@ -1827,3 +1827,31 @@ b7t56j|星辰贤者
 16u18ah|星鲸之魂。知识的宇宙。
 e11ziu|" aria-label="等级 
 1uuy5ps|请先打开一次训练。
+1t0h2u6|从 E 到 N 的等级
+1vf2642|与好友比较进度
+k7jy5r|每周排行和一对一比较
+95i6t7|打开学习
+xvtsuk|打开训练
+1b7lni5|加载中…
+1lhp8uj|学习的惩罚区已开启。先完成它，再做今天的任务。
+1cieccc|今天没有学习时段。
+1y1karf|训练的惩罚区已开启。请在训练中完成它。
+14sps7b|今天休息：肌肉在休息时生长。连续记录不会中断。下次训练：{0}。
+bznu4a|数字是全天的目标。完成后勾选。
+pja7un|每日任务完成。奖励已领取。
+143rsdc|今天没有练习。请在训练中添加。
+1jo1brz|已完成 {0} / {1}。在这里勾选，或打开对应部分查看计时器和详情。
+tkb1xw|今天的任务会显示在这里。
+akczbi|组数：{0}
+1f3ht9w|周一至周五：按你的选择每天 {0} 小时。周六更轻松（约 60%），周日休息和散步，避免倦怠。任何一天的时段都可以在“调整计划”中更改。
+1sko7os|比较进度
+pnj9e6|好友发来新链接时，其数据才会更新。
+410p7h|半年活跃度：学习与训练
+1s5vxnl|活跃度 · 半年
+136igf0|<article class="sys"><div class="sys-h">今日试炼<span class="r">已通关 
+bjdw7h|<span class="note">每个页面都有自己的音乐：主页、任务、卡片、试炼、惩罚，还有计时器里的专注和休息。</span></div>
+bm3ndp|<div>系统每天按你的计划发布任务。勾选它们，获得经验和从 E 到 N 的等级。</div>
+wlwra|<div class="gold">午夜前没完成，惩罚区就会开启。</div>
+1nmnr6z|<div>你自己的每日计划、你自己的卡片组，以及带休息的计时器。</div>
+khpm0c|试炼
+11kcsfy|</g><path d="M28 28L72 72M72 28L28 72" stroke="currentColor" stroke-width="3" opacity=".55"/><text x="50" y="55" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="13" fill="#fff" letter-spacing="1">封印</text></svg></div>

@@ -89,8 +89,9 @@ def wgo(f, view):
 
 
 # ---------- platform helpers ----------
-def answer_questions(page, name="Тест", goals=("strength", "study"), push=None, subjects="Математика, Физика", deadline_days=None):
-    """Walk the first-run questions with sensible answers and land in the app."""
+def answer_questions(page, name="Тест", goals=("strength", "study"), push=None, subjects="Математика, Физика", deadline_days=None, land=True):
+    """Walk the first-run questions with sensible answers and land in the app. The app opens on Today;
+    with land=True the test then opens the first part, Study (or Workouts without a study goal)."""
     page.wait_for_selector("#qName")
     if name is not None:
         page.fill("#qName", name)
@@ -119,6 +120,10 @@ def answer_questions(page, name="Тест", goals=("strength", "study"), push=No
     nxt.click()                                            # "Начать путь"
     page.wait_for_selector("#bar", state="visible")
     page.wait_for_timeout(1500)
+    if land:
+        first = "study" if page.locator(".seg [data-app='study']").is_visible() else "workout"
+        page.locator(f".seg [data-app='{first}']").click()
+        page.wait_for_timeout(1500)
 
 
 def as_guest(page, **kw):
@@ -211,6 +216,10 @@ def set_rest(page, rest, back_days=0):
         b.at = Date.now(); localStorage.setItem(k, JSON.stringify(b)); }""", [f"hs-tplan-{uid(page)}", rest, back_days])
 
 
+def today_key(page):
+    return page.evaluate("() => { const d = new Date(), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) }")
+
+
 def msg(page):
     page.wait_for_timeout(1200)
     return page.locator("#aMsg").inner_text()
@@ -219,10 +228,13 @@ def msg(page):
 # ---------- the platform ----------
 def test_training_only_player_has_no_study(browser):
     page, errors = open_page(browser, "index.html")
-    as_guest(page, name="Тренер", goals=("strength",))
+    as_guest(page, name="Тренер", goals=("strength",), land=False)
     assert page.locator(".seg [data-app='study']").is_hidden()
-    assert page.locator("#f-workout").is_visible() and page.locator("#f-study").is_hidden()
-    assert page.evaluate("() => document.body.dataset.view") == "workout"
+    assert page.evaluate("() => document.body.dataset.view") == "today"
+    assert page.locator("#today").is_visible() and page.locator("#f-study").is_hidden()
+    page.wait_for_selector("#today .tdw", timeout=15000)
+    assert page.locator("#today .tdw").count() == 1          # Today shows Workouts only
+    assert page.locator("#f-study").get_attribute("src") is None
     # a study goal added later brings Study back
     page.evaluate("""u => { const k = 'hs-profile-' + u, p = JSON.parse(localStorage.getItem(k)); p.goals.push('study');
         localStorage.setItem(k, JSON.stringify(p)); }""", uid(page))
@@ -253,14 +265,14 @@ def test_one_app_switches_between_study_and_workouts(browser):
     study, workout = page.locator("#f-study"), page.locator("#f-workout")
     # nothing opens before sign-in
     assert page.locator("#authCard").is_visible() and page.locator("#bar").is_hidden()
-    as_guest(page)
-    # Study opens first; Workouts is not even loaded yet
-    assert study.is_visible() and not workout.is_visible()
-    assert workout.get_attribute("src") is None
+    as_guest(page, land=False)
+    # Today opens first; both parts load behind it so Today can list their tasks
+    assert page.locator("#today").is_visible() and not study.is_visible() and not workout.is_visible()
+    assert page.locator(".seg button").first.get_attribute("data-app") == "today"
     page.get_by_role("tab", name="Тренировки").click()
     page.wait_for_timeout(1500)
     assert workout.is_visible() and not study.is_visible()
-    # one menu style: the four parts in one bar at the bottom of the phone, each part's sections as tabs on top
+    # one menu style: the five sections in one bar at the bottom of the phone, each part's sections as tabs on top
     bar = page.locator(".seg").bounding_box()
     assert bar["y"] + bar["height"] >= PHONE["height"] - 1 and bar["y"] > PHONE["height"] - 120
     wtop = page.frame_locator("#f-workout").locator("header.tb .tab")
@@ -459,6 +471,7 @@ def test_questions_make_a_daily_plan(browser):
     assert prof["level"] == "beginner" and prof["days"] == 3
     assert sorted(tp["entries"][0]["rest"]) == [0, 2, 4, 6]
     set_rest(page, [])                                      # today a training day, whatever the weekday
+    page.reload(); page.wait_for_selector("#bar", state="visible")   # Workouts already runs behind Today: start it again
     wf = open_part(page, "workout")
     wgo(wf, "quest")
     wf.wait_for_selector(".mq")
@@ -723,7 +736,7 @@ def test_invite_link_friends_board_duel_and_bonus(browser):
     b.wait_for_selector("#authCard")
     assert "Аня" in b.locator(".invite-note").inner_text()
     assert "#join=" not in b.url                            # the code leaves the address
-    as_guest(b, name="Боря")
+    as_guest(b, name="Боря", land=False)                    # an invite opens Friends, not Today
     b.wait_for_selector("#friends:not([hidden]) .board")
     b_id = uid(b)
     sb = store(b, f"hs-social-{b_id}")
@@ -875,7 +888,7 @@ def test_online_friends_fill_the_board_by_themselves(browser):
     b, errors_b = online_window(browser, server)
     b.goto(link)
     b.wait_for_selector("#authCard")
-    as_guest(b, name="Боря")
+    as_guest(b, name="Боря", land=False)                    # an invite opens Friends, not Today
     b.wait_for_selector("#friends:not([hidden]) .board")
     b_id = uid(b)
     b.wait_for_timeout(500)
@@ -1356,3 +1369,60 @@ def test_workout_app_tabs(browser):
         buttons.nth(i).click(force=True)
         page.wait_for_timeout(300)
     assert errors == []
+
+
+def test_today_lists_both_parts_and_ticks_them(browser):
+    """Today is the first tab: today's study blocks and exercises in one list, ticked right there."""
+    page, errors = open_page(browser, "index.html")
+    as_guest(page, name="Сегодня", goals=("strength", "study"), land=False)
+    set_rest(page, [])                                        # a training day, whatever today is
+    page.reload()
+    page.wait_for_selector("#bar", state="visible")
+    assert page.evaluate("() => document.body.dataset.view") == "today"
+    page.wait_for_selector("#today .tdi[data-app='workout']", timeout=15000)
+    page.wait_for_selector("#today .tdi[data-app='study']", timeout=15000)
+    # a study block ticked in Today counts in Study
+    first = page.locator("#today .tdi[data-app='study']").first
+    sid = first.get_attribute("data-id")
+    first.click(); page.wait_for_timeout(1200)
+    assert part(page, "study")["days"][today_key(page)]["done"].get(sid) is True
+    assert page.locator(f"#today .tdi[data-app='study'][data-id='{sid}']").get_attribute("aria-checked") == "true"
+    # every exercise ticked, then the reward is claimed from Today
+    rows = page.locator("#today .tdi[data-app='workout']")
+    for i in range(rows.count()):
+        rows.nth(i).click(); page.wait_for_timeout(500)
+    page.wait_for_selector("[data-act='td-claim']", timeout=5000).click()
+    page.wait_for_timeout(1200)
+    w = part(page, "workout")
+    assert w["quest"]["claimed"] is True and w["streak"] == 1
+    assert page.locator("#today .tdw p.ok").count() == 1
+    # the open buttons go to the parts
+    page.locator("[data-act='td-open'][data-id='study']").click()
+    assert page.evaluate("() => document.body.dataset.view") == "study"
+    assert errors == []
+
+
+def test_rest_day_shows_no_progress_or_countdown(browser):
+    page, errors = open_page(browser, "index.html")
+    as_guest(page, name="Отдых", goals=("strength",), land=False)
+    set_rest(page, [0, 1, 2, 3, 4, 5, 6])
+    page.reload()
+    page.wait_for_selector("#bar", state="visible")
+    page.wait_for_selector("#today .tdw", timeout=15000)
+    page.wait_for_function("() => /отдых/i.test(document.querySelector('#today').innerText)", timeout=15000)
+    assert page.locator("#today .tdi").count() == 0 and page.locator("[data-act='td-claim']").count() == 0
+    wf = open_part(page, "workout")
+    mq = wf.locator("section.mq")
+    assert mq.count() == 1
+    assert mq.locator(".ring").count() == 0                 # no 0 % ring
+    assert "Осталось" not in mq.inner_text() and mq.locator(".cd").count() == 0
+    assert errors == []
+
+
+def test_plan_sets_add_up_to_the_total(browser):
+    page, errors = open_page(browser, "index.html")
+    for total in [1, 2, 3, 5, 7, 11, 16, 23, 41, 45, 90]:
+        for unit in ["", "sec"]:
+            s = page.evaluate("([t, u]) => HS.plan.sets(t, u)", [total, unit])
+            assert sum(s["list"]) == total and s["n"] == len(s["list"]) and max(s["list"]) - min(s["list"]) <= 1
+    assert page.evaluate("() => HS.plan.sets(3, '')")["list"] == [2, 1]   # 3 negatives: 2 + 1, never "2 sets of 2"

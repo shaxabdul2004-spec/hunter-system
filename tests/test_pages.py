@@ -973,6 +973,42 @@ def test_online_friends_fill_the_board_by_themselves(browser):
     assert errors_a == [] and errors_b == []
 
 
+def test_device_progress_moves_to_the_first_online_account(browser):
+    """A player who had progress on this device before online accounts were switched on keeps it:
+    the sign-in screen says so, the first online account gets a copy, and it happens only once."""
+    server = {}
+    page, errors = online_window(browser, server)
+    ctx = page.context
+    null_cfg = lambda r: r.fulfill(status=200, body="window.HS_FIREBASE = null;", headers={"Content-Type": "application/javascript"})
+    ctx.route("http://hunter.test/core/firebase-config.js", null_cfg)    # before: accounts live on this device
+    page.goto("http://hunter.test/index.html")
+    page.wait_for_selector("#authCard")
+    as_guest(page, name="Старый игрок")
+    page.wait_for_timeout(800)
+    old = uid(page)
+    page.evaluate("k => { const s = JSON.parse(localStorage.getItem(k)); s.xp = 340; s.updatedAt = Date.now(); localStorage.setItem(k, JSON.stringify(s)); }", f"hunter-system-v1:{old}")
+    ctx.unroute("http://hunter.test/core/firebase-config.js", null_cfg)  # the site switches online accounts on
+    page.reload()
+    page.wait_for_selector("#authCard")
+    assert "Старый игрок" in page.locator("#authCard .movenote").inner_text()
+    page.locator("[data-act='guest']").click()
+    page.wait_for_selector("#bar", state="visible")                      # no questions: the profile came along
+    page.wait_for_timeout(1000)
+    new = uid(page)
+    assert new != old
+    assert store(page, f"hunter-system-v1:{new}")["xp"] == 340 and store(page, f"hs-profile-{new}")["name"] == "Старый игрок"
+    assert store(page, f"hunter-system-v1:{old}")["xp"] == 340              # the device copy stays as it was
+    for _ in range(40):
+        if f"users/{new}/data/study" in server:
+            break
+        page.wait_for_timeout(250)
+    assert json.loads(server[f"users/{new}/data/study"]["json"])["xp"] == 340   # and it is saved online
+    # a second online account starts fresh: the progress moved once
+    logout(page)
+    assert page.locator("#authCard .movenote").count() == 0
+    assert errors == []
+
+
 def test_world_leaderboard_ranks_every_online_player(browser):
     """World tab: all online players by XP this week (or all time), your own place below the top,
     and a switch in Settings that hides you. Without online accounts it explains why it is empty."""

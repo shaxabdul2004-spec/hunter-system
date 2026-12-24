@@ -143,7 +143,8 @@
     showScreen('<div class="wrap auth"><div class="topline"><span class="sysmark">' + MARK + '<span translate="no">Hunter <b>System</b></span></span>' + langSelect() + '</div>' +
       '<div class="auth-grid"><div class="hero"><div class="logo"><svg class="bigmk" aria-hidden="true"><use href="#hs-mark"/></svg><small>' + T('Пробуждение игрока') + '</small><b translate="no">HUNTER <br>SYSTEM</b><span>' + T('Учёба и тренировки как в игре: квесты, опыт, ранги') + '</span></div>' +
       '<ul class="feats">' + feats.map(function(f){ return '<li><i aria-hidden="true">' + f[0] + '</i><span><b>' + esc(f[1]) + '</b><small>' + esc(f[2]) + '</small></span></li>'; }).join('') + '</ul></div>' +
-      '<div class="authcol">' + invite + '<div class="card stack" id="authCard"><div class="sys-title"><i aria-hidden="true">!</i>' + T('Уведомление') + '</div>' + body + '<div class="msg" id="aMsg" role="alert"></div>' + legalNote() + '</div></div></div></div>');
+      '<div class="authcol">' + invite + '<div class="card stack" id="authCard"><div class="sys-title"><i aria-hidden="true">!</i>' + T('Уведомление') + '</div>' +
+      (deviceProgress() ? '<p class="note movenote">' + esc(T('Теперь есть онлайн-аккаунты. Прогресс {0} с этого устройства перейдёт в аккаунт, в который ты сейчас войдёшь или который создашь.', deviceProgress().name)) + '</p>' : '') + body + '<div class="msg" id="aMsg" role="alert"></div>' + legalNote() + '</div></div></div></div>');
     var f = $('#eForm');
     if (f){ f.addEventListener('submit', function(e){ e.preventDefault(); emailGo(); }); var first = $('#eName') || $('#eMail'); if (first) first.focus({preventScroll: true}); }
   }
@@ -224,10 +225,36 @@
     });
     put(KEY_LEGACY, '1');
   }
+  /* Online accounts switched on later: a player's progress from an account kept on this device moves, once,
+     into the first online account that has no progress of its own. Every key of that account is copied
+     under the new id; the device account itself is left as it was. */
+  function deviceProgress(){
+    if (!A.online || !A.local) return null;
+    var moved = get(NS + '-moved') || {}, best = null, ses = get(NS + '-session');
+    A.local.accounts().forEach(function(a){
+      var p = get(pKey(a.id));
+      if (!p || !p.done || moved[a.id]) return;
+      var at = (a.id === ses ? 1e15 : 0) + (+p.updatedAt || 0);
+      if (!best || at > best.at) best = {id: a.id, name: p.name || a.name || '', at: at};
+    });
+    return best;
+  }
+  function moveDeviceProgress(uid){
+    var from = deviceProgress(); if (!from || from.id === uid) return false;
+    var p = get(pKey(uid)); if (p && p.done) return false;          /* this online account has its own progress */
+    var keys = [];
+    for (var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if (k && k.indexOf(from.id) >= 0) keys.push(k); }
+    keys.forEach(function(k){ var v = raw(k); if (v != null) localStorage.setItem(k.split(from.id).join(uid), v); });
+    var moved = get(NS + '-moved') || {}; moved[from.id] = uid; put(NS + '-moved', moved);
+    DOCS.forEach(queuePush);
+    setTimeout(function(){ toast(T('Прогресс с этого устройства перенесён в онлайн-аккаунт.')); }, 600);
+    return true;
+  }
   function enter(u, nameHint){
     user = u; busy();
     claimLegacy(u.id);
     return syncDown(u).then(function(){
+      moveDeviceProgress(u.id);
       profile = get(pKey(u.id));
       var q = keptFor('q', u), st = keptFor('settings', u);
       if (q && resumeQuestions(q)) return;

@@ -205,6 +205,10 @@
           return Promise.resolve();
         }
         cardLast = Date.now();
+        var retry = function(e){
+          if (String(e && e.code).indexOf('permission-denied') >= 0 && !cardNext){ cardNext = [uid, json]; if (!cardWait) cardWait = setTimeout(function(){ cardWait = null; var x = cardNext; cardNext = null; cardLast = 0; if (x) fb.cardPut(x[0], x[1]).catch(function(){}); }, 21000); }
+          throw e;
+        };
         return load().then(function(){
           var c = {}; try{ c = JSON.parse(json) || {}; }catch(e){}
           var n = function(v, max){ v = Math.round(+v || 0); return v < 0 ? 0 : v > max ? max : v; };
@@ -212,7 +216,7 @@
           return mods.fs.setDoc(mods.fs.doc(db, 'cards', uid), {json: json, at: Date.now(), ts: mods.fs.serverTimestamp(),
             wx: Math.min(n(c.wx, 25000), n(c.tx, 1e10)), wt: n(c.wt, 14), st: n(c.st, 1e6), tx: n(c.tx, 1e10), vf: !!(u && u.emailVerified && !u.isAnonymous),
             wk: /^\d{4}-\d\d-\d\d$/.test(c.wk) ? c.wk : '', pub: c.pub === true});   /* pub: shown on the world leaderboard */
-        });
+        }).catch(retry);
       },
       cardGet: function(fid){
         return load().then(function(){ return mods.fs.getDoc(mods.fs.doc(db, 'cards', fid)); })
@@ -237,7 +241,7 @@
         return load().then(function(){
           var f = mods.fs, c = [f.where('pub', '==', true)];
           if (metric === 'wx') c.push(f.where('wk', '==', wk));
-          c.push(f.where(metric, '>', mine));
+          c.push(f.where(metric, '>', mine), f.orderBy(metric, 'desc'));   /* same order as the index */
           return f.getCountFromServer(f.query.apply(null, [f.collection(db, 'cards')].concat(c)));
         }).then(function(r){ return 1 + (+r.data().count || 0); });
       },

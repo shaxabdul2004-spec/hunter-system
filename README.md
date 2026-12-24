@@ -165,9 +165,13 @@ Without online accounts, everything (accounts, profiles, progress) is saved in t
 
 With online accounts switched on, progress is also saved in the cloud and follows you to every device you sign in on. The newest copy wins.
 
+**Moving from a device account.** When the site switches to online accounts, the sign-in screen tells players who already have progress on that device that it will move. The first time they sign in or create an online account that has no progress yet, the device progress (the account that was last used, or else the newest one) is copied into it once. The device copy stays as it was.
+
 ## Online accounts (optional)
 
 Sign-in with Google, Apple or GitHub, and syncing between devices, need a free [Firebase](https://firebase.google.com/) project. The app works without one. You only need these steps if you want those features.
+
+**This site has them switched on.** The Firebase project is `hunter-system-d8f8d` (Firestore in `eur3`), with Google, Email/Password and Anonymous sign-in. The rules and both indexes below are deployed. To run your own copy, make your own project with the steps below and put its values in `docs/core/firebase-config.js`, or set it back to `null` to keep everything on the device.
 
 1. Go to the [Firebase console](https://console.firebase.google.com/) and click **Add project**. Google Analytics isn't needed.
 2. Open **Build → Authentication → Get started → Sign-in method** and turn on what you want to offer:
@@ -272,7 +276,7 @@ Sign-in with Google, Apple or GitHub, and syncing between devices, need a free [
    ```
 
    These web keys are not secret: anyone can see them in the page. The rules from step 4 are what protect the data.
-7. Publish the site. Online accounts only work on the website (`https://`), not when you open the file from your disk.
+7. Publish the site. Online accounts only work on the website (`https://`) or on `http://localhost`, not when you open the file from your disk. Sign-in with Google works only on the domains from step 3.
 
 ## Translations
 

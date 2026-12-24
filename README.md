@@ -10,7 +10,7 @@ A self-improvement app that works like the "System" of a game: you get daily que
 | **Study** (`docs/study/`) | Study only: your study blocks for each weekday with a focus timer, a study "main quest" of the 1–3 things that matter most today, flashcards with spaced repetition and quiz mode, your own decks (the ready-made ones are in Russian and say so in other languages), gates and a weekly raid boss in **Trials**, a Penalty Zone for missed days, and study stats. Inside the app it has four tabs: **Tasks** (where it opens), **Cards**, **Trials** and **Progress**; the Penalty tab appears only while a penalty is open. If you picked only training goals at the start, the Study tab is hidden. |
 | **Workouts** (`docs/workout/`) | The **daily quest**: your plan's exercises for today, with real rest days, each number split into sets. Beginners start gently (no pull-ups yet means a few slow negatives, not daily pull-ups). An optional **dumbbell program** can be switched on in Workouts settings; it is scaled to your level. Gates, the shop, pets and more **unlock as your level grows**, so the first days stay simple. Inside the app it has four tabs: **Quest**, **Gates**, **Shop** and **Status**; the two-week log opens from Status. |
 
-**Mana** is the one currency of the whole System. You get it from Workouts tasks, from the Workouts daily quest, from studying (+1 for every 4 XP) and from friends who join through your link (+100). You spend it in the Workouts shop.
+**Mana** is the one currency of the whole System. You get it from Workouts tasks, from the Workouts daily quest, from studying (+1 for every 4 XP) and from friends who join through your link (+100). You spend it in the Workouts shop and on exclusive emblems.
 
 ## Languages
 
@@ -25,7 +25,7 @@ The ready-made flashcard decks are in Russian (see below). In the other language
    - **Guest.** No email needed. Your progress stays only in this browser, so link an email soon: it is the first thing in Settings, right under your name. A guest who logs out can't get back into that guest account, so the app warns first.
    - **Google, Apple, GitHub.** These buttons appear only once online accounts are switched on (see below), so there is never a button that does nothing.
 2. **Answer a few questions:**
-   - your name or nickname, an avatar if you like (your own photo, or the first letter of your name) and your **hero**;
+   - your name or nickname, an avatar if you like (one of 12 emblems or your own photo) and your **hero**;
    - your current form (push-ups, pull-ups, squats, plank), or pick a level and the numbers fill in;
    - up to three goals (strength, weight loss, endurance, study, a foreign language, discipline), plus an optional goal in your own words;
    - details: target numbers, **workouts per week** (2–6; the other days are rest days, and the app suggests a number for your level), study hours per day, subjects, the language you're learning;
@@ -57,8 +57,10 @@ How the numbers stay fresh depends on the accounts:
 
 Tap your avatar (top left on a phone, in the side panel on a laptop). Settings has:
 
-- **Profile.** Upload a photo (it is cropped to a small square) or use the first letter of your name, change your name in both parts at once, and link an email to a guest account.
-- **Gate emblems.** 8 emblems you earn by clearing gates in Study or Workouts, each showing that gate's picture: one for a gate of each rank E to S (that rank or higher; an N gate counts as S), one for a red gate and one for 50 gates (the crimson N emblem). The drawn emblems and the exclusive emblem shop are gone; mana spent there counts again, and an old emblem avatar shows your first letter.
+- **Profile.** Pick an emblem or upload a photo (it is cropped to a small square), change your name in both parts at once, and link an email to a guest account.
+- **Exclusive emblems.** Under the avatars there are 8 exclusive emblems (Shadow Crown, Ice Blade, Golden Lion, Black Dragon, Storm Eagle, Blood Moon, Emerald Serpent, Star Phoenix), bought with mana. Tap a locked emblem once to see its price and again to buy it. Bought emblems stay yours even after a progress reset. Your mana is also shown in the side panel on a laptop.
+- **Gate emblems.** 8 more emblems can't be bought: you earn them by clearing gates in Study or Workouts. There is one for a gate of each rank E to S (that rank or higher; an N gate counts as S), one for a red gate and one for 50 gates (a crowned gate among many portals).
+- All avatar emblems are pictures in `docs/core/avatars/` (a0–a11 free, x0–x7 exclusive, g0–g7 gates), 384 px.
 - **Goal and plan.** See your goal and deadline, change the goal and plan, or retake the fitness test. A new plan starts today; past days and XP stay.
 - **Language.**
 - **Sound.** Sound effects and music for both parts.
@@ -127,7 +129,7 @@ How it works: the heroes are listed in `docs/core/theme.js`. The styles write th
 
 Tap your name or your level (in the profile card, or the LV chip on a phone), or **Status and achievements** in Settings. This page starts with your **hunter status**: one level and rank for the whole System, the rank ladder (each rank has its own emblem: E bronze, D silver, C gold, B amethyst, A sapphire, S legend, N crimson; 512 px pictures, with the rank letter written beside the emblem, never on it), and **one activity map** of the last 12 weeks, or half a year on a laptop so it fills the card (Study and Workouts together; a gold frame marks a day you hit your target).
 
-Below it are your achievements: 19 of them (gates, daily targets, streaks, XP, friends), each with its progress. It also shows how many gates you cleared of each rank, plus red gates, and the gate emblems you have earned. Tap an earned emblem to make it your avatar. When you earn something new, a short message says so.
+Below it are your achievements: 20 of them (gates, daily targets, streaks, XP, friends, emblems), each with its progress. It also shows how many gates you cleared of each rank, plus red gates, and the gate emblems you have earned. Tap an earned emblem to make it your avatar. When you earn something new, a short message says so.
 
 ## Make it yours
 
@@ -308,7 +310,7 @@ The tests open every page in a real browser (Chromium, phone-sized) and fail on 
 - **Gates and levels:** `tools/set-level.html` lifts a signed-in hunter to level 75, and then both parts show high-rank gates, each with its own picture.
 - **One menu style:** four sections in one bar at the bottom of the phone (Achievements opens from the profile), four tabs at the top of each part (Study opens on Tasks, Penalty appears only when needed); the sign-in screen offers only ways in that work; an empty Cards tab offers to create the first deck.
 - **Settings:** a new name and the sound setting reach both parts.
-- **Avatars and friends:** choosing a photo or the first letter (no drawn emblems, no emblem shop; old purchases give their mana back), an invite link from one player to another, the leaderboard, the duel, the +10% bonus on a finished day (and taking it back), the achievements page with gates counted by rank and gate emblems earned by clearing gates, removing a friend, and the same with online accounts (against a stand-in for Firebase).
+- **Avatars and friends:** choosing an emblem picture or a photo (all 28 avatar pictures load), an invite link from one player to another, the leaderboard, the duel, the +10% bonus on a finished day (and taking it back), buying an exclusive emblem with mana (and being refused without enough), the achievements page with gates counted by rank and gate emblems earned by clearing gates, removing a friend, and the same with online accounts (against a stand-in for Firebase).
 - **Languages:** switching language, following the browser's language, and no Russian left in any tab in English, Spanish, Chinese and Hindi. Every phrase must have every translation.
 - **The two parts:** every tab, a custom plan, past days and old saves keeping their plan, decks (create, edit, hide, delete), and switching the focus timer while it runs.
 - **Phones and files:** nothing scrolls sideways on a 360 px phone (also in Spanish and Hindi), and the phone-install and offline files are complete.
@@ -326,7 +328,7 @@ docs/                 the website (GitHub Pages serves this folder)
                       shell.css (the look), auth.js (accounts), plan.js (goal → daily plan),
                       i18n.js (languages), lang/*.js (dictionaries, generated), firebase-config.js,
                       theme.js (heroes and their colours), logo.webp, hunter/*.webp (the Shadow Hunter: 6 portraits p0-p5, 6 study scenes w0-w5), gates/*.webp (one gate picture per rank colour),
-                      heroes/*.webp (hero pictures, -s = picker card), ranks/r0..r6.webp (rank emblems E..N)
+                      heroes/*.webp (hero pictures, -s = picker card), ranks/r0..r6.webp (rank emblems E..N), avatars/*.webp (avatar emblems)
   manifest.webmanifest, sw.js, icons/   phone install and offline support
   study/              Study part
   workout/            Workouts part (one self-contained file)
@@ -339,4 +341,4 @@ tests/                browser tests
 
 Code: MIT, see [LICENSE](LICENSE). The artwork is **not** covered by the MIT licence; see the LICENSE file.
 
-All pictures are original AI-generated art made by the author for this project: the logo (`docs/core/logo.webp` and the app icons), the Shadow Hunter pictures (`docs/core/hunter/`), the gates (`docs/core/gates/`), the other heroes (`docs/core/heroes/`) and the rank emblems (`docs/core/ranks/`). All sounds are made by the code with the Web Audio API; no recorded sound files are used.
+All pictures are original AI-generated art made by the author for this project: the logo (`docs/core/logo.webp` and the app icons), the Shadow Hunter pictures (`docs/core/hunter/`), the gates (`docs/core/gates/`), the avatar emblems (`docs/core/avatars/`), the other heroes (`docs/core/heroes/`) and the rank emblems (`docs/core/ranks/`). All sounds are made by the code with the Web Audio API; no recorded sound files are used.

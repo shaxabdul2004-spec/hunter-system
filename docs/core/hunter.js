@@ -2,7 +2,7 @@
    - Level and rank come from the XP of Study and Workouts together (one curve, one ladder).
    - Mana is the one currency. Workouts keeps its own balance (it earns and spends mana in its shop);
      on top of it: +1 mana for every 4 XP earned in Study, +100 for every friend who joined through
-     your link. (Mana once spent on exclusive emblems, profile.spent, is no longer taken off: that shop is gone.)
+     your link, minus what was spent on exclusive emblems (profile.spent).
    Reads saves from localStorage only, never writes. Needs core/i18n.js (HS.NS). */
 (function(){
   'use strict';
@@ -37,9 +37,9 @@
   function info(uid){ return level(studyXp(uid) + workXp(uid)); }
   /* the part of the wallet that Workouts does not hold itself */
   function extraMana(uid){
-    var s = get(ns() + '-social-' + uid);
+    var s = get(ns() + '-social-' + uid), p = get(ns() + '-profile-' + uid) || {};
     var inv = s && Array.isArray(s.friends) ? s.friends.filter(function(f){ return f && f.inv; }).length : 0;
-    return Math.floor(studyXp(uid) / STUDY_MANA_XP) + inv * FRIEND_MANA;
+    return Math.floor(studyXp(uid) / STUDY_MANA_XP) + inv * FRIEND_MANA - Math.max(0, n(p.spent));
   }
   function mana(uid, workStones){
     if (workStones == null){ var w = get(WORK + ':' + uid) || {}; workStones = n(w.stones); }

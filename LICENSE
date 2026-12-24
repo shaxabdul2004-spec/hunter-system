@@ -27,7 +27,8 @@ Parts of this repository that are NOT covered by the licence above:
   the app icons in docs/icons/ and the images embedded in
   docs/workout/index.html. All of them are original AI-generated art made
   by the author of this project for Hunter System: the logo and app icons,
-  the Shadow Hunter pictures (docs/core/hunter/), the gate pictures
+  the Shadow Hunter pictures (docs/core/hunter/), the avatar emblems
+  (docs/core/avatars/), the gate pictures
   (docs/core/gates/), the other hero pictures (docs/core/heroes/) and the
   rank emblems (docs/core/ranks/). They are not covered by the MIT licence
   and may not be reused without the author's permission.

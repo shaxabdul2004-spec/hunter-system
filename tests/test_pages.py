@@ -631,14 +631,13 @@ def test_avatar_in_questions_and_settings(browser, tmp_path):
     page.locator("[data-act='guest']").click()
     page.wait_for_selector("#qName")
     page.fill("#qName", "Ава")
-    # no drawn emblems any more: the first letter, a photo, and (later) gate emblems
-    assert page.locator("[data-act='av-pick'][data-id^='p:']").count() == 0
-    assert page.locator("[data-act='av-buy']").count() == 0
-    page.locator("[data-act='av-pick'][data-id='']").click()
-    assert page.input_value("#qName") == "Ава"              # picking keeps the typed name
+    page.locator("[data-act='av-pick'][data-id='p:3']").click()
+    assert page.locator("[data-act='av-pick'][data-id='p:3']").get_attribute("aria-pressed") == "true"
+    assert page.input_value("#qName") == "Ава"              # picking an emblem keeps the typed name
     answer_questions(page, name=None)
     me = uid(page)
-    assert page.locator("#meBtn").inner_text() == "А"
+    assert store(page, f"hs-profile-{me}")["avatar"] == "p:3"
+    assert page.eval_on_selector("#meBtn img.emp", "e => e.src.endsWith('avatars/a3.webp')")   # the picture, not a drawing
     # a photo from the device: cropped to a small square and saved
     png = tmp_path / "me.png"
     tiny_png(png)
@@ -660,22 +659,40 @@ def test_avatar_in_questions_and_settings(browser, tmp_path):
     assert errors == []
 
 
-def test_no_emblem_shop_and_old_purchases_give_mana_back(browser):
-    """The drawn emblems and the exclusive emblem shop are gone. Mana spent there counts again,
-    and an old emblem avatar shows the first letter of the name."""
+def test_exclusive_emblems_are_bought_with_mana(browser):
     page, errors = open_page(browser, "index.html")
-    as_guest(page, name="Ким")
+    page.locator("[data-act='guest']").click()
+    page.wait_for_selector("#qName")
+    assert page.locator("[data-act='av-buy']").count() == 0      # no shop before the first questions
+    answer_questions(page, name="Ким")
     me = uid(page)
-    page.evaluate("""([w, p]) => { const s = JSON.parse(localStorage.getItem(w) || '{}'); s.stones = 120; localStorage.setItem(w, JSON.stringify(s));
-        const q = JSON.parse(localStorage.getItem(p)); q.owned = ['x:0']; q.spent = 150; q.avatar = 'x:0'; localStorage.setItem(p, JSON.stringify(q)); }""",
-        [f"sys-train-v1:{me}", f"hs-profile-{me}"])
+    # 120 mana in Workouts + 160 XP of Study (1 mana per 4 XP) = 160 mana in the one wallet
+    page.evaluate("""([w, st]) => { const s = JSON.parse(localStorage.getItem(w) || '{}'); s.stones = 120;
+        localStorage.setItem(w, JSON.stringify(s));
+        const t = JSON.parse(localStorage.getItem(st) || '{}'); t.xp = 160; localStorage.setItem(st, JSON.stringify(t)); }""",
+        [f"sys-train-v1:{me}", f"hunter-system-v1:{me}"])
     page.reload()
     page.wait_for_selector("#meBtn")
-    assert page.evaluate("id => HS.hunter.mana(id)", me) == 120
-    assert page.locator("#meBtn").inner_text() == "К"
     settings(page)
-    assert page.locator("#settings [data-act='av-buy']").count() == 0
-    assert page.locator("#settings [data-act='av-pick'][data-id^='x:'], #settings [data-act='av-pick'][data-id^='p:']").count() == 0
+    assert "160" in page.locator("#settings .cr").inner_text()
+    assert page.locator("#settings [data-act='av-buy']").count() == 8
+    # too expensive: a clear message, nothing bought
+    page.locator("#settings [data-act='av-buy'][data-id='x:1']").click()
+    assert "bad" in page.locator("#shopMsg").get_attribute("class")
+    # affordable: the first tap shows the price, the second buys and puts it on
+    page.locator("#settings [data-act='av-buy'][data-id='x:0']").click()
+    assert "150" in page.locator("#shopMsg").inner_text()
+    assert "x:0" not in (store(page, f"hs-profile-{me}").get("owned") or [])
+    page.locator("#settings [data-act='av-buy'][data-id='x:0']").click()
+    prof = store(page, f"hs-profile-{me}")
+    assert prof["owned"] == ["x:0"] and prof["spent"] == 150 and prof["avatar"] == "x:0"
+    assert page.locator("#meBtn .av.ex img[src$='avatars/x0.webp']").count() == 1
+    assert "10" in page.locator("#settings .cr").inner_text()
+    # owned ones are picked like any other; locked ones cannot be put on
+    page.locator("#settings [data-act='av-pick'][data-id='p:2']").click()
+    page.locator("#settings [data-act='av-pick'][data-id='x:0']").click()
+    assert store(page, f"hs-profile-{me}")["avatar"] == "x:0"
+    assert page.locator("#settings [data-act='av-pick'][data-id='x:1']").count() == 0
     assert errors == []
 
 
@@ -685,9 +702,11 @@ def test_achievements_and_gate_emblems(browser):
     me = uid(page)
     # the old gate emblems are no longer free
     settings(page)
-    assert page.locator("#settings [data-act='av-pick'][data-id^='p:']").count() == 0
+    assert page.locator("#settings [data-act='av-pick'][data-id^='p:']").count() == 12     # 12 free emblems
     assert page.locator("#settings [data-act='av-gate']").count() == 8      # all gate emblems locked
-    assert page.locator("#settings [data-act='av-gate'] .av img[src*='gates/']").count() == 7   # the real gate pictures
+    assert page.locator("#settings [data-act='av-gate'] .av img[src*='avatars/g']").count() == 8
+    loaded = page.eval_on_selector_all("#settings .av img.emp", "els => Promise.all(els.map(e => e.decode().then(() => e.naturalWidth, () => 0)))")
+    assert len(loaded) == 28 and min(loaded) >= 256                          # every avatar picture loads, sharp
     page.keyboard.press("Escape")
     open_ach(page)
     page.wait_for_selector("#ach .alist")

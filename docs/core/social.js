@@ -32,17 +32,35 @@
   function num(x, max){ x = Math.round(+x); return isFinite(x) ? Math.max(0, Math.min(max, x)) : 0; }
 
   /* ---------- avatars ---------- */
-  /* An avatar is the first letter of the name, the player's own photo, or a gate emblem earned by clearing gates.
-     (The drawn emblems and the exclusive emblem shop are gone; old 'p:' and 'x:' avatars show the first letter.) */
-  var cs = document.currentScript, CBASE = cs && cs.src ? cs.src.replace(/[^\/]*$/, '') : 'core/';
+  /* Avatar emblems are pictures in core/avatars/ (original art by the project's author):
+     a0..a11 free ('p:0'..'p:11'), x0..x7 exclusive, bought with mana ('x:0'..'x:7'),
+     g0..g7 earned by clearing gates ('g:0'..'g:7'). */
+  var cs = document.currentScript, ABASE = (cs && cs.src ? cs.src.replace(/[^\/]*$/, '') : 'core/') + 'avatars/';
+  var FREE_N = 12, FREE = [];
+  for (var fi = 0; fi < FREE_N; fi++) FREE.push(fi);
   var PHOTO = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
-  function avatarOk(a){ return typeof a === 'string' && (/^g:\d$/.test(a) ? +a.slice(2) < GATES.length : a.length < 60000 && PHOTO.test(a)); }
+  function avatarOk(a){ return typeof a === 'string' && (/^p:\d{1,2}$/.test(a) ? +a.slice(2) < FREE_N : /^[xg]:\d$/.test(a) ? +a.slice(2) < 8 : a.length < 60000 && PHOTO.test(a)); }
+  function pic(name){ return '<img class="emp" src="' + ABASE + name + '.webp" alt="" decoding="async">'; }
+  function presetSvg(i){ return pic('a' + i); }
+  /* exclusive emblems, bought with mana, the one currency of the platform (see core/hunter.js; once it was
+     credits: +10 for every finished daily target, +100 for every friend
+     who joined through your link). What a player owns is kept in their profile: {owned: ['x:0', ...], spent}. */
+  var EXCL = [
+    {price: 150, name: function(){ return T('Корона тени'); }},
+    {price: 200, name: function(){ return T('Ледяной клинок'); }},
+    {price: 250, name: function(){ return T('Золотой лев'); }},
+    {price: 300, name: function(){ return T('Чёрный дракон'); }},
+    {price: 400, name: function(){ return T('Грозовой орёл'); }},
+    {price: 500, name: function(){ return T('Кровавая луна'); }},
+    {price: 700, name: function(){ return T('Изумрудный змей'); }},
+    {price: 1000, name: function(){ return T('Звёздный феникс'); }}
+  ];
+  function exclSvg(i){ return pic('x' + i); }
   /* gate emblems: not sold and not free, they are earned by clearing gates (in Study or Workouts).
-     'g:0'..'g:5' a gate of rank E..S (or higher), 'g:6' a red gate, 'g:7' 50 gates in all.
-     Each shows the real picture of that gate (core/gates/), the gate lord the crimson rank emblem. */
+     'g:0'..'g:5' a gate of rank E..S (or higher), 'g:6' a red gate, 'g:7' 50 gates in all. */
   var RANK_L = ['E', 'D', 'C', 'B', 'A', 'S'];
-  var GATES = ['gates/steel', 'gates/green', 'gates/blue', 'gates/purple', 'gates/orange', 'gates/yellow', 'gates/red', 'ranks/r6'];
-  function gateImg(i){ return '<img src="' + CBASE + GATES[i] + '.webp" alt="" decoding="async">'; }
+  var GATES = [0, 1, 2, 3, 4, 5, 6, 7];      /* E, D, C, B, A, S, red gate, gate lord */
+  function gateSvg(i){ return pic('g' + i); }
   var GATE_LORD = 50;
   function gateName(i){ return i < 6 ? T('Врата ранга {0}', RANK_L[i]) : i === 6 ? T('Красные врата') : T('Владыка врат'); }
   function gateNeed(i){
@@ -59,26 +77,41 @@
   }
   function gatesWon(uid){ return gateProg(stats(uid).g).map(function(x, i){ return x[0] >= x[1] ? 'g:' + i : ''; }).filter(Boolean); }
 
-  /* the wallet: Workouts' own mana + mana from Study XP + friends who joined */
+  function owned(p){ return (p && Array.isArray(p.owned) ? p.owned : []).filter(function(x){ return /^x:\d$/.test(x) && +x.slice(2) < EXCL.length; }); }
+  /* the wallet: Workouts' own mana + mana from Study XP + friends who joined, minus emblems bought */
   function credits(uid){ return HS.hunter ? HS.hunter.mana(uid) : 0; }
-  /* av: 'g:<n>' (a gate emblem), a photo (data URL) or nothing (the first letter of the name) */
+  /* av: 'p:<n>' (a ready-made emblem), 'x:<n>' (an exclusive one), a photo (data URL) or nothing (the first letter of the name) */
   function avatarHtml(av, name, cls){
-    var inner, gt = avatarOk(av) && av.charAt(0) === 'g';
-    if (gt) inner = gateImg(+av.slice(2));
+    var inner;
+    var ex = avatarOk(av) && av.charAt(0) === 'x', gt = avatarOk(av) && av.charAt(0) === 'g';
+    if (avatarOk(av) && av.charAt(0) === 'p') inner = presetSvg(+av.slice(2));
+    else if (ex) inner = exclSvg(+av.slice(2));
+    else if (gt) inner = gateSvg(+av.slice(2));
     else if (avatarOk(av)) inner = '<img src="' + av + '" alt="">';
     else inner = '<b>' + esc((String(name || '?').trim().charAt(0) || '?').toUpperCase()) + '</b>';
-    return '<span class="av' + (gt ? ' gt' : '') + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + inner + '</span>';
+    return '<span class="av' + (ex ? ' ex' : gt ? ' gt' : '') + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + inner + '</span>';
   }
   function avatarPicker(cur, name){
-    var u = me(), p = prof();
-    var gates = p.done && u ? '<span class="lb exl">' + T('Эмблемы врат') + '</span>' +
-      '<p class="note">' + T('Проходи врата, чтобы получить эти эмблемы. Нажми на полученную, чтобы поставить её аватаром.') + '</p>' +
-      gatePicker(u.id, cur, 'shopMsg') + '<div class="msg" id="shopMsg" role="status"></div>' : '';
+    var u = me(), p = prof(), have = owned(p), bal = u ? credits(u.id, p) : 0;
+    var shop = EXCL.map(function(x, i){
+      var v = 'x:' + i, mine = have.indexOf(v) >= 0, nm = x.name();
+      return mine ? '<button type="button" class="avp ex" data-act="av-pick" data-id="' + v + '" aria-pressed="' + (cur === v) + '" aria-label="' + esc(nm) + '" title="' + esc(nm) + '">' + avatarHtml(v) + '<small>' + esc(nm) + '</small></button>'
+        : '<button type="button" class="avp ex locked' + (bal >= x.price ? ' can' : '') + '" data-act="av-buy" data-id="' + v + '" aria-label="' + esc(T('{0}: купить за {1} маны', nm, x.price)) + '" title="' + esc(nm) + '">' + avatarHtml(v) +
+          '<small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v10h-13z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>' + HS.num(x.price) + '</small></button>';
+    }).join('');
+    var excl = '<div class="exhead"><span class="lb">' + T('Эксклюзивные') + '</span><b class="cr">' + esc(T('Мана: {0}', HS.num(bal))) + '</b></div>' +
+      '<p class="note">' + esc(T('Мана — общая валюта Системы. Её дают задания Тренировок, учёба (+1 за каждые {0} XP) и друзья, которые пришли по твоей ссылке (+{1}).', HS.hunter ? HS.hunter.STUDY_MANA_XP : 4, HS.hunter ? HS.hunter.FRIEND_MANA : 100)) + '</p>' +
+      '<div class="avpick shop" role="group" aria-label="' + esc(T('Эксклюзивные')) + '">' + shop + '</div><div class="msg" id="shopMsg" role="status"></div>';
+    var cells = FREE.map(function(i, n){
+      var v = 'p:' + i;
+      return '<button type="button" class="avp" data-act="av-pick" data-id="' + v + '" aria-pressed="' + (cur === v) + '" aria-label="' + esc(T('Эмблема {0}', n + 1)) + '">' + avatarHtml(v) + '</button>';
+    }).join('');
+    if (p.done && u) excl = '<span class="lb exl">' + T('Эмблемы врат') + '</span>' + gatePicker(u.id, cur, 'shopMsg') + excl;
     var photo = avatarOk(cur) && cur.charAt(0) === 'd';
     return '<div class="avpick" role="group" aria-label="' + esc(T('Аватар')) + '">' +
-      '<button type="button" class="avp" data-act="av-pick" data-id="" aria-pressed="' + !avatarOk(cur) + '" aria-label="' + esc(T('Первая буква имени')) + '">' + avatarHtml('', name) + '</button>' +
+      '<button type="button" class="avp" data-act="av-pick" data-id="" aria-pressed="' + !avatarOk(cur) + '" aria-label="' + esc(T('Первая буква имени')) + '">' + avatarHtml('', name) + '</button>' + cells +
       '<label class="avp up' + (photo ? ' on' : '') + '" for="avFile" title="' + esc(T('Своё фото')) + '">' + (photo ? avatarHtml(cur) : '<span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>') +
-      '<small>' + T('Фото') + '</small></label><input type="file" id="avFile" accept="image/*" hidden></div>' + gates;
+      '<small>' + T('Фото') + '</small></label><input type="file" id="avFile" accept="image/*" hidden></div>' + (p.done ? excl : '');
   }
   /* the gate emblems as buttons: earned ones are put on, locked ones say how to earn them */
   function gatePicker(uid, cur, msgId){
@@ -89,6 +122,18 @@
         : '<button type="button" class="avp gt locked" data-act="av-gate" data-id="' + i + '" data-msg="' + msgId + '" aria-label="' + esc(nm + ': ' + gateNeed(i)) + '" title="' + esc(gateNeed(i)) + '">' + avatarHtml(v) +
           '<small>' + ICO.lock + (pr[i][1] > 1 ? HS.num(pr[i][0]) + '/' + HS.num(pr[i][1]) : esc(i < 6 ? RANK_L[i] : '!')) + '</small></button>';
     }).join('') + '</div>';
+  }
+  /* buying: the first tap shows the price, the second one buys */
+  function buy(btn, v){
+    var u = me(), p = prof(), i = +v.slice(2), x = EXCL[i]; if (!u || !x || !ctx.buy) return;
+    var bal = credits(u.id, p), msg = $('#shopMsg');
+    if (bal < x.price){ if (msg){ msg.textContent = T('Не хватает маны: нужно {0}, у тебя {1}.', HS.num(x.price), HS.num(bal)); msg.className = 'msg bad'; } return; }
+    if (!(btn.dataset.armed && Date.now() - +btn.dataset.armed < 4000)){
+      btn.dataset.armed = Date.now();
+      if (msg){ msg.textContent = T('«{0}» за {1} маны. Нажми ещё раз, чтобы купить.', x.name(), HS.num(x.price)); msg.className = 'msg'; }
+      return;
+    }
+    ctx.buy(v, x.price, x.name());
   }
   /* a square crop of a picture as a JPEG data URL */
   function squareJpeg(src, size, q){
@@ -381,6 +426,7 @@
   }
 
   document.addEventListener('click', function(e){
+    var sb = e.target.closest('[data-act="av-buy"]'); if (sb && me()){ buy(sb, sb.dataset.id); return; }
     var gb = e.target.closest('[data-act="av-gate"]');
     if (gb && me()){ var m = document.getElementById(gb.dataset.msg); if (m){ m.textContent = gateName(+gb.dataset.id) + ': ' + gateNeed(+gb.dataset.id); m.className = 'msg'; } return; }
     var b = e.target.closest('[data-act^="fr-"]'); if (!b || !me()) return;
@@ -407,6 +453,7 @@
   /* ---------- achievements ---------- */
   function ACH(uid){
     var st = stats(uid), g = st.g, fs = load(uid).friends, inv = fs.filter(function(f){ return f.inv; }).length;
+    var ex = owned(prof()).length;
     function a(id, ico, n, d, v, goal){ return {id: id, ico: ico, n: n, d: d, v: Math.min(v, goal), goal: goal, ok: v >= goal}; }
     return [
       {h: T('Врата'), list: [
@@ -430,7 +477,8 @@
         a('x10k', 'star', T('Десять тысяч опыта'), T('Набери {0} XP за всё время', HS.num(10000)), st.tx, 10000),
         a('f1', 'users', T('Первый союзник'), T('Добавь друга'), fs.length, 1),
         a('f5', 'users', T('Своя гильдия'), T('Добавь {0} друзей', 5), fs.length, 5),
-        a('inv1', 'users', T('Вербовщик'), T('Друг пришёл по твоей ссылке'), inv, 1)]}
+        a('inv1', 'users', T('Вербовщик'), T('Друг пришёл по твоей ссылке'), inv, 1),
+        a('ex1', 'crown', T('Коллекционер'), T('Купи эксклюзивную эмблему'), ex, 1)]}
     ];
   }
   var AICO = {
@@ -531,7 +579,7 @@
   HS.social = {
     init: function(c){ ctx = c; },
     avatarHtml: avatarHtml, avatarPicker: avatarPicker, avatarOk: avatarOk, photoAvatar: photoAvatar,
-    owns: function(p, v){ var u = me(); return /^g:/.test(v) && !!u && gatesWon(u.id).indexOf(v) >= 0; }, credits: credits, mana: credits,
+    owns: function(p, v){ var u = me(); return /^g:/.test(v) ? !!u && gatesWon(u.id).indexOf(v) >= 0 : owned(p).indexOf(v) >= 0; }, credits: credits, mana: credits,
     renderAch: renderAch, fresh: fresh,
     stats: stats, bonus: function(uid){ return bonusOf(load(uid)); }, load: load, save: save,
     render: render, sync: sync, publish: publish, accept: accept,

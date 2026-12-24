@@ -716,6 +716,8 @@
         '<p class="note">' + T('Новый план начнётся сегодня. Прошлые дни и опыт останутся.') + '</p></div>' +
       '<div class="sec"><h3>' + T('Язык') + '</h3><div class="langs">' + HS.LANGS.map(function(l){
         return '<button data-act="s-lang" data-id="' + l.code + '" aria-pressed="' + (l.code === HS.lang) + '" lang="' + l.code + '">' + esc(l.name) + '</button>'; }).join('') + '</div></div>' +
+      (A.online ? '<div class="sec"><h3>' + T('Мировой рейтинг') + '</h3>' + sw('world', !profile || profile.world !== false, T('Показывать меня в мировом рейтинге')) +
+        '<p class="note">' + T('Все игроки видят твоё имя, аватар и опыт. Выключи, чтобы скрыть себя.') + '</p></div>' : '') +
       '<div class="sec"><h3>' + T('Звук') + '</h3>' + sw('sound', pr.sound, T('Звуковые эффекты')) + sw('music', pr.music, T('Музыка')) + '</div>' +
       '<div class="sec"><h3>' + T('Учёба') + '</h3><div class="fld"><span class="lb">' + T('Таймер по умолчанию') + '</span><div class="chips">' + modes.map(function(m){
         return '<button class="chip" data-act="s-timer" data-id="' + m[0] + '" aria-pressed="' + (pr.timerMode === m[0]) + '">' + esc(m[1]) + '</button>'; }).join('') + '</div></div>' +
@@ -849,6 +851,7 @@
       case 's-lang': changeLang(id); break;
       case 'pref': {
         var on = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', on ? 'true' : 'false');
+        if (id === 'world'){ profile.world = on; saveProfile(); S.publish(true); toast(T('Сохранено')); break; }
         setPref(id === 'sound' ? {sound: on} : {music: on}); break; }
       case 's-timer': setPref({timerMode: id}); $$('[data-act="s-timer"]').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.id === id ? 'true' : 'false'); }); toast(T('Сохранено')); break;
       case 's-export': exportAll(); break;

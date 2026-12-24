@@ -855,8 +855,13 @@ export function collection(db, ...p){ return {path: p.join('/')}; }
 export async function getDoc(r){ const d = await call('get', r.path); return {exists: () => d != null, data: () => d, id: r.id, ref: r}; }
 export async function setDoc(r, d){ await call('set', r.path, d); }
 export async function deleteDoc(r){ await call('del', r.path); }
+export function where(f, op, v){ return {t: 'where', f, op, v}; }
+export function orderBy(f, d){ return {t: 'order', f, d}; }
+export function limit(n){ return {t: 'limit', n}; }
+export function query(c, ...cons){ return {path: c.path, cons}; }
+export async function getCountFromServer(q){ const rows = await call('query', q.path, q.cons); return {data: () => ({count: rows.length})}; }
 export async function getDocs(c){
-  const rows = await call('list', c.path);
+  const rows = await call(c.cons ? 'query' : 'list', c.path, c.cons);
   const docs = rows.map(x => ({id: x.id, data: () => x.data, ref: {path: c.path + '/' + x.id, id: x.id}}));
   return {docs, forEach: f => docs.forEach(f)};
 }
@@ -876,9 +881,18 @@ def online_window(browser, server):
             server[path] = data
         elif op == "del":
             server.pop(path, None)
-        elif op == "list":
+        elif op in ("list", "query"):
             pre = path + "/"
-            return [{"id": k[len(pre):], "data": v} for k, v in server.items() if k.startswith(pre) and "/" not in k[len(pre):]]
+            rows = [{"id": k[len(pre):], "data": v} for k, v in server.items() if k.startswith(pre) and "/" not in k[len(pre):]]
+            for c in (data or []) if op == "query" else []:           # where / orderBy / limit, like Firestore
+                if c["t"] == "where":
+                    test = {"==": lambda a, b: a == b, ">": lambda a, b: a is not None and a > b}[c["op"]]
+                    rows = [r for r in rows if test(r["data"].get(c["f"]), c["v"])]
+                elif c["t"] == "order":
+                    rows.sort(key=lambda r: r["data"].get(c["f"], 0), reverse=c["d"] == "desc")
+                elif c["t"] == "limit":
+                    rows = rows[:c["n"]]
+            return rows
         return None
 
     def serve(route):
@@ -957,6 +971,57 @@ def test_online_friends_fill_the_board_by_themselves(browser):
     a.wait_for_timeout(500)
     assert f"users/{a_id}/friends/{b_id}" not in server and f"users/{b_id}/friends/{a_id}" not in server
     assert errors_a == [] and errors_b == []
+
+
+def test_world_leaderboard_ranks_every_online_player(browser):
+    """World tab: all online players by XP this week (or all time), your own place below the top,
+    and a switch in Settings that hides you. Without online accounts it explains why it is empty."""
+    server = {}
+    wk = None
+    # 120 other players already on the board (the top 100 is shown), all ahead of a new player
+    a, errors_a = online_window(browser, server)
+    a.goto("http://hunter.test/index.html")
+    a.wait_for_selector("#authCard")
+    as_guest(a, name="Аня")
+    a_id = uid(a)
+    a.wait_for_timeout(500)
+    wk = server[f"cards/{a_id}"]["wk"]
+    assert server[f"cards/{a_id}"]["pub"] is True
+    for i in range(120):
+        c = {"v": 1, "id": f"p{i}", "n": f"Игрок {i}", "a": "", "wk": wk, "wx": 500 + i, "wt": 3, "st": 4, "tx": 9000 + i, "at": 1, "inv": ""}
+        server[f"cards/p{i}"] = {"json": json.dumps(c), "at": 1, "ts": 1, "wx": 500 + i, "wt": 3, "st": 4, "tx": 9000 + i, "vf": True, "wk": wk, "pub": True}
+    hidden = {"v": 1, "id": "shy", "n": "Скрытый", "a": "", "wk": wk, "wx": 99999, "wt": 3, "st": 4, "tx": 99999, "at": 1, "inv": ""}
+    server["cards/shy"] = {"json": json.dumps(hidden), "at": 1, "ts": 1, "wx": 99999, "wt": 3, "st": 4, "tx": 99999, "vf": True, "wk": wk, "pub": False}
+    a.locator(".seg [data-app='friends']").click()
+    a.locator("[data-act='fr-scope'][data-id='world']").click()
+    a.wait_for_selector("#friends .board.world")
+    rows = a.locator("#friends .board.world .brow")
+    assert rows.count() == 101                                      # the top 100 and Аня below them
+    assert "Игрок 119" in rows.nth(0).inner_text() and "619" in rows.nth(0).inner_text()
+    assert "Скрытый" not in a.locator("#friends .board.world").inner_text()   # hidden players never show
+    mine = a.locator("#friends .board.world .brow.mine")
+    assert mine.locator(".pos").inner_text() == "121"
+    # all time: the same players, by total XP
+    a.locator("[data-act='fr-wsort'][data-id='tx']").click()
+    a.wait_for_selector("#friends .board.world")
+    assert "9,119" in a.locator("#friends .board.world .brow").nth(0).inner_text().replace("\u00a0", ",").replace(" ", ",")
+    # Аня hides herself in Settings: her card says so, and the World tab tells her
+    settings(a)
+    a.locator("#settings [data-act='pref'][data-id='world']").click()
+    a.wait_for_timeout(800)
+    assert store(a, f"hs-profile-{a_id}")["world"] is False and server[f"cards/{a_id}"]["pub"] is False
+    a.locator("[data-act='s-close']").first.click()
+    a.locator("[data-act='fr-scope'][data-id='world']").click()
+    assert "Настройках" in a.locator("#friends .win.world").inner_text()
+    assert errors_a == []
+    # on this device (no online accounts) the World tab explains it needs them
+    page, errors = open_page(browser, "index.html")
+    as_guest(page, name="Тест")
+    page.locator(".seg [data-app='friends']").click()
+    page.locator("[data-act='fr-scope'][data-id='world']").click()
+    assert "онлайн" in page.locator("#friends .win.world").inner_text()
+    assert page.locator("#settings [data-act='pref'][data-id='world']").count() == 0
+    assert errors == []
 
 
 # ---------- languages ----------

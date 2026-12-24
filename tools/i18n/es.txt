@@ -1913,3 +1913,15 @@ s48vvi|Águila de tormenta
 4wlu9r|Luna de sangre
 bjk7oa|Serpiente esmeralda
 zdvqie|Fénix estelar
+131touq|Clasificación mundial
+1vypohq|Mostrarme en la clasificación mundial
+1v5q20z|Todos los jugadores ven tu nombre, avatar y XP. Desactívalo para ocultarte.
+4w787b|Clasificación
+15lkapd|Mundo
+nfs7fv|Siempre
+91spmc|La clasificación mundial funciona con cuentas en línea: aquí compiten todos los jugadores de Hunter System. Ahora las cuentas se guardan solo en este dispositivo.
+nrb2fu|Te ocultaste de la clasificación mundial. Puedes volver a activarla en Ajustes.
+1pc4wag|Cargando la clasificación…
+1yxj5a5|La clasificación no está disponible ahora. Inténtalo más tarde.
+10c116o|Aún no hay nadie. ¡Sé el primero!
+1m2hwi2|Top {0} jugadores de todo el mundo. Se actualiza una vez por minuto. Puedes ocultarte en Ajustes.

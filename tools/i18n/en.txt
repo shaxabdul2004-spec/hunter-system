@@ -1913,3 +1913,15 @@ s48vvi|Storm Eagle
 4wlu9r|Blood Moon
 bjk7oa|Emerald Serpent
 zdvqie|Star Phoenix
+131touq|World leaderboard
+1vypohq|Show me on the world leaderboard
+1v5q20z|All players see your name, avatar and XP. Turn it off to hide yourself.
+4w787b|Leaderboard
+15lkapd|World
+nfs7fv|All time
+91spmc|The world leaderboard works with online accounts: every Hunter System player competes here. Right now accounts are kept only on this device.
+nrb2fu|You hid yourself from the world leaderboard. You can turn it back on in Settings.
+1pc4wag|Loading the leaderboard…
+1yxj5a5|The leaderboard isn't available right now. Try again later.
+10c116o|Nobody here yet. Be the first!
+1m2hwi2|Top {0} players from all over the world. Updates once a minute. You can hide yourself in Settings.

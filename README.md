@@ -46,6 +46,7 @@ You must be **13 or older** to use Hunter System (in the EU and UK, under 16 onl
 - **Bonus.** Every friend who signs up through your link gives you **+10% XP for each finished daily target** (all of a day's Study tasks, or the Workouts quest), up to +50%. The friend who joined gets +10% too.
 - **Compare progress.** A weekly table of you and your friends only: XP this week, daily targets this week, day streak, or all-time XP. It resets every Monday.
 - **Duel.** Tap a friend to compare the two of you head to head.
+- **World leaderboard.** The **World** tab ranks every online player: the top 100 by XP this week or of all time, plus your own place if you're further down. It refreshes once a minute. Everyone is shown by default; **Settings → World leaderboard** hides you. It needs online accounts (and the two indexes from the setup below).
 - **Add a friend** by pasting their link. Remove one from the duel window (two taps).
 
 How the numbers stay fresh depends on the accounts:
@@ -196,8 +197,9 @@ Sign-in with Google, Apple or GitHub, and syncing between devices, need a free [
        // The friend card. The board reads wx, wt, st and tx from these checked fields,
        // not from the text in json, so a changed number in the page is refused here.
        function cardOk(d) {
-         return d.keys().hasOnly(['json', 'at', 'ts', 'wx', 'wt', 'st', 'tx', 'vf'])
-           && d.keys().hasAll(['json', 'at', 'ts', 'wx', 'wt', 'st', 'tx', 'vf'])
+         return d.keys().hasOnly(['json', 'at', 'ts', 'wx', 'wt', 'st', 'tx', 'vf', 'wk', 'pub'])
+           && d.keys().hasAll(['json', 'at', 'ts', 'wx', 'wt', 'st', 'tx', 'vf', 'wk', 'pub'])
+           && d.wk is string && d.wk.size() <= 10 && d.pub is bool
            && d.json is string && d.json.size() < 40000
            && d.at is int
            && d.ts == request.time
@@ -250,6 +252,12 @@ Sign-in with Google, Apple or GitHub, and syncing between devices, need a free [
 
    What these rules protect, and what they can't: a player can't write other people's data, can't give themself a huge XP number or a long streak at once, and can't fake invites from made-up or guest accounts, because an invite counts only from a confirmed email, once per account. They can't stop a patient cheater who raises their numbers slowly, a little at a time, because the game runs on the player's own device. Stopping that would need the server to check each finished task (Cloud Functions, a paid Firebase plan). The `invites` record keeps only two random account ids and stays after an account is deleted, so the same email can't be used to claim a second invite.
    Also, in **Authentication → Templates**, you can change the language and text of the confirmation and password reset emails.
+
+   **Indexes for the world leaderboard.** Open **Firestore Database → Indexes → Composite → Create index** and make these two (Query scope: Collection):
+   - Collection `cards`: `pub` Ascending, `wk` Ascending, `wx` Descending.
+   - Collection `cards`: `pub` Ascending, `tx` Descending.
+
+   Each takes a few minutes to build. Until they are ready, the World tab says the leaderboard is unavailable.
 5. Open **Project settings** (⚙) → **Your apps** → the web icon `</>`, register the app, and copy the values from `firebaseConfig`.
 6. Paste them into `docs/core/firebase-config.js` in place of `null`:
 

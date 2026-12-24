@@ -210,12 +210,36 @@
           var n = function(v, max){ v = Math.round(+v || 0); return v < 0 ? 0 : v > max ? max : v; };
           var u = auth.currentUser;
           return mods.fs.setDoc(mods.fs.doc(db, 'cards', uid), {json: json, at: Date.now(), ts: mods.fs.serverTimestamp(),
-            wx: Math.min(n(c.wx, 25000), n(c.tx, 1e10)), wt: n(c.wt, 14), st: n(c.st, 1e6), tx: n(c.tx, 1e10), vf: !!(u && u.emailVerified && !u.isAnonymous)});
+            wx: Math.min(n(c.wx, 25000), n(c.tx, 1e10)), wt: n(c.wt, 14), st: n(c.st, 1e6), tx: n(c.tx, 1e10), vf: !!(u && u.emailVerified && !u.isAnonymous),
+            wk: /^\d{4}-\d\d-\d\d$/.test(c.wk) ? c.wk : '', pub: c.pub === true});   /* pub: shown on the world leaderboard */
         });
       },
       cardGet: function(fid){
         return load().then(function(){ return mods.fs.getDoc(mods.fs.doc(db, 'cards', fid)); })
           .then(function(s){ return s.exists() ? s.data() : null; });
+      },
+      /* the world leaderboard: the top n players by weekly XP (this week only) or by all-time XP.
+         Needs two composite indexes on cards (see the README): pub + wk + wx, and pub + tx. */
+      worldTop: function(metric, wk, n){
+        return load().then(function(){
+          var f = mods.fs, c = [f.where('pub', '==', true)];
+          if (metric === 'wx') c.push(f.where('wk', '==', wk));
+          c.push(f.orderBy(metric, 'desc'), f.limit(n || 100));
+          return f.getDocs(f.query.apply(null, [f.collection(db, 'cards')].concat(c)));
+        }).then(function(q){
+          var out = [];
+          q.forEach(function(d){ var x = d.data() || {}; out.push({id: d.id, json: x.json, wx: x.wx, wt: x.wt, st: x.st, tx: x.tx}); });
+          return out;
+        });
+      },
+      /* this player's place: 1 + how many visible players have more */
+      worldPlace: function(metric, wk, mine){
+        return load().then(function(){
+          var f = mods.fs, c = [f.where('pub', '==', true)];
+          if (metric === 'wx') c.push(f.where('wk', '==', wk));
+          c.push(f.where(metric, '>', mine));
+          return f.getCountFromServer(f.query.apply(null, [f.collection(db, 'cards')].concat(c)));
+        }).then(function(r){ return 1 + (+r.data().count || 0); });
       },
       friendsList: function(uid){
         return load().then(function(){ return mods.fs.getDocs(mods.fs.collection(db, 'users', uid, 'friends')); }).then(function(q){

@@ -222,14 +222,14 @@
   }
 
   /* ---------- the module ---------- */
-  var ctx = null, view = {open: null, link: ''}, lastPub = 0, syncing = null;
+  var ctx = null, view = {open: null, link: '', scope: 'friends', world: {k: 'wx', at: 0, rows: null, place: 0, err: '', busy: false}}, lastPub = 0, syncing = null;
   function me(){ return ctx && ctx.user(); }
   function changed(){ if (ctx && ctx.changed) ctx.changed(); }
   function prof(){ return (ctx && ctx.profile()) || {}; }
   function myCard(){
     var u = me(), p = prof(), st = stats(u.id), s = load(u.id);
     var a = avatarOk(p.avatar) && /^[pxg]:/.test(p.avatar) ? p.avatar : avatarOk(p.avatarSm) ? p.avatarSm : '';
-    return {v: 1, id: u.id, n: p.name || u.name || '?', a: a, wk: st.wk, wx: st.wx, wt: st.wt, st: st.st, tx: st.tx, at: Date.now(), inv: s.invitedBy || ''};
+    return {v: 1, id: u.id, n: p.name || u.name || '?', a: a, wk: st.wk, wx: st.wx, wt: st.wt, st: st.st, tx: st.tx, at: Date.now(), inv: s.invitedBy || '', pub: p.world !== false};
   }
   function myLink(){ return linkFor(myCard()); }
 
@@ -350,13 +350,15 @@
     var owe = r.s.friends.filter(function(f){ return f.owe; });
     var bonus = bonusOf(r.s), invited = r.s.friends.filter(function(f){ return f.inv; }).length;
     view.link = myLink();
-    el.innerHTML = '<div class="fr">' +
+    var scope = '<div class="chips scope" role="tablist" aria-label="' + esc(T('Рейтинг')) + '">' + [['friends', T('Друзья')], ['world', T('Весь мир')]].map(function(x){
+      return '<button class="chip" role="tab" data-act="fr-scope" data-id="' + x[0] + '" aria-selected="' + (view.scope === x[0]) + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>';
+    el.innerHTML = '<div class="fr">' + scope + (view.scope === 'world' ? worldHtml() :
       '<section class="win battle"><div class="win-h"><span class="tt">' + T('Сравни прогресс') + '</span><span class="r">' + esc(T('Конец через {0}', weekLeft())) + '</span></div>' +
         '<div class="win-b"><div class="chips sortby" role="group" aria-label="' + esc(T('Сортировка')) + '">' + ['wx', 'wt', 'st', 'tx'].map(function(m){
           return '<button class="chip" data-act="fr-sort" data-id="' + m + '" aria-pressed="' + (m === k) + '">' + esc(M[m].short) + '</button>'; }).join('') + '</div>' +
         '<ol class="board">' + board + '</ol>' +
         (lonely ? '<p class="note empty">' + T('Пока здесь только ты. Пригласи друзей: кто наберёт больше опыта за неделю, тот и победил.') + '</p>' : '<p class="note">' + T('Нажми на друга, чтобы сравнить вас один на один.') + (A.online ? '' : ' ' + T('Цифры друга обновляются, когда он присылает новую ссылку.')) + '</p>') +
-      '</div></section>' +
+      '</div></section>') +
       (owe.length ? '<section class="win alert"><div class="win-b"><p>' + esc(T('Отправь свою ссылку: {0}. Тогда ты появишься и в их таблице.', owe.map(function(f){ return f.card.n; }).join(', '))) + '</p>' +
         '<div class="row"><button class="btn solid grow" data-act="fr-share">' + ICO.share + T('Отправить ссылку') + '</button><button class="btn" data-act="fr-owe-ok">' + T('Готово') + '</button></div></div></section>' : '') +
       '<section class="win invite"><div class="win-h"><span class="tt">' + T('Пригласи друзей') + '</span><span class="r">' + esc(T('бонус +{0}%', bonus)) + '</span></div><div class="win-b">' +
@@ -433,6 +435,8 @@
     var id = b.dataset.id, u = me();
     switch (b.dataset.act){
       case 'fr-sort': { var s = load(u.id); s.sort = id; save(u.id, s); render(); break; }
+      case 'fr-scope': view.scope = id === 'world' ? 'world' : 'friends'; render(); if (view.scope === 'world') worldLoad(); break;
+      case 'fr-wsort': if (view.world.k !== id){ view.world.k = id === 'tx' ? 'tx' : 'wx'; view.world.rows = null; } render(); break;
       case 'fr-open': if (id !== u.id) duel(id); break;
       case 'fr-close': view.open = null; $('#duel').hidden = true; break;
       case 'fr-share': share(); break;
@@ -449,6 +453,53 @@
     if (e.key === 'Enter' && e.target && e.target.id === 'frPaste'){ e.preventDefault(); addFromText(e.target.value); }
     if (e.key === 'Escape' && $('#duel') && !$('#duel').hidden){ view.open = null; $('#duel').hidden = true; }
   });
+
+  /* ---------- the world leaderboard (online accounts only) ---------- */
+  var WORLD_N = 100;
+  function worldLoad(force){
+    var w = view.world, u = me();
+    if (!A.online || !A.worldTop || !u || w.busy) return;
+    if (!force && w.rows && Date.now() - w.at < 60000) return;
+    w.busy = true; w.err = '';
+    var k = w.k, wk = weekStart(today()), mine = stats(u.id)[k] || 0;
+    publish(true).then(function(){
+      return Promise.all([A.worldTop(k, wk, WORLD_N), A.worldPlace ? A.worldPlace(k, wk, mine).catch(function(){ return 0; }) : 0]);
+    }).then(function(r){
+      w.rows = r[0].map(function(d){
+        var c = null; try{ c = cleanCard(JSON.parse(d.json)); }catch(e){}
+        if (c) ['wx', 'wt', 'st', 'tx'].forEach(function(m){ if (typeof d[m] === 'number') c[m] = d[m]; });
+        return c;
+      }).filter(Boolean);
+      w.place = r[1]; w.at = Date.now();
+    }, function(e){ w.err = String(e && e.code || e && e.message || 'error'); w.rows = w.rows || []; })
+      .then(function(){ w.busy = false; if (view.scope === 'world') render(); });
+  }
+  function worldHtml(){
+    var w = view.world, u = me(), M = METRICS(), k = w.k;
+    var sort = '<div class="chips sortby" role="group" aria-label="' + esc(T('Сортировка')) + '">' + ['wx', 'tx'].map(function(m){
+      return '<button class="chip" data-act="fr-wsort" data-id="' + m + '" aria-pressed="' + (m === k) + '">' + esc(M[m].short) + '</button>'; }).join('') + '</div>';
+    var head = '<section class="win world"><div class="win-h"><span class="tt">' + T('Мировой рейтинг') + '</span><span class="r">' +
+      esc(k === 'wx' ? T('Конец через {0}', weekLeft()) : T('Всё время')) + '</span></div><div class="win-b">';
+    if (!A.online) return head + '<p class="note empty">' + T('Мировой рейтинг работает с онлайн-аккаунтами: здесь соревнуются все игроки Hunter System. Сейчас аккаунты хранятся только на этом устройстве.') + '</p></div></section>';
+    if (prof().world === false) return head + sort + '<p class="note empty">' + T('Ты скрыл себя из мирового рейтинга. Включить можно в Настройках.') + '</p></div></section>';
+    if (!w.rows){ worldLoad(); return head + sort + '<p class="note">' + T('Загружаю рейтинг…') + '</p></div></section>'; }
+    if (Date.now() - w.at > 60000) worldLoad();
+    var list = w.rows, top = Math.max(1, list.length ? val(list[0], k) : 1), meIn = false;
+    var rowHtml = function(c, place, mine){
+      var v = val(c, k);
+      return '<li><div class="brow' + (mine ? ' mine' : '') + (place <= 3 && v > 0 ? ' p' + place : '') + '">' +
+        '<span class="pos">' + place + '</span>' + avatarHtml(c.a, c.n) +
+        '<span class="who"><b translate="no">' + esc(c.n) + (mine ? ' <em>' + T('ты') + '</em>' : '') + '</b>' +
+        '<small>' + ICO.fire + HS.num(val(c, 'st')) + ' · ' + esc(T('целей: {0}', val(c, 'wt'))) + '</small></span>' +
+        '<span class="val"><b>' + HS.num(v) + '</b><small>XP</small></span>' +
+        '<i class="meter"><i style="width:' + Math.round(v / top * 100) + '%"></i></i></div></li>';
+    };
+    var rows = list.map(function(c, i){ var mine = c.id === u.id; if (mine) meIn = true; return rowHtml(c, i + 1, mine); }).join('');
+    if (!meIn && w.place){ var my = myCard(); rows += '<li class="gap" aria-hidden="true">…</li>' + rowHtml(my, w.place, true); }
+    return head + sort + (w.err ? '<p class="msg bad">' + esc(T('Рейтинг сейчас недоступен. Попробуй позже.')) + '</p>' : '') +
+      (list.length ? '<ol class="board world">' + rows + '</ol>' : '<p class="note empty">' + T('Пока никого нет. Стань первым!') + '</p>') +
+      '<p class="note">' + esc(T('Топ-{0} игроков со всего мира. Обновляется раз в минуту. Скрыть себя можно в Настройках.', WORLD_N)) + '</p></div></section>';
+  }
 
   /* ---------- achievements ---------- */
   function ACH(uid){

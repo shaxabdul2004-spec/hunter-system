@@ -984,6 +984,14 @@
   /* ---------- start ---------- */
   HS.tStatic(document.body);
   S.init({user: function(){ return user; }, profile: function(){ return profile; }, toast: toast, changed: function(){ updateMe(); },
+    /* hide a player from the world board (id, true), or show all hidden players again (null, false) */
+    hide: function(id, on){
+      if (!profile) return;
+      var h = Array.isArray(profile.hidden) ? profile.hidden.filter(function(x){ return typeof x === 'string' && x !== id; }) : [];
+      if (on && id) h.push(String(id).slice(0, 64));
+      profile.hidden = id ? h.slice(-500) : [];
+      saveProfile();
+    },
     buy: function(v, price, name){
       if (!profile || !profile.done){ toast(T('Магазин откроется после первых вопросов.'), true); return; }
       profile.owned = (Array.isArray(profile.owned) ? profile.owned : []).concat([v]);

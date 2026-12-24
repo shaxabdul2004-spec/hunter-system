@@ -1928,3 +1928,22 @@ nrb2fu|You hid yourself from the world leaderboard. You can turn it back on in S
 3y4ida|Online accounts are here. Your progress {0} from this device will move to the account you sign in to or create now.
 nqfi6a|Progress from this device has moved to your online account.
 1ou7p8y|Your progress from this device ("{0}") will move to your account when you sign in or create one.
+1x47els|Player hidden
+1pqjyh4|Hidden players are visible again
+1duyywy|Tap a player to hide or report them.
+1s2w20m|Hidden players: {0}.
+wyez41|Show again
+cjxud2|Offensive name
+8wfhuw|Offensive picture
+7hfu23|Cheating on XP
+pa65hm|Something else
+k3iln0|What's wrong with this player?
+1eb51s1|We'll review the report. This player will also disappear from your leaderboard.
+1ex6uza|Hide this player
+12zau8v|Report player
+1lu2uwy|A hidden player disappears from your world leaderboard. You can bring them back below the leaderboard.
+oimyj0|Player
+xqc2da|Sending…
+17bpcoj|You've already reported this player. They're hidden.
+6j46r6|Thanks. We'll review this player. They're hidden.
+8b809p|Couldn't send. Check your internet and try again.

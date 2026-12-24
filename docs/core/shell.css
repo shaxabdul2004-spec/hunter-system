@@ -368,6 +368,8 @@ iframe[hidden],.pane[hidden]{display:none}
 .linkbox{font-size:12.5px!important;padding:9px 11px!important;color:var(--soft)!important;font-family:ui-monospace,Consolas,monospace!important}
 .duel-win{max-width:620px}
 .duel{padding:16px;display:flex;flex-direction:column;gap:12px}
+.vs.one{grid-template-columns:1fr}.vs.one small{display:flex;align-items:center;gap:4px}.vs.one small svg{width:14px;height:14px}
+.board.world button.brow{cursor:pointer;color:inherit;font:inherit}
 .vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:6px 0 10px}
 .vs .side{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
 .vs .side b{font:700 18px/1.1 var(--fh);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

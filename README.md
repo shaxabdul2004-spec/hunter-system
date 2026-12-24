@@ -46,7 +46,7 @@ You must be **13 or older** to use Hunter System (in the EU and UK, under 16 onl
 - **Bonus.** Every friend who signs up through your link gives you **+10% XP for each finished daily target** (all of a day's Study tasks, or the Workouts quest), up to +50%. The friend who joined gets +10% too.
 - **Compare progress.** A weekly table of you and your friends only: XP this week, daily targets this week, day streak, or all-time XP. It resets every Monday.
 - **Duel.** Tap a friend to compare the two of you head to head.
-- **World leaderboard.** The **World** tab ranks every online player: the top 100 by XP this week or of all time, plus your own place if you're further down. It refreshes once a minute. Everyone is shown by default; **Settings → World leaderboard** hides you. It needs online accounts (and the two indexes from the setup below).
+- **World leaderboard.** The **World** tab ranks every online player: the top 100 by XP this week or of all time, plus your own place if you're further down. It refreshes once a minute. Everyone is shown by default; **Settings → World leaderboard** hides you. Tap another player to **hide** them from your own board (the list is kept in your profile, so every device hides them; "Show again" under the board brings them back) or to **report** them (bad name, bad picture, cheating on XP, or something else). It needs online accounts (and the two indexes from the setup below).
 - **Add a friend** by pasting their link. Remove one from the duel window (two taps).
 
 How the numbers stay fresh depends on the accounts:
@@ -249,6 +249,23 @@ Sign-in with Google, Apple or GitHub, and syncing between devices, need a free [
            && request.resource.data.to is string && request.resource.data.to != uid;
        }
 
+       // Reports of players on the world board. Anyone signed in can send one report per player
+       // (the doc id is reporter_reported). Nobody can read, change or delete them from the app:
+       // only the project owner sees them, in the Firebase console.
+       match /reports/{rid} {
+         allow create: if signedIn()
+           && rid == request.auth.uid + '_' + request.resource.data.who
+           && request.resource.data.keys().hasOnly(['by', 'who', 'why', 'n', 'a', 'at'])
+           && request.resource.data.keys().hasAll(['by', 'who', 'why', 'n', 'a', 'at'])
+           && request.resource.data.by == request.auth.uid
+           && request.resource.data.who is string && request.resource.data.who.size() <= 64
+           && request.resource.data.who != request.auth.uid
+           && request.resource.data.why in ['name', 'pic', 'cheat', 'other']
+           && request.resource.data.n is string && request.resource.data.n.size() <= 60
+           && request.resource.data.a is string && request.resource.data.a.size() <= 60000
+           && request.resource.data.at == request.time;
+       }
+
        match /users/{uid}/friends/{fid} {
          allow read: if signedIn() && request.auth.uid == uid;
          allow delete: if signedIn() && (request.auth.uid == uid || request.auth.uid == fid);
@@ -295,6 +312,7 @@ The site is an installable web app (PWA), so app stores can take it as it is:
 - `docs/manifest.webmanifest` has what stores read: `id`, name, description, `orientation`, `categories`, icons (including a maskable one) and screenshots (`docs/screenshots/`: four phone pictures 1080×2340 and two laptop pictures 1920×1200, in English).
 - The service worker keeps the whole app and the Firebase sign-in code, so a signed-in player can open and reload the app with no connection.
 - **Microsoft Store:** create a Partner Center account and reserve the name, then package the site with [PWABuilder](https://www.pwabuilder.com/) (Windows package, using the Package ID and Publisher ID that Partner Center shows) and upload it.
+- **Player reports.** Reports from the world board arrive in **Firebase console → Firestore Database → `reports`**. Each one has who sent it (`by`), who it is about (`who`), the reason (`why`: `name`, `pic`, `cheat` or `other`) and that player's name (`n`) and avatar (`a`) at the time. Check them regularly: if a name or picture breaks the rules, delete that player's card in `cards/<who>` (or the whole account in **Authentication**). Delete each report once it's handled; the Privacy Policy promises at most 90 days. Google Play requires this report and hide feature for apps where players see each other's names and pictures.
 - **Google Play:** the account deletion page is `docs/delete-account.html` (link it in Play Console). The Android package (PWABuilder or Bubblewrap) needs a Digital Asset Links file at the root of the domain: `https://shaxabdul2004-spec.github.io/.well-known/assetlinks.json`. That root belongs to a separate repository named `shaxabdul2004-spec.github.io`, and the file needs the app's SHA-256 signing fingerprint, which Play Console shows after the first upload.
 
 ## Translations

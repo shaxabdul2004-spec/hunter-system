@@ -222,7 +222,7 @@
   }
 
   /* ---------- the module ---------- */
-  var ctx = null, view = {open: null, link: '', scope: 'friends', world: {k: 'wx', at: 0, rows: null, place: 0, err: '', busy: false}}, lastPub = 0, syncing = null;
+  var ctx = null, view = {open: null, wopen: null, link: '', scope: 'friends', world: {k: 'wx', at: 0, rows: null, place: 0, err: '', busy: false}}, lastPub = 0, syncing = null;
   function me(){ return ctx && ctx.user(); }
   function changed(){ if (ctx && ctx.changed) ctx.changed(); }
   function prof(){ return (ctx && ctx.profile()) || {}; }
@@ -443,7 +443,13 @@
       case 'fr-scope': view.scope = id === 'world' ? 'world' : 'friends'; render(); if (view.scope === 'world') worldLoad(); break;
       case 'fr-wsort': if (view.world.k !== id){ view.world.k = id === 'tx' ? 'tx' : 'wx'; view.world.rows = null; } render(); break;
       case 'fr-open': if (id !== u.id) duel(id); break;
-      case 'fr-close': view.open = null; $('#duel').hidden = true; break;
+      case 'fr-close': view.open = null; wclose(); break;
+      case 'fr-wopen': if (id !== u.id) wplayer(id); break;
+      case 'fr-hide': hideOne(view.wopen); ctx.toast(T('Игрок скрыт')); break;
+      case 'fr-report': wplayer(view.wopen, 'why'); break;
+      case 'fr-wback': wplayer(view.wopen); break;
+      case 'fr-why': sendReport(id); break;
+      case 'fr-unhide': if (ctx.hide) ctx.hide(null, false); render(); ctx.toast(T('Скрытые игроки снова видны')); break;
       case 'fr-share': share(); break;
       case 'fr-copy': copy(); break;
       case 'fr-add': addFromText(($('#frPaste') || {}).value); break;
@@ -456,7 +462,7 @@
   });
   document.addEventListener('keydown', function(e){
     if (e.key === 'Enter' && e.target && e.target.id === 'frPaste'){ e.preventDefault(); addFromText(e.target.value); }
-    if (e.key === 'Escape' && $('#duel') && !$('#duel').hidden){ view.open = null; $('#duel').hidden = true; }
+    if (e.key === 'Escape' && $('#duel') && !$('#duel').hidden){ view.open = null; wclose(); }
   });
 
   /* ---------- the world leaderboard (online accounts only) ---------- */
@@ -489,21 +495,65 @@
     if (prof().world === false) return head + sort + '<p class="note empty">' + T('Ты скрыл себя из мирового рейтинга. Включить можно в Настройках.') + '</p></div></section>';
     if (!w.rows){ worldLoad(); return head + sort + '<p class="note">' + T('Загружаю рейтинг…') + '</p></div></section>'; }
     if (Date.now() - w.at > 60000) worldLoad();
-    var list = w.rows, top = Math.max(1, list.length ? val(list[0], k) : 1), meIn = false;
+    var list = w.rows, top = Math.max(1, list.length ? val(list[0], k) : 1), meIn = false, hid = hiddenIds();
     var rowHtml = function(c, place, mine){
-      var v = val(c, k);
-      return '<li><div class="brow' + (mine ? ' mine' : '') + (place <= 3 && v > 0 ? ' p' + place : '') + '">' +
+      var v = val(c, k), tag = mine ? 'div' : 'button';
+      return '<li><' + tag + ' class="brow' + (mine ? ' mine' : '') + (place <= 3 && v > 0 ? ' p' + place : '') + '"' +
+        (mine ? '' : ' data-act="fr-wopen" data-id="' + esc(c.id) + '"') + '>' +
         '<span class="pos">' + place + '</span>' + avatarHtml(c.a, c.n) +
         '<span class="who"><b translate="no">' + esc(c.n) + (mine ? ' <em>' + T('ты') + '</em>' : '') + '</b>' +
         '<small>' + ICO.fire + HS.num(val(c, 'st')) + ' · ' + esc(T('целей: {0}', val(c, 'wt'))) + '</small></span>' +
         '<span class="val"><b>' + HS.num(v) + '</b><small>XP</small></span>' +
-        '<i class="meter"><i style="width:' + Math.round(v / top * 100) + '%"></i></i></div></li>';
+        '<i class="meter"><i style="width:' + Math.round(v / top * 100) + '%"></i></i></' + tag + '></li>';
     };
-    var rows = list.map(function(c, i){ var mine = c.id === u.id; if (mine) meIn = true; return rowHtml(c, i + 1, mine); }).join('');
+    var rows = list.map(function(c, i){
+      var mine = c.id === u.id; if (mine) meIn = true;
+      return !mine && hid.indexOf(c.id) >= 0 ? '' : rowHtml(c, i + 1, mine);
+    }).join('');
     if (!meIn && w.place){ var my = myCard(); rows += '<li class="gap" aria-hidden="true">…</li>' + rowHtml(my, w.place, true); }
     return head + sort + (w.err ? '<p class="msg bad">' + esc(T('Рейтинг сейчас недоступен. Попробуй позже.')) + '</p>' : '') +
       (list.length ? '<ol class="board world">' + rows + '</ol>' : '<p class="note empty">' + T('Пока никого нет. Стань первым!') + '</p>') +
-      '<p class="note">' + esc(T('Топ-{0} игроков со всего мира. Обновляется раз в минуту. Скрыть себя можно в Настройках.', WORLD_N)) + '</p></div></section>';
+      '<p class="note">' + esc(T('Топ-{0} игроков со всего мира. Обновляется раз в минуту. Скрыть себя можно в Настройках.', WORLD_N)) + ' ' +
+        esc(T('Нажми на игрока, чтобы скрыть его или пожаловаться.')) + '</p>' +
+      (hid.length ? '<p class="note">' + esc(T('Скрытых игроков: {0}.', hid.length)) + ' <button class="linkbtn" data-act="fr-unhide">' + T('Показать снова') + '</button></p>' : '') +
+      '</div></section>';
+  }
+  /* players this player hid from the world board (kept in the profile, so every device hides them) */
+  function hiddenIds(){ var h = prof().hidden; return Array.isArray(h) ? h.map(cleanId).filter(Boolean) : []; }
+  var WHY = function(){ return [['name', T('Плохое имя')], ['pic', T('Плохая картинка')], ['cheat', T('Нечестный опыт')], ['other', T('Другое')]]; };
+  /* the window for another player on the world board: hide them, or report them */
+  function wplayer(id, step){
+    var c = (view.world.rows || []).filter(function(x){ return x.id === id; })[0], box = $('#duel');
+    if (!box) return;
+    if (!c){ box.hidden = true; view.wopen = null; return; }
+    view.wopen = id;
+    var body = step === 'why'
+      ? '<p class="note">' + T('Что не так с этим игроком?') + '</p><div class="chips why">' + WHY().map(function(x){
+          return '<button class="chip" data-act="fr-why" data-id="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' +
+        '<p class="note">' + T('Мы проверим жалобу. Этот игрок тоже исчезнет из твоего рейтинга.') + '</p>' +
+        '<div class="msg" id="wMsg" role="status"></div><div class="row"><button class="btn grow" data-act="fr-wback">' + T('Назад') + '</button></div>'
+      : '<div class="row"><button class="btn grow" data-act="fr-hide">' + T('Скрыть игрока') + '</button><button class="btn warn grow" data-act="fr-report">' + T('Пожаловаться') + '</button></div>' +
+        '<p class="note">' + T('Скрытый игрок пропадёт из твоего мирового рейтинга. Вернуть его можно под рейтингом.') + '</p>';
+    box.innerHTML = '<div class="sheet-win duel-win"><div class="sh-h"><h2 id="duelTitle">' + T('Игрок') + '</h2><button class="x" data-act="fr-close" aria-label="' + esc(T('Закрыть')) + '"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div>' +
+      '<div class="duel"><div class="vs one"><div class="side">' + avatarHtml(c.a, c.n, 'xl') + '<b translate="no">' + esc(c.n) + '</b>' +
+        '<small class="note">' + ICO.fire + HS.num(val(c, 'st')) + ' · ' + HS.num(val(c, 'tx')) + ' XP</small></div></div>' + body + '</div></div>';
+    box.hidden = false;
+  }
+  function wclose(){ view.wopen = null; var b = $('#duel'); if (b) b.hidden = true; }
+  function hideOne(id){ if (ctx.hide) ctx.hide(id, true); wclose(); render(); }
+  function sendReport(why){
+    var u = me(), id = view.wopen, c = (view.world.rows || []).filter(function(x){ return x.id === id; })[0];
+    if (!u || !c || !A.report) return;
+    var m = $('#wMsg'), chips = Array.prototype.slice.call(document.querySelectorAll('#duel [data-act="fr-why"]'));
+    if (m){ m.textContent = T('Отправляю…'); m.className = 'msg'; }
+    chips.forEach(function(b){ b.disabled = true; });
+    A.report(u.id, id, why, c.n, c.a).then(function(r){
+      hideOne(id);
+      ctx.toast(r === 'again' ? T('Ты уже жаловался на этого игрока. Он скрыт.') : T('Спасибо. Мы проверим этого игрока. Он скрыт.'));
+    }, function(){
+      chips.forEach(function(b){ b.disabled = false; });
+      if (m){ m.textContent = T('Не получилось отправить. Проверь интернет и попробуй ещё раз.'); m.className = 'msg bad'; }
+    });
   }
 
   /* ---------- achievements ---------- */

@@ -1167,6 +1167,62 @@ def test_world_leaderboard_ranks_every_online_player(browser):
     assert errors == []
 
 
+def test_world_players_can_be_hidden_and_reported(browser):
+    """Tap another player on the world board: hide them (kept in the profile), or report them
+    (one report per player, sent to the server, and they are hidden too). Hidden players can come back."""
+    server = {}
+    a, errors_a = online_window(browser, server)
+    a.goto("http://hunter.test/index.html")
+    a.wait_for_selector("#authCard")
+    as_guest(a, name="Аня")
+    a_id = uid(a)
+    a.wait_for_timeout(500)
+    wk = server[f"cards/{a_id}"]["wk"]
+    for i, n in enumerate(["Вася", "Грубиян", "Петя"]):
+        c = {"v": 1, "id": f"p{i}", "n": n, "a": "p:1", "wk": wk, "wx": 900 - i, "wt": 3, "st": 4, "tx": 9000 - i, "at": 1, "inv": ""}
+        server[f"cards/p{i}"] = {"json": json.dumps(c), "at": 1, "ts": 1, "wx": 900 - i, "wt": 3, "st": 4, "tx": 9000 - i, "vf": True, "wk": wk, "pub": True}
+    a.locator(".seg [data-app='friends']").click()
+    a.locator("[data-act='fr-scope'][data-id='world']").click()
+    a.wait_for_selector("#friends .board.world")
+    board = lambda: a.locator("#friends .board.world").inner_text()
+    assert a.locator("#friends .board.world .brow.mine[data-act]").count() == 0     # your own row opens nothing
+    # hide Вася
+    a.locator("#friends [data-act='fr-wopen'][data-id='p0']").click()
+    a.wait_for_selector("#duel:not([hidden])")
+    assert "Вася" in a.locator("#duel").inner_text()
+    a.locator("#duel [data-act='fr-hide']").click()
+    a.wait_for_selector("#duel", state="hidden")
+    assert "Вася" not in board() and "Петя" in board()
+    assert store(a, f"hs-profile-{a_id}")["hidden"] == ["p0"]
+    assert "Скрытых игроков: 1" in a.locator("#friends .win.world").inner_text()
+    # report Грубиян for his name: the report reaches the server and he is hidden too
+    a.locator("#friends [data-act='fr-wopen'][data-id='p1']").click()
+    a.locator("#duel [data-act='fr-report']").click()
+    assert a.locator("#duel [data-act='fr-why']").count() == 4
+    a.locator("#duel [data-act='fr-wback']").click()                 # back, then again
+    a.locator("#duel [data-act='fr-report']").click()
+    a.locator("#duel [data-act='fr-why'][data-id='name']").click()
+    a.wait_for_selector("#duel", state="hidden")
+    rep = server[f"reports/{a_id}_p1"]
+    assert rep["by"] == a_id and rep["who"] == "p1" and rep["why"] == "name" and rep["n"] == "Грубиян" and rep["a"] == "p:1"
+    assert "Грубиян" not in board() and "Петя" in board()
+    assert sorted(store(a, f"hs-profile-{a_id}")["hidden"]) == ["p0", "p1"]
+    # the hidden list goes online with the profile, so other devices hide them too
+    a.wait_for_timeout(3500)                                        # pushes wait 2.5 s for more changes
+    assert sorted(json.loads(server[f"users/{a_id}/data/profile"]["json"])["hidden"]) == ["p0", "p1"]
+    # Escape closes the window
+    a.locator("#friends [data-act='fr-wopen'][data-id='p2']").click()
+    a.wait_for_selector("#duel:not([hidden])")
+    a.keyboard.press("Escape")
+    a.wait_for_selector("#duel", state="hidden")
+    # show them again
+    a.locator("#friends [data-act='fr-unhide']").click()
+    assert "Вася" in board() and "Грубиян" in board()
+    assert store(a, f"hs-profile-{a_id}")["hidden"] == []
+    assert a.locator("#friends [data-act='fr-unhide']").count() == 0
+    assert errors_a == []
+
+
 # ---------- languages ----------
 def test_language_choice(browser):
     page, errors = open_page(browser, "index.html")

@@ -1928,3 +1928,22 @@ nrb2fu|Te ocultaste de la clasificación mundial. Puedes volver a activarla en A
 3y4ida|Ya hay cuentas en línea. Tu progreso {0} de este dispositivo pasará a la cuenta con la que entres o que crees ahora.
 nqfi6a|El progreso de este dispositivo se ha pasado a tu cuenta en línea.
 1ou7p8y|Tu progreso de este dispositivo («{0}») pasará a tu cuenta cuando entres o crees una.
+1x47els|Jugador oculto
+1pqjyh4|Los jugadores ocultos vuelven a verse
+1duyywy|Toca a un jugador para ocultarlo o denunciarlo.
+1s2w20m|Jugadores ocultos: {0}.
+wyez41|Mostrar de nuevo
+cjxud2|Nombre ofensivo
+8wfhuw|Imagen ofensiva
+7hfu23|XP con trampas
+pa65hm|Otra cosa
+k3iln0|¿Qué pasa con este jugador?
+1eb51s1|Revisaremos la denuncia. Este jugador también desaparecerá de tu clasificación.
+1ex6uza|Ocultar jugador
+12zau8v|Denunciar jugador
+1lu2uwy|Un jugador oculto desaparece de tu clasificación mundial. Puedes volver a mostrarlo debajo de la clasificación.
+oimyj0|Jugador
+xqc2da|Enviando…
+17bpcoj|Ya denunciaste a este jugador. Está oculto.
+6j46r6|Gracias. Revisaremos a este jugador. Está oculto.
+8b809p|No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.

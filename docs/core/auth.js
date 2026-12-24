@@ -268,6 +268,15 @@
           return out;
         });
       },
+      /* report a player on the world board. One report per pair (the doc id is reporter_reported);
+         only the project owner can read reports, in the Firebase console. 'again' = already reported. */
+      report: function(uid, fid, why, name, av){
+        return load().then(function(){
+          var f = mods.fs, ref = f.doc(db, 'reports', uid + '_' + fid);
+          return f.setDoc(ref, {by: uid, who: fid, why: why, n: String(name || '').slice(0, 60), a: String(av || '').slice(0, 60000), at: f.serverTimestamp()})
+            .then(function(){ return 'sent'; }, function(e){ if (e && e.code === 'permission-denied') return 'again'; throw e; });
+        });
+      },
       /* this player's place: 1 + how many visible players have more */
       worldPlace: function(metric, wk, mine){
         return load().then(function(){

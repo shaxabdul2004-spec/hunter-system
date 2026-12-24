@@ -70,7 +70,7 @@ gamified productivity
 leveling system
 
 ## Copyright and trademark info
-© 2026 Hunter System
+© 2026 Abdulxayrov Shaxriyor
 
 ## Additional license terms
 https://shaxabdul2004-spec.github.io/hunter-system/terms.html

@@ -1947,3 +1947,4 @@ xqc2da|Enviando…
 17bpcoj|Ya denunciaste a este jugador. Está oculto.
 6j46r6|Gracias. Revisaremos a este jugador. Está oculto.
 8b809p|No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.
+1pwwpm3|Creado por {0}.

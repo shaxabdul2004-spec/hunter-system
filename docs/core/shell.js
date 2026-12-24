@@ -7,7 +7,7 @@
   var BASES = {study: 'hunter-system-v1', workout: 'sys-train-v1'};
   var APPS = ['study', 'workout'], VIEWS = ['today', 'study', 'workout', 'friends', 'ach'], NAV = ['today', 'study', 'workout', 'friends'];   /* Achievements opens from the profile */
   var KEY_APP = NS + '-app', KEY_LEGACY = NS + '-legacy-claimed';
-  var VERSION = '2.1';
+  var VERSION = '2.1', AUTHOR = 'Abdulxayrov Shaxriyor';
   var ISSUES = 'https://github.com/shaxabdul2004-spec/hunter-system/issues';
   var MIN_AGE = 13;
   /* Privacy Policy and Terms (docs/privacy.html, docs/terms.html), in the reader's language */
@@ -15,7 +15,8 @@
   function legalNote(){
     return '<p class="note legal">' + esc(T('Продолжая, ты подтверждаешь, что тебе {0} лет или больше, и принимаешь {1} и {2}.', MIN_AGE, '\u0001', '\u0002'))
       .replace('\u0001', legalLink('terms.html', T('Условия использования'))).replace('\u0002', legalLink('privacy.html', T('Политику конфиденциальности'))) +
-      ' <a href="' + feedbackUrl() + '" target="_blank" rel="noopener">' + esc(T('Сообщить о проблеме')) + '</a></p>';
+      ' <a href="' + feedbackUrl() + '" target="_blank" rel="noopener">' + esc(T('Сообщить о проблеме')) + '</a>' +
+      ' · © 2026 <span translate="no">' + AUTHOR + '</span></p>';
   }
   /* the feedback button: a new GitHub issue with the app's version, language and screen filled in (no personal data) */
   function feedbackUrl(){
@@ -794,7 +795,7 @@
       '<div class="sec"><h3>' + T('Аккаунт') + '</h3><div class="row"><button class="btn grow" data-act="s-logout">' + T('Выйти') + '</button>' +
         '<button class="btn warn grow" data-act="s-delete" id="sDelete">' + T('Удалить аккаунт') + '</button></div>' +
         (user.kind === 'guest' ? '<p class="note">' + T('Гость: после выхода вернуться в этот аккаунт будет нельзя. Сначала привяжи почту в профиле.') + '</p>' : '') + '</div>' +
-      '<div class="sec"><h3>' + T('О приложении') + '</h3><p class="note">Hunter System ' + VERSION + '. ' + T('На телефоне открой сайт и выбери «Добавить на главный экран»: приложение откроется на весь экран и будет работать без интернета.') + '</p>' +
+      '<div class="sec"><h3>' + T('О приложении') + '</h3><p class="note">Hunter System ' + VERSION + '. ' + esc(T('Автор: {0}.', AUTHOR)) + ' ' + T('На телефоне открой сайт и выбери «Добавить на главный экран»: приложение откроется на весь экран и будет работать без интернета.') + '</p>' +
         '<button class="btn" data-act="feedback">' + T('Сообщить о проблеме') + '</button>' +
         '<p class="note">' + legalLink('privacy.html', T('Политика конфиденциальности')) + ' · ' + legalLink('terms.html', T('Условия использования')) + '</p></div>';
     $('#setBody').innerHTML = html;

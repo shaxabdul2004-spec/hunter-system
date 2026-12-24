@@ -1,5 +1,7 @@
 # Hunter System
 
+**Author:** Abdulxayrov Shaxriyor
+
 A self-improvement app that works like the "System" of a game: you get daily quests, earn XP, level up from rank E to N, and face a Penalty Zone if you skip a day. It has two parts, **Study** and **Workouts**, plus **Today**, one list of everything due today, and **Friends**: invite people, compare progress on a weekly table and get bonus XP for every friend who joins. On a phone one bar at the bottom switches between the parts, and each part shows its sections as tabs along the top; on a laptop the bar becomes a panel on the left. The logo, a **glowing gate shaped like an H**, and the name **Hunter System** are the same on every screen and on the app icon. Both parts feed **one level and rank**: XP from Study and from Workouts adds up. It runs entirely in the browser.
 
 **Live:** https://shaxabdul2004-spec.github.io/hunter-system/ (add `#today`, `#study`, `#workout` or `#friends` to open a part directly)
@@ -304,6 +306,10 @@ Sign-in with Google, Apple or GitHub, and syncing between devices, need a free [
 
    These web keys are not secret: anyone can see them in the page. The rules from step 4 are what protect the data.
 7. Publish the site. Online accounts only work on the website (`https://`) or on `http://localhost`, not when you open the file from your disk. Sign-in with Google works only on the domains from step 3.
+
+## Author
+
+Hunter System is designed and built by **Abdulxayrov Shaxriyor**. Contact: huntersystem.support@gmail.com.
 
 ## App stores
 

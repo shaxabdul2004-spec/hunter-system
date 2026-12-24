@@ -261,13 +261,16 @@
     return A.cardPut(u.id, JSON.stringify(myCard())).catch(function(){});
   }
   /* online: the friend list and every friend's latest card */
-  function sync(){
+  /* quiet = the regular check while Friends is open: the card is sent at most once a minute,
+     and the answer says whether anything on the board changed */
+  function sync(quiet){
     var u = me();
     if (!A.online || !A.friendsList || !u) return Promise.resolve(false);
     if (syncing) return syncing;
+    var before = JSON.stringify(load(u.id).friends);
     var s0 = load(u.id), claim = s0.invitedBy && !s0.invOk && A.verified && A.verified() && A.friendAdd
       ? A.friendAdd(u.id, s0.invitedBy, true).then(function(){ var s1 = load(u.id); s1.invOk = true; save(u.id, s1); }).catch(function(){}) : Promise.resolve();
-    syncing = claim.then(function(){ return publish(true); }).then(function(){ return A.friendsList(u.id); }).then(function(list){
+    syncing = claim.then(function(){ return publish(!quiet); }).then(function(){ return A.friendsList(u.id); }).then(function(list){
       return Promise.all(list.map(function(x){
         return A.cardGet(x.id).then(function(d){
           var c = null; try{ c = d && cleanCard(JSON.parse(d.json)); }catch(e){}
@@ -282,6 +285,8 @@
         var o = old[r.x.id], c = r.card || (o && o.card);
         return c && c.id === r.x.id ? {id: c.id, card: c, since: r.x.at || (o && o.since) || Date.now(), inv: r.x.inv, owe: false} : null;
       }).filter(Boolean);
+      var now = JSON.stringify(s.friends);
+      if (now === before && quiet) return false;
       save(u.id, s); changed();
       return true;
     }).catch(function(){ return false; }).then(function(v){ syncing = null; return v; });
@@ -634,6 +639,8 @@
     renderAch: renderAch, fresh: fresh,
     stats: stats, bonus: function(uid){ return bonusOf(load(uid)); }, load: load, save: save,
     render: render, sync: sync, publish: publish, accept: accept,
+    /* every 30 s while Friends is on screen: new friends and their numbers, or the world board (once a minute) */
+    tick: function(){ if (view.scope === 'world'){ worldLoad(); return Promise.resolve(false); } return sync(true); },
     readLink: readLink, myLink: myLink, fromAddress: fromAddress, setPending: setPending, pending: pending, takePending: takePending,
     forget: function(uid){ del(sKey(uid)); del(aKey(uid)); },
     closeDuel: function(){ view.open = null; var d = $('#duel'); if (d) d.hidden = true; }

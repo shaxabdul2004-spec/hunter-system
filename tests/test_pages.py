@@ -853,7 +853,7 @@ export function serverTimestamp(){ return Date.now(); }
 export function doc(db, ...p){ return {path: p.join('/'), id: p[p.length - 1]}; }
 export function collection(db, ...p){ return {path: p.join('/')}; }
 export async function getDoc(r){ const d = await call('get', r.path); return {exists: () => d != null, data: () => d, id: r.id, ref: r}; }
-export async function setDoc(r, d){ await call('set', r.path, d); }
+export async function setDoc(r, d, o){ await call(o && o.merge ? 'merge' : 'set', r.path, d); }
 export async function deleteDoc(r){ await call('del', r.path); }
 export function where(f, op, v){ return {t: 'where', f, op, v}; }
 export function orderBy(f, d){ return {t: 'order', f, d}; }
@@ -879,6 +879,8 @@ def online_window(browser, server):
             return server.get(path)
         if op == "set":
             server[path] = data
+        elif op == "merge":
+            server[path] = {**server.get(path, {}), **data}
         elif op == "del":
             server.pop(path, None)
         elif op in ("list", "query"):
@@ -910,7 +912,7 @@ def online_window(browser, server):
         return route.fulfill(status=200, body=f.read_bytes(), headers={"Content-Type": TYPES.get(f.suffix, "application/octet-stream")})
 
     ctx.expose_binding("__fs", fs)
-    ctx.add_init_script("window.__hsCardGap = 0")
+    ctx.add_init_script("window.__hsCardGap = 0; window.__hsFriendsPoll = 1000")
     ctx.route("http://hunter.test/**", serve)
     ctx.route("https://www.gstatic.com/firebasejs/**", serve)
     ctx.route("https://fonts.googleapis.com/**", lambda r: r.fulfill(status=200, body="", headers={"Content-Type": "text/css"}))
@@ -940,6 +942,8 @@ def test_online_friends_fill_the_board_by_themselves(browser):
     # a guest can't count as an invite: the friendship is there, the invite bonus for Аня is not (yet)
     assert server[f"users/{a_id}/friends/{b_id}"]["inv"] is False and f"users/{b_id}/friends/{a_id}" in server
     assert f"invites/{b_id}" not in server
+    # Аня kept Friends open the whole time: Боря shows up there by itself, without a reload or a tap
+    a.wait_for_selector(f"#friends .brow[data-id='{b_id}']", timeout=15000)
     assert b.locator("#friends .win.alert").count() == 0             # online there is nothing to send back
     # the board reads the checked numbers stored next to the card
     card = server[f"cards/{b_id}"]
@@ -1006,6 +1010,56 @@ def test_device_progress_moves_to_the_first_online_account(browser):
     # a second online account starts fresh: the progress moved once
     logout(page)
     assert page.locator("#authCard .movenote").count() == 0
+    assert errors == []
+
+
+def test_progress_missing_online_is_sent_from_this_device(browser):
+    """If the online copy is missing (the page was closed right after a change), signing in again sends
+    this device's copy, so a second device never starts from zero."""
+    server = {}
+    page, errors = online_window(browser, server)
+    page.goto("http://hunter.test/index.html")
+    page.wait_for_selector("#authCard")
+    as_guest(page, name="Сейв")
+    me = uid(page)
+    page.evaluate("k => { const s = JSON.parse(localStorage.getItem(k)); s.xp = 150; s.updatedAt = Date.now(); localStorage.setItem(k, JSON.stringify(s)); }", f"hunter-system-v1:{me}")
+    server.pop(f"users/{me}/data/study", None)                       # never reached the server
+    page.reload()
+    page.wait_for_selector("#bar", state="visible")
+    for _ in range(40):
+        if f"users/{me}/data/study" in server:
+            break
+        page.wait_for_timeout(250)
+    assert json.loads(server[f"users/{me}/data/study"]["json"])["xp"] == 150
+    assert errors == []
+
+
+def test_card_numbers_stay_within_what_the_server_allows(browser):
+    """The server rules let a friend card start with at most 3000 XP and grow by 3000 more, then 1 XP every
+    20 s since it was made. The card is cut to that limit (never refused) and catches up with time."""
+    server = {}
+    page, errors = online_window(browser, server)
+    page.goto("http://hunter.test/index.html")
+    page.wait_for_selector("#authCard")
+    as_guest(page, name="Рекорд")
+    me = uid(page)
+    page.evaluate("k => { const s = JSON.parse(localStorage.getItem(k)); s.xp = 9000; s.updatedAt = Date.now(); localStorage.setItem(k, JSON.stringify(s)); }", f"hunter-system-v1:{me}")
+    server.pop(f"cards/{me}", None)                                   # a new card
+    page.evaluate("() => HS.social.publish(true)")
+    page.wait_for_timeout(500)
+    card = server[f"cards/{me}"]
+    assert card["tx"] == 3000 and card["x0"] == 3000 and card["w0"] == card["tx"] - card["wx"] and card["c0"] > 0
+    assert card["wx"] <= card["tx"] - card["w0"]
+    page.evaluate("() => HS.social.publish(true)")                    # right away: 3000 more at most
+    page.wait_for_timeout(500)
+    assert server[f"cards/{me}"]["tx"] == 6000 and server[f"cards/{me}"]["c0"] == card["c0"]   # the start never changes
+    server[f"cards/{me}"]["c0"] -= 86400000                            # a day later: 4320 more is allowed
+    page.reload()
+    page.wait_for_selector("#bar", state="visible")
+    page.evaluate("() => HS.social.publish(true)")
+    page.wait_for_timeout(500)
+    assert server[f"cards/{me}"]["tx"] == 9000
+    assert json.loads(server[f"cards/{me}"]["json"])["tx"] == 9000     # the card text keeps the real number
     assert errors == []
 
 

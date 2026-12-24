@@ -1927,3 +1927,4 @@ nrb2fu|Te ocultaste de la clasificación mundial. Puedes volver a activarla en A
 1m2hwi2|Top {0} jugadores de todo el mundo. Se actualiza una vez por minuto. Puedes ocultarte en Ajustes.
 3y4ida|Ya hay cuentas en línea. Tu progreso {0} de este dispositivo pasará a la cuenta con la que entres o que crees ahora.
 nqfi6a|El progreso de este dispositivo se ha pasado a tu cuenta en línea.
+1ou7p8y|Tu progreso de este dispositivo («{0}») pasará a tu cuenta cuando entres o crees una.

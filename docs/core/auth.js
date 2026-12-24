@@ -125,7 +125,25 @@
       if (kind === 'apple'){ var p = new A.OAuthProvider('apple.com'); p.addScope('email'); p.addScope('name'); return p; }
       throw err('failed');
     }
-    var cardLast = 0, cardWait = null, cardNext = null;
+    var cardLast = 0, cardWait = null, cardNext = null, cardMine = null, cardPad = 120000;
+    /* The server lets a card grow only so fast (see the README rules): at most 3000 XP more than when the card
+       was made, plus 1 XP every 20 s since then; the streak one day a day. The card is cut to that limit, so an
+       honest card is never refused and catches up by itself. cardMine is what the server holds (read once). */
+    var ms = function(v){ return typeof v === 'number' ? v : v && v.toMillis ? v.toMillis() : 0; };
+    function cardLimit(c, o){
+      var n = function(v, max){ v = Math.round(+v || 0); return v < 0 ? 0 : v > max ? max : v; };
+      var tx = n(c.tx, 1e10), wx = n(c.wx, 25000), st = n(c.st, 1e6), wk = /^\d{4}-\d\d-\d\d$/.test(c.wk) ? c.wk : '', w0;
+      if (!o){                                       /* a new card */
+        tx = Math.min(tx, 3000); wx = Math.min(wx, tx); st = Math.min(st, 30);
+        return {make: true, wx: wx, st: st, tx: tx, wk: wk, w0: tx - wx};
+      }
+      var since = Math.max(0, Date.now() - cardPad - o.c0);
+      tx = Math.min(tx, Math.floor(o.x0 + 3000 + since / 20000));
+      st = Math.min(st, o.s0 + 1 + Math.floor(since / 86400000));
+      w0 = wk === o.wk ? o.w0 : Math.max(o.tx, tx - Math.min(wx, tx));   /* a new week starts from the last total */
+      wx = Math.min(wx, Math.max(0, tx - w0));
+      return {make: false, wx: wx, st: st, tx: tx, wk: wk, w0: w0};
+    }
     var fb = {
       online: true,
       current: function(){
@@ -206,16 +224,30 @@
         }
         cardLast = Date.now();
         var retry = function(e){
+          if (String(e && e.code).indexOf('permission-denied') >= 0){ cardMine = null; cardPad = Math.min(cardPad * 4, 864e5); }   /* read again, with more room for a wrong clock */
           if (String(e && e.code).indexOf('permission-denied') >= 0 && !cardNext){ cardNext = [uid, json]; if (!cardWait) cardWait = setTimeout(function(){ cardWait = null; var x = cardNext; cardNext = null; cardLast = 0; if (x) fb.cardPut(x[0], x[1]).catch(function(){}); }, 21000); }
           throw e;
         };
+        var ref;
         return load().then(function(){
+          ref = mods.fs.doc(db, 'cards', uid);
+          if (cardMine && cardMine.uid === uid) return cardMine.o;
+          return mods.fs.getDoc(ref).then(function(s){
+            var d = s.exists() ? s.data() : null;
+            var o = d && d.c0 != null ? {c0: ms(d.c0), x0: +d.x0 || 0, s0: +d.s0 || 0, w0: +d.w0 || 0, tx: +d.tx || 0, wk: d.wk || ''} : null;
+            cardMine = {uid: uid, o: o};
+            return o;
+          });
+        }).then(function(o){
           var c = {}; try{ c = JSON.parse(json) || {}; }catch(e){}
-          var n = function(v, max){ v = Math.round(+v || 0); return v < 0 ? 0 : v > max ? max : v; };
-          var u = auth.currentUser;
-          return mods.fs.setDoc(mods.fs.doc(db, 'cards', uid), {json: json, at: Date.now(), ts: mods.fs.serverTimestamp(),
-            wx: Math.min(n(c.wx, 25000), n(c.tx, 1e10)), wt: n(c.wt, 14), st: n(c.st, 1e6), tx: n(c.tx, 1e10), vf: !!(u && u.emailVerified && !u.isAnonymous),
-            wk: /^\d{4}-\d\d-\d\d$/.test(c.wk) ? c.wk : '', pub: c.pub === true});   /* pub: shown on the world leaderboard */
+          var u = auth.currentUser, f = mods.fs, l = cardLimit(c, o);
+          var d = {json: json, at: Date.now(), ts: f.serverTimestamp(), wx: l.wx, wt: Math.max(0, Math.min(14, Math.round(+c.wt || 0))), st: l.st, tx: l.tx,
+            vf: !!(u && u.emailVerified && !u.isAnonymous), wk: l.wk, pub: c.pub === true, w0: l.w0};   /* pub: shown on the world leaderboard */
+          if (l.make){ d.c0 = f.serverTimestamp(); d.x0 = l.tx; d.s0 = l.st; }
+          return (l.make ? f.setDoc(ref, d) : f.setDoc(ref, d, {merge: true})).then(function(){
+            if (l.make) cardMine = null;             /* read the server's start time next time */
+            else { o.tx = l.tx; o.wk = l.wk; o.w0 = l.w0; }
+          });
         }).catch(retry);
       },
       cardGet: function(fid){

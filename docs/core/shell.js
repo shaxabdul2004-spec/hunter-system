@@ -144,7 +144,7 @@
       '<div class="auth-grid"><div class="hero"><div class="logo"><svg class="bigmk" aria-hidden="true"><use href="#hs-mark"/></svg><small>' + T('Пробуждение игрока') + '</small><b translate="no">HUNTER <br>SYSTEM</b><span>' + T('Учёба и тренировки как в игре: квесты, опыт, ранги') + '</span></div>' +
       '<ul class="feats">' + feats.map(function(f){ return '<li><i aria-hidden="true">' + f[0] + '</i><span><b>' + esc(f[1]) + '</b><small>' + esc(f[2]) + '</small></span></li>'; }).join('') + '</ul></div>' +
       '<div class="authcol">' + invite + '<div class="card stack" id="authCard"><div class="sys-title"><i aria-hidden="true">!</i>' + T('Уведомление') + '</div>' +
-      (deviceProgress() ? '<p class="note movenote">' + esc(T('Теперь есть онлайн-аккаунты. Прогресс {0} с этого устройства перейдёт в аккаунт, в который ты сейчас войдёшь или который создашь.', deviceProgress().name)) + '</p>' : '') + body + '<div class="msg" id="aMsg" role="alert"></div>' + legalNote() + '</div></div></div></div>');
+      (deviceProgress() ? '<p class="note movenote">' + esc(T('Твой прогресс с этого устройства («{0}») перейдёт в твой аккаунт, когда ты войдёшь или создашь его.', deviceProgress().name)) + '</p>' : '') + body + '<div class="msg" id="aMsg" role="alert"></div>' + legalNote() + '</div></div></div></div>');
     var f = $('#eForm');
     if (f){ f.addEventListener('submit', function(e){ e.preventDefault(); emailGo(); }); var first = $('#eName') || $('#eMail'); if (first) first.focus({preventScroll: true}); }
   }
@@ -285,8 +285,8 @@
     if (!A.online) return Promise.resolve();
     return Promise.all(DOCS.map(function(n){
       return A.pull(u.id, n).then(function(d){
-        if (!d || typeof d.json !== 'string') return;
         var loc = raw(docKey(n, u.id));
+        if (!d || typeof d.json !== 'string'){ if (loc) queuePush(n); return; }   /* nothing online yet: send this device's copy */
         if (!loc || stamp(n, d.json) > stamp(n, loc)) put(docKey(n, u.id), d.json);
         else if (stamp(n, loc) > stamp(n, d.json)) queuePush(n);
       }).catch(function(){});
@@ -294,6 +294,7 @@
       if (watching) return; watching = true;
       window.addEventListener('storage', function(e){ if (user) DOCS.forEach(function(n){ if (e.key === docKey(n, user.id)) queuePush(n); }); });
       document.addEventListener('visibilitychange', function(){ if (document.hidden) flush(); });
+      window.addEventListener('pagehide', flush);   /* a reload or a closed tab still sends the last change */
     });
   }
   function queuePush(n){ if (!A.online || !user) return; pending[n] = 1; clearTimeout(pushT); pushT = setTimeout(flush, 2500); }
@@ -337,6 +338,12 @@
     if (push && location.hash !== '#' + app) history.replaceState(null, '', '#' + app);
     document.title = ({today: T('Сегодня'), study: T('Учёба'), workout: T('Тренировки'), friends: T('Друзья'), ach: T('Достижения')})[app] + ' · Hunter System';
   }
+  /* while Friends is open, the board fills by itself: new friends and their latest numbers */
+  setInterval(function(){
+    var fr = $('#friends');
+    if (!user || !A.online || document.hidden || !fr || fr.hidden) return;
+    S.tick().then(function(ch){ if (ch && !fr.hidden) S.render(); updateMe(); });
+  }, typeof window.__hsFriendsPoll === 'number' ? window.__hsFriendsPoll : 30000);   /* tests make it shorter */
   /* load each part the first time it is needed */
   function loadFrame(a){ var f = $('#f-' + a); if (f && !f.dataset.loaded){ f.dataset.loaded = '1'; f.src = frameUrl(a); } }
 

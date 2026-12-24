@@ -51,7 +51,7 @@ You must be **13 or older** to use Hunter System (in the EU and UK, under 16 onl
 
 How the numbers stay fresh depends on the accounts:
 
-- **Online accounts** (see below): the board updates by itself.
+- **Online accounts** (see below): the board updates by itself. While the Friends tab is open, it checks every 30 seconds for new friends and their latest numbers (the World tab once a minute).
 - **Accounts on this device** (the default): there is no server, so your numbers travel inside your link. A friend's row updates when they send you their link again, and the app reminds a new friend to send theirs back.
 
 ## Settings
@@ -200,9 +200,11 @@ Sign-in with Google, Apple or GitHub, and syncing between devices, need a free [
 
        // The friend card. The board reads wx, wt, st and tx from these checked fields,
        // not from the text in json, so a changed number in the page is refused here.
+       // c0, x0, s0 = when the card was made and its XP and streak then (never change).
+       // w0 = the total XP when this week's card started: weekly XP can't be more than was earned since.
        function cardOk(d) {
-         return d.keys().hasOnly(['json', 'at', 'ts', 'wx', 'wt', 'st', 'tx', 'vf', 'wk', 'pub'])
-           && d.keys().hasAll(['json', 'at', 'ts', 'wx', 'wt', 'st', 'tx', 'vf', 'wk', 'pub'])
+         return d.keys().hasOnly(['json', 'at', 'ts', 'wx', 'wt', 'st', 'tx', 'vf', 'wk', 'pub', 'c0', 'x0', 's0', 'w0'])
+           && d.keys().hasAll(['json', 'at', 'ts', 'wx', 'wt', 'st', 'tx', 'vf', 'wk', 'pub', 'c0', 'x0', 's0', 'w0'])
            && d.wk is string && d.wk.size() <= 10 && d.pub is bool
            && d.json is string && d.json.size() < 40000
            && d.at is int
@@ -211,23 +213,31 @@ Sign-in with Google, Apple or GitHub, and syncing between devices, need a free [
            && d.wt is int && d.wt >= 0 && d.wt <= 14
            && d.st is int && d.st >= 0
            && d.tx is int && d.tx >= d.wx
+           && d.c0 is timestamp && d.x0 is int && d.s0 is int
+           && d.w0 is int && d.w0 >= 0 && (d.wx == 0 || d.wx <= d.tx - d.w0)
            && d.vf == (verified() && request.auth.token.firebase.sign_in_provider != 'anonymous');
        }
-       // XP may grow by at most 3000 at once plus 1200 an hour, the streak by one a day.
+       // A new card starts small: at most 3000 XP and a 30-day streak.
+       function freshOk(d) {
+         return d.c0 == request.time && d.x0 == d.tx && d.s0 == d.st && d.tx <= 3000 && d.st <= 30;
+       }
+       // After that, XP can grow by 1 every 20 seconds (4320 a day) since the card was made, the streak
+       // by one a day, and a card is saved at most every 20 seconds. Saving more often gives nothing extra.
        function growthOk(n, o) {
-         return !('ts' in o)
-           || (request.time > o.ts + duration.value(20, 's')
-               && n.tx <= o.tx + 3000 + (request.time.toMillis() - o.ts.toMillis()) / 3000
-               && n.st <= o.st + 1 + (request.time.toMillis() - o.ts.toMillis()) / 86400000);
+         return request.time > o.ts + duration.value(20, 's')
+           && n.c0 == o.c0 && n.x0 == o.x0 && n.s0 == o.s0
+           && n.tx <= o.x0 + 3000 + (request.time.toMillis() - o.c0.toMillis()) / 20000
+           && n.st <= o.s0 + 1 + (request.time.toMillis() - o.c0.toMillis()) / 86400000
+           && ((n.wk == o.wk && n.w0 == o.w0) || (n.wk != o.wk && n.w0 >= o.tx));
        }
        match /cards/{uid} {
          allow read: if signedIn();
          allow delete: if signedIn() && request.auth.uid == uid;
          allow create: if signedIn() && request.auth.uid == uid
-           && cardOk(request.resource.data)
-           && request.resource.data.tx <= 300000 && request.resource.data.st <= 400;
-         allow update: if signedIn() && request.auth.uid == uid
-           && cardOk(request.resource.data) && growthOk(request.resource.data, resource.data);
+           && cardOk(request.resource.data) && freshOk(request.resource.data);
+         allow update: if signedIn() && request.auth.uid == uid && cardOk(request.resource.data)
+           && (('c0' in resource.data && growthOk(request.resource.data, resource.data))
+               || (!('c0' in resource.data) && freshOk(request.resource.data)));   // cards from before these rules
        }
 
        // Each confirmed account can be counted as an invite once, for one friend only.
@@ -254,7 +264,7 @@ Sign-in with Google, Apple or GitHub, and syncing between devices, need a free [
    }
    ```
 
-   What these rules protect, and what they can't: a player can't write other people's data, can't give themself a huge XP number or a long streak at once, and can't fake invites from made-up or guest accounts, because an invite counts only from a confirmed email, once per account. They can't stop a patient cheater who raises their numbers slowly, a little at a time, because the game runs on the player's own device. Stopping that would need the server to check each finished task (Cloud Functions, a paid Firebase plan). The `invites` record keeps only two random account ids and stays after an account is deleted, so the same email can't be used to claim a second invite.
+   What these rules protect, and what they can't: a player can't write other people's data, can't give themself a huge XP number or a long streak at once (a new card starts with at most 3000 XP and grows by at most 3000 more, then 4320 XP a day; weekly XP can't be more than was earned since the week started; the app cuts an honest card to these limits, so it is never refused and catches up by itself), and can't fake invites from made-up or guest accounts, because an invite counts only from a confirmed email, once per account. They can't stop a patient cheater who raises their numbers slowly, staying under those limits, because the game runs on the player's own device. Stopping that would need the server to check each finished task (Cloud Functions, a paid Firebase plan). The `invites` record keeps only two random account ids and stays after an account is deleted, so the same email can't be used to claim a second invite.
    Also, in **Authentication → Templates**, you can change the language and text of the confirmation and password reset emails.
 
    **Indexes for the world leaderboard.** Open **Firestore Database → Indexes → Composite → Create index** and make these two (Query scope: Collection):

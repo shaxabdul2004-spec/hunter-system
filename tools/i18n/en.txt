@@ -1927,3 +1927,4 @@ nrb2fu|You hid yourself from the world leaderboard. You can turn it back on in S
 1m2hwi2|Top {0} players from all over the world. Updates once a minute. You can hide yourself in Settings.
 3y4ida|Online accounts are here. Your progress {0} from this device will move to the account you sign in to or create now.
 nqfi6a|Progress from this device has moved to your online account.
+1ou7p8y|Your progress from this device ("{0}") will move to your account when you sign in or create one.

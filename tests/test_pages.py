@@ -876,6 +876,9 @@ def online_window(browser, server):
 
     def fs(source, op, path, data):
         if op == "get":
+            if server.get("__fail_reads", {}).get(path, 0) > 0:          # a bad network: this read fails
+                server["__fail_reads"][path] -= 1
+                raise Exception("unavailable")
             return server.get(path)
         if op == "set":
             server[path] = data
@@ -912,7 +915,7 @@ def online_window(browser, server):
         return route.fulfill(status=200, body=f.read_bytes(), headers={"Content-Type": TYPES.get(f.suffix, "application/octet-stream")})
 
     ctx.expose_binding("__fs", fs)
-    ctx.add_init_script("window.__hsCardGap = 0; window.__hsFriendsPoll = 1000")
+    ctx.add_init_script("window.__hsCardGap = 0; window.__hsFriendsPoll = 1000; window.__hsRetry = 700")
     ctx.route("http://hunter.test/**", serve)
     ctx.route("https://www.gstatic.com/firebasejs/**", serve)
     ctx.route("https://fonts.googleapis.com/**", lambda r: r.fulfill(status=200, body="", headers={"Content-Type": "text/css"}))
@@ -1032,6 +1035,56 @@ def test_progress_missing_online_is_sent_from_this_device(browser):
         page.wait_for_timeout(250)
     assert json.loads(server[f"users/{me}/data/study"]["json"])["xp"] == 150
     assert errors == []
+
+
+def test_a_bad_network_never_replaces_progress_with_an_empty_start(browser):
+    """A second device that can't read the online copy at first (a bad network) starts empty, but sends
+    nothing until it has read it; then the real progress arrives and wins."""
+    server = {}
+    a, errors_a = online_window(browser, server)
+    a.goto("http://hunter.test/index.html")
+    a.wait_for_selector("#authCard")
+    as_guest(a, name="Сеть")
+    me = uid(a)
+    a.evaluate("k => { const s = JSON.parse(localStorage.getItem(k)); s.xp = 150; s.updatedAt = Date.now(); localStorage.setItem(k, JSON.stringify(s)); }", f"hunter-system-v1:{me}")
+    a.reload()
+    a.wait_for_selector("#bar", state="visible")
+    for _ in range(40):
+        if json.loads(server.get(f"users/{me}/data/study", {}).get("json", "{}")).get("xp") == 150:
+            break
+        a.wait_for_timeout(250)
+    account = a.evaluate("() => localStorage.getItem('fake-firebase-user')")
+    # the same account on a new device, where the first reads of the study copy fail
+    server["__fail_reads"] = {f"users/{me}/data/study": 3}
+    b, errors_b = online_window(browser, server)
+    b.goto("http://hunter.test/index.html")
+    b.evaluate("u => localStorage.setItem('fake-firebase-user', u)", account)
+    b.reload()
+    b.wait_for_selector("#bar", state="visible")
+    for _ in range(60):                                               # the app reloads itself once the copy arrives
+        try:
+            if server["__fail_reads"][f"users/{me}/data/study"] == 0 and (store(b, f"hunter-system-v1:{me}") or {}).get("xp") == 150:
+                break
+        except Exception:                                             # read during that reload
+            pass
+        b.wait_for_timeout(250)
+    b.wait_for_timeout(1500)
+    b.wait_for_load_state()
+    b.wait_for_selector("#bar", state="visible")
+    b.wait_for_timeout(3500)                                          # time for any push to arrive
+    assert store(b, f"hunter-system-v1:{me}")["xp"] == 150            # the real progress came to the new device
+    assert json.loads(server[f"users/{me}/data/study"]["json"])["xp"] == 150   # and the empty start never replaced it
+    # progress made on a device during a bad network is sent once the online copy can be read again
+    b.evaluate("k => { const s = JSON.parse(localStorage.getItem(k)); s.xp = 200; s.updatedAt = Date.now(); localStorage.setItem(k, JSON.stringify(s)); }", f"hunter-system-v1:{me}")
+    server["__fail_reads"] = {f"users/{me}/data/study": 2}
+    b.reload()
+    b.wait_for_selector("#bar", state="visible")
+    for _ in range(60):
+        if json.loads(server[f"users/{me}/data/study"]["json"])["xp"] == 200:
+            break
+        b.wait_for_timeout(250)
+    assert json.loads(server[f"users/{me}/data/study"]["json"])["xp"] == 200
+    assert errors_a == [] and errors_b == []
 
 
 def test_card_numbers_stay_within_what_the_server_allows(browser):

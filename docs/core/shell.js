@@ -279,28 +279,58 @@
 
   /* ---------- online sync (Firebase only): newest copy wins, pushes a few seconds after a change ---------- */
   var DOCS = ['profile', 'study', 'workout'], pending = {}, pushT = 0, watching = false;
+  /* a copy that could not be read online (no connection, a slow network) is never sent until it has been
+     read: else a new device's empty start could replace real progress. It is read again every few seconds. */
+  var unsure = {}, unsureT = 0;
   function docKey(n, uid){ return n === 'profile' ? pKey(uid) : dataKey(n, uid); }
   function stamp(n, json){ try{ var o = JSON.parse(json); return Number(n === 'workout' ? o.updated : o.updatedAt) || 0; }catch(e){ return 0; } }
+  /* online copy d against this device's copy: the newer one wins. fresh = this device had nothing when
+     signing in, so whatever it made since is only an empty start, and the online copy wins. */
+  function takeDown(n, uid, d, fresh){
+    var loc = raw(docKey(n, uid));
+    if (!d || typeof d.json !== 'string'){ if (loc) queuePush(n); return false; }   /* nothing online yet: send this device's copy */
+    if (!loc || fresh || stamp(n, d.json) > stamp(n, loc)){ if (loc === d.json) return false; put(docKey(n, uid), d.json); return true; }
+    if (stamp(n, loc) > stamp(n, d.json)) queuePush(n);
+    return false;
+  }
+  function retryUnsure(){
+    clearTimeout(unsureT);
+    unsureT = setTimeout(function(){
+      if (!user || !A.online) return;
+      var uid = user.id, took = false;
+      Promise.all(Object.keys(unsure).map(function(n){
+        var had = unsure[n].had;
+        return A.pull(uid, n).then(function(d){
+          if (!user || user.id !== uid) return;
+          delete unsure[n];
+          if (takeDown(n, uid, d, !had && d && typeof d.json === 'string')) took = true;
+        }).catch(function(){});
+      })).then(function(){
+        if (!user || user.id !== uid) return;
+        if (took){ location.reload(); return; }   /* the real progress arrived: start again with it */
+        if (Object.keys(unsure).length) retryUnsure();
+      });
+    }, typeof window.__hsRetry === 'number' ? window.__hsRetry : 8000);   /* tests make it shorter */
+  }
   function syncDown(u){
     if (!A.online) return Promise.resolve();
+    unsure = {};
     return Promise.all(DOCS.map(function(n){
-      return A.pull(u.id, n).then(function(d){
-        var loc = raw(docKey(n, u.id));
-        if (!d || typeof d.json !== 'string'){ if (loc) queuePush(n); return; }   /* nothing online yet: send this device's copy */
-        if (!loc || stamp(n, d.json) > stamp(n, loc)) put(docKey(n, u.id), d.json);
-        else if (stamp(n, loc) > stamp(n, d.json)) queuePush(n);
-      }).catch(function(){});
+      var had = !!raw(docKey(n, u.id));
+      return A.pull(u.id, n).then(function(d){ takeDown(n, u.id, d, false); })
+        .catch(function(){ unsure[n] = {had: had}; });
     })).then(function(){
+      if (Object.keys(unsure).length) retryUnsure();
       if (watching) return; watching = true;
       window.addEventListener('storage', function(e){ if (user) DOCS.forEach(function(n){ if (e.key === docKey(n, user.id)) queuePush(n); }); });
       document.addEventListener('visibilitychange', function(){ if (document.hidden) flush(); });
       window.addEventListener('pagehide', flush);   /* a reload or a closed tab still sends the last change */
     });
   }
-  function queuePush(n){ if (!A.online || !user) return; pending[n] = 1; clearTimeout(pushT); pushT = setTimeout(flush, 2500); }
+  function queuePush(n){ if (!A.online || !user || unsure[n]) return; pending[n] = 1; clearTimeout(pushT); pushT = setTimeout(flush, 2500); }
   function flush(){
     if (!A.online || !user) return;
-    Object.keys(pending).forEach(function(n){ var j = raw(docKey(n, user.id)); if (j) A.push(user.id, n, j, stamp(n, j) || Date.now()).catch(function(){}); });
+    Object.keys(pending).forEach(function(n){ var j = raw(docKey(n, user.id)); if (j && !unsure[n]) A.push(user.id, n, j, stamp(n, j) || Date.now()).catch(function(){}); });
     pending = {};
     S.publish(false);
   }

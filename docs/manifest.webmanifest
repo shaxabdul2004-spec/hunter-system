@@ -1,16 +1,30 @@
 {
+  "id": "/hunter-system/",
   "name": "Hunter System",
   "short_name": "Hunter",
-  "description": "Study system with flashcards and a workout tracker in one app.",
-  "lang": "ru",
+  "description": "Study and workouts as one game: daily quests, a focus timer, flashcards, levels and ranks, friends and a world leaderboard.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
   "background_color": "#04060d",
   "theme_color": "#04060d",
+  "categories": ["education", "productivity", "health", "fitness"],
+  "prefer_related_applications": false,
   "icons": [
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
     {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "screenshots": [
+    {"src": "screenshots/phone-today.png", "sizes": "1080x2340", "type": "image/png", "form_factor": "narrow", "label": "Today: study and workout tasks in one list"},
+    {"src": "screenshots/phone-study.png", "sizes": "1080x2340", "type": "image/png", "form_factor": "narrow", "label": "Study: focus blocks with a 25-minute timer"},
+    {"src": "screenshots/phone-workout.png", "sizes": "1080x2340", "type": "image/png", "form_factor": "narrow", "label": "Workouts: the daily quest"},
+    {"src": "screenshots/phone-progress.png", "sizes": "1080x2340", "type": "image/png", "form_factor": "narrow", "label": "Your level, rank and activity"},
+    {"src": "screenshots/wide-today.png", "sizes": "1920x1200", "type": "image/png", "form_factor": "wide", "label": "Today on a laptop"},
+    {"src": "screenshots/wide-study.png", "sizes": "1920x1200", "type": "image/png", "form_factor": "wide", "label": "Study on a laptop"}
   ]
 }

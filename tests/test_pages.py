@@ -1442,6 +1442,14 @@ def test_phone_install_files():
         w, h = png_size(DOCS / icon["src"])
         assert f"{w}x{h}" == icon["sizes"]
     assert png_size(DOCS / "icons" / "apple-touch-icon.png") == (180, 180)
+    # what app stores (PWABuilder, Microsoft Store, Google Play) read from the manifest
+    assert man["id"] and man["orientation"] and "education" in man["categories"]
+    forms = set()
+    for shot in man["screenshots"]:
+        w, h = png_size(DOCS / shot["src"])
+        assert f"{w}x{h}" == shot["sizes"] and shot["label"]
+        forms.add(shot["form_factor"])
+    assert forms == {"narrow", "wide"}
     sw = (DOCS / "sw.js").read_text(encoding="utf-8")
     core = sw.split("const CORE = [")[1].split("];")[0]
     cached = [x.strip().strip("'") for x in core.replace("\n", " ").split(",") if x.strip()]
@@ -1922,6 +1930,11 @@ def test_sign_in_shows_age_terms_privacy_and_forgot_password(browser):
     for name in ("privacy", "terms"):
         doc = (DOCS / f"{name}.html").read_text(encoding="utf-8")
         assert all(f'data-l="{l}"' in doc for l in ("ru", "en", "es", "zh", "hi")) and "13" in doc
+        assert doc.count("mailto:huntersystem.support@gmail.com") >= 5          # a contact email in every language
+    # the page app stores link to: how to delete an account, also without signing in
+    gone = (DOCS / "delete-account.html").read_text(encoding="utf-8")
+    assert all(f'data-l="{l}"' in gone for l in ("ru", "en", "es", "zh", "hi")) and gone.count("mailto:huntersystem.support@gmail.com") == 5
+    assert "{mail}" not in gone and "{pp}" not in gone
     legal, legal_errors = open_page(browser, "terms.html", query="?lang=en")
     shown = legal.locator("article:visible")
     assert shown.count() == 1 and not CYRILLIC.search(shown.inner_text())

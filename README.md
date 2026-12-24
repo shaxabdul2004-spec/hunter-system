@@ -288,6 +288,15 @@ Sign-in with Google, Apple or GitHub, and syncing between devices, need a free [
    These web keys are not secret: anyone can see them in the page. The rules from step 4 are what protect the data.
 7. Publish the site. Online accounts only work on the website (`https://`) or on `http://localhost`, not when you open the file from your disk. Sign-in with Google works only on the domains from step 3.
 
+## App stores
+
+The site is an installable web app (PWA), so app stores can take it as it is:
+
+- `docs/manifest.webmanifest` has what stores read: `id`, name, description, `orientation`, `categories`, icons (including a maskable one) and screenshots (`docs/screenshots/`: four phone pictures 1080×2340 and two laptop pictures 1920×1200, in English).
+- The service worker keeps the whole app and the Firebase sign-in code, so a signed-in player can open and reload the app with no connection.
+- **Microsoft Store:** create a Partner Center account and reserve the name, then package the site with [PWABuilder](https://www.pwabuilder.com/) (Windows package, using the Package ID and Publisher ID that Partner Center shows) and upload it.
+- **Google Play:** the account deletion page is `docs/delete-account.html` (link it in Play Console). The Android package (PWABuilder or Bubblewrap) needs a Digital Asset Links file at the root of the domain: `https://shaxabdul2004-spec.github.io/.well-known/assetlinks.json`. That root belongs to a separate repository named `shaxabdul2004-spec.github.io`, and the file needs the app's SHA-256 signing fingerprint, which Play Console shows after the first upload.
+
 ## Translations
 
 Russian is the source language. In the code, text to translate is written in Russian inside `$t('…')` (in the two parts) or `T('…')` (in `docs/core/`). Each language has a file `tools/i18n/<code>.txt` with one line per phrase: `hash|translation`.

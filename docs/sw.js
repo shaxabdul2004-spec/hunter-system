@@ -32,7 +32,17 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== location.origin) return;          /* fonts etc.: the browser handles them */
+  if (url.origin !== location.origin){
+    /* the sign-in and sync code (Firebase) comes from Google with its version in the address, so a saved
+       copy never goes stale: keep it, so a signed-in player still gets in with no connection */
+    if (url.hostname === 'www.gstatic.com' && url.pathname.indexOf('/firebasejs/') === 0){
+      e.respondWith(caches.open(CACHE).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
+        if (res.ok) c.put(req, res.clone());
+        return res;
+      }))));
+    }
+    return;                                            /* fonts etc.: the browser handles them */
+  }
   e.respondWith(
     fetch(req)
       .then(res => {

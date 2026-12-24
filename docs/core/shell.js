@@ -643,7 +643,7 @@
   }
   /* a new avatar: in the questions it waits in the draft, otherwise it is saved at once */
   function setAvatar(av, small){
-    if (/^[xg]:/.test(av) && !S.owns(profile, av)) return;               /* exclusive emblems once bought, gate emblems once earned */
+    if (/^g:/.test(av) && !S.owns(profile, av)) return;                  /* gate emblems once earned */
     if (!$('#screen').hidden && draft){
       draft.avatar = av; draft.avatarSm = small || '';
       var pk = $('.avpick'); if (pk) pk.outerHTML = S.avatarPicker(draft.avatar, draft.name);
@@ -916,14 +916,7 @@
 
   /* ---------- start ---------- */
   HS.tStatic(document.body);
-  S.init({user: function(){ return user; }, profile: function(){ return profile; }, toast: toast, changed: function(){ updateMe(); },
-    buy: function(v, price, name){
-      if (!profile || !profile.done){ toast(T('Магазин откроется после первых вопросов.'), true); return; }
-      profile.owned = (Array.isArray(profile.owned) ? profile.owned : []).concat([v]);
-      profile.spent = (+profile.spent || 0) + price;
-      toast(T('Куплено: {0}', name));
-      setAvatar(v, '');
-    }});
+  S.init({user: function(){ return user; }, profile: function(){ return profile; }, toast: toast, changed: function(){ updateMe(); }});
   (function(){ var card = S.fromAddress(); if (card) S.setPending(card); })();
   busy();
   A.current().then(function(u){ if (u) enter(u, u.name); else startAuth(); }).catch(function(){ startAuth(); });

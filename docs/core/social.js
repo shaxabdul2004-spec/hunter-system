@@ -32,161 +32,17 @@
   function num(x, max){ x = Math.round(+x); return isFinite(x) ? Math.max(0, Math.min(max, x)) : 0; }
 
   /* ---------- avatars ---------- */
-  /* 12 emblems in the style of the System: hunter rank badges, gates, shadow daggers, a hooded shadow,
-     a horned shadow knight and the System's own "!" window. Each is drawn here, on a dark glowing tile. */
-  var HEX = 'M24 6.5 39.2 15.2V32.8L24 41.5 8.8 32.8V15.2Z';
-  function rank(letter, c){
-    return function(id){
-      return '<path d="' + HEX + '" fill="' + c + '" opacity=".22" filter="url(#' + id + 'b)"/>' +
-        '<path d="' + HEX + '" fill="url(#' + id + 'h)" stroke="' + c + '" stroke-width="2"/>' +
-        '<path d="M24 10.5 35.7 17.2V30.8L24 37.5 12.3 30.8V17.2Z" fill="none" stroke="' + c + '" stroke-opacity=".45" stroke-width=".8"/>' +
-        '<text x="24" y="30.5" text-anchor="middle" font-family="Rajdhani,Montserrat,Arial,sans-serif" font-weight="700" font-size="20" fill="#fff" filter="url(#' + id + 'g)">' + letter + '</text>' +
-        '<defs><linearGradient id="' + id + 'h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c + '" stop-opacity=".35"/><stop offset="1" stop-color="#05081c"/></linearGradient></defs>';
-    };
-  }
-  function gate(c1, c2){
-    return function(id){
-      return '<defs><radialGradient id="' + id + 'p"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="' + c1 + '"/><stop offset=".7" stop-color="' + c2 + '" stop-opacity=".55"/><stop offset="1" stop-color="' + c2 + '" stop-opacity="0"/></radialGradient></defs>' +
-        '<ellipse cx="24" cy="24" rx="17" ry="20" fill="url(#' + id + 'p)" filter="url(#' + id + 'b)" opacity=".8"/>' +
-        '<ellipse cx="24" cy="24" rx="12" ry="16" fill="url(#' + id + 'p)"/>' +
-        '<g fill="none" stroke="#fff" stroke-linecap="round" stroke-opacity=".75" stroke-width="1.3">' +
-        '<path d="M24 12c6 1 9 6 7.5 11.5S24 32 19.5 29s-3-9 1.5-10.5 6.5 3 4 5"/><path d="M14 18c-2.5 6 0 13 5 16" stroke-opacity=".4"/><path d="M34 30c2-5 1-11-3-14.5" stroke-opacity=".4"/></g>';
-    };
-  }
-  var EMBLEMS = [
-    rank('E', '#a3adc8'), rank('D', '#45e08c'), rank('C', '#4fb8ff'), rank('B', '#b07bff'), rank('A', '#ffc94d'), rank('S', '#ff4d6d'),
-    gate('#7fe3ff', '#1a5cff'),                                                                                  /* blue gate */
-    gate('#ff8a8a', '#c4001f'),                                                                                  /* red gate */
-    function(id){                                                                                                /* twin shadow daggers */
-      var d = '<path d="M33.5 8.5 36 11 19 28l-2.5-.5-.5-2.5z" fill="url(#' + id + 'k)"/><path d="M15 25.5l7.5 7.5M14.5 30.5l3-3" stroke="#d9c8ff" stroke-width="2.2" stroke-linecap="round"/><path d="M14.8 30.2 11 34" stroke="#3a2470" stroke-width="3.2" stroke-linecap="round"/>';
-      return '<defs><linearGradient id="' + id + 'k" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c9a8ff"/><stop offset="1" stop-color="#6a2cff"/></linearGradient></defs>' +
-        '<circle cx="24" cy="24" r="15" fill="#7b3cff" opacity=".35" filter="url(#' + id + 'b)"/>' +
-        '<g filter="url(#' + id + 'g)">' + d + '<g transform="matrix(-1 0 0 1 48 0)">' + d + '</g></g>';
-    },
-    function(id){                                                                                                /* hooded shadow, glowing eyes */
-      return '<ellipse cx="24" cy="27" rx="15" ry="17" fill="#6a2cff" opacity=".45" filter="url(#' + id + 'b)"/>' +
-        '<path d="M24 7c-8 0-12.5 7-12.5 15 0 6-3 10-5.5 15 5 3 11 4.5 18 4.5S37 40 42 37c-2.5-5-5.5-9-5.5-15C36.5 14 32 7 24 7z" fill="#05040f"/>' +
-        '<path d="M24 12.5c-5 0-8 4.5-8 10s3.5 9 8 9 8-3.5 8-9-3-10-8-10z" fill="#000"/>' +
-        '<g fill="#8fe8ff" filter="url(#' + id + 'g)"><path d="M17.8 22.6l4.4 1.3-.4 1.3-4.3-.8z"/><path d="M30.2 22.6l-4.4 1.3.4 1.3 4.3-.8z"/></g>' +
-        '<path d="M24 7c-8 0-12.5 7-12.5 15" fill="none" stroke="#9b7bff" stroke-opacity=".6" stroke-width=".9"/>';
-    },
-    function(id){                                                                                                /* horned shadow knight */
-      return '<ellipse cx="24" cy="26" rx="15" ry="16" fill="#3b6bff" opacity=".4" filter="url(#' + id + 'b)"/>' +
-        '<path d="M10 9c1 6 4 9 8 10.5M38 9c-1 6-4 9-8 10.5" fill="none" stroke="#5a4bb0" stroke-width="3.4" stroke-linecap="round" filter="url(#' + id + 'g)"/>' +
-        '<path d="M24 12c-6.5 0-10.5 4.5-10.5 11v9l4 7h13l4-7v-9C34.5 16.5 30.5 12 24 12z" fill="#070a1e" stroke="#5b74c9" stroke-width="1.1"/>' +
-        '<path d="M24 12v27" stroke="#5b74c9" stroke-opacity=".5" stroke-width=".8"/>' +
-        '<path d="M16.5 24.5h15l-1.5 2.6h-12z" fill="#000"/>' +
-        '<g fill="#8fe8ff" filter="url(#' + id + 'g)"><rect x="18" y="24.8" width="4.6" height="1.5" rx=".7"/><rect x="25.4" y="24.8" width="4.6" height="1.5" rx=".7"/></g>';
-    },
-    function(id){                                                                                                /* the System window */
-      return '<rect x="8" y="11" width="32" height="26" rx="2" fill="#4fd8ff" opacity=".25" filter="url(#' + id + 'b)"/>' +
-        '<rect x="8.5" y="11.5" width="31" height="25" rx="2" fill="#071a3e" fill-opacity=".9" stroke="#6fe4ff" stroke-width="1.4"/>' +
-        '<path d="M8.5 16.5h31" stroke="#6fe4ff" stroke-opacity=".6" stroke-width=".9"/>' +
-        '<circle cx="24" cy="26.5" r="6.2" fill="none" stroke="#fff" stroke-width="1.6" filter="url(#' + id + 'g)"/>' +
-        '<path d="M24 23v4.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="29.6" r="1" fill="#fff"/>';
-    }
-  ];
-  var FREE = [0, 1, 2, 3, 4, 5, 8, 9, 10, 11];       /* 6 and 7 (the gates) are earned now, see GATES */
+  /* An avatar is the first letter of the name, the player's own photo, or a gate emblem earned by clearing gates.
+     (The drawn emblems and the exclusive emblem shop are gone; old 'p:' and 'x:' avatars show the first letter.) */
+  var cs = document.currentScript, CBASE = cs && cs.src ? cs.src.replace(/[^\/]*$/, '') : 'core/';
   var PHOTO = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
-  function avatarOk(a){ return typeof a === 'string' && (/^p:\d{1,2}$/.test(a) ? +a.slice(2) < EMBLEMS.length : /^[xg]:\d$/.test(a) ? +a.slice(2) < 8 : a.length < 60000 && PHOTO.test(a)); }
-  function presetSvg(i){
-    var id = 'em' + i;
-    return '<svg viewBox="0 0 48 48" aria-hidden="true"><defs>' +
-      '<radialGradient id="' + id + 'bg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#14204e"/><stop offset="1" stop-color="#02030a"/></radialGradient>' +
-      '<filter id="' + id + 'b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2"/></filter>' +
-      '<filter id="' + id + 'g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
-      '</defs><rect width="48" height="48" fill="url(#' + id + 'bg)"/>' + EMBLEMS[i](id) + '</svg>';
-  }
-  /* exclusive emblems, bought with mana, the one currency of the platform (see core/hunter.js; once it was
-     credits: +10 for every finished daily target, +100 for every friend
-     who joined through your link). What a player owns is kept in their profile: {owned: ['x:0', ...], spent}. */
-  var EXCL = [
-    {price: 150, name: function(){ return T('Корона тени'); }, draw: function(id){
-      return '<defs><linearGradient id="' + id + 'k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3d2ff"/><stop offset=".55" stop-color="#8a4dff"/><stop offset="1" stop-color="#2a0f66"/></linearGradient></defs>' +
-        '<path d="M14 16c1-5 4-7 3-11 4 3 4 7 2 10M34 16c-1-5-4-7-3-11-4 3-4 7-2 10M24 13c-2-4 0-8 2-10 1 4 3 6 1 10" fill="#a26bff" opacity=".7" filter="url(#' + id + 'b)"/>' +
-        '<path d="M10.5 33l-2.5-16 8.5 6.5L24 12l7.5 11.5L40 17l-2.5 16z" fill="url(#' + id + 'k)" stroke="#e3d2ff" stroke-width="1.1" filter="url(#' + id + 'g)"/>' +
-        '<rect x="10.5" y="33" width="27" height="4.5" rx="1" fill="#2a0f66" stroke="#c9a8ff" stroke-width="1"/>' +
-        '<g fill="#fff" filter="url(#' + id + 'g)"><circle cx="24" cy="27" r="2.2"/><circle cx="16.5" cy="29" r="1.3"/><circle cx="31.5" cy="29" r="1.3"/></g>'; }},
-    {price: 200, name: function(){ return T('Ледяной клинок'); }, draw: function(id){
-      return '<defs><linearGradient id="' + id + 'k" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bff4ff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#4fc8ff"/></linearGradient></defs>' +
-        '<ellipse cx="24" cy="22" rx="8" ry="17" fill="#4fd8ff" opacity=".45" filter="url(#' + id + 'b)"/>' +
-        '<path d="M24 4.5l3.2 4.5-.6 21h-5.2l-.6-21z" fill="url(#' + id + 'k)" filter="url(#' + id + 'g)"/><path d="M24 7v22" stroke="#4fb8ff" stroke-width=".8"/>' +
-        '<path d="M15 30.5h18l-2 2.6H17z" fill="#7fe3ff"/><rect x="22.6" y="33" width="2.8" height="7" fill="#123a66"/><circle cx="24" cy="41.5" r="2" fill="#bff4ff"/>' +
-        '<g fill="#dff8ff" filter="url(#' + id + 'g)"><path d="M12 14l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/><path d="M36 22l.8 1.6 1.6.8-1.6.8-.8 1.6-.8-1.6-1.6-.8 1.6-.8z"/><path d="M33 9l.6 1.2 1.2.6-1.2.6-.6 1.2-.6-1.2-1.2-.6 1.2-.6z"/></g>'; }},
-    {price: 250, name: function(){ return T('Маска демона'); }, draw: function(id){
-      return '<ellipse cx="24" cy="26" rx="15" ry="15" fill="#ff2d4d" opacity=".4" filter="url(#' + id + 'b)"/>' +
-        '<path d="M15 19C11 15 9 9 11 4c2 5 5 8 9 10M33 19c4-4 6-10 4-15-2 5-5 8-9 10" fill="#7a0d22" stroke="#ff6b7f" stroke-width=".9"/>' +
-        '<path d="M24 14c-7 0-11 5-11 11 0 6 4 13 11 16 7-3 11-10 11-16 0-6-4-11-11-11z" fill="#1a0509" stroke="#ff4d6d" stroke-width="1.2"/>' +
-        '<g fill="#ff3355" filter="url(#' + id + 'g)"><path d="M16.5 23.5l6 2-1 1.6-5-1.5z"/><path d="M31.5 23.5l-6 2 1 1.6 5-1.5z"/></g>' +
-        '<path d="M19 33l2 2.5 1.5-2 1.5 2.5 1.5-2.5 1.5 2 2-2.5" fill="none" stroke="#ffb3bf" stroke-width="1.1" stroke-linejoin="round"/>'; }},
-    {price: 300, name: function(){ return T('Обелиск рун'); }, draw: function(id){
-      return '<ellipse cx="24" cy="25" rx="11" ry="18" fill="#2f8cff" opacity=".45" filter="url(#' + id + 'b)"/>' +
-        '<path d="M20 7h8l3.5 33h-15z" fill="#0b1636" stroke="#6fb8ff" stroke-width="1.1"/><path d="M20 7l4-3 4 3" fill="#0b1636" stroke="#6fb8ff" stroke-width="1.1"/>' +
-        '<g fill="none" stroke="#7fe8ff" stroke-width="1.3" stroke-linecap="round" filter="url(#' + id + 'g)"><path d="M22 12l2 2 2-2M24 14v3"/><path d="M21.5 21h5M24 19v5l2 1"/><path d="M22 28l4 3M26 28l-4 3"/><path d="M23 35h2v2"/></g>' +
-        '<path d="M12 41h24" stroke="#6fb8ff" stroke-opacity=".6" stroke-width="1.2"/>'; }},
-    {price: 400, name: function(){ return T('Крылья пламени'); }, draw: function(id){
-      return '<defs><linearGradient id="' + id + 'k" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d1f"/><stop offset=".6" stop-color="#ffb02e"/><stop offset="1" stop-color="#fff3b0"/></linearGradient></defs>' +
-        '<ellipse cx="24" cy="26" rx="17" ry="13" fill="#ff7a1f" opacity=".45" filter="url(#' + id + 'b)"/>' +
-        '<path d="M22 32C14 32 7 26 5 15c4 4 7 5 10 5-2-3-3-6-2-10 3 5 6 8 9 10z" fill="url(#' + id + 'k)" filter="url(#' + id + 'g)"/>' +
-        '<path d="M26 32c8 0 15-6 17-17-4 4-7 5-10 5 2-3 3-6 2-10-3 5-6 8-9 10z" fill="url(#' + id + 'k)" filter="url(#' + id + 'g)"/>' +
-        '<path d="M24 41c-4 0-6-3-6-6 0-4 3-6 4-10 2 2 3 4 3 6 1-1 2-2 2-4 2 2 3 5 3 8 0 3-2 6-6 6z" fill="#fff3b0" stroke="#ff8a2e" stroke-width=".8"/>'; }},
-    {price: 500, name: function(){ return T('Глаз Системы'); }, draw: function(id){
-      return '<path d="' + HEX + '" fill="#ffc94d" opacity=".3" filter="url(#' + id + 'b)"/>' +
-        '<path d="' + HEX + '" fill="#120d02" stroke="#ffd36b" stroke-width="1.8"/>' +
-        '<path d="M11 24s5.5-8 13-8 13 8 13 8-5.5 8-13 8-13-8-13-8z" fill="#2a1d03" stroke="#ffe7ad" stroke-width="1.2"/>' +
-        '<circle cx="24" cy="24" r="5.2" fill="#ffc94d" filter="url(#' + id + 'g)"/><path d="M24 19.5c-1 1.5-1.4 3-1.4 4.5s.4 3 1.4 4.5c1-1.5 1.4-3 1.4-4.5s-.4-3-1.4-4.5z" fill="#1a1000"/>'; }},
-    {price: 700, name: function(){ return T('Владыка теней'); }, draw: function(id){
-      return '<ellipse cx="24" cy="27" rx="17" ry="18" fill="#7b2cff" opacity=".6" filter="url(#' + id + 'b)"/>' +
-        '<path d="M24 12c-7.5 0-11.5 6.5-11.5 14 0 5.5-2.5 9-5 13.5 5 2.5 10.5 3.5 16.5 3.5s11.5-1 16.5-3.5c-2.5-4.5-5-8-5-13.5 0-7.5-4-14-11.5-14z" fill="#05030d"/>' +
-        '<path d="M24 17c-4.5 0-7 4-7 8.5s3 8 7 8 7-3.5 7-8-2.5-8.5-7-8.5z" fill="#000"/>' +
-        '<g fill="#b98cff" filter="url(#' + id + 'g)"><path d="M18.2 25l4.2 1.2-.4 1.3-4-.8z"/><path d="M29.8 25l-4.2 1.2.4 1.3 4-.8z"/></g>' +
-        '<path d="M15.5 13.5l-1.5-8 5 4 5-6 5 6 5-4-1.5 8z" fill="#ffc94d" stroke="#fff0c2" stroke-width=".8" filter="url(#' + id + 'g)"/>'; }},
-    {price: 1000, name: function(){ return T('Золотой S-ранг'); }, draw: function(id){
-      return '<path d="' + HEX + '" fill="#ffc94d" opacity=".45" filter="url(#' + id + 'b)"/>' +
-        '<path d="M4 22c3-2 5-2 7 0M3 27c3-2 6-2 8 0M44 22c-3-2-5-2-7 0M45 27c-3-2-6-2-8 0" fill="none" stroke="#ffe7ad" stroke-width="1.4" stroke-linecap="round"/>' +
-        '<path d="' + HEX + '" fill="#1d1402" stroke="#ffd36b" stroke-width="2.2"/>' +
-        '<path d="M24 10.5 35.7 17.2V30.8L24 37.5 12.3 30.8V17.2Z" fill="none" stroke="#ffd36b" stroke-width="1"/>' +
-        '<text x="24" y="31" text-anchor="middle" font-family="Rajdhani,Montserrat,Arial,sans-serif" font-weight="700" font-size="21" fill="#fff3c4" filter="url(#' + id + 'g)">S</text>'; }}
-  ];
-  function exclSvg(i){
-    var id = 'ex' + i;
-    return '<svg viewBox="0 0 48 48" aria-hidden="true"><defs>' +
-      '<radialGradient id="' + id + 'bg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#1c1640"/><stop offset="1" stop-color="#030208"/></radialGradient>' +
-      '<filter id="' + id + 'b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2"/></filter>' +
-      '<filter id="' + id + 'g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
-      '</defs><rect width="48" height="48" fill="url(#' + id + 'bg)"/>' + EXCL[i].draw(id) + '</svg>';
-  }
+  function avatarOk(a){ return typeof a === 'string' && (/^g:\d$/.test(a) ? +a.slice(2) < GATES.length : a.length < 60000 && PHOTO.test(a)); }
   /* gate emblems: not sold and not free, they are earned by clearing gates (in Study or Workouts).
-     'g:0'..'g:5' a gate of rank E..S (or higher), 'g:6' a red gate, 'g:7' 50 gates in all. */
+     'g:0'..'g:5' a gate of rank E..S (or higher), 'g:6' a red gate, 'g:7' 50 gates in all.
+     Each shows the real picture of that gate (core/gates/), the gate lord the crimson rank emblem. */
   var RANK_L = ['E', 'D', 'C', 'B', 'A', 'S'];
-  function rankMark(c, letter){
-    return function(){
-      return '<rect x="17" y="35.5" width="14" height="10" rx="2" fill="#04060f" stroke="' + c + '" stroke-width="1.1"/>' +
-        '<text x="24" y="43.6" text-anchor="middle" font-family="Rajdhani,Montserrat,Arial,sans-serif" font-weight="700" font-size="9.5" fill="' + c + '">' + letter + '</text>';
-    };
-  }
-  var GATES = [
-    {c1: '#dfe5f7', c2: '#4a5580', mark: rankMark('#c3cbe4', 'E')},
-    {c1: '#a8ffcc', c2: '#0f8f4c', mark: rankMark('#45e08c', 'D')},
-    {c1: '#7fe3ff', c2: '#1a5cff', mark: rankMark('#4fb8ff', 'C')},
-    {c1: '#dcc2ff', c2: '#6a2cff', mark: rankMark('#b07bff', 'B')},
-    {c1: '#ffe9a8', c2: '#d98a00', mark: rankMark('#ffc94d', 'A')},
-    {c1: '#ffd0da', c2: '#ff2d6d', mark: rankMark('#ff4d6d', 'S')},
-    {c1: '#ff8a8a', c2: '#8a0012', mark: function(id){                                      /* red gate: cracks + "!" */
-      return '<g stroke="#ff3355" stroke-width="1.3" fill="none" stroke-linecap="round" filter="url(#' + id + 'g)"><path d="M7 10l4 3-1 4 3 2"/><path d="M41 12l-3.5 2.5 1 4-3 2.5"/><path d="M9 39l3.5-3 3 1"/></g>' +
-        rankMark('#ff4d6d', '!')(); }},
-    {c1: '#fff3c4', c2: '#ff9d00', mark: function(id){                                      /* gate lord: a crown over the gate */
-      return '<path d="M15.5 9.5 14 3.5l4.5 3 5.5-5 5.5 5 4.5-3-1.5 6z" fill="#ffc94d" stroke="#fff0c2" stroke-width=".8" filter="url(#' + id + 'g)"/>' +
-        '<ellipse cx="24" cy="24" rx="15.5" ry="19" fill="none" stroke="#ffd36b" stroke-width="1.2" stroke-dasharray="2 2.5"/>'; }}
-  ];
-  function gateSvg(i){
-    var id = 'gt' + i, x = GATES[i];
-    return '<svg viewBox="0 0 48 48" aria-hidden="true"><defs>' +
-      '<radialGradient id="' + id + 'bg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#0f1a40"/><stop offset="1" stop-color="#02030a"/></radialGradient>' +
-      '<filter id="' + id + 'b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2"/></filter>' +
-      '<filter id="' + id + 'g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
-      '</defs><rect width="48" height="48" fill="url(#' + id + 'bg)"/>' + gate(x.c1, x.c2)(id) + x.mark(id) + '</svg>';
-  }
+  var GATES = ['gates/steel', 'gates/green', 'gates/blue', 'gates/purple', 'gates/orange', 'gates/yellow', 'gates/red', 'ranks/r6'];
+  function gateImg(i){ return '<img src="' + CBASE + GATES[i] + '.webp" alt="" decoding="async">'; }
   var GATE_LORD = 50;
   function gateName(i){ return i < 6 ? T('Врата ранга {0}', RANK_L[i]) : i === 6 ? T('Красные врата') : T('Владыка врат'); }
   function gateNeed(i){
@@ -203,43 +59,26 @@
   }
   function gatesWon(uid){ return gateProg(stats(uid).g).map(function(x, i){ return x[0] >= x[1] ? 'g:' + i : ''; }).filter(Boolean); }
 
-  function owned(p){ return (p && Array.isArray(p.owned) ? p.owned : []).filter(function(x){ return /^x:\d$/.test(x) && +x.slice(2) < EXCL.length; }); }
-  /* the wallet: Workouts' own mana + mana from Study XP + friends who joined, minus emblems bought */
+  /* the wallet: Workouts' own mana + mana from Study XP + friends who joined */
   function credits(uid){ return HS.hunter ? HS.hunter.mana(uid) : 0; }
-  /* av: 'p:<n>' (a ready-made emblem), 'x:<n>' (an exclusive one), a photo (data URL) or nothing (the first letter of the name) */
+  /* av: 'g:<n>' (a gate emblem), a photo (data URL) or nothing (the first letter of the name) */
   function avatarHtml(av, name, cls){
-    var inner;
-    var ex = avatarOk(av) && av.charAt(0) === 'x', gt = avatarOk(av) && av.charAt(0) === 'g';
-    if (avatarOk(av) && av.charAt(0) === 'p') inner = presetSvg(+av.slice(2));
-    else if (ex) inner = exclSvg(+av.slice(2));
-    else if (gt) inner = gateSvg(+av.slice(2));
+    var inner, gt = avatarOk(av) && av.charAt(0) === 'g';
+    if (gt) inner = gateImg(+av.slice(2));
     else if (avatarOk(av)) inner = '<img src="' + av + '" alt="">';
     else inner = '<b>' + esc((String(name || '?').trim().charAt(0) || '?').toUpperCase()) + '</b>';
-    return '<span class="av' + (ex ? ' ex' : gt ? ' gt' : '') + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + inner + '</span>';
+    return '<span class="av' + (gt ? ' gt' : '') + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + inner + '</span>';
   }
   function avatarPicker(cur, name){
-    var u = me(), p = prof(), have = owned(p), bal = u ? credits(u.id, p) : 0;
-    var shop = EXCL.map(function(x, i){
-      var v = 'x:' + i, mine = have.indexOf(v) >= 0, nm = x.name();
-      return mine ? '<button type="button" class="avp ex" data-act="av-pick" data-id="' + v + '" aria-pressed="' + (cur === v) + '" aria-label="' + esc(nm) + '" title="' + esc(nm) + '">' + avatarHtml(v) + '<small>' + esc(nm) + '</small></button>'
-        : '<button type="button" class="avp ex locked' + (bal >= x.price ? ' can' : '') + '" data-act="av-buy" data-id="' + v + '" aria-label="' + esc(T('{0}: купить за {1} маны', nm, x.price)) + '" title="' + esc(nm) + '">' + avatarHtml(v) +
-          '<small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v10h-13z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>' + HS.num(x.price) + '</small></button>';
-    }).join('');
-    var excl = '<div class="exhead"><span class="lb">' + T('Эксклюзивные') + '</span><b class="cr">' + esc(T('Мана: {0}', HS.num(bal))) + '</b></div>' +
-      '<p class="note">' + esc(T('Мана — общая валюта Системы. Её дают задания Тренировок, учёба (+1 за каждые {0} XP) и друзья, которые пришли по твоей ссылке (+{1}).', HS.hunter ? HS.hunter.STUDY_MANA_XP : 4, HS.hunter ? HS.hunter.FRIEND_MANA : 100)) + '</p>' +
-      '<div class="avpick shop" role="group" aria-label="' + esc(T('Эксклюзивные')) + '">' + shop + '</div><div class="msg" id="shopMsg" role="status"></div>';
-    var cells = FREE.map(function(i, n){
-      var v = 'p:' + i;
-      return '<button type="button" class="avp" data-act="av-pick" data-id="' + v + '" aria-pressed="' + (cur === v) + '" aria-label="' + esc(T('Эмблема {0}', n + 1)) + '">' + avatarHtml(v) + '</button>';
-    }).join('');
-    if (FREE.indexOf(+String(cur).slice(2)) < 0 && /^p:/.test(cur || '') && avatarOk(cur))      /* an old gate emblem someone already wears */
-      cells += '<button type="button" class="avp" data-act="av-pick" data-id="' + cur + '" aria-pressed="true">' + avatarHtml(cur) + '</button>';
-    if (p.done && u) excl = '<span class="lb exl">' + T('Эмблемы врат') + '</span>' + gatePicker(u.id, cur, 'shopMsg') + excl;
+    var u = me(), p = prof();
+    var gates = p.done && u ? '<span class="lb exl">' + T('Эмблемы врат') + '</span>' +
+      '<p class="note">' + T('Проходи врата, чтобы получить эти эмблемы. Нажми на полученную, чтобы поставить её аватаром.') + '</p>' +
+      gatePicker(u.id, cur, 'shopMsg') + '<div class="msg" id="shopMsg" role="status"></div>' : '';
     var photo = avatarOk(cur) && cur.charAt(0) === 'd';
     return '<div class="avpick" role="group" aria-label="' + esc(T('Аватар')) + '">' +
-      '<button type="button" class="avp" data-act="av-pick" data-id="" aria-pressed="' + !avatarOk(cur) + '" aria-label="' + esc(T('Первая буква имени')) + '">' + avatarHtml('', name) + '</button>' + cells +
+      '<button type="button" class="avp" data-act="av-pick" data-id="" aria-pressed="' + !avatarOk(cur) + '" aria-label="' + esc(T('Первая буква имени')) + '">' + avatarHtml('', name) + '</button>' +
       '<label class="avp up' + (photo ? ' on' : '') + '" for="avFile" title="' + esc(T('Своё фото')) + '">' + (photo ? avatarHtml(cur) : '<span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>') +
-      '<small>' + T('Фото') + '</small></label><input type="file" id="avFile" accept="image/*" hidden></div>' + (p.done ? excl : '');
+      '<small>' + T('Фото') + '</small></label><input type="file" id="avFile" accept="image/*" hidden></div>' + gates;
   }
   /* the gate emblems as buttons: earned ones are put on, locked ones say how to earn them */
   function gatePicker(uid, cur, msgId){
@@ -250,18 +89,6 @@
         : '<button type="button" class="avp gt locked" data-act="av-gate" data-id="' + i + '" data-msg="' + msgId + '" aria-label="' + esc(nm + ': ' + gateNeed(i)) + '" title="' + esc(gateNeed(i)) + '">' + avatarHtml(v) +
           '<small>' + ICO.lock + (pr[i][1] > 1 ? HS.num(pr[i][0]) + '/' + HS.num(pr[i][1]) : esc(i < 6 ? RANK_L[i] : '!')) + '</small></button>';
     }).join('') + '</div>';
-  }
-  /* buying: the first tap shows the price, the second one buys */
-  function buy(btn, v){
-    var u = me(), p = prof(), i = +v.slice(2), x = EXCL[i]; if (!u || !x || !ctx.buy) return;
-    var bal = credits(u.id, p), msg = $('#shopMsg');
-    if (bal < x.price){ if (msg){ msg.textContent = T('Не хватает маны: нужно {0}, у тебя {1}.', HS.num(x.price), HS.num(bal)); msg.className = 'msg bad'; } return; }
-    if (!(btn.dataset.armed && Date.now() - +btn.dataset.armed < 4000)){
-      btn.dataset.armed = Date.now();
-      if (msg){ msg.textContent = T('«{0}» за {1} маны. Нажми ещё раз, чтобы купить.', x.name(), HS.num(x.price)); msg.className = 'msg'; }
-      return;
-    }
-    ctx.buy(v, x.price, x.name());
   }
   /* a square crop of a picture as a JPEG data URL */
   function squareJpeg(src, size, q){
@@ -554,7 +381,6 @@
   }
 
   document.addEventListener('click', function(e){
-    var sb = e.target.closest('[data-act="av-buy"]'); if (sb && me()){ buy(sb, sb.dataset.id); return; }
     var gb = e.target.closest('[data-act="av-gate"]');
     if (gb && me()){ var m = document.getElementById(gb.dataset.msg); if (m){ m.textContent = gateName(+gb.dataset.id) + ': ' + gateNeed(+gb.dataset.id); m.className = 'msg'; } return; }
     var b = e.target.closest('[data-act^="fr-"]'); if (!b || !me()) return;
@@ -581,7 +407,6 @@
   /* ---------- achievements ---------- */
   function ACH(uid){
     var st = stats(uid), g = st.g, fs = load(uid).friends, inv = fs.filter(function(f){ return f.inv; }).length;
-    var ex = owned(prof()).length;
     function a(id, ico, n, d, v, goal){ return {id: id, ico: ico, n: n, d: d, v: Math.min(v, goal), goal: goal, ok: v >= goal}; }
     return [
       {h: T('Врата'), list: [
@@ -605,8 +430,7 @@
         a('x10k', 'star', T('Десять тысяч опыта'), T('Набери {0} XP за всё время', HS.num(10000)), st.tx, 10000),
         a('f1', 'users', T('Первый союзник'), T('Добавь друга'), fs.length, 1),
         a('f5', 'users', T('Своя гильдия'), T('Добавь {0} друзей', 5), fs.length, 5),
-        a('inv1', 'users', T('Вербовщик'), T('Друг пришёл по твоей ссылке'), inv, 1),
-        a('ex1', 'crown', T('Коллекционер'), T('Купи эксклюзивную эмблему'), ex, 1)]}
+        a('inv1', 'users', T('Вербовщик'), T('Друг пришёл по твоей ссылке'), inv, 1)]}
     ];
   }
   var AICO = {
@@ -661,10 +485,10 @@
   function statusHtml(uid){
     var H = HS.hunter; if (!H) return '';
     var h = H.info(uid), R = H.RANKS, ladder = R.map(function(x, i){
-      return '<span class="rk' + (i === h.ri ? ' now' : i < h.ri ? ' past' : '') + '" style="--c:' + x.c + '">' + H.emblem(i) + '<small>' + x.min + '+</small></span>';
+      return '<span class="rk' + (i === h.ri ? ' now' : i < h.ri ? ' past' : '') + '" style="--c:' + x.c + '">' + H.emblem(i) + '<small><b>' + x.k + '</b> ' + x.min + '+</small></span>';
     }).join('');
     return '<section class="win hstat" style="--rc:' + h.rank.c + '"><div class="win-h"><span class="tt">' + T('Статус охотника') + '</span><span class="r">' + esc(T('Мана: {0}', HS.num(H.mana(uid)))) + '</span></div><div class="win-b">' +
-      '<div class="hs-top"><div class="hs-rank" role="img" aria-label="' + esc(T('Ранг {0}', h.rank.k)) + '">' + H.emblem(h.ri, 'big') + '</div><div class="hs-lv"><span>' + T('Уровень') + '</span><b>' + h.level + '</b></div>' +
+      '<div class="hs-top"><div class="hs-rank" role="img" aria-label="' + esc(T('Ранг {0}', h.rank.k)) + '">' + H.emblem(h.ri, 'big') + '<b class="rkl">' + esc(T('Ранг {0}', h.rank.k)) + '</b></div><div class="hs-lv"><span>' + T('Уровень') + '</span><b>' + h.level + '</b></div>' +
       '<div class="hs-xp"><div class="barmeta"><span>' + esc(T('Опыт {0} / {1}', HS.num(h.cur), HS.num(h.need))) + '</span><span>' + esc(T('до LV {0}', h.level + 1)) + '</span></div><i class="meter"><i style="width:' + Math.round(h.pct * 100) + '%"></i></i>' +
       '<small class="note">' + esc(T('Всего опыта: {0}. Один уровень на всю Систему: Учёба и Тренировки вместе.', HS.num(h.xp))) + (h.next ? ' ' + esc(T('Ранг {0} — с уровня {1}.', h.next.k, h.next.min)) : '') + '</small></div></div>' +
       '<div class="ladder2">' + ladder + '</div>' +
@@ -707,7 +531,7 @@
   HS.social = {
     init: function(c){ ctx = c; },
     avatarHtml: avatarHtml, avatarPicker: avatarPicker, avatarOk: avatarOk, photoAvatar: photoAvatar,
-    owns: function(p, v){ var u = me(); return /^g:/.test(v) ? !!u && gatesWon(u.id).indexOf(v) >= 0 : owned(p).indexOf(v) >= 0; }, credits: credits, mana: credits,
+    owns: function(p, v){ var u = me(); return /^g:/.test(v) && !!u && gatesWon(u.id).indexOf(v) >= 0; }, credits: credits, mana: credits,
     renderAch: renderAch, fresh: fresh,
     stats: stats, bonus: function(uid){ return bonusOf(load(uid)); }, load: load, save: save,
     render: render, sync: sync, publish: publish, accept: accept,

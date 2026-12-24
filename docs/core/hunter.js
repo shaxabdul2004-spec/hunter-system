@@ -2,7 +2,7 @@
    - Level and rank come from the XP of Study and Workouts together (one curve, one ladder).
    - Mana is the one currency. Workouts keeps its own balance (it earns and spends mana in its shop);
      on top of it: +1 mana for every 4 XP earned in Study, +100 for every friend who joined through
-     your link, minus what was spent on exclusive emblems (profile.spent).
+     your link. (Mana once spent on exclusive emblems, profile.spent, is no longer taken off: that shop is gone.)
    Reads saves from localStorage only, never writes. Needs core/i18n.js (HS.NS). */
 (function(){
   'use strict';
@@ -18,7 +18,7 @@
   RANKS.forEach(function(r, i){ r.img = RBASE + 'r' + i + '.webp'; });
   function emblem(i, cls){
     var r = RANKS[i] || RANKS[0];
-    return '<span class="emb' + (cls ? ' ' + cls : '') + '" style="--rc:' + r.c + '"><img src="' + r.img + '" alt="" decoding="async"><b>' + r.k + '</b></span>';
+    return '<span class="emb' + (cls ? ' ' + cls : '') + '" style="--rc:' + r.c + '"><img src="' + r.img + '" alt="" decoding="async"></span>';   /* the letter goes beside it, never on it */
   }
   var STUDY_MANA_XP = 4, FRIEND_MANA = 100;
   function ns(){ return HS.NS || 'hs'; }
@@ -37,9 +37,9 @@
   function info(uid){ return level(studyXp(uid) + workXp(uid)); }
   /* the part of the wallet that Workouts does not hold itself */
   function extraMana(uid){
-    var s = get(ns() + '-social-' + uid), p = get(ns() + '-profile-' + uid) || {};
+    var s = get(ns() + '-social-' + uid);
     var inv = s && Array.isArray(s.friends) ? s.friends.filter(function(f){ return f && f.inv; }).length : 0;
-    return Math.floor(studyXp(uid) / STUDY_MANA_XP) + inv * FRIEND_MANA - Math.max(0, n(p.spent));
+    return Math.floor(studyXp(uid) / STUDY_MANA_XP) + inv * FRIEND_MANA;
   }
   function mana(uid, workStones){
     if (workStones == null){ var w = get(WORK + ':' + uid) || {}; workStones = n(w.stones); }

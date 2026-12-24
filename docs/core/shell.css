@@ -486,12 +486,13 @@ iframe[hidden],.pane[hidden]{display:none}
 /* ---------- one hunter status + one activity map (Achievements tab) ---------- */
 .hstat{--rc:var(--ln)}
 .hs-top{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:14px;align-items:center}
-.hs-rank{display:grid;place-items:center;width:84px;height:84px;flex:none}
+.hs-rank{display:grid;justify-items:center;gap:4px;width:92px;flex:none}
+.hs-rank .rkl{font:700 13px/1 var(--fh);letter-spacing:.08em;color:var(--rc);text-shadow:0 0 8px color-mix(in srgb,var(--rc) 60%,transparent);white-space:nowrap}
 /* rank emblem (core/hunter.js emblem()): the picture with the rank letter on it */
 .emb{position:relative;display:inline-grid;place-items:center;width:34px;height:34px;flex:none}
 .emb img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--rc) 55%,transparent))}
 .emb b{position:absolute;right:-1px;bottom:-2px;font:800 8.5px/1 var(--fh);color:rgba(255,255,255,.6);background:none!important;border:0;padding:0;min-width:0;letter-spacing:.02em;text-shadow:0 0 3px #000,0 0 6px color-mix(in srgb,var(--rc) 70%,transparent);pointer-events:none}@supports (color: oklch(from red l c h)){.emb b{background:oklch(from #050a1c l calc(c * var(--hk,1)) var(--hh,h) / alpha)}}
-.emb.big{width:84px;height:84px}.emb.big b{font-size:12px;right:0;bottom:0}
+.emb.big{width:92px;height:92px}.emb.big b{font-size:12px;right:0;bottom:0}
 .emb.sm{width:24px;height:24px}.emb.sm b{display:none}
 @media(max-width:400px){.me-c .emb{display:none}}
 .ladder2 .rk .emb{width:30px;height:30px}
@@ -503,7 +504,7 @@ iframe[hidden],.pane[hidden]{display:none}
 .hs-xp .note{font-size:12.5px}
 .ladder2{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:14px 0 4px}
 .ladder2 .rk{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border:1px solid rgba(120,150,255,.16);border-radius:7px;opacity:.5}
-.ladder2 .rk .emb b{color:var(--c)}
+.ladder2 .rk small b{color:var(--c);font-weight:800}
 .ladder2 .rk small{font-size:11px;color:var(--dim)}
 .ladder2 .rk.past{opacity:.8}
 .ladder2 .rk.now{opacity:1;border-color:var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 45%,transparent)}

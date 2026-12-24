@@ -7,7 +7,7 @@
   var BASES = {study: 'hunter-system-v1', workout: 'sys-train-v1'};
   var APPS = ['study', 'workout'], VIEWS = ['today', 'study', 'workout', 'friends', 'ach'], NAV = ['today', 'study', 'workout', 'friends'];   /* Achievements opens from the profile */
   var KEY_APP = NS + '-app', KEY_LEGACY = NS + '-legacy-claimed';
-  var VERSION = '2.1', AUTHOR = 'Abdulxayrov Shaxriyor';
+  var VERSION = '2.1', AUTHOR = 'Shaxriyor Abdulxayrov';
   var ISSUES = 'https://github.com/shaxabdul2004-spec/hunter-system/issues';
   var MIN_AGE = 13;
   /* Privacy Policy and Terms (docs/privacy.html, docs/terms.html), in the reader's language */

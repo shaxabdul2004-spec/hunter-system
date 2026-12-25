@@ -11,7 +11,8 @@
     {code:'en', name:'English',  locale:'en-US'},
     {code:'es', name:'Español',  locale:'es-ES'},
     {code:'zh', name:'中文',      locale:'zh-CN'},
-    {code:'hi', name:'हिन्दी',     locale:'hi-IN'}
+    {code:'hi', name:'हिन्दी',     locale:'hi-IN'},
+    {code:'uz', name:'Oʻzbekcha', locale:'uz-Latn-UZ'}
   ];
   var CODES = LANGS.map(function(l){return l.code;});
   var params = new URLSearchParams(location.search);

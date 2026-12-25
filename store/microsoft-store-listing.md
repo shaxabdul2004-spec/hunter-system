@@ -40,7 +40,7 @@ FRIENDS AND THE WORLD
 
 ALSO
 • Works offline.
-• 5 languages: English, Russian, Spanish, Chinese and Hindi.
+• 6 languages: English, Russian, Spanish, Chinese, Hindi and Uzbek.
 • Free. No ads.
 
 Hunter System is not medical advice. Listen to your body: rest when you are sick or injured, and stop if something hurts.
@@ -58,7 +58,7 @@ Gates, a weekly raid boss and a Penalty Zone for missed days
 Avatars, heroes and achievements
 Friends by invite link and a world leaderboard
 Sync across devices with Google or email, or play as a guest
-Works offline, in 5 languages, free with no ads
+Works offline, in 6 languages, free with no ads
 
 ## Search terms (up to 7)
 study planner

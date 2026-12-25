@@ -22,7 +22,7 @@ import unicodedata
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / 'docs'
 DIR = ROOT / 'tools' / 'i18n'
-LANGS = ['en', 'es', 'zh', 'hi']
+LANGS = ['en', 'es', 'zh', 'hi', 'uz']
 CY = re.compile('[А-Яа-яЁё]')
 sys.path.insert(0, str(ROOT / 'tools'))
 from i18n_wrap import tokens  # noqa: E402  (same tokenizer: skips comments and regex literals)

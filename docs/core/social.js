@@ -451,6 +451,9 @@
       case 'fr-why': sendReport(id); break;
       case 'fr-unhide': if (ctx.hide) ctx.hide(null, false); render(); ctx.toast(T('Скрытые игроки снова видны')); break;
       case 'fr-share': share(); break;
+      case 'fr-card': rankCard(); break;
+      case 'fr-cshare': cardShare(); break;
+      case 'fr-csave': cardSave(); break;
       case 'fr-copy': copy(); break;
       case 'fr-add': addFromText(($('#frPaste') || {}).value); break;
       case 'fr-owe-ok': { var s2 = load(u.id); s2.friends.forEach(function(f){ f.owe = false; }); save(u.id, s2); render(); break; }
@@ -556,6 +559,120 @@
     });
   }
 
+  /* ---------- "share my rank": a picture of this player's status, with the invite link beside it ---------- */
+  var CARD_FILE = 'hunter-system-rank.png';
+  function loadPic(src){ return new Promise(function(res){ if (!src){ res(null); return; } var i = new Image(); i.onload = function(){ res(i); }; i.onerror = function(){ res(null); }; i.src = src; }); }
+  function avatarSrc(a){
+    if (!avatarOk(a)) return '';
+    var t = a.charAt(0), n = +a.slice(2);
+    return t === 'p' ? ABASE + 'a' + n + '.webp' : t === 'x' ? ABASE + 'x' + n + '.webp' : t === 'g' ? ABASE + 'g' + n + '.webp' : a;
+  }
+  /* this week's world place, if the player is on the world board; 0 when unknown (offline, hidden, no XP this week, slow) */
+  function placeNow(uid){
+    var w = view.world, mine = stats(uid).wx;
+    if (!A.online || !A.worldPlace || prof().world === false || !mine) return Promise.resolve(0);
+    if (w.k === 'wx' && w.place && Date.now() - w.at < 60000) return Promise.resolve(w.place);
+    var ask = publish(true).then(function(){ return A.worldPlace('wx', weekStart(today()), mine); }).then(function(p){ return +p || 0; }, function(){ return 0; });
+    return Promise.race([ask, new Promise(function(res){ setTimeout(function(){ res(0); }, 4000); })]);
+  }
+  function round(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  /* the largest font size (down to min) at which text fits in maxW */
+  function fit(c, text, weight, size, min, maxW, F){ do { c.font = weight + ' ' + size + 'px ' + F; } while (c.measureText(text).width > maxW && --size > min); return text; }
+  function cut(c, text, maxW){ text = String(text); if (c.measureText(text).width <= maxW) return text; while (text.length > 1 && c.measureText(text + '…').width > maxW) text = text.slice(0, -1); return text + '…'; }
+  function drawCard(uid, place){
+    var H = HS.hunter, h = H.info(uid), R = h.rank, st = stats(uid), p = prof(), u = me(), name = p.name || u.name || '?';
+    var W = 1080, HT = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = HT;
+    var c = cv.getContext('2d'), F = "'Montserrat','Noto Sans Devanagari','Microsoft YaHei','PingFang SC',system-ui,sans-serif";
+    var up = function(s){ try{ return s.toLocaleUpperCase(HS.locale); }catch(e){ return s.toUpperCase(); } };
+    var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('900 40px "Montserrat"'), document.fonts.load('700 40px "Montserrat"')]).catch(function(){}) : Promise.resolve();
+    var av = avatarOk(p.avatar) && /^[pxg]:/.test(p.avatar) ? p.avatar : avatarOk(p.avatarSm) ? p.avatarSm : p.avatar;
+    return fonts.then(function(){ return Promise.all([loadPic(R.img), loadPic(avatarSrc(av)), loadPic(ABASE.replace(/avatars\/$/, '') + 'logo.webp')]); }).then(function(img){
+      var emb = img[0], face = img[1], logo = img[2], g;
+      c.fillStyle = '#040a1e'; c.fillRect(0, 0, W, HT);
+      c.strokeStyle = 'rgba(120,150,255,.06)'; c.lineWidth = 1;
+      for (var x = 0; x <= W; x += 60){ c.beginPath(); c.moveTo(x, 0); c.lineTo(x, HT); c.stroke(); }
+      for (var y = 0; y <= HT; y += 60){ c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+      g = c.createRadialGradient(W / 2, 420, 40, W / 2, 420, 640); g.addColorStop(0, R.c + '55'); g.addColorStop(1, 'rgba(4,10,30,0)'); c.fillStyle = g; c.fillRect(0, 0, W, HT);
+      /* frame with corner brackets */
+      c.strokeStyle = R.c; c.lineWidth = 3; c.shadowColor = R.c; c.shadowBlur = 24; round(c, 40, 40, W - 80, HT - 80, 18); c.stroke();
+      c.lineWidth = 8; [[40, 40, 1, 1], [W - 40, 40, -1, 1], [40, HT - 40, 1, -1], [W - 40, HT - 40, -1, -1]].forEach(function(k){ c.beginPath(); c.moveTo(k[0], k[1] + 70 * k[3]); c.lineTo(k[0], k[1]); c.lineTo(k[0] + 70 * k[2], k[1]); c.stroke(); });
+      c.shadowBlur = 0;
+      /* top line: logo, name of the app, date */
+      if (logo) c.drawImage(logo, 84, 78, 64, 64);
+      c.fillStyle = '#fff'; c.font = '900 38px ' + F; c.textBaseline = 'middle'; c.fillText('HUNTER SYSTEM', logo ? 166 : 84, 112);
+      c.textAlign = 'right'; c.fillStyle = '#8ea3c4'; c.font = '600 24px ' + F;
+      var date = ''; try{ date = new Date().toLocaleDateString(HS.locale, {day: '2-digit', month: '2-digit', year: 'numeric'}); }catch(e){}
+      c.fillText(date, W - 84, 112); c.textAlign = 'center';
+      /* the rank emblem, rank and level */
+      if (emb){ c.shadowColor = R.c; c.shadowBlur = 70; c.drawImage(emb, W / 2 - 190, 200, 380, 380); c.shadowBlur = 0; }
+      c.fillStyle = R.c; c.shadowColor = R.c; c.shadowBlur = 30; fit(c, up(T('Ранг {0}', R.k)), 900, 96, 40, W - 200, F); c.fillText(up(T('Ранг {0}', R.k)), W / 2, 668); c.shadowBlur = 0;
+      c.fillStyle = '#fff'; var lv = up(T('Уровень')) + ' ' + h.level; fit(c, lv, 800, 54, 28, W - 200, F); c.fillText(lv, W / 2, 752);
+      var bx = 160, bw = W - 320, by = 800;
+      round(c, bx, by, bw, 18, 9); c.fillStyle = 'rgba(120,150,255,.16)'; c.fill();
+      if (h.pct > 0){ round(c, bx, by, Math.max(18, bw * Math.min(1, h.pct)), 18, 9); c.fillStyle = R.c; c.shadowColor = R.c; c.shadowBlur = 16; c.fill(); c.shadowBlur = 0; }
+      c.font = '600 24px ' + F; c.fillStyle = '#8ea3c4'; c.textAlign = 'left'; c.fillText(T('Опыт {0} / {1}', HS.num(h.cur), HS.num(h.need)), bx, by + 50);
+      c.textAlign = 'right'; c.fillText(T('до LV {0}', h.level + 1), bx + bw, by + 50);
+      /* the player */
+      var ax = 220, ay = 966, ar = 62;
+      c.save(); c.beginPath(); c.arc(ax, ay, ar + 5, 0, 7); c.fillStyle = R.c; c.shadowColor = R.c; c.shadowBlur = 24; c.fill(); c.restore();
+      c.save(); c.beginPath(); c.arc(ax, ay, ar, 0, 7); c.clip(); c.fillStyle = '#0a1840'; c.fillRect(ax - ar, ay - ar, ar * 2, ar * 2);
+      if (face){ var s = Math.max(ar * 2 / face.width, ar * 2 / face.height); c.drawImage(face, ax - face.width * s / 2, ay - face.height * s / 2, face.width * s, face.height * s); }
+      else { c.fillStyle = '#fff'; c.font = '800 60px ' + F; c.textAlign = 'center'; c.fillText((String(name).trim().charAt(0) || '?').toUpperCase(), ax, ay + 4); }
+      c.restore();
+      c.textAlign = 'left'; c.fillStyle = '#fff'; c.font = '800 54px ' + F; c.fillText(cut(c, name, W - 420), 312, place ? 944 : 966);
+      if (place){ c.fillStyle = R.c; fit(c, T('Место в мире за неделю: {0}', '#' + HS.num(place)), 700, 30, 20, W - 420, F); c.fillText(T('Место в мире за неделю: {0}', '#' + HS.num(place)), 312, 996); }
+      /* four numbers */
+      var nums = [[HS.num(st.tx), T('Всего XP')], [HS.num(st.wx), T('XP за неделю')], [HS.num(st.best), T('лучшая серия')], [HS.num(st.g.t), T('врат пройдено')]];
+      var gx = 80, gw = (W - 160 - 3 * 16) / 4;
+      nums.forEach(function(n, i){
+        var x0 = gx + i * (gw + 16), y0 = 1070;
+        round(c, x0, y0, gw, 132, 12); c.fillStyle = 'rgba(57,194,255,.07)'; c.fill(); c.strokeStyle = R.c + '66'; c.lineWidth = 2; c.stroke();
+        c.textAlign = 'center'; c.fillStyle = '#fff'; fit(c, n[0], 900, 50, 26, gw - 24, F); c.fillText(n[0], x0 + gw / 2, y0 + 56);
+        c.fillStyle = '#8ea3c4'; var lb = up(n[1]); fit(c, lb, 700, 20, 13, gw - 20, F); c.fillText(lb, x0 + gw / 2, y0 + 102);
+      });
+      /* the challenge and where to play */
+      c.textAlign = 'center'; c.fillStyle = '#fff'; var ch = T('Догонишь меня?'); fit(c, ch, 800, 38, 24, W - 200, F); c.fillText(ch, W / 2, 1252);
+      c.fillStyle = R.c; c.font = '700 26px ' + F; c.fillText(siteUrl().replace(/^https?:\/\//, '').replace(/\/(index\.html)?$/, ''), W / 2, 1294);
+      return cv;
+    });
+  }
+  function canShareFiles(){
+    try{ return !!(navigator.canShare && /^https:$/.test(location.protocol) && navigator.canShare({files: [new File([new Blob(['x'], {type: 'image/png'})], CARD_FILE, {type: 'image/png'})]})); }catch(e){ return false; }
+  }
+  function rankCard(){
+    var u = me(); if (!u || view.card === 'busy') return;
+    view.card = 'busy'; ctx.toast(T('Рисую карточку…'));
+    placeNow(u.id).then(function(place){ return drawCard(u.id, place); }).then(function(cv){
+      return new Promise(function(res, rej){ cv.toBlob(function(b){ if (b) res(b); else rej(new Error('blob')); }, 'image/png'); });
+    }).then(function(blob){
+      var box = $('#duel'); view.card = null; if (!box || !me()) return;
+      if (view.cardUrl) URL.revokeObjectURL(view.cardUrl);
+      view.cardBlob = blob; view.cardUrl = URL.createObjectURL(blob);
+      var share = canShareFiles();
+      box.innerHTML = '<div class="sheet-win duel-win"><div class="sh-h"><h2 id="duelTitle">' + T('Мой ранг') + '</h2><button class="x" data-act="fr-close" aria-label="' + esc(T('Закрыть')) + '"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div>' +
+        '<div class="duel"><img class="rcard" src="' + view.cardUrl + '" alt="' + esc(T('Карточка охотника')) + '">' +
+        '<p class="note">' + esc(share ? T('Отправь картинку друзьям. Твоя ссылка-приглашение будет в подписи: кто придёт по ней, получит бонус, и ты тоже.') : T('Скачай картинку и отправь её друзьям. Твоя ссылка-приглашение скопируется: вставь её в подпись.')) + '</p>' +
+        '<div class="msg" id="cardMsg" role="status"></div>' +
+        '<div class="row">' + (share ? '<button class="btn solid grow" data-act="fr-cshare">' + ICO.share + T('Поделиться') + '</button>' : '') +
+        '<button class="btn' + (share ? '' : ' solid') + ' grow" data-act="fr-csave">' + T('Скачать PNG') + '</button></div></div></div>';
+      box.hidden = false;
+    }, function(){ view.card = null; ctx.toast(T('Не получилось нарисовать карточку')); });
+  }
+  function cardText(){ return T('Мой ранг в Hunter System. Догонишь? Моя ссылка:') + ' ' + myLink(); }
+  function cardSay(text, cls){ var m = $('#cardMsg'); if (m){ m.textContent = text; m.className = 'msg' + (cls ? ' ' + cls : ''); } }
+  function cardShare(){
+    if (!view.cardBlob) return;
+    var f = new File([view.cardBlob], CARD_FILE, {type: 'image/png'});
+    navigator.share({files: [f], title: 'Hunter System', text: cardText()}).then(function(){}, function(e){ if (!(e && e.name === 'AbortError')) cardSave(); });
+  }
+  function cardSave(){
+    if (!view.cardUrl) return;
+    var a = document.createElement('a'); a.href = view.cardUrl; a.download = CARD_FILE; document.body.appendChild(a); a.click(); a.remove();
+    var said = function(ok){ cardSay(ok ? T('Картинка сохранена, ссылка скопирована. Вставь ссылку в подпись.') : T('Картинка сохранена.'), 'good'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cardText()).then(function(){ said(true); }, function(){ said(false); });
+    else said(false);
+  }
+
   /* ---------- achievements ---------- */
   function ACH(uid){
     var st = stats(uid), g = st.g, fs = load(uid).friends, inv = fs.filter(function(f){ return f.inv; }).length;
@@ -646,6 +763,7 @@
       '<div class="hs-xp"><div class="barmeta"><span>' + esc(T('Опыт {0} / {1}', HS.num(h.cur), HS.num(h.need))) + '</span><span>' + esc(T('до LV {0}', h.level + 1)) + '</span></div><i class="meter"><i style="width:' + Math.round(h.pct * 100) + '%"></i></i>' +
       '<small class="note">' + esc(T('Всего опыта: {0}. Один уровень на всю Систему: Учёба и Тренировки вместе.', HS.num(h.xp))) + (h.next ? ' ' + esc(T('Ранг {0} — с уровня {1}.', h.next.k, h.next.min)) : '') + '</small></div></div>' +
       '<div class="ladder2">' + ladder + '</div>' +
+      '<div class="row hs-share"><button class="btn solid grow" data-act="fr-card">' + ICO.share + T('Поделиться рангом') + '</button></div>' +
       '<div class="exhead"><span class="lb">' + (wideMap() ? T('Активность · полгода') : T('Активность · 12 недель')) + '</span></div>' + activity(uid) +
       '</div></section>';
   }

@@ -1948,3 +1948,14 @@ xqc2da|Enviando…
 6j46r6|Gracias. Revisaremos a este jugador. Está oculto.
 8b809p|No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.
 1pwwpm3|Creado por {0}.
+1moryqj|¿Me alcanzas?
+z8lp9i|Mi rango
+13ae1om|Tarjeta de cazador
+1k9luxb|Envía la imagen a tus amigos. Tu enlace de invitación irá en el texto: quien se una con él recibe un bonus, y tú también.
+vimfuk|Descarga la imagen y envíala a tus amigos. Tu enlace de invitación se copiará: pégalo en el texto.
+nv9ya6|Compartir
+122sxqz|Mi rango en Hunter System. ¿Me alcanzas? Mi enlace:
+46bbw3|Imagen guardada, enlace copiado. Pega el enlace en el texto.
+seg54x|Imagen guardada.
+10w6p1k|Compartir mi rango
+njiep5|Puesto mundial esta semana: {0}

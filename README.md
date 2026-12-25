@@ -16,7 +16,7 @@ A self-improvement app that works like the "System" of a game: you get daily que
 
 ## Languages
 
-Русский, English, Español, 中文 (Chinese) and हिन्दी (Hindi). The app picks your browser's language the first time (English if your language isn't one of these). Change it any time with 🌐 on the sign-in screen or in **Settings → Language**.
+Русский, English, Español, 中文 (Chinese), हिन्दी (Hindi) and Oʻzbekcha (Uzbek). The app picks your browser's language the first time (English if your language isn't one of these). Change it any time with 🌐 on the sign-in screen or in **Settings → Language**.
 
 The ready-made flashcard decks are in Russian (see below). In the other languages they start hidden; show them in Cards → **Create or hide**.
 
@@ -36,7 +36,7 @@ The ready-made flashcard decks are in Russian (see below). In the other language
 
 Each account has its own progress, profile and plan. Several people can use the same device.
 
-You must be **13 or older** to use Hunter System (in the EU and UK, under 16 only with a parent's permission). The sign-in screen links the [Terms of Use](docs/terms.html) and the [Privacy Policy](docs/privacy.html), in all five languages; the profile remembers when they were accepted.
+You must be **13 or older** to use Hunter System (in the EU and UK, under 16 only with a parent's permission). The sign-in screen links the [Terms of Use](docs/terms.html) and the [Privacy Policy](docs/privacy.html), in all six languages; the profile remembers when they were accepted.
 
 **Forgot your password?** The sign-in form has a **Forgot password?** link. With online accounts it sends a reset email. An account kept only on this device can't be recovered, because there is no server to send the email, and the link says so.
 
@@ -131,6 +131,8 @@ How it works: the heroes are listed in `docs/core/theme.js`. The styles write th
 ## Achievements and status
 
 Tap your name or your level (in the profile card, or the LV chip on a phone), or **Status and achievements** in Settings. This page starts with your **hunter status**: one level and rank for the whole System, the rank ladder (each rank has its own emblem: E bronze, D silver, C gold, B amethyst, A sapphire, S legend, N crimson; 512 px pictures, with the rank letter written beside the emblem, never on it), and **one activity map** of the last 12 weeks, or half a year on a laptop so it fills the card (Study and Workouts together; a gold frame marks a day you hit your target).
+
+**Share my rank** draws a picture of your status (1080×1350 PNG): rank emblem and colour, level, name and avatar, total and weekly XP, best streak, gates cleared, and your place on this week's world board when you are on it. On a phone it opens the share sheet (Telegram, Instagram and so on) with your invite link in the caption, so friends who join through it give you both the invite bonus. On a computer it downloads the picture and copies the invite text.
 
 Below it are your achievements: 20 of them (gates, daily targets, streaks, XP, friends, emblems), each with its progress. It also shows how many gates you cleared of each rank, plus red gates, and the gate emblems you have earned. Tap an earned emblem to make it your avatar. When you earn something new, a short message says so.
 
@@ -366,11 +368,11 @@ The tests open every page in a real browser (Chromium, phone-sized) and fail on 
 - **One menu style:** four sections in one bar at the bottom of the phone (Achievements opens from the profile), four tabs at the top of each part (Study opens on Tasks, Penalty appears only when needed); the sign-in screen offers only ways in that work; an empty Cards tab offers to create the first deck.
 - **Settings:** a new name and the sound setting reach both parts.
 - **Avatars and friends:** choosing an emblem picture or a photo (all 28 avatar pictures load), an invite link from one player to another, the leaderboard, the duel, the +10% bonus on a finished day (and taking it back), buying an exclusive emblem with mana (and being refused without enough), the achievements page with gates counted by rank and gate emblems earned by clearing gates, removing a friend, and the same with online accounts (against a stand-in for Firebase).
-- **Languages:** switching language, following the browser's language, and no Russian left in any tab in English, Spanish, Chinese and Hindi. Every phrase must have every translation.
+- **Languages:** switching language, following the browser's language, and no Russian left in any tab in English, Spanish, Chinese, Hindi and Uzbek. Every phrase must have every translation.
 - **The two parts:** every tab, a custom plan, past days and old saves keeping their plan, decks (create, edit, hide, delete), and switching the focus timer while it runs.
 - **Phones and files:** nothing scrolls sideways on a 360 px phone (also in Spanish and Hindi), and the phone-install and offline files are complete.
 - **Changing the language** keeps everything typed so far (sign-in form, questions, open Settings).
-- **Before launch:** the age, Terms and Privacy links on the sign-in screen (and both pages in every language), Forgot password on this device and online, the feedback button, the safety notes, skipping a penalty when sick in both parts, the live **Time left** chip, guests not counting as invites, a confirmed email counting once, the checked numbers on the friend card, and days and friend weeks in the UTC+14 and UTC−11 time zones.
+- **Before launch:** the age, Terms and Privacy links on the sign-in screen (and both pages in every language), Forgot password on this device and online, the feedback button, the safety notes, skipping a penalty when sick in both parts, the live **Time left** chip, guests not counting as invites, a confirmed email counting once, the checked numbers on the friend card, the Share my rank picture, and days and friend weeks in the UTC+14 and UTC−11 time zones.
 
 GitHub Actions runs them on every push.
 

@@ -1256,6 +1256,47 @@ def test_language_choice(browser):
     assert errors == []
 
 
+def test_rank_card_can_be_shared(browser):
+    """Hunter Status draws a picture of the rank (with this week's world place) to send to friends."""
+    server = {}
+    page, errors = online_window(browser, server)       # same origin, so the canvas can be saved; a fake server
+    page.add_init_script("""window.__texts = []; const ft = CanvasRenderingContext2D.prototype.fillText;
+        CanvasRenderingContext2D.prototype.fillText = function(t){ window.__texts.push(String(t)); return ft.apply(this, arguments); };""")
+    page.goto("http://hunter.test/index.html?lang=en")
+    page.wait_for_selector("#authCard")
+    as_guest(page, name="Card Hunter")
+    me = uid(page)
+    page.wait_for_timeout(500)
+    wk = server[f"cards/{me}"]["wk"]
+    for i in range(2):                                   # two players with more XP this week: this player is #3
+        c = {"v": 1, "id": f"p{i}", "n": f"P{i}", "a": "p:1", "wk": wk, "wx": 900 - i, "wt": 3, "st": 4, "tx": 9000, "at": 1, "inv": ""}
+        server[f"cards/p{i}"] = {"json": json.dumps(c), "at": 1, "ts": 1, "wx": 900 - i, "wt": 3, "st": 4, "tx": 9000, "vf": True, "wk": wk, "pub": True}
+    today = page.evaluate("() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }")
+    page.evaluate("([k, t]) => localStorage.setItem(k, JSON.stringify({xp: 5200, xpLog: {[t]: 500}, updatedAt: Date.now() + 60000}))", [f"hunter-system-v1:{me}", today])
+    page.reload(); page.wait_for_timeout(1500)
+    open_ach(page)
+    page.locator("#ach [data-act='fr-card']").click()
+    img = page.wait_for_selector("#duel .rcard", timeout=15000)
+    assert page.evaluate("i => i.complete && i.naturalWidth === 1080 && i.naturalHeight === 1350", img)
+    texts = page.evaluate("() => window.__texts")
+    for t in ("HUNTER SYSTEM", "RANK D", "LEVEL 14", "Card Hunter", "World place this week: #3", "Can you catch me?", "hunter.test"):
+        assert t in texts, (t, texts)
+    # the frame really has the rank colour (rank D is green)
+    px = page.evaluate("""async () => {
+        const b = await createImageBitmap(await (await fetch(document.querySelector('#duel .rcard').src)).blob());
+        const c = new OffscreenCanvas(b.width, b.height).getContext('2d'); c.drawImage(b, 0, 0);
+        return Array.from(c.getImageData(41, 600, 1, 1).data); }""")
+    assert px[1] > 100 and px[1] > px[0] + 60 and px[1] > px[2], px
+    # on a computer the picture is downloaded (phones get the share sheet with the invite link)
+    with page.expect_download() as d:
+        page.locator("[data-act='fr-csave']").click()
+    assert d.value.suggested_filename == "hunter-system-rank.png"
+    page.wait_for_function("() => /Picture saved/.test(document.querySelector('#cardMsg').textContent)")
+    page.keyboard.press("Escape")
+    assert page.locator("#duel").is_hidden()
+    assert errors == []
+
+
 def test_changing_language_keeps_what_was_entered(browser):
     """Switching the language reloads the page: nothing typed or chosen may be lost."""
     page, errors = open_page(browser, "index.html")
@@ -1304,10 +1345,13 @@ def test_language_follows_the_browser(browser):
     assert page.evaluate("() => document.documentElement.lang") == "hi"
     page, errors2 = open_page(browser, "index.html", locale="de-DE")   # not offered: English, not Russian
     assert page.evaluate("() => document.documentElement.lang") == "en"
-    assert errors == [] and errors2 == []
+    page, errors3 = open_page(browser, "index.html", locale="uz-UZ")   # Uzbek, in Latin letters
+    assert page.evaluate("() => document.documentElement.lang") == "uz"
+    assert "Oʻzbekcha" in page.locator("#langSel").inner_text()
+    assert errors == [] and errors2 == [] and errors3 == []
 
 
-@pytest.mark.parametrize("lang", ["en", "es", "zh", "hi"])
+@pytest.mark.parametrize("lang", ["en", "es", "zh", "hi", "uz"])
 def test_apps_show_no_russian(browser, lang):
     """Every tab of both parts is fully translated (the ready-made Russian card decks are content, not UI)."""
     left = []
@@ -2035,14 +2079,14 @@ def test_sign_in_shows_age_terms_privacy_and_forgot_password(browser):
     hrefs = [a.get_attribute("href") for a in note.locator("a").all()]
     assert any(h.startswith("terms.html") for h in hrefs) and any(h.startswith("privacy.html") for h in hrefs)
     assert any(h.startswith("https://github.com/shaxabdul2004-spec/hunter-system/issues/new") for h in hrefs)
-    # the pages exist in all five languages and open in the chosen one
+    # the pages exist in all six languages and open in the chosen one
     for name in ("privacy", "terms"):
         doc = (DOCS / f"{name}.html").read_text(encoding="utf-8")
-        assert all(f'data-l="{l}"' in doc for l in ("ru", "en", "es", "zh", "hi")) and "13" in doc
-        assert doc.count("mailto:huntersystem.support@gmail.com") >= 5          # a contact email in every language
+        assert all(f'data-l="{l}"' in doc for l in ("ru", "en", "es", "zh", "hi", "uz")) and "13" in doc
+        assert doc.count("mailto:huntersystem.support@gmail.com") >= 6          # a contact email in every language
     # the page app stores link to: how to delete an account, also without signing in
     gone = (DOCS / "delete-account.html").read_text(encoding="utf-8")
-    assert all(f'data-l="{l}"' in gone for l in ("ru", "en", "es", "zh", "hi")) and gone.count("mailto:huntersystem.support@gmail.com") == 5
+    assert all(f'data-l="{l}"' in gone for l in ("ru", "en", "es", "zh", "hi", "uz")) and gone.count("mailto:huntersystem.support@gmail.com") == 6
     assert "{mail}" not in gone and "{pp}" not in gone
     legal, legal_errors = open_page(browser, "terms.html", query="?lang=en")
     shown = legal.locator("article:visible")

@@ -1,0 +1,1822 @@
+7m6pfy|Davom etish orqali siz {0} yosh yoki undan kattaligingizni tasdiqlaysiz hamda {1} va {2}ni qabul qilasiz.
+1hl51jj|Foydalanish shartlari
+1p0nze|Maxfiylik siyosati
+1j5cojr|Muammo haqida xabar berish
+1749mh1|Muammo: 
+b9bp7k|Pochta manzilini tekshiring.
+egl6le|Parol kamida 6 belgidan iborat boʻlishi kerak.
+15zc123|Bu pochta allaqachon roʻyxatdan oʻtgan. «Kirish» boʻlimida kiring.
+7hf2aq|Bunday pochtali akkaunt topilmadi.
+ap76mn|Pochta yoki parol notoʻgʻri.
+7yzduz|Parollar mos kelmadi.
+skhio8|Kirish bekor qilindi.
+1ocrfdi|Server bilan aloqa yoʻq. Internetni tekshiring.
+kgx8p7|Urinishlar juda koʻp. Biroz kuting.
+18it81n|Bu kirish usuli hali Firebaseʼda yoqilmagan.
+145aab1|Sayt manzili Firebaseʼga qoʻshilmagan (Authorized domains).
+4fnrdq|Bu brauzer parolni xavfsiz saqlay olmaydi. Mehmon sifatida kiring.
+3w40ok|Oʻchirish uchun akkauntga qaytadan kiring va yana urinib koʻring.
+5i5w56|Boʻlmadi. Yana urinib koʻring.
+rgj735|Mehmon
+hd647z|Pochta
+18nep1q|Til
+13lysw9|Yuklash
+1dcw4cp|Orqaga
+grikvd|Roʻyxatdan oʻtish
+3mo60q|Kirish
+xths0s|Ism yoki taxallus
+1l0wi4n|Parol
+1awddtg|Parolni takrorlang
+1tq5jtz|Akkaunt yaratish
+1h4dl4y|Kirish
+w9rt0u|Parolni unutdingizmi?
+ab92wg|Parol Firebaseʼda (Google) saqlanadi, biz uni koʻrmaymiz.
+1fuscs8|Akkaunt shu qurilmada saqlanadi. Parol faqat himoyalangan xesh koʻrinishida saqlanadi.
+nfmnk8|Tizimga kirish
+rhegco|Kirish usulini tanlang. Maqsad, reja va natijalar akkauntga bogʻlanadi.
+o4be9s|{0} orqali kirish
+s3db11|onlayn
+1gumlq7|Pochta va parol
+e3h4o4|yoki
+b5x8vx|Mehmon sifatida davom etish
+6tqdn6|Akkaunt bilan natijalaringiz onlayn saqlanadi va barcha qurilmalarda ochiladi.
+8x3acn|Akkaunt va natijalar shu qurilmada saqlanadi. Nusxasini Sozlamalarda saqlab qoʻyish mumkin.
+1bj487b|{0} sizni Hunter Systemʼga taklif qilmoqda. Roʻyxatdan oʻting: siz bellasha olasiz va ikkalangiz ham kunlik maqsadlar uchun +10% tajriba olasiz.
+1gsq7zl|Kundalik kvestlar
+yr0s4c|Har kun uchun mashgʻulot va oʻqish rejasi
+1t0h2u6|E dan N gacha unvonlar
+1elv65c|Har bir ish uchun tajriba, darajalar va mukofotlar
+1vf2642|Natijalaringizni doʻstlar bilan solishtiring
+k7jy5r|Haftalik jadval va yakkama-yakka solishtirish
+314nxc|Oʻyinchining uygʻonishi
+7ko8cw|Oʻqish va mashgʻulotlar oʻyindagidek: kvestlar, tajriba, unvonlar
+ga476d|Bildirishnoma
+1ou7p8y|Shu qurilmadagi natijalaringiz («{0}») akkauntga kirganingizda yoki uni yaratganingizda akkauntingizga oʻtadi.
+aqo01c|Shu qurilmadagi akkauntni tiklab boʻlmaydi: bu yerda xat yuboradigan server yoʻq. Agar natijalar nusxasini yuklab olgan boʻlsangiz, yangi akkaunt yarating va uni Sozlamalarda yuklang.
+153623a|Yuqoriga pochtangizni yozing, biz yangi parol uchun havola yuboramiz.
+1g2n3gc|Tekshirilmoqda…
+100k53h|Agar bunday akkaunt boʻlsa, {0} manziliga yangi parol uchun havola bilan xat keladi.
+6v23ja|Biz xat yubordik: doʻstlarni taklif qilish hisoblanishi uchun pochtangizni tasdiqlang.
+nqfi6a|Shu qurilmadagi natijalar onlayn akkauntga oʻtkazildi.
+wdf2sb|{0} endi doʻstlaringiz orasida. Doʻstlar bonusi: +{1}%
+12j9506|{0} endi doʻstlaringiz orasida
+h7dkd2|Bugun
+x4owtv|Oʻqish
+f2jt1r|Mashgʻulotlar
+qpeywe|Doʻstlar
+1rhz5dh|Yutuqlar
+wd8tq0|Siz mehmon sifatida oʻynayapsiz: natijalar faqat shu brauzerda saqlanadi. Ularni yoʻqotmaslik uchun pochtani bogʻlang yoki nusxasini yuklab oling.
+py1spd|Natijalar faqat shu qurilmada saqlanadi. Brauzer tozalansa yoʻqolmasligi uchun nusxasini yuklab oling.
+1pdo1b4|Nusxasini yuklab olish
+1q3h3mh|Pochtani bogʻlash
+ag4g8k|Keyinroq
+95i6t7|Oʻqishni ochish
+xvtsuk|Mashgʻulotlarni ochish
+1b7lni5|Yuklanmoqda…
+1cieccc|Bugun uchun oʻqish bloklari yoʻq.
+wy86v9|dam olish kuni
+14sps7b|Bugun dam olish kuni: siz dam olayotganingizda mushaklar oʻsadi. Seriya uzilmaydi. Keyingi mashgʻulot: {0}.
+bznu4a|Raqam butun kun uchun meʼyor. Bajarganingizda belgilang.
+pja7un|Kun kvesti bajarildi. Mukofot olindi.
+zprrro|Mukofotni olish
+143rsdc|Bugun uchun mashqlar yoʻq. Ularni Mashgʻulotlarda qoʻshing.
+ws4a1e|Oʻtkazib yuborilgan kun uchun jarima topshirigʻi bor. Bugungi topshiriqlar ochiq, jarimani esa qulay paytda bajarish mumkin.
+1s6p0xe|Oʻqish jarimasini bajarish
+vi749h|Mashgʻulot jarimasini bajarish
+qz1ueb|Jarimani bajarish
+1jo1brz|{1} tadan {0} tasi bajarildi. Shu yerda belgilang yoki kerakli boʻlimni oching, u yerda taymer va tafsilotlar bor.
+tkb1xw|Kun topshiriqlari shu yerda paydo boʻladi.
+inzqsa|LV {0} · unvon {1} · {2} mana
+ggme1r|maqsad bajarildi
+1j7k8fo|maqsad kutmoqda
+1nzvm62|Haftalik maqsadlar
+lt6w6z|Doʻstlar bonusi
+1vhslek|Seriya
+1qy024c|Mana
+1me3xvn|Yangi unvon: {0}! Daraja {1}
+tscyvi|Daraja oshdi: LV {0}
+iye8ol|Yangi darvoza emblemasi: {0}
+e00zbr|Yutuq qoʻlga kiritildi: {0}
+1ycaxl9|(va yana {0})
+1uuy5ps|Avval Mashgʻulotlarni bir marta oching.
+l9yjn3|Kuch
+170jk3z|Ketma-ket koʻproq otjimaniya va tortilish
+dxro1y|Ozish va relyef
+1bbx6nz|Har kuni koʻproq harakat
+a7s3x8|Chidamlilik
+1otv0xv|Uzoqroq yugurish, kamroq charchash
+1nhmdj6|Oʻqish va imtihonlar
+1rz7hfn|Fanlar boʻyicha diqqat bloklari
+23x9g|Chet tili
+sgtxk1|Har kuni ozgina
+10rdqxq|Intizom va kun tartibi
+v7jn78|Kitob oʻqish, choʻzilish, odatlar
+f2hlo4|Kamroq
+ee8hai|Koʻproq
+3aecjc|Sizni qanday chaqiraylik?
+117ce2y|Ism yoki taxallusni ovchi profilida koʻrasiz.
+p23tsj|Masalan: Shadow
+xefzhk|Avatar (ixtiyoriy)
+1niflxh|Sizning qahramoningiz
+j7iyjd|Hozirgi jismoniy holatingiz
+1y26w7m|Toʻgʻri texnika bilan bir yondashuvda qancha qila olasiz. Bilmasangiz, darajani tanlang, raqamlar oʻzi qoʻyiladi.
+10pul2h|Boshlovchi
+ulfk63|Oʻrta
+1wsz6f4|Ilgʻor
+nt5cs3|Otjimaniya
+1h4s6p7|ketma-ket maksimum
+1clt4gs|Turnikda tortilish
+1m266c1|Turnik yoʻq
+1h29q9u|Oʻtirib-turish
+1s4lz7u|Planka
+fg20ah|soniya
+15tv08o|Sizning maqsadingiz
+1ck8fhk|Uchtagacha yoʻnalish tanlang.
+h4n0jt|Maqsad oʻz soʻzlaringiz bilan (ixtiyoriy)
+12xeyb3|Masalan: yozgacha 15 marta tortilish va sessiyani topshirish
+16pif6y|Maqsad haqida batafsil
+13ov0zy|Raqamlar oʻzi qoʻyildi. Boshqasini xohlasangiz, tuzating.
+dislze|Ketma-ket qila olishni xohlayman
+met4si|hozir {0}
+1nbbqpr|Maqsad: otjimaniya
+e5n1aw|Maqsad: tortilish
+pjn6dy|Maqsad: oʻtirib-turish
+1cgody6|Planka, soniya
+fv5ll2|Maqsad: planka
+c0uvlx|Haftasiga mashgʻulotlar
+1qykwp6|{0} kun
+zg62wf|Qolgan kunlar dam olish: tiklanayotganingizda mushaklar oʻsadi. Sizning darajangiz uchun {0} tavsiya qilamiz.
+klp5kx|Kuniga oʻqish
+177y8s4|{0} soat
+ihm44b|Fanlarni vergul bilan yozing
+1drzvys|Masalan: Matematika, Fizika, Tarix
+11kyj0k|Qaysi tilni oʻrganyapsiz?
+ataq6q|Masalan: ingliz tili
+1xyylpn|Qaysi muddatgacha?
+19d7qgs|Reja asta-sekin oshib boradi va shu sanaga kelib maqsadga yetadi.
+1chqk77|1 oy
+8qydxf|3 oy
+sv964x|6 oy
+12mcahb|1 yil
+1kszkul|Oʻz sanam
+b060nm|Muddat: {0} · {1} {2}
+10sw33q|hafta
+162oja7|hafta
+10iwher|hafta
+1wy0pvc|Rejangiz tayyor
+1e9ii7p|Har hafta yuklama asta-sekin oshadi. Rejani istalgan vaqtda oʻzgartirish mumkin.
+j905dr|{0} {1}, har biri {2}
+11gq29t|yondashuv
+1h9l63n|yondashuv
+qeluj1|yondashuv
+notq9|{0} son
+akczbi|Yondashuvlar: {0}
+ew8teb|son
+1ky8i83|dam
+1d9swwl|mashq
+1n7fn4l|Dam olish va sayr
+z4wnhs|«{0}»: muddatgacha {1} maqsadi juda keskin. Reja xavfsiz oʻsadi, kuniga {2} gacha. Koʻproq xohlasangiz, muddatni uzaytiring.
+zdbyqe|Mashgʻulot kunlari
+cauu36|Bir mashgʻulot kunida jami qancha: hozir → muddatgacha
+bluevs|Bu bir martalik emas, butun kun uchun jami: uni yondashuvlarga boʻling, oralarida 1–2 daqiqa dam oling.
+17mi8x5|Bu tibbiy maslahat emas. Kasallik yoki jarohatingiz boʻlsa, avval shifokor bilan maslahatlashing. Ogʻriq yoki bosh aylanishini sezsangiz, darhol toʻxtang.
+1e7xl4u|Kunlar boʻyicha oʻqish bloklari (har biri 30 daqiqa)
+1f3ht9w|Du–Ju: tanlaganingizdek kuniga {0} soat. Shanba yengilroq (taxminan 60%), yakshanba esa charchab qolmaslik uchun dam olish va sayr. Istalgan kunning bloklarini «Rejani oʻzgartirish»da almashtirish mumkin.
+110xdga|Muddat: {0} · haftalar: {1}
+1d0cpfv|Bekor qilish
+111ms5h|Kvest · {1} qadamdan {0}-qadam
+1g85lvz|Rejani saqlash
+w0hhlf|Yoʻlni boshlash
+1s86pj9|Keyingi
+1b4v2n1|Ism yoki taxallusni yozing.
+1pysqju|Kamida bitta maqsad tanlang.
+1h37a9e|Kelajakdagi sanani tanlang.
+1yx9ajd|Xush kelibsiz, {0}! Bugungi reja tayyor.
+zjz5si|Reja bugundan boshlab yangilandi.
+1063gmc|Avatar yangilandi
+1jw2ifi|Qahramon
+1k69vm5|Interfeys rangi qahramonga moslashadi.
+1flgmox|Qahramon tanlandi: {0}
+14mi62b|Muddat: {0} · {1} {2} qoldi
+lkuklv|kun
+vsqnzj|kun
+gh11ik|kun
+zvk765|{0} muddati oʻtdi. Yangi maqsad qoʻying.
+hm0lkx|30 daq
+ez1von|Profil
+1g17ga4|Holat va yutuqlar
+fmkgm2|Ismsiz
+hjhxwq|shu qurilmada
+1lttevi|Mehmon natijalari faqat shu brauzerda saqlanadi. Ularni yoʻqotmaslik uchun pochtani bogʻlang.
+pf7fi8|Natijalarni yoʻqotmaslik uchun pochtani bogʻlang
+1j2mkxg|Parol (kamida 6 belgi)
+c1295k|Bogʻlash
+11qrlcd|Avatar
+4njbq2|Saqlash
+1dk0uc4|Maqsad va reja
+bbhplb|Maqsad va rejani oʻzgartirish
+itt2gv|Testni qaytadan topshirish
+ysslmc|Yangi reja bugundan boshlanadi. Oʻtgan kunlar va tajriba saqlanib qoladi.
+131touq|Jahon reytingi
+1vypohq|Meni jahon reytingida koʻrsatish
+1v5q20z|Barcha oʻyinchilar ismingiz, avataringiz va tajribangizni koʻradi. Oʻzingizni yashirish uchun oʻchiring.
+etm0zp|Ovoz
+99ssi|Ovoz effektlari
+1heakwo|Musiqa
+1pf3rxw|Standart taymer
+1d06rb4|Kuniga yangi kartochkalar
+1if3l47|Maʼlumotlar
+u3ve4g|Nusxani yuklash
+66vqf|Natijalarni tiklash
+18dtf7s|Tiklash ikkala boʻlimdagi tajriba va tarixni nolga tushiradi. Profil, maqsad va reja saqlanib qoladi.
+fvnk2d|Akkaunt
+c80x6j|Chiqish
+n5y7ih|Akkauntni oʻchirish
+1g5apa7|Mehmon: chiqqaningizdan keyin bu akkauntga qaytib boʻlmaydi. Avval profilda pochtani bogʻlang.
+xtfh8v|Ilova haqida
+1pwwpm3|Muallif: {0}.
+qu73h8|Telefonda saytni oching va «Bosh ekranga qoʻshish»ni tanlang: ilova butun ekranda ochiladi va internetsiz ishlaydi.
+1y9umvl|Maxfiylik siyosati
+pw84kc|Saqlandi
+xrz4xo|Fayl yuklanmalarga saqlandi.
+1tq6z3t|Bu Hunter System fayli emas.
+118rj9k|Nusxa yuklandi.
+shbye8|Natijalar tiklandi.
+1xd6il7|Akkaunt oʻchirildi.
+1g3xp8u|{0} orqali kirish saytga onlayn akkauntlar ulanganda paydo boʻladi. Hozircha pochta orqali yoki mehmon sifatida kiring: hammasi shu qurilmada saqlanadi.
+9uywhs|Kirish oynasi ochilmoqda…
+11rrvu0|Uchtagacha maqsad tanlash mumkin.
+vc3ia6|Pochta bogʻlandi. Endi u orqali kirish mumkin.
+2tvt72|Tiklash uchun yana bir marta bosing
+wh90g3|Chiqish uchun yana bir marta bosing
+1ryc7rs|Yana bir marta bosing: butunlay oʻchirish
+1xhxj3h|Rasmni ochib boʻlmadi. JPG yoki PNG formatidagi rasmni tanlang.
+1g11w9r|Doʻkon birinchi savollardan keyin ochiladi.
+nbl0cg|Sotib olindi: {0}
+16romhl|Hunter Systemʼning yangi versiyasi chiqdi.
+prk9zr|Yangilash
+15tfj72|Soya toji
+s92uxq|Muz qilich
+1pgjndu|Oltin sher
+vkegox|Qora ajdar
+s48vvi|Momaqaldiroq burguti
+4wlu9r|Qonli oy
+bjk7oa|Zumrad ilon
+zdvqie|Yulduzli feniks
+1bb9245|{0} unvonli darvoza
+1tty15z|Qizil darvoza
+1etcvlb|Darvozalar hukmdori
+9zpkpj|Istalgan darvozadan oʻting
+16luv3y|{0} yoki undan yuqori unvonli darvozadan oʻting
+mugjns|Mashgʻulotlarda qizil darvozadan oʻting
+102vwuv|{0} ta darvozadan oʻting
+gcnpwx|{0}: {1} managa sotib olish
+ltwfmq|Eksklyuziv
+xpk5hk|Mana: {0}
+5zy89x|Mana — Tizimning umumiy valyutasi. Uni Mashgʻulot topshiriqlari, oʻqish (har {0} XP uchun +1) va havolangiz orqali kelgan doʻstlar (+{1}) beradi.
+1m4a4nd|{0} emblemasi
+1ku52y2|Darvoza emblemalari
+o04t60|Ismning birinchi harfi
+vzqaoz|Oʻz rasmim
+xssm83|Rasm
+gti2ij|Mana yetmaydi: {0} kerak, sizda {1}.
+mjzax|«{0}» {1} managa. Sotib olish uchun yana bir marta bosing.
+8m9vu|Haftalik tajriba
+16b3gq8|Haftalik XP
+vq65i|Haftalik maqsadlar
+1rxbh1r|Maqsadlar
+ql2wil|Kunlar seriyasi
+1qxix56|Butun vaqtdagi tajriba
+pymhry|Jami XP
+1mihcip|bugun yangilangan
+ggpawq|kecha yangilangan
+18g1ksj|{0} {1} oldin yangilangan
+7w0wcv|{0} k {1} s
+7qyl3e|siz
+1mcxbz9|maqsadlar: {0}
+4w787b|Reyting
+15lkapd|Butun dunyo
+1sko7os|Natijalarni solishtiring
+1t67wjd|Tugashiga {0}
+ri0d2y|Saralash
+9scvtl|Hozircha bu yerda faqat sizsiz. Doʻstlarni taklif qiling: kim hafta davomida koʻproq tajriba toʻplasa, oʻsha gʻolib.
+1j4hi0g|Yakkama-yakka solishtirish uchun doʻstingizni bosing.
+pnj9e6|Doʻstingizning raqamlari u yangi havola yuborganda yangilanadi.
+iesqg0|Havolangizni yuboring: {0}. Shunda siz ularning jadvalida ham paydo boʻlasiz.
+dm09qt|Havolani yuborish
+1e0jmys|Tayyor
+shm2ln|Doʻstlarni taklif qiling
+1nlroeh|bonus +{0}%
+32ayx1|bajarilgan kunlik maqsad uchun tajribaga
+16y2g7o|Havolangiz orqali kelganlar: {0}. Maksimum +{1}%.
+2shfj4|Havolangiz orqali roʻyxatdan oʻtgan har bir doʻst Oʻqish va Mashgʻulotlardagi har bir bajarilgan kunlik maqsad uchun +{0}% tajriba beradi. Doʻstingiz ham +{0}% oladi.
+11s77h7|Taklif qilish
+bphsuw|Nusxa olish
+1cpxtgo|Sizning havolangiz
+ta0okw|Doʻst qoʻshish
+zsuoa1|Doʻstingiz havolasini qoʻying
+ceuyrm|Qoʻshish
+13vnqi5|Onlayn: doʻstlarning raqamlari oʻzi yangilanadi.
+lpj4pz|Akkauntlar shu qurilmada saqlanadi, shuning uchun doʻstingizning raqamlari u havolasini qayta yuborganda yangilanadi. Onlayn akkauntlarda jadval oʻzi yangilanadi.
+kesjk7|Siz oldindasiz
+10n5fsg|{0} oldinda
+1fu613w|Durang
+1r1qldk|Duel
+9wpu9j|Yopish
+vugk6v|sizning taklifingiz bilan
+tm1pv|siz bu yerga doʻstingiz taklifi bilan keldingiz
+xxaicl|Havolamni yuborish
+y6ktkc|Doʻstlardan oʻchirish
+1m4us28|Hunter Systemʼda bellashamizmi? Kim hafta davomida koʻproq tajriba toʻplaydi. Mening havolam:
+b0ndnm|Havoladan nusxa olindi. Uni doʻstingizga yuboring.
+105tu1m|Yuqoridagi maydondan havolani nusxalang.
+2oe0jv|Bu Hunter System havolasi emas.
+8ztn1k|Bu sizning oʻz havolangiz.
+md4m72|{0} raqamlari yangilandi
+1x47els|Oʻyinchi yashirildi
+1pqjyh4|Yashirilgan oʻyinchilar yana koʻrinadi
+16jm05p|Doʻst oʻchirildi
+msh097|Oʻchirish uchun yana bir marta bosing
+nfs7fv|Butun vaqt
+91spmc|Jahon reytingi onlayn akkauntlar bilan ishlaydi: bu yerda Hunter Systemʼning barcha oʻyinchilari bellashadi. Hozir akkauntlar faqat shu qurilmada saqlanadi.
+nrb2fu|Siz oʻzingizni jahon reytingidan yashirgansiz. Sozlamalarda yoqish mumkin.
+1pc4wag|Reyting yuklanmoqda…
+1yxj5a5|Reyting hozir mavjud emas. Keyinroq urinib koʻring.
+10c116o|Hozircha hech kim yoʻq. Birinchi boʻling!
+1m2hwi2|Butun dunyodan top-{0} oʻyinchi. Har daqiqada yangilanadi. Oʻzingizni Sozlamalarda yashirishingiz mumkin.
+1duyywy|Oʻyinchini yashirish yoki shikoyat qilish uchun ustiga bosing.
+1s2w20m|Yashirilgan oʻyinchilar: {0}.
+wyez41|Yana koʻrsatish
+cjxud2|Haqoratli ism
+8wfhuw|Haqoratli rasm
+7hfu23|Nohalol tajriba
+pa65hm|Boshqa
+k3iln0|Bu oʻyinchida nima muammo bor?
+1eb51s1|Shikoyatni koʻrib chiqamiz. Bu oʻyinchi reytingingizdan ham yoʻqoladi.
+1ex6uza|Oʻyinchini yashirish
+12zau8v|Shikoyat qilish
+1lu2uwy|Yashirilgan oʻyinchi jahon reytingingizdan yoʻqoladi. Uni reyting ostidan qaytarish mumkin.
+oimyj0|Oʻyinchi
+xqc2da|Yuborilmoqda…
+17bpcoj|Siz bu oʻyinchi ustidan allaqachon shikoyat qilgansiz. U yashirildi.
+6j46r6|Rahmat. Bu oʻyinchini tekshiramiz. U yashirildi.
+8b809p|Yuborib boʻlmadi. Internetni tekshirib, yana urinib koʻring.
+3vzxg7|Darvozalar
+86fcaf|Birinchi darvoza
+1xejf8o|Oʻnta darvoza
+17dgx0|Ellikta darvoza
+1gxxgfk|Yuzta darvoza
+kymjzw|Oliy unvon
+la5bt5|Qizil chiroq
+13ugu7m|Qizil darvozalar fotihi
+afq2vr|{0} ta qizil darvozadan oʻting
+1higve|Kunlik maqsadlar
+pso85s|Birinchi maqsad
+dlovuz|Kunlik maqsadni bajaring
+lo6m1k|Oʻnta maqsad
+14nky9w|{0} ta kunlik maqsadni bajaring
+lzao01|Ellikta maqsad
+1wsrhvs|Yuzta maqsad
+nlv8xk|Qizish
+15rowh4|Maqsadni {0} kun ketma-ket bajaring
+1on0ww7|Oʻtkazib yuborilmagan hafta
+91og5j|Iroda oyi
+1wyogoy|Tajriba va doʻstlar
+1cispj|Ming tajriba
+1f6i0k3|Butun vaqt davomida {0} XP toʻplang
+seux02|Oʻn ming tajriba
+n471aa|Birinchi ittifoqchi
+j79ll2|Doʻst qoʻshing
+85jeno|Oʻz gildiyangiz
+5oqbxa|{0} ta doʻst qoʻshing
+5ds3bg|Yollovchi
+1m2z8p0|Doʻstingiz havolangiz orqali keldi
+510h92|Kolleksioner
+1jknyzw|Eksklyuziv emblema sotib oling
+410p7h|Yarim yillik faollik: Oʻqish va Mashgʻulotlar
+1ckl9w9|12 haftalik faollik: Oʻqish va Mashgʻulotlar
+6au3is|kamroq
+1e5grmy|koʻproq
+pb7i6a|Ovchi holati
+plr8hz|Unvon {0}
+z0m1aw|Daraja
+6uc95b|Tajriba {0} / {1}
+1w0zll|LV {0} gacha
+1y5hck9|Jami tajriba: {0}. Butun Tizim uchun bitta daraja: Oʻqish va Mashgʻulotlar birga.
+1960t56|{0} unvoni — {1}-darajadan.
+1s5vxnl|Faollik · yarim yil
+1x657n9|Faollik · 12 hafta
+1mgibs9|Olindi
+1lp7qp1|darvozadan oʻtildi
+12ijnww|kunlik maqsad
+slf2pm|eng yaxshi seriya
+1rx639q|Oʻtilgan darvozalar
+wsrs1x|Oʻqish {0} · Mashgʻulotlar {1}
+1u88dae|Unvonlar hisobi boshlanishidan oldin oʻtilgan: {0}.
+19gtwzt|Bu emblemalarni olish uchun darvozalardan oʻting. Avatar qilib qoʻyish uchun olinganini bosing.
+1wd5wqc|Salbiy tortilish
+muaj76|Berpi
+i9whff|Yurish yoki yugurish, daqiqa
+1wlhdi5|Choʻzilish, daqiqa
+sefzq6|Til: {0}
+tukga3|soʻz
+1kgc3m9|Kitob oʻqish
+be1z9j|Soya ovchisi
+4hkupb|Soyalar va iroda. Tizimning sovuq koʻk nuri.
+rful8f|Zumrad tabib
+zxk7sf|Boyqush ruhi. Bilim, tibbiyot va shifo.
+17vfr0v|Momaqaldiroq mushti
+1dxq2s3|Yoʻlbars ruhi. Kuch, tezlik va momaqaldiroq.
+gjrtfn|Olovli raqqosa
+fhaf88|Feniks ruhi. Qayta tugʻiladigan olov.
+ep00lm|Chuqurliklar hukmdori
+oxtquk|Dengiz ajdari ruhi. Xotirjamlik va bardoshlilik.
+1bhluc8|Oy kamonchisi
+7hy56q|Oy bugʻusi ruhi. Aniqlik va sabr.
+a31m8b|Lava qoʻriqchisi
+r2o5mq|Tosh golem ruhi. Chidamlilik va qatʼiyat.
+b7t56j|Yulduz donishmandi
+16u18ah|Yulduz kiti ruhi. Bilimlar olami.
+1xs7fy|Sozlamalar
+lh4cry|Profil va sozlamalar
+1y0og3i|Boʻlim
+1io565h|Yakshanba
+bib1or|Dushanba
+d5k2ms|Seshanba
+7fwvtr|Chorshanba
+pkney5|Payshanba
+wdd8ts|Juma
+10mwbeh|Shanba
+vtoycc|Ya
+2znn55|Du
+wnnrf9|Se
+r5mt38|Ch
+5htt58|Pa
+roo9vo|Ju
+14r3c2v|Sh
+h814j6|yanvar
+jdpuii|fevral
+7dyu3d|mart
+f5doqh|aprel
+1c2arne|may
+1a2thjr|iyun
+1ixvn59|iyul
+1tjv1gm|avgust
+r5h0kp|sentabr
+516jfw|oktabr
+1b85fdn|noyabr
+kr5rre|dekabr
+f1hzgx|yan
+1lypfa8|fev
+18gfxmr|mar
+6dc3ww|apr
+e1uvtu|iyn
+cdx9o0|iyl
+1dec0os|avg
+ga6tv6|sen
+k59mgp|okt
+qsj6qf|noy
+ytd66g|dek
+ng9gcl|tanaffussiz bitta blok
+n3fmda|Pomodoro: 25 daq diqqat, 5 daq dam
+1yxbqss|Uzun diqqat: 50 daq, 10 daq dam
+efphkf|Anatomiya (takror)
+tsp939|Jarrohlik
+1f3dhys|Lotin tili
+1b8dza1|Kimyo
+fdnj77|Anatomiya
+jozw2c|Fizika
+1ghod0b|Kasbga kirish
+ojmux0|Biologiya/Genetika
+20vrh8|Informatika
+1yrf532|Fizika (takror)
+19i7dl5|Biologiya (takror)
+15s6e86|Informatika (takror)
+1nup5bs|Tarix/Bioetika
+ips4b1|Biologiya
+88xoxc|Manani tiklovchi dam olish va meditatsiya
+wv764g|Qorin mashqi
+17bp1ph|Tibbiyot talabasi
+6tm5c0|1-kurs fanlari
+17594h7|Universal
+7ngoa4|Kuniga 2 ta oʻqish bloki
+1lgfdyx|Boʻsh
+18yd8bm|hammasi noldan
+1arzkge|dam olish|meditats
+hzvhlk|30 daqiqalik diqqat bloklari
+bl4vyb|rejaga qoʻshimcha
+1wf2m26|Yangi ovchi
+zn1ddz|Uygʻongan
+1e2oe0r|Kundaliklar bilan chiniqqan
+1nae0l2|Darvoza reyderi
+jo87v9|Mana qoʻriqchisi
+c4fe3c|Soya ritsari
+1ta7cf6|Soyalar qoʻmondoni
+6df7bp|Temir iroda
+1qphx1j|Soyalar hukmdori
+1dl7mxg|Reyd fotihi
+1usq7p7|Haftalik bossni yenging
+1j5o2b|Sinmas
+1fir87a|Ketma-ket 7 ta toʻliq kun
+1fobtc9|Grimuar qoʻriqchisi
+e3wvn4|300 ta kartochka takrori
+43q240|Chuqur diqqat
+36ph46|Taymerda 50 soat diqqat
+gzdoz7|Temir tana
+10ltz72|Butun vaqt davomida 15 000 takror
+1lglc7z|Gʻor
+1dl5yrz|Sagʻana
+1cepe4h|Qalʼa
+xzagdx|Tubsizlik
+w4ptzr|Minora
+1i2zvpn|Katakombalar
+vxaccc|Bastion
+a5jqjs|Maqbara
+jmr3v8|Saroy
+dgkzvg|Labirint
+j0nbp5|Kul
+1k65c69|Shivirlar
+1e0rsa3|Zanglagan qilichlar
+nq73tc|Rangpar oy
+1g6tfbl|Unutilgan qirollar
+123r4zb|Sokin soyalar
+h0o8zw|Qora muz
+1hu6mdx|Aks-sado
+1likdai|Qirmizi tun
+1nw4duh|Oʻlik yulduzlar
+1th873y|Kviz: {0} ta savolga toʻgʻri javob bering
+zu98if|Kartochkalar: {0} ta kartochkani takrorlang
+ejnzzv|Diqqat: taymer boʻyicha {0} daqiqa
+ks3x9k|Berpi: 
+ya2vg0| marta
+ftlits|Planka: 
+adokaz| soniya
+bjvt62|Hamla (vypad): 
+1341o6o|«Yulduz» sakrash: 
+14c4uf|Alpinist: 
+1m378l9|Devorga suyanib oʻtirish: 
+1wts5eg|Tor ushlab otjimaniya: 
+jw56ru|Takrorlang: 
+zuv5d| ta atama, «
+mlht24|» mavzusi, yordamsiz
+1dg98a2|Yeching: 
+wsqv79| ta test, «
+as1qji|Ovoz chiqarib tushuntiring: «
+1hm6fxy|» mavzusi, xuddi dars berayotgandek: 
+rz2re3| daqiqa
+1plejj1|Tayyorlang: 
+1bdqsbb| ta kartochka, «
+1w25v2e|» mavzusi, va oʻzingizni tekshiring
+tt50vd|Bir sahifalik konspekt tuzing: «
+156tctx|Sxema yoki jadval chizing: «
+aedyze|Qirmizi ritsar
+86zop1|Muz devi
+1axwta0|Suyak lordi
+colzlh|Tubsizlik iloni
+132z8c|Mana yutuvchi
+4n23bm|Minora qoʻriqchisi
+1ihuvnt|Arxivchi iblis
+n6qxiu|Kul hukmdori
+8t16nl|Ovchi
+yb62ow|joriy mavzu
+15vfdni|Mening kartochkalarim
+gaioqt|Bu natijalar fayli emas.
+1iyqo0d|JSONni oʻqib boʻlmadi. Butun matn qoʻyilganini tekshiring.
+2klk6u|bugun
+df80vi|1 kun
+fjryja|SOAT
+rh8s4y|DAQIQA
+1visf4m|SONIYA
+nntjw7|Ovoz: 
+x6qwjt|effektlar va musiqa
+1awy5al|faqat effektlar
+1dcanmc|oʻchirilgan
+b3dh0m|. Almashtirish uchun bosing
+pk9a57|<div class="chart" role="img" aria-label="14 kun davomida kunlik tajriba, jami 
+12wdyoy| / 
+1y12eeq|<div class="heatwrap"><div class="hdays"><span>Du</span><span></span><span>Ch</span><span></span><span>Ju</span><span></span><span>Ya</span></div><div class="heat" role="img" aria-label="12 hafta davomida kunlar boʻyicha topshiriqlar bajarilishi">
+189vtzp|<div class="hlegend">Kamroq <i class="hc"></i><i class="hc l1"></i><i class="hc l2"></i><i class="hc l3"></i><i class="hc l4"></i> toʻliq kun</div>
+7jegll|UNVON
+h4naa|{0} unvonli ovchi · daraja {1}
+4wwn2h|Tajriba 
+1l0nuzg|</span><span>keyingisi: LV 
+14zmi5c|<p class="hdesc">Jami tajriba: 
+1growy7| XP. Ketma-ket toʻliq kunlar: 
+njuclf|Keyingi: 
+1m7ejrd| unvoni, daraja 
+18t3xd8|Oliy unvonga erishildi.
+1df4fk9|" title="Daraja 
+131t0go|Intellekt · INT
+1ajgcpd|</b><span>intellekt darajasi</span></div>
+1b3yrth| XP</span><span>oʻqish va kartochkalar</span></div></div></article>
+xmzddk|Kun topshiriqlari
+xmxf33|Bajarildi: 
+cw84lk|Bugun uchun topshiriqlar yoʻq
+jtxkjm| XP toʻliq kun uchun</span></div>
+hh2s4b|<div class="note">Yarim tungacha: <b data-cd>--:--:--</b></div></div>
+bffzva|<button class="btn solid" data-act="tab" data-tab="tasks">Topshiriqlarni ochish</button>
+m9ud5c|<button class="btn solid" data-act="plan-open">Rejani oʻzgartirish</button>
+xb614i|<article class="sys"><div class="sys-h">Oʻqish statistikasi<span class="r">boshlangan: 
+jz5yvu|kun ketma-ket
+1a51imh|toʻliq kun
+1cgx56s|oʻqish bloki
+18fpzp7|soat diqqat
+3lkr75|kartochka takrori
+1qdzhdz|darvoza yopildi
+1ay3r9v|asosiysi bajarildi: 
+bqjqtz| · bosslar: 
+131djey| · jarimalar: 
+8fxh0p|<article class="sys"><div class="sys-h">14 kunlik tajriba<span class="r">
+11ojuff|<article class="sys"><div class="sys-h">Faollik<span class="r">12 hafta</span></div><div class="sys-b" style="display:flex;flex-direction:column;gap:10px">
+1a9hb9t|<article class="sys"><div class="sys-h">Unvon</div><div class="sys-b"><div class="ladder">
+1y859t3|<article class="sys"><div class="sys-h">Titullar<span class="r">
+dzd7sj|Maqsad
+g1ohu7|{0} {1} qoldi
+1xqevql|muddat oʻtdi
+1pfzmes|Boshlanish: {0}
+uetf54|Muddat: {0}
+143jgi|Maqsadni oʻzgartirish
+1g7lr4n|</div><div class="t-meta">Oʻz vazifam</div></div>
+10siczv|" aria-label="Belgilash: 
+gvdd77|blok 
+1twz6kz|oʻqish
+y8zoeq| aria-label="Olib tashlash: 
+8sxq90|tayyor
+1mt79of|olib tashlash
+13vpqhx|<p class="note">Bugun eng muhim boʻlgan 1–
+17oj50i| ta ishni tanlang. Ular yuqoriga chiqadi, qolganlari kutadi. Barcha asosiy ishlarni bajarsangiz, +
+k452re|<div class="pri-lbrow"><span class="pri-lb">Bugungi rejadan</span><button class="lnk" data-act="plan-open">Rejani oʻzgartirish</button></div>
+5d5ipe|<p class="note">Bugungi reja boʻsh. Oʻz ishingizni pastga yozing yoki rejani sozlang.</p>
+f7s62n|<label class="pri-lb" for="priText">Oʻz vazifam</label>
+zv6ns3|" autocomplete="off" placeholder="Masalan: bir bobni oʻqish"
+1v7x741|>Qoʻshish</button></div>
+scrjxw|<div class="pri-bot"><span class="muted small">Tanlandi: 
+1k8tmov|>Tayyor</button></div>
+1tomyi0|Asosiysi bajarildi: +
+1113xsh| XP olindi
+eagwg8|Barcha asosiy ishlarni bajaring: +
+184eoaz|<button class="lnk" data-act="pri-edit">Oʻzgartirish</button></div></div>
+v3qfme|Asosiy kvest · oʻqish<span class="r">
+1ebkkhy|tanlanmagan
+u0lc4n|<span>Tayyor</span>
+e46mio|takror · STR +
+1y4zz7m|" aria-label="Taymer: 
+1nchz1v|Blok 
+1vwz7wb|+{0} XP taymer bilan, +{1} qoʻlda
+1psg01b|, blok 
+hly5ha|<li class="task moved"><span class="note">Bu yerdagi hammasi pastdagi «asosiy» roʻyxatda.</span></li>
+1msrnxc|Jarima topshirigʻi
+1k7aypl|Kechagi bloklar bajarilmagan. Imkoningiz boʻlganda jarimani bajaring: bugungi topshiriqlar ochiq.
+1ckzskl|Dam olish kuni
+1jyi4a8|Oʻqish · {0}
+2hxjf7|Bugun bloklar ish kunlariga qaraganda kamroq: charchab qolmaslik uchun dam olish kuni yengilroq.
+9xmowa|<div class="rest"><b>Oʻqishsiz kun</b><span class="note">Bu kun uchun oʻqish bloklari yoʻq. Ularni «Rejani oʻzgartirish»da qoʻshish mumkin.</span></div>
+abqnn|<div class="rest"><b>Dam olish kuni</b><span class="note">Oʻqish bloklarisiz.
+nr1kll| Dam olishni taymer bilan oʻlchash mumkin.</span></div>
+g08gqx|Kvestlar har kuni oʻzi yangilanadi
+1qxfpzt|Bugungi reja boʻsh
+116jbjn| bajarildi
+x2wrrf|Topshiriqlar yoʻq: seriya uzilmaydi, jarima boʻlmaydi
+il2y8s|Bonus +
+1bres39| XP olindi
+1vupcn0|Toʻliq kun uchun bonus +
+12wybrz|Rejani oʻzgartirish</button></div></div></article>
+1u4ccf5|<p class="note">Taymer rejimi: 
+1l1adsv|). Uni taymerda yoki menyuda almashtirish mumkin. Diqqat vaqti tugagach, blok oʻzi belgilanadi.</p>
+f408nu|faqat rus tilida
+2m977c|kartochka
+ecdnk|kartochka
+3pmrn1|kartochka
+31zigv|</b>takrorlash uchun</span><span class="new"><b>
+14zuptb|</b>yangi</span><span class="lrn"><b>
+14ophmh|</b>xotirada</span></div>
+1ujyust|<p class="note">Toʻplam boʻsh. Pastda, «Oʻz kartochkalaringizni qoʻshish»da kartochkalar qoʻshing.</p>
+1q4q56u|Oʻrganish · 
+1o6ctp1|Bugunga yetarli
+m3t9k5|Kartochkalar yoʻq
+2neyzh|>Kviz</button></div></div>
+m4re0d|" autocomplete="off" aria-label="Toʻplamning yangi nomi"><button class="btn sm solid" data-act="deck-ren-ok" data-id="
+d8r15r|">OK</button><button class="btn sm" data-act="deck-ren-no">Bekor qilish</button></div>
+iagh8b|Koʻrsatish
+1una8k9|Yashirish
+ypl5h2| toʻplam «
+1vpvbf4|" aria-label="Toʻplam nomini oʻzgartirish: «
+lx3fvj|" aria-label="Toʻplamni oʻchirish: «
+1ipf4l0| · tayyor
+1r8qzwz| · sizniki
+1retj8k| · yashirilgan
+dtfk8h|" aria-label="Toʻplam rangi 
+1spj6bv|<details class="more" id="cDecks"><summary>Toʻplamlar · yaratish va yashirish
+1l04ble| · yashirilgan: 
+1wiq7vv|<div class="fld"><label for="dName">Yangi toʻplam</label><div class="pri-add"><input type="text" id="dName" maxlength="
+1lc3f5r|" autocomplete="off" placeholder="Masalan: Ingliz tili"><button class="btn" data-act="deck-add">Yaratish</button></div>
+ppfatl|<div class="swatches" role="group" aria-label="Toʻplam rangi">
+1lbo8gs|<div class="fld"><span class="lb">Barcha toʻplamlar</span><div class="dmlist">
+s62og|<span class="note">Koʻz belgisi toʻplamni yashiradi: u roʻyxatdan, «Hammasini takrorlash»dan va aralash kvizdan yoʻqoladi, lekin undagi natijalar saqlanadi. Faqat oʻz toʻplamlaringizni kartochkalari bilan birga oʻchirish mumkin.</span></div>
+sykucg|" autocomplete="off" aria-label="Savol">
+1rmmwlv|" autocomplete="off" aria-label="Javob">
+116rsit|<select id="eDeck" aria-label="Toʻplam">
+y0l39m|">Saqlash</button><button class="btn sm" data-act="card-cancel">Bekor qilish</button></div></div></div>
+aqhoop|" aria-label="Kartochkani oʻzgartirish">
+16ezdsm|" aria-label="Kartochkani oʻchirish">
+17nncgm|<article class="sys"><div class="sys-h">Grimuar · takrorlash<span class="r">bugun 
+1xoxzyi|javob
+1qvzkzy|javob
+2p48a2|javob
+y9wyiq|<small>hozir takrorlash uchun</small></div>
+wicly2|<div class="grow"><div class="barmeta"><span>Bugun kartochkalar uchun tajriba</span><span>
+69vsl|<div class="note">Bugun uchun qolgan yangilar: 
+4ewrh1|. Bugungi kviz: 
+14p8dwz|Hammasini takrorlash · 
+1bx352a|Hammasi takrorlandi
+17rfs6l|</button><button class="btn" data-act="quiz" data-id="">Aralash kviz</button></div>
+1yb8cil|<div class="deckbar"><span class="lb">Toʻplamlar · 
+17dcyuk|</span><button class="lnk" data-act="decks-manage">Yaratish yoki yashirish</button></div>
+5gzz1r|Hozircha toʻplamlar yoʻq
+8jm6sg|Oʻz toʻplamingizni yarating: kartochkaning bir tomonida savol, boshqa tomonida javob. Kartochkani unuta boshlaganingizda, Tizim uni takrorlashni oʻzi eslatadi.
+1qfsqxc|Birinchi toʻplamni yaratish
+tgoh77|Tayyor toʻplamlarni koʻrsatish ({0})
+1ywtrf6|Tayyor toʻplamlar rus tilida, tibbiyot oliygohining 1-kurs dasturi boʻyicha.
+atjo5h|<article class="sys"><details class="more" id="cAdd"><summary>Oʻz kartochkalaringizni qoʻshish</summary><div class="form">
+1sihqv5|<div class="fld"><label for="cDeck">Toʻplam</label><select id="cDeck">
+11b2ak9|<div class="fld"><label for="cFront">Savol</label><input type="text" id="cFront" maxlength="400" autocomplete="off" placeholder="Masalan: os sacrum"></div>
+mgcl6v|<div class="fld"><label for="cBack">Javob</label><input type="text" id="cBack" maxlength="400" autocomplete="off" placeholder="dumgʻaza suyagi"></div>
+f7ovrd|<div class="row"><button class="btn solid" data-act="card-add">Qoʻshish</button></div>
+1gpadqu|<div class="fld"><label for="cBulk">Bir yoʻla koʻp kartochka</label><textarea id="cBulk" spellcheck="false" placeholder="Bir qator — bitta kartochka:\nos ilium — yonbosh suyagi\nscapula — kurak suyagi"></textarea></div>
+1keyzdi|<div class="row"><button class="btn" data-act="card-bulk">Qatorlarni qoʻshish</button></div>
+1uoz0xh|<details class="more" id="cMine"><summary>Mening kartochkalarim · 
+1ksd1z1|<p class="note">Intervalli takrorlash: «Yana» kartochkani shu sessiyaga qaytaradi, «Yaxshi» va «Oson» keyingi koʻrsatishni kunlar va haftalarga suradi. Tayyor toʻplamlar tibbiyot oliygohining 1-kurs dasturi boʻyicha tuzilgan: keraksizlarini yashirish, oʻzingiznikini esa «Toʻplamlar»da yaratish mumkin.</p>
+xb6grw|Toʻplam nomini yozing.
+1bttkqs|Chegaraga yetildi: 
+xm3ad0| ta toʻplam.
+1prese5|Bunday nomli toʻplam allaqachon bor.
+iib6j1|Toʻplam «
+1wmwz3a|» yaratildi. Unga yuqorida kartochkalar qoʻshing.
+10iqe27|Nom boʻsh yoki allaqachon band.
+1vajz40|<span style="font-size:12px;font-weight:800;color:#ff9aa8">Ha?</span>
+1o9ctnv|GRIMUAR
+jialz6|» oʻchirildi
+hhz8a2|Bugun uchun boshqa kartochkalar yoʻq
+2j7o94|KVIZ
+kfh1nl|Kviz uchun turli javobli kamida 4 ta kartochka kerak
+fea21z|Kviz · 
+16qshcx|Barcha toʻplamlar
+nlw99u| · yangi
+17ncewt|Javob koʻrsatildi
+u93xhq|Javobni koʻrsatish
+rqqb9g|</div><div class="hint">Javobni eslang va kartochkani bosing</div></div>
+14a7op8|<button class="btn solid wide" data-act="flip">Javobni koʻrsatish <span class="kbd">probel</span></button>
+1n522kt|Yana
+1q6tpiz|Qiyin
+1i5agzm|Yaxshi
+t17vuy|Oson
+1dbp7iv|yana bir bor
+1vpg33h|Kunning barcha kartochkalari takrorlandi: +
+c5uqa2| · savol 
+1zooso|Natijalar
+71jnys|<p class="note" style="text-align:center">Javobni tanlang: bosing yoki 1–4 tugmalari</p>
+bhztyd|Qiyin / yaxshi
+6tunnf|Toʻgʻri
+6a4giw|Xatolar
+ngco8m|Aniqlik
+6gdda8|kartochka takrorlandi
+alkj6n|toʻgʻri javob
+113dlol| XP intellektga</div>
+1min2ji|<div class="row" style="justify-content:center"><button class="btn solid" data-act="study-close">Tayyor</button>
+97j5g9|Shu toʻplam boʻyicha kviz
+10uwdk7|Yana kviz
+1o4xsfe|Savol va javobni toʻldiring.
+128o5pt|Qoʻshib boʻlmadi: kartochkalar chegarasiga yetildi.
+1eukuwp|Kartochka toʻplamga qoʻshildi: «
+14dedxl|«savol — javob» koʻrinishidagi birorta qator topilmadi.
+2za2r|Qoʻshilgan kartochkalar: 
+3fhv76| Ajratgichsiz qatorlar oʻtkazib yuborildi: 
+js46tx|Darvoza 
+5g0s18|-unvon
+d013xq|Darvoza yopildi
+1ysodvi| zarar · 
+dld8q4| · darvoza: 
+2k5m8h|Magʻlub etildi
+zaa07f|oxirgi kun
+1nliomy|yana 
+1r8tjlw|Haftalik reyd
+br8ppe|<div class="boss-top"><button class="ib" data-act="boss-poke" aria-label="Bossga zarba berish" style="width:auto;height:auto">
+1w8kz6w|" aria-label="Boss salomatligi"><i style="width:
+dv69ih|<p class="note">Bu haftaning rejasida topshiriqlar yoʻq, shuning uchun bossni urishga hech narsa yoʻq. «Topshiriqlar» boʻlimidagi «Rejani oʻzgartirish»da topshiriqlar qoʻshing.</p>
+z514q|<p class="note">Hafta bossi magʻlub etildi. Mukofot olindi: +
+1ypqiyu| XP. Yangi boss dushanba kuni keladi.</p>
+11s4v8d|<p class="note">Har bir bajarilgan topshiriq 
+pe5spc| zarar yetkazadi, har bir tozalangan darvoza yana 
+5xnbve|. Yakshanba oxirigacha yenging: +
+whstf| STR va +
+x0ed4q| INT tajriba hamda «Reyd fotihi» titulini olasiz.</p>
+1fpfsjy|" aria-label="Darvoza 
+102uxzz|, tozalangan
+1m179ar|Tozalangan
+136igf0|<article class="sys"><div class="sys-h">Kun sinovlari<span class="r">tozalangan: 
+1b3g6pm|<div class="gpick" role="group" aria-label="Kun darvozalari">
+leuxq9|</span><span class="rw">boss −
+f0vx02|Kvizni boshlash
+1uu92bu|Kartochkalarni takrorlash
+6r4khh|Topshiriqlar va taymerga
+3fico3|Darvoza tozalandi
+xg6oo4|Darvozani tozalash
+1sk7v7|<p class="note">Mukofot topshiriq bajarilganda ochiladi: yuqoridagi hisoblagich bugungi kviz, kartochkalar va taymerni hisoblaydi.</p></div></article>
+l3qs1a|<article class="sys"><div class="sys-h">Kun yangilanishi<span class="r">yarim tun</span></div><div class="sys-b">
+1ypugk5|<p class="note">Hisoblagich nolga yetganda yangi darvozalar va jarima tekshiruvi bir vaqtda keladi. Tozalanmagan darvozalar yonib ketadi.</p>
+iohtz7|Imkoningiz boʻlganda jarimani bajaring. Bugungi topshiriqlar busiz ham ochiq.
+1exvccz|Jarima bajarildi
+1gyeb33|Kasalman yoki jarohat — oʻtkazib yuborish
+1lz2r3a|Rostdan oʻtkazib yuborasizmi? Yana bir marta bosing. Tajriba boʻlmaydi, lekin jarima ham boʻlmaydi.
+1t4f6n9|Bu tibbiy maslahat emas. Kasallik yoki jarohatingiz boʻlsa, avval shifokordan soʻrang. Ogʻriq, bosh aylanishi yoki kuchli hansirashni sezsangiz, darhol toʻxtang.
+17evz1s|FAOL
+en62pj|XAVF YOʻQ
+1y8gghj|XAVF BOR
+1iulg15|Barcha topshiriqlar bajarildi
+5wrxc9|Qolgan topshiriqlar: 
+ufxwa4|</span><span>yarim tungacha</span></div>
+13bwy4a|<article class="sys danger"><div class="sys-h">Ulgurmasangiz</div><div class="sys-b"><ul class="rules">
+oo6tcg|<li>Yarim tunda kunning barcha oʻqish bloklari tekshiriladi.</li>
+12arl78|<li>Agar birortasi belgilanmagan boʻlsa, jarima topshirigʻi paydo boʻladi. Bunda bugungi topshiriqlar yopilmaydi.</li>
+1yi6sgf|<li>Jarima — ikkita qoʻshimcha diqqat bloki.</li>
+1mt8il4|<li>Rejasida topshiriq boʻlmagan kun tekshirilmaydi.</li>
+fl4tkf|<li>Boshlanganidan keyingi dastlabki 3 kun jarima yoʻq.</li></ul></div></article>
+h8bjld|<article class="sys danger"><div class="sys-h">Jarima, agar ishga tushsa</div><div class="sys-b"><div class="pcards">
+78yfxf|<p class="note" style="margin-top:12px">Bajarilgan jarimalar: 
+1inu0ai|×2 odatdagidan 
+470fzt|odatdagidek
+1g79vuq|" aria-label="Jarima: 
+1g840h4|Bajarilmagan kun: 
+1j82t1o| Oʻtkazib yuborilgan kunlar: 
+lsm1pl|Bu oldindan koʻrish. U natijalarda hech narsani oʻzgartirmaydi.
+1srii18|<p class="pz-sub">Kundalik kvest muvaffaqiyatsiz tugadi. Jarima bajarilmaguncha tizimga kirish yopiq.<br>
+16yly2c|<button class="btn" data-act="pz-close">Oldindan koʻrishni yopish</button>
+1trluud|>Tizimga kirish</button>
+1khmz3r|Intellekt oshdi, daraja: 
+1bfhob7|Daraja oshdi!
+ggbr04|YANGI UNVON
+hwtc87|{0} unvonli ovchi
+zxgqlx|BILDIRISHNOMA · YANGI UNVON
+9spt6u|Yangi titul
+134t6iq|Reyd yakunlandi!
+bg1pdx|BILDIRISHNOMA · HAFTALIK REYD
+10mq3td| magʻlub etildi</div><div>+
+arb8y8| INT tajriba</div>
+zft9tl|<div>Yangi titul: <b>
+r1nvza|TAJRIBA +
+a66uqo| · blok 
+aufl1o|taymer bilan +{0} boʻlardi
+e0gswd|KUN YOPILDI
+u036ec|Kunning barcha topshiriqlari bajarildi: +
+el5qku|DOʻSTLAR
+7m7p8m|Doʻstlar bonusi: +
+1ko2ut5|ASOSIY
+1e9357a|Bugungi barcha asosiy ishlar bajarildi: +
+1u6wgpy|Qoldi: 
+dcqx8e| daq 
+1csb0ed| son
+n338s9| — Blok 
+1tc60un|Tanaffus
+16e0y9t|Diqqat bloki · 
+ycxvw7|BLOK YOPILDI
+1umh6v0|Pauza
+1kpmy5f|Davom etish
+1sncr73|DAM OLING. TURING, BADANNI CHOʻZING
+pu1x0s|TANAFFUS PAUZADA
+1njp7s3|DIQQAT...
+3lbwos|PAUZA
+x2ymrs| · blok taymer bilan yopildi
+1fwutvz|TANAFFUS
+1rwdo5y|Diqqat vaqti tugadi. Tanaffus 
+1ks3huy| daq
+ya65t3|DIQQAT
+1p03y78|Tanaffus tugadi. Keyingi blokka kirishish mumkin
+j34h0h|Darvoza tozalandi: 
+1wk4f5o|TOZALANDI
+15r7zs1|Jarima olib tashlandi. Tezroq sogʻaying!
+13tl3hl|JARIMA
+231g4a|Jarima topshirigʻi paydo boʻldi. Bugungi topshiriqlar ochiq.
+1ljktwo|" placeholder="Mashq" autocomplete="off" aria-label="Mashq 
+10q7ckp|" aria-label="Necha marta: 
+rls4cd|mashq 
+8oqv02|" aria-label="Olib tashlash: 
+mz6n3t|: bloklar 
+18co6tw|" placeholder="Fan yoki ish" autocomplete="off" aria-label="Blok 
+nfq0jk|<div class="pstep" role="group" aria-label="Blok raqami"><button data-act="plan-blk" data-i="
+va5c8d|" data-d="-1" aria-label="Blok raqamini kamaytirish"
+1l2zpge|yoʻq №
+e70iti|" data-d="1" aria-label="Blok raqamini oshirish"
+1q1l0qo|" aria-label="Blokni olib tashlash 
+3v8hvn|<p class="note">Oʻz rejangiz: hafta kunlari boʻyicha oʻqish bloklari. Oʻzgarishlar bugundan kuchga kiradi, oʻtgan kunlar avvalgidek qoladi.</p>
+fwiu80|Hozir reja maqsadingiz sari hafta sayin oʻsib bormoqda. Oʻzgarishlarni saqlasangiz, oʻsish toʻxtaydi va reja shu yerdagidek qoladi. Oʻsishni qaytarish: Sozlamalar → «Maqsad va rejani oʻzgartirish».
+1f6s33y|<div class="fld"><span class="lb">Shablondan boshlash</span><div class="tpls">
+1fb3hix|<div class="fld"><span class="lb">Oʻqish · 
+znzsih|</span><div class="wdays" role="group" aria-label="Hafta kuni">
+1v9htd3|<p class="note">Bu kun uchun bloklar yoʻq: bu oʻqishsiz kun boʻladi.</p>
+1v0vely|Blok</button>
+1let1id|<button class="btn sm" data-act="plan-copy" data-id="wk">Barcha ish kunlariga</button>
+2pvfow|<button class="btn sm" data-act="plan-copy" data-id="all">Barcha kunlarga</button></div>
+17pcau9|<span class="note">Bitta blok — taymerdagi bitta diqqat seansi, +
+txl4ff| XP. Raqam fan ketma-ket bir necha blok davom etsa kerak. Nomsiz qatorlar saqlanmaydi.</span></div>
+1aqxzge|«
+1t0nr0u|» kuni bloklari nusxalandi
+18fjvc6|«
+3pdltr|» oʻqishsiz kuni nusxalandi
+im8y92| quyidagilarga: 
+b3giap|. Saqlashni unutmang.
+dl6cnp|«
+1r6mo8u|» shabloni qoʻyildi. Oʻzingizga moslang va «Saqlash»ni bosing.
+17ry9km|Necha marta bajarishni koʻrsating: «
+1ob866d|Saqlab boʻlmadi: bugungi kun allaqachon yopilgan.
+1onlkuo|REJA
+12sysaa|Reja saqlandi: bugun 
+73hbre|topshiriq
+1ywvpp8|topshiriq
+3rm3fq|topshiriq
+173brj5|Ovoz: yoqilgan
+y1ba9a|Ovoz: oʻchirilgan
+11bzmae|Musiqa: yoqilgan
+h1i0j9|Musiqa: oʻchirilgan
+1ovil84|Profil, maqsad va barcha sozlamalar
+1loimq6|<div class="fld"><label for="nameIn">Ovchi ismi</label><input type="text" id="nameIn" maxlength="24" value="
+18780w4|<div class="fld"><span class="lb">Ovoz</span><div class="row"><button class="btn" data-act="snd-master" id="sndM"></button><button class="btn" data-act="amb-toggle" id="ambT"></button></div>
+6vggad|<label for="volSfx">Effektlar balandligi</label><input type="range" id="volSfx" min="0" max="100" step="1" value="
+1falm2|<label for="volAmb">Musiqa balandligi</label><input type="range" id="volAmb" min="0" max="100" step="1" value="
+bjdw7h|<span class="note">Har bir ekranning oʻz musiqasi bor: «Bosh sahifa», «Topshiriqlar», «Kartochkalar», «Sinovlar», «Jarima», shuningdek taymerdagi diqqat va tanaffus.</span></div>
+19987un|<div class="fld"><span class="lb">Standart taymer rejimi</span><div class="row">
+y7ej6p|<div class="fld"><label for="npd">Kuniga yangi kartochkalar</label><select id="npd">
+1eutm6v|<div class="fld"><label for="exOut">Natijalarni eksport qilish</label><textarea id="exOut" readonly spellcheck="false"></textarea>
+vu0jez|<div class="row"><button class="btn solid" data-act="ex-copy">Nusxa olish</button><button class="btn" data-act="ex-save" id="exSave" hidden>Faylni saqlash</button></div>
+6hr93o|<div class="msg" id="exMsg"></div><span class="note">Natijalar shu brauzerda saqlanadi va sahifaning bulutli xotirasida takrorlanadi. Nusxalangan matn — zaxira nusxa.</span></div>
+15u80wa|<div class="fld"><label for="imIn">Natijalarni import qilish</label><textarea id="imIn" spellcheck="false" placeholder="Nusxalangan natijalar matnini shu yerga qoʻying"></textarea>
+1stcv7p|<div class="row"><input type="file" id="imFile" accept=".json,.txt,application/json,text/plain" aria-label="Natijalar fayli"><button class="btn" data-act="im-check">Tekshirish</button></div>
+qouuto|<div class="fld"><span class="lb">Tiklash</span><div class="row"><button class="btn warn" data-act="reset" id="resetBtn">Barcha natijalarni tiklash</button></div><span class="note">Tajriba, darajalar, tarix va takrorlar nolga tushadi. Rejangiz, oʻz toʻplamlaringiz va kartochkalaringiz saqlanib qoladi.</span></div>
+n83mrk|Faylni oʻqib boʻlmadi.
+4z99ey|Nusxa olindi.
+1kw0zyi|Matn belgilandi. Uni qoʻlda nusxalang.
+w4x836|Fayl saqlandi.
+1w3tbw5|Saqlash bekor qilindi.
+1ux7y12|Faylni bu yerda saqlab boʻlmadi. Matndan nusxa olishdan foydalaning.
+1uwimyd|Natijalar matnini qoʻying yoki fayl tanlang.
+kbdi7d|Topildi: 
+ldwo2s|, daraja 
+1k2in4r| XP, tarixdagi kunlar: 
+63ney7|, oʻrganilgan kartochkalar: 
+4sdze0|. Joriy natijalar almashtiriladi.
+1blze18|<button class="btn solid" data-act="im-go">Natijalarni almashtirish</button><button class="btn" data-act="im-cancel">Bekor qilish</button>
+gt6puh|Import qilib boʻlmadi.
+17ifqdu|IMPORT
+a0qicn|Natijalar yuklandi
+1ohhydd|Tiklash uchun yana bir marta bosing
+rb8v9c|TIKLASH
+10sq1zi|Natijalar tiklandi
+1acirjp|TIZIM YANGILANISHI
+124fc86|Kundalik kvest keldi
+jggtbs|Tizim yangilandi
+bm3ndp|<div>Har kuni tizim rejangiz boʻyicha topshiriqlar beradi. Ularni belgilang — tajriba va E dan N gacha unvonlar oling.</div>
+khxfm5|<div class="gold">Dastlabki 3 kun jarimasiz. Keyin oʻtkazib yuborilgan kun jarima topshirigʻini beradi.</div>
+1nmnr6z|<div>Oʻz kun rejangiz, oʻz kartochka toʻplamlaringiz va tanaffusli taymer.</div>
+191ybnm|<div class="gold">Har bir ekranda yangi musiqa. Ovoz balandligi menyuda.</div>
+7z1m49|Saqlash: shu brauzer ✓
+1yocn4v| · bulut ✓
+iec5g| · bulut mavjud emas
+zjlvzd|SINXRONLASH
+1wh5xm0|Natijalar bulutdan yuklandi
+jbhhqv|DARVOZALAR
+962yxd|Yangi kun bilan yangi darvozalar ochildi
+1huo6cl|OʻTKAZIB YUBORILDI
+rwa387|Kechagi kun toʻliq yopilmagan
+1kmp7c5|OVOZ
+fcv52h|Effektlar va musiqa
+km5izx|Faqat effektlar
+1s3c92|Ovoz oʻchirilgan
+1wgyrbu|Reja maqsadingizga koʻra yangilandi
+1rejxdo|Topshiriqlar
+vkvqbk|Kartochkalar
+khpm0c|Sinovlar
+jo1mak|Natijalar
+18y69ux|Jarima
+1lnmogq|Diqqat bloki
+1gtyta0|Boshlash
+d6k9z4|Tiklash
+1phh4qd|Tanaffusni oʻtkazib yuborish
+hnb7t|Tizim menyusi
+1sl4zto|Kun rejasi · sozlash
+1qg8jrp|BILDIRISHNOMA
+1jmimmk|Qabul qilish
+11ggefh|Menyu: ovoz, taymer, saqlash
+x13f5b|Boʻlimlar
+1wlbrhf|Blok taymeri
+hejl5j|Taymerni yopish
+173rl8q|Taymer rejimi
+1qmx0n9|Qolgan vaqt
+smuz11|Kartochkalarni takrorlash
+1p67aqk|Tugatish va chiqish
+3ufco1|Menyu
+adr755|Rejani sozlash
+u9egqu|Saqlamasdan yopish
+vjoq6l|Tizim bildirishnomasi
+etcgar|Jarima zonasi
+u5uzh5|Alpinist
+11zntdd|Harbiy otjimaniya
+va5qwu|Joyida yugurish
+11dd8at|Bolgarcha split oʻtirib-turish
+1fz34tb|Inson qiyofasidagi boʻron
+1ihkh0d|Toʻxtovsiz berpi
+sklu2m|Turnikda osilish
+197erhv|Tongni kutib oluvchi
+pmjan5|Omon qolgan
+yn012y|Hamla (har bir oyoqqa)
+11lwk2h|Goblet oʻtirib-turish
+1b3q5ap|Osmonni tutib turuvchi
+p2dexd|Tizim tanlagan
+1t3xigb|Tubsiz mana imperatori
+4x7ui1|Tongni kesuvchi qilich
+813kan|Tojsiz qirol
+19p88hh|Qizil oy qiroli
+zp87ro|Afsona
+1sicn0w|Samarqand afsonasi
+1bsjbf3|Qoʻllarni yonga koʻtarish
+1l2fxvl|Samoviy qilich
+1j7wvkd|Yengilmas
+1e65vuy|Soʻnmas
+16ql9lw|Charchamas
+u1o1vg|Stuldan teskari otjimaniya
+qimj0x|Bir seriyada otjimaniya
+1hs6blr|Oyoqlar balandlikda otjimaniya
+1cmpngs|Darvozalar ovchisi
+xjikzs|S unvonli ovchi
+3jfu7k|Birinchi qon
+1c0zxua|Planka — ushlab turish
+1aq72px|Koloss hukmdori
+11ko5je|Hayvonlar hukmdori
+1jb6g9c|Mana hukmdori
+27wq8a|Turnik hukmdori
+1atmkle|Yondashuvlar bilan tortilish
+13cbyvu|Teskari ushlab tortilish
+3vfjka|Yotgan holda oyoq koʻtarish
+g946b4|Darvozalarni yutuvchi
+l5z42v|Yarim tun ovchisi
+sm2yrn|Oyoqda qolgan soʻnggi kishi
+anffrx|Sakrab oʻtirib-turish
+8dqyj|«Yulduzcha» sakrash
+1ku6mmh|Choʻkkalab sakrash
+pio49u|Bosh ortidan qoʻlni yozish
+1b9icmq|Bir qoʻl bilan bosh ortidan yozish
+19xhb0e|Bir oyoqda rumincha tortish
+16tgf0c|Gantel bilan rumincha tortish
+4nsczu|Gantel bilan qoʻl bukish
+7nlucf|«Bolgʻa» usulida gantel bukish
+ei2w03|Ajdar yuragi
+166ujkn|Nurafshon
+1bovkau|Muhrlarni buzuvchi
+1ktds0b|Poʻlat umurtqa
+1xbovn8|Olamlar aro sayyoh
+2pncpk|Devor yonida «stul»
+njo95c|Devor yonida «stul» — ushlab turish
+1328x47|Supermen
+1mpolzz|Chaqmoqlar bilan raqs tushuvchi
+kruwqh|Mana savdogari
+1ypmtru|Darvozalar qoʻrqadigan kishi
+1mq1cbb|Ming otjimaniya
+1pftv89|Egilgan holda gantel tortish
+1drgz1h|Egilgan holda ikki gantel tortish
+6hqvaw|Osmon irodasining qotili
+14suine|Reydlar qotili
+cvkld4|Tor otjimaniya
+1rdofu|Feniks
+kb3f8c|Taqiqlangan narsalar egasi
+zx3mr3|Hayvonlar egasi
+ctmcfg|Keng otjimaniya
+10k5gj4|Dumba koʻprigi
+720vum|marta
+1ej8szr|Koʻkrak
+q05y72|Orqa
+1x42lfp|Kvadritseps
+ypsrb3|Son orqa mushagi
+1xyo8o9|Yelkalar
+zvqr1t|Biseps
+e1ivsw|Triseps
+1xkn73i|Yelkadan biroz kengroq ushlang, iyak turnikdan yuqorida. 8 tasi chiqmasa, sekin salbiy harakatlar bilan yakunlang.
+1ce0dwy|Qoʻl va tizza tayanchda, orqa tekis, tirsakni belga torting.
+wx8d4x|har bir qoʻlga
+1yii292|Tana bir chiziqda, koʻkrak polga deyarli tegadi. 12 tasi oson boʻlsa, 3 soniyada pastga tushing.
+yx3rnj|Oyoqlar stul yoki divanda — yuklama koʻkrakning yuqori qismiga tushadi.
+heajbc|Qoʻllar yelkadan kengroq, tirsaklar 45° burchakda, chuqur pastga.
+2pwcml|Orqa oyoq stulda, keng qadam, 90° gacha pastga. Oson boʻlsa — qoʻlga gantel oling.
+4nxbse|har bir oyoqqa
+1odgxl8|Gantel koʻkrak oldida, chuqur pastga, tizzalar oyoq uchlari yoʻnalishida, orqa tekis.
+12ksyim|Tizzalar biroz bukilgan, chanoq orqaga, orqa tekis — sonning orqa qismi choʻziladi.
+usjvqz|Tana va erkin oyoq — bitta chiziq, gantel tayanch oyoqqa qarama-qarshi qoʻlda.
+1kk3ux7|Chanoq «burchak» shaklida yuqoriga, bosh kaftlar orasiga tushadi. Oson boʻlsa — oyoqlarni balandlikka qoʻying.
+fxhwpx|Yengil gantellar, tirsaklar biroz bukilgan, silkitmasdan yelka darajasigacha koʻtaring.
+12fn2pc|Tirsaklar tanaga yopishgan, chayqalmasdan, sekin pastga.
+1boc69e|Gantel ikki qoʻlda bosh ortida, tirsaklar yuqoriga qaragan va yon tomonga ketmaydi.
+1wnkptf|Kaftlar oʻzingizga qaragan, yelka kengligida ushlang, koʻkrakni turnikka torting. Bisepsga ham yordam beradi.
+1cu3qbb|Polga deyarli parallel egiling, orqa tekis, kuraklarni yaqinlashtirib, tirsaklarni orqaga torting.
+z49abj|Tirsak yuqoriga qaragan va yonga ketmaydi, gantelni bosh ortiga sekin tushiring.
+1rb2uta|Kaftlar bir-biriga qaragan, tirsaklar tanaga yopishgan, chayqalmasdan.
+q5sv2c|Orqa + triseps
+1wijmm6|orqa
+vdef42|Oyoqlar + yelkalar
+bekkn5|Oyoqlar
+tdr68x|oyoqlar
+1capaqr|Orqa + koʻkrak
+64xn9m|Koʻkrak + biseps
+1pmiew7|koʻkrak
+nflod0|Biseps + qorin pressi
+olxuj5|biseps
+15p8nrj|Chaqqonlik
+ixn4ar|Iroda
+16mclyi|+1 har 100 ochko uchun: koʻkrak, orqa, qoʻllar, harbiy (takror ×3, tortilish ×4)
+188fkj1|+1 har 100 uchun: qorin pressi, yonga koʻtarish (×3), planka, sakrashlar
+11yucty|+1 har 100 uchun: oyoqlar (takror ×4), berpi, joyida yugurish
+r4d534|+1 har bir yopilgan kvest uchun
+1tbbw4t|Uya
+3nxsp8|Qoʻrgʻon
+1na3fj8|Ibodatxona
+1psws5e|Kon
+1fxlbz0|Minora
+1lfue9c|Xarobalar
+1dt1kx9|tosh golemlar
+10p0mgc|muz devlar
+1r6ebb4|ulkan oʻrgimchaklar
+jy5v00|oliy orklar
+8r4dgq|oʻlim ritsarlari
+1nv4f4o|kaltakesaklar
+gehamn|iblislar
+hsi8xk|ilon xalqi
+e0iz75|boʻriodamlar
+t2u953|skelet jangchilar
+1jczpfc|Darvoza qoʻriqchisi
+1v2aab5|Uya hukmdori
+15y0t5f|Qoʻriqchi ritsar
+nsjgf2|Toʻda malikasi
+1s1ihrh|Qadimiy dev
+sv6i4o|Iblis-baron
+ytcjqt|Boshlangʻich titul
+hl9ihp|Har bir afsona shu soʻzdan boshlangan.
+1ee0svq|Birinchi kundalik kvestni yoping
+1dczv0n|Tizim sizni payqadi. Ortga yoʻl yoʻq.
+143mp00|Birinchi darvozani tozalang
+1yns4y9|Birinchi darvoza qulab tushdi. Siz gʻalaba taʼmini totdingiz — va u sizga yoqdi.
+1ev76x3|Jarima zonasidan chiqing
+g3ec1z|Qumlar sizni koʻmmoqchi edi. Siz ulardan oʻzingiz chiqdingiz.
+1fzx32y|7 kun kundalik parvarishni bajaring
+7fbot5|Kuch — faqat mushaklar emas. Oʻzini asraydigan ovchi zirhsiz ham porlaydi.
+aawbxd|Kvestni besh marta soat 9:00 gacha yoping
+nrdcyp|Shahar uxlayotganda siz kechagidan kuchliroq boʻlib ulgurdingiz.
+1711j17|Kvestni uch marta soat 23:00 dan keyin yoping
+o46z5q|Soʻnggi daqiqa ham — daqiqa. Siz doim ulgurasiz.
+1iliw1b|Jami 1000 otjimaniya
+1sqw9tv|Siz yerni ming marta itardingiz. U buni eslab qoldi.
+12jw65l|10 ta darvozani tozalang
+h25nyl|Gildiyalar ismingizni pichirlab aytishni boshladi.
+p95opc|500 ta mana toshi toʻplang
+1mwc3lc|Kristallar qoʻlingizga yoʻlni oʻzi topadi.
+nrvh42|7 kunlik seriya
+1wuhkxu|Yetti kun — va birorta ham ortga qadam yoʻq.
+fbmxba|Qizil darvozani tozalang
+180bsdo|Siz qaytib boʻlmaydigan joyga kirdingiz. Va qaytdingiz.
+1w09fl0|Haftaning reyd bossini yenging
+1od9zjx|Gigant oyoqlaringiz ostiga qulab tushdi va yer titradi.
+1qt1yqy|Jami 3000 oʻtirib-turish
+1gdw9cv|Dunyoning ogʻirligi endi bosmaydi. Siz uni yelkangizda tutib turibsiz.
+1g9a73r|Jami 30 daqiqa planka
+t53xp6|Osmon qulayotgan edi. Siz shunchaki unga qulashga yoʻl qoʻymadingiz.
+1vqx117|5 ta uy hayvonini toʻplang
+1jb92wh|Mavjudotlar kuchni sezadi va unga intiladi.
+pgy2oq|Jami 500 tortilish
+1dozrc1|Qayta-qayta oʻzingizni osmonga koʻtarasiz.
+pbb2is|30 kunlik seriya
+1tgtqtq|Ketma-ket oʻttiz tong. Poʻlat egiladi — siz emas.
+1a9hkdv|Jami 10 000 takror
+qkzqt4|Ichingizda qandaydir qadimiy va olovli narsa uradi.
+294tb|30-darajaga yeting (B unvoni)
+1qu4ote|Tizim endi sizni sinamaydi. U sizga ishonib tikadi.
+v5hn5n|100 ta darvozani tozalang
+1njldi4|Sizni toʻxtatmoqchi boʻlib yuzta olam qulab tushdi.
+r247fd|10 ta qizil darvozani tozalang
+lf7tl5|Qonli nur endi qoʻrqitmaydi. U sizning oldingizda bosh egadi.
+pc5th7|Barcha uy hayvonlarini toʻplang
+7vuw0g|Bu dunyoning har bir mavjudoti sizni xoʻjayin deb tan oldi.
+of9pdi|Obsidian Kolossni chaqiring
+1o9asci|Runlar doirasi tutashdi — va Koloss oldingizda bosh egdi. Eng kuchli chaqiruv endi ortingizda turibdi.
+iifbj7|Taqiqlangan uy hayvonini ozod qiling
+srxlsv|Tizim ogohlantirgan edi. Siz quloq solmadingiz — va toʻgʻri qildingiz.
+k9n3di|Barcha taqiqlangan uy hayvonlarini ozod qiling
+11ag9on|Toʻrt muhr oyoqlaringiz ostida yotibdi. Tubsizlik endi oʻz farzandlarini sizdan yashirmaydi.
+lmt3j7|S unvoniga yeting (60-daraja)
+bi3ae6|Dunyoda siz kabilar sanoqli. Eshiklar oʻzi ochiladi.
+12zbmk|100 kunlik seriya
+1e6a8wl|Yuz kun olov toʻxtovsiz yondi. Uni endi oʻchirib boʻlmaydi.
+158s8mh|3 ta reyd bossini yenging
+1oqjfgs|Osmonlar siz kuchsiz qolasiz deb qaror qilgan edi. Siz rozi boʻlmadingiz — va osmonlar jim qoldi.
+sxoeju|100-darajaga yeting
+18nsqh1|Sizni endi tanishtirishga hojat yoʻq.
+rjiojw|Holat
+ab7wln|Kvest
+1c8ghj0|Jurnal
+kyk5ry|Doʻkon
+1tjnafz|<div class="wh">NATIJALAR HIMOYASI</div><p>Bulutda koʻproq natija saqlangan (tajriba 
+vtqbwj|), shu qurilmadagiga qaraganda (tajriba 
+l8ri0t|).</p><p class="sub">Hech narsa oʻchib ketmasligi uchun Tizim bulutga saqlashni toʻxtatdi.</p>
+1j0urtc|Bulutdan yuklash
+1rmzp8b|Shu qurilmadagini qoldirish
+1mnzzdk|Bulut toʻlib ketdi. Natijalar qurilmada saqlandi — eksport qiling.
+xcao59|sinxronlash…
+awfhu9|yangilash…
+w4ngk|faqat qurilmada
+cku8co|bulutda
+qo0fer|aloqa yoʻq · qurilmada
+1tk4b59|saqlanmoqda…
+1qihmmg|bulutda emas
+1179bp8|saqlandi
+1lwy1mu|ertaga
+1gs5l73|yakshanba kuni
+8g14bt|dushanba kuni
+1pz62vi|seshanba kuni
+kx8cic|chorshanba kuni
+ik96kj|payshanba kuni
+c515hn|juma kuni
+g5nd9y|shanba kuni
+1t7syu7|qorin pressi
+pfg0j2|<div class="qx"><div class="qh"><b>Qorin mashqi</b><span class="
+13xqdlk|<span>oʻtgan safar: 
+1h83e0y|<span class="upc">↑ hammasi 12 tadan — qiyinlashtiring</span>
+zcfyoe| aria-label="Yondashuv 
+1cealro|"><small>yondashuv 
+aj2iai|<section class="win"><div class="wh">HAFTA HAJMI<span>
+nmvo7i| yondashuv</span></div>
+1pfo5v1|<p class="sub" style="margin:10px 0 0">Du — orqa va triseps, Ch — oyoqlar va yelkalar, Pa — orqa va koʻkrak, Ju — koʻkrak va biseps, Sh — biseps va qorin pressi. Har bir yondashuv — 8–12 takror: sariq katak — 8 dan kam, binafsha — 12 dan koʻp, qiyinlashtirish vaqti keldi.</p></section>
+160aw0g|Xususiyat oshdi: 
+1360dw9|GANTELLI DASTUR
+uxa4l3|qoʻshimcha
+1dslwhs|Bugun dastur boʻyicha dam olish. Keyingi mashgʻulot: 
+1arc3k1|Kun kvestiga qoʻshimcha, darajangizga mos. Yondashuvlar 8–12 takrordan, dam olish 1,5–2 daqiqa. Sozlamalarda oʻchirish mumkin.
+8ulalh|Bugungi dastur bajarildi.
+v6zu5c|Mukofot: +{0} tajriba, +{1} mana
+1sutcae|Gantelli dastur (qoʻshimcha)
+wvj1fq|Tayyor dastur: Du — orqa + triseps, Ch — oyoqlar + yelkalar, Pa — orqa + koʻkrak, Ju — koʻkrak + biseps, Sh — biseps + qorin pressi. Yondashuvlar soni darajangizga moslangan. Har kuni eng asosiysi — rejangizdagi kun kvesti.
+1lblpsw|JARIMA TOPSHIRIGʻI
+snwemp|Kechagi mashgʻulot oʻtkazib yuborildi. Imkoningiz boʻlganda jarimani bajaring: bugungi kvest ochiq.
+wziglc|Mashqlarni oʻzgartirish
+y906u6|Mashq qoʻshish
+fegobh|Mashqlar: {0}
+1bxirnp|DAM OLISH KUNI
+vtybyw|KUN KVESTI · MASHGʻULOT
+c1mdsk|Siz dam olayotganingizda mushaklar oʻsadi. Bugun topshiriqlar yoʻq, seriya uzilmaydi.
+z8674z|Keyingi mashgʻulot: 
+90y89x|Maqsadingiz uchun hali mashqlar yoʻq. Ularni oʻzingiz qoʻshing yoki sozlamalarda «Kuch», «Ozish» yoki «Chidamlilik» maqsadini tanlang.
+czwrfa|Raqam — bir martada emas, butun kun davomida qancha qilish kerakligi. Uni 1–2 daqiqa dam bilan yondashuvlarga boʻling (nomi ostidagi maslahat). Meʼyor bajarilganda mashqni belgilang.
+1xo4fpo|daq
+1l6dxd|yondashuvlar: {0}
+1uqd0ev|maqsadga: {0}
+chll42|bugungi meʼyor
+1oi9jpn| mana
+k8t12z|<span class="stamp">TAYYOR</span>
+1usxe2l|Bekor qilish
+1o3nnem|Kvest bajarildi. Mukofot olindi. Seriya: 
+1n9xndu|Bugun jarima yoʻq. Bajarsangiz — mukofot sizniki.
+eialga|Yarim tungacha bajarmasangiz, jarima topshirigʻi paydo boʻladi: bu mashqlarning yarmi. Bunda bugungi topshiriqlar yopilmaydi.
+w05kbv|Mukofot: +{0} tajriba, +{1} mana, Iroda +1, seriya +1
+1hzm9cd|Olib tashlash: 
+a7s0l3|ASOSIY KVEST · MASHQLAR
+3g9gdd|Bir mashgʻulot kunida qancha qilish kerak. Oʻzgarishlar bugundan kuchga kiradi; bunda maqsad sari haftalik yuklama oʻsishi toʻxtaydi.
+169dvsr|Hozircha boʻsh.
+1i4ctqt|Yangi mashq
+xdhg8m|Necha marta
+s1j2i|Mashgʻulot kunlari (qolganlari — dam olish):
+i9piql|Olingan xususiyat ochkolari: 
+1llmdfl|<div class="wh">BILDIRISHNOMA</div><div class="ctr"><div class="sub">Daraja oshdi</div><div class="lvup">
+v25gfd|<p class="rew">Ovchining yangi unvoni: <b>
+3k8xy5|</b> (+5 ochko)</p>
+ly82vk|<p class="sub">Olingan xususiyat ochkolari: 
+1aowwgv|Titul olindi
+1jr6k3h|Taqish
+30xnq|Titul olindi: «
+6otk4d|<div class="ovt"><span class="chip">Kundalik kirish</span><span class="chip">Kun 
+17w5xle| ketma-ket</span></div></div><div class="wh">TIZIM BILDIRISHNOMASI</div><p style="margin:0 0 6px">Xush kelibsiz, ovchi <b>
+l825c8| + qorin pressi
+isagkc|kvestdagi mashqlar
+aa4zqf|qorin mashqi · dam
+kkjasj|</b><small>darvoza
+69w3ih| qizil
+17yywhq|</b><small>tajriba va +
+1srxxh7| mana</small></div></div><p class="sub" style="margin:12px 0 0">Ketma-ket har bir kirish kuni mukofotni oshiradi (+55 gacha).</p>
+mp2o3z|Mukofotni qabul qilish
+1n1mlfh|<div class="wh" style="--ln:#ff7a1a">QAYTA TUGʻILISH</div><div class="ctr"><div class="lvup">
+drhsg|</div></div></div><p>Kechagi kvest bajarilmadi, lekin siz kuldan qayta tugʻildingiz.</p><p class="rew">Seriya saqlandi. Keyingi qayta tugʻilish — yangi haftada.</p></div>
+1aaevrf|Yonishda davom etish
+nui5nx|<div class="wh">HIMOYA MUHRI</div><div class="ctr">
+10z72fm|</div><p>Kechagi kvest bajarilmadi, lekin Himoya muhri ishladi.</p><p class="rew">Seriya saqlandi. Qolgan muhrlar: 
+kpnyn9|Tushunarli
+1x6oxjf|<div class="wh">TIZIM BILDIRISHNOMASI</div><div class="ctr"><div class="bigt">
+9eisnq|Siz bir kunni oʻtkazib yubordingiz
+1vr8395|Siz oʻtkazib yubordingiz: 
+5zb7xt|</b></p></div><p>Kundalik kvest yarim tungacha bajarilmadi.</p><p class="rew" style="color:#ff8a99">
+1fis5a2|Ixor zarbani boʻlishdi: seriya 
+y4ojzy|Seriya uzildi: 
+mqja5b|Seriya nolda. Bugun yangisini boshlang.
+x2fjdq|</p><p class="sub" style="margin:8px 0 0">Jarima yoʻq — shunchaki qayting va bugungi kvestni yoping.</p>
+12bdo68|Ovga qaytish
+1b2vgd8|<div class="wh">QIZIL DARVOZA</div><p>Qizil darvoza yopildi, siz esa uni tozalamadingiz.</p><p class="rew">Yoʻqotilgan tajriba: 
+vvzg60| s 
+1ziaco|Xato: 
+wmzeto|</div><div class="row"><button class="btn" id="tmp">Pauza</button><button class="btn" id="tmx">Stop</button></div>
+6he3cu|<svg class="ring" width="84" height="84" viewBox="0 0 64 64" aria-label="Jarayon 
+e11ziu|" aria-label="Unvon 
+2h56xi|Har bir S unvoni qachondir E unvoni boʻlgan.
+1ucrlr3|Tizim har bir takrorni koʻradi.
+1ac4a63|Bugun siz kechagidan kuchliroqsiz. Buni isbotlang.
+1hllcrw|Mashq qilmaydigan ovchi oʻljaga aylanadi.
+1yhpfxc|Darvozalar kutmaydi. Daraja oʻz-oʻzidan oʻsmaydi.
+1uj7o6e|Bir martada bitta yondashuv. Bir martada bitta daraja.
+9prtom|Ogʻriq ketadi. Daraja qoladi.
+1bsn29y|Zaiflik — bu faqat boshlangʻich nuqta.
+1wy0dav|Har kuni keladigan kishi isteʼdodlilardan oʻzib ketadi.
+1yin7dw|Asosiy raqibingiz — kechagi oʻzingiz.
+1gcg7x5|Bugungi kichik gʻalaba — ertangi katta unvon.
+9t0sh3|Kuch jimgina toʻplanadi. Keyin uni hamma koʻradi.
+zcdc4g|Kuchaytirish eliksiri
+1r3l56f|60 daqiqa davomida tajriba ×1.5. Effektlar vaqt boʻyicha qoʻshiladi.
+1f49yt1|Xususiyatlar kristali
+ska4w7|+1 erkin xususiyat ochkosi.
+1i1d0lr|Zindon kaliti
+19uejwy|Sizning unvoningizdan bir pogʻona yuqori qoʻshimcha darvozalarni ochadi. Yarim tunda yoʻqoladi.
+cdcp5w|Qayta hisoblash oʻrami
+1pp4k2f|Istalgan yopilgan darvozaning sinovlarini almashtiradi. Darvoza kartochkasida ishlatiladi.
+12hqmt9|Himoya muhri
+1yq0gx9|Kvestni oʻtkazib yuborsangiz, oʻzi ishga tushadi: seriya saqlanadi. 2 tadan koʻp emas.
+1ikw5zr|Muz devlar qiroli
+v0vao9|Tubsizlik arxiiblisi
+1n1ia8m|Ajdarlar uyasi hukmdori
+13tsc39|Ulkan chumolilar malikasi
+1hgyylm|Oʻlik qoʻshin hukmdori
+1x0f207|Tosh titan
+1y0looo|Qirmizi minora egasi
+weu27x|Reyd bossi magʻlub etildi! Mukofotni Darvozalarda oling
+8i7unr|<svg class="radar" viewBox="-40 0 300 210" aria-label="Xususiyatlar diagrammasi">
+194p7mx| tajriba"></i>
+1qw3rzc|</div><div class="gfx-t">DARVOZAGA KIRISH · UNVON 
+19xs1j5|Oddiy
+wd0ygv|Noyob
+1sm9g4z|Epik
+di9ieb|Afsonaviy
+cleztd|Mifik
+wtsu4z|Oʻlmas
+556fgl|Taqiqlangan
+1o4wo4w|Iloh
+tr2hka|Pingvincha Plombir
+by94wt|Shapka kiyildi, sharf bogʻlandi — mashq qilamiz!
+8lz5vz|Slaymcha Yalpiz
+36fph1|Tomchi-tomchi! Barg ostida mana oʻzi toʻplanadi.
+lmbvtk|Tulkicha Qirov
+dcfg02|Muz qasirlashini eshityapsizmi? Bu kuchingiz oʻsmoqda.
+x36o3p|Boyqushcha Oy
+mee7x3|Uh! Oy ostida men barcha darvozalarni koʻraman.
+b98kz5|Arvoh mushukcha Tutun
+1wgko5s|Mur-r… men soyaman. Reyd bossi meni payqamaydi.
+vb65w|Tipratikancha Zaryad
+7bljfz|Bz-z! Har bir tikanim kuch bilan zaryadlangan!
+b6xmww|Quyoncha Yalt
+8e6fgj|Kristallim manani sezadi!
+151udkp|Ajdarcha Choʻgʻ
+14e3r22|R-r-r! Dumcham yonyapti — demak, mashq vaqti!
+1oa5mn8|Feniks Tong
+eol7s1|Har kuni men yanada kuchliroq qayta tugʻilaman. Siz ham.
+yzoqp2|Kayra, toʻqqiz tutilish tulkisi
+pakjnl|Toʻqqiz tutilish
+1bxhpcm|+3% tajriba joriy seriyaning har bir kuni uchun — toʻqqizinchi kuni +27% gacha.
+118l7y8|Ketma-ket 14 kunlik seriya toʻplang
+mkkrcm|Siz taslim boʻlmagan har bir kunda yana bitta quyosh soʻnadi. Menga qorongʻilik yoqadi.
+9vh6rm|U toʻqqiz marta quyoshni yutdi va toʻqqiz marta dunyo shafqat soʻradi. Muhrni faqat ikki hafta ketma-ket taslim boʻlmagan kishi ochadi.
+1anvluj|Ixor, qonli qasamyod iloni
+1ezemv4|Qonli qasamyod
+19x0bdg|Ixor jazoni yarmiga boʻladi: oʻtkazib yuborilgan kun uchun seriya nolga emas, ikki baravar kamayadi (har bir oʻtkazib yuborilgan kun uchun yana ikki baravar), yopilmagan qizil darvozalar esa ikki baravar kam tajriba oladi.
+1afwl1s|Sh-sh-sh… Qasamyod berildi. Endi ogʻrigʻingizning yarmi meniki.
+c6ri7e|Ovchilar qon bilan qasamyod qilgan ilon. U zaiflikni kechirmaydi, lekin xoʻjayini bilan har qanday jazoni boʻlishadi.
+ac46jd|Exo, koʻzgu oyi kapalagi
+16m94hk|Aks
+159ai0g|Har bir yozilgan yondashuv ustiga +12 tajriba beradi: oy sizning harakatingizni aks ettiradi.
+ioz7bf|Haftaning toʻliq hajmini yoping — barcha 76 yondashuv
+gw5sn|Men sizni oy aksida koʻrdim. U yerda siz allaqachon kuchliroqsiz.
+gubk0g|U koʻzguning narigi tomonida yashaydi va faqat bitta ham yondashuvni oʻtkazib yubormay hafta oʻtganlarga uchib keladi.
+v58xd6|Az-Zarat, Tubsizlik farzandi
+1qvg1xa|Tubsizlik koʻzi
+u97wo0|Har kuni gʻildirakni ikkinchi marta bepul aylantirish va soat 21:00 dan keyin qilingan hamma narsa uchun +30% tajriba.
+16s8c7i|Qolgan uchta taqiqlangan uy hayvonini ozod qiling
+a03ta5|Tubsizlik-ona sizni qiziq deydi. Sizga barcha koʻzlarim bilan qarasam boʻladimi?
+1ur1tgj|Muhrlangan mavjudotlarning eng qadimiysi va eng kichigi. Tubsizlik uning koʻzlari bilan qaraydi. Faqat uchta buzilgan muhrni qoʻlida tutgan kishiga javob beradi.
+28ybs5|Obsidian Koloss
+1r7k6y1|Chiniqish doirasi
+1e337vq|Har bir yopilgan kvest doiraning bitta runini yoqadi. Toʻliq doira (8 kvest) Kolossni abadiy chiniqtiradi: +5% tajriba va mana, +50% gacha.
+1f8fix7|20-darajaga yeting (C unvoni)
+7s34ia|Ketma-ket 30 kunlik seriya
+jngbt7|Haftaning toʻliq hajmini 4 marta yoping
+1b6fbk6|…………… (koʻkragidagi runlar sekin yonadi. Tosh sizni eslaydi)
+odh4hh|Chaqiruvlarning eng kuchlisi. Uni sotib olib ham, hiyla bilan qoʻlga oʻrgatib ham boʻlmaydi. U qadimiy darvozalar toshidan yoʻnilgan va har bir kvestingiz bilan mustahkamlanib boradi. Faqat hammasidan oʻzi oʻtgan kishiga boʻysunadi.
+1lspo63|" viewBox="0 0 100 100" aria-label="Chiniqish doirasi"><g style="transform:rotate(
+7f35k6|<div><b>Doiralar: 
+1pzop44| · run 
+18w667b| / 8</b><small>Chiniqish: +
+2upz3a|% tajriba va mana
+1ug8ou6| (maksimum)
+6yn7q3|<span class="rar r7">ILOH · SOʻNGGI BOSS</span>
+iqnj2s|<span class="rar r6">TAQIQLANGAN</span>
+3fa8zh|"><div class="bossbg"></div><div class="phx-in"><div class="ctr"><span class="rar r7">SOʻNGGI MUHR</span><div class="ftitle gold" data-t="GENERAL MAHORAGA">GENERAL MAHORAGA</div><p class="sub" style="margin:0 0 12px">Barcha bosslarning bossi. Sotilmaydi. Faqat tinmay mehnat qilganlar uchun.</p></div><div style="position:relative;max-width:300px;margin:0 auto"
+aqgmbl|<span class="own-b">SIZ BILAN</span>
+1c89ftf|<span class="own-b">CHAQIRILGAN</span>
+15tn7b6|Doira chaqiruvga tayyor
+11v0x5h|Kolossning besh sinovi
+1f5eom4|<button class="btn" data-a="setPet" data-x="">Qoʻyib yuborish</button>
+8344e8|">Chaqirish</button>
+of9hd3|>Kolossni chaqirish</button>
+indp68|"><b>Inʼom · 
+11kcsfy|</g><path d="M28 28L72 72M72 28L28 72" stroke="currentColor" stroke-width="3" opacity=".55"/><text x="50" y="55" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="13" fill="#fff" letter-spacing="1">MUHR</text></svg></div>
+kfzite|<span class="own-b">OZOD QILINGAN</span>
+144ri6l|</p><span class="rar r6">TAQIQLANGAN</span><div class="bf">
+1netky2|Muhr zaiflashdi
+b3f76q|Muhr sharti
+sneodx|<button class="btn" data-a="setPet" data-x="">Olib tashlash</button>
+1b9zmfu|">Oʻzim bilan olish</button>
+12nnfqz|>Muhrni buzish
+rr0q46|<div class="phx-in"><span class="rar r6">TAQIQLANGANLAR · 
+e7epoe|</span><div class="ftitle" data-t="TAQIQLANGAN ZONA">TAQIQLANGAN ZONA</div><p class="lore" style="max-width:46ch;margin-inline:auto">Tizim muhrlab, katalogdan oʻchirib tashlagan mavjudotlar. Ularning bazilarini mana evaziga sotib olish mumkin, boshqalarini faqat qahramonliklar ozod qiladi. Har birida Inʼom bor va u Tizimning qoidalarini oʻzgartiradi.</p></div></section>
+1eepzy4|Koloss sizni hali tan olmadi
+nycqbq|Muhr hali ushlab turibdi: 
+1bfru9a|Mana toshlari yetmaydi
+ysjhjp|KOLOSS CHAQIRILDI
+fcspn6|MUHR BUZILDI
+1c0sswf|Bosh egish
+nvwkqj|Kuchni qabul qilish
+14dsw8h|Yana bitta yondashuv!
+10yxr0f|Siz uddalaysiz!
+1e4skuz|Men sizga ishonaman!
+1ez0t0b|Olgʻa, ovchi!
+1t6lgod|Bugun siz kuchliroqsiz!
+1b7oiz0|Taslim boʻlmang!
+1w1qj03|Kvest oʻz-oʻzidan bajarilmaydi!
+1omn7h3|Dam oldingizmi? Ketdik!
+1rdrmop|Kul orasidan oʻting: 7 kunlik seriya toʻplang
+j8e827|Sizni kulga aylantirib yondirishdi — va har safar siz kuldan avvalgidan yorqinroq koʻtarildingiz. Olov endi sizni oʻldirmaydi. Olov — bu siz.
+1azm304|Darvozalar oldingizda ochiladi — va boshqa yopilmaydi.
+9ao8f1|Siz shahringizdagi koʻchalardan koʻra koʻproq olamlarni koʻrgansiz.
+zbhs0q|Momaqaldiroq — mashgʻulotingiz uchun shunchaki musiqa.
+pc6qm|Sizni bor narsa bilan urishdi. Siz hatto chayqalmadingiz.
+6uhf3t|Siz oʻtgan joyda havo hali uzoq titraydi.
+1e2ri7j|Bitta harakat — va bulutlar ikki tomonga tarqaladi.
+1ihnc9c|Tomirlaringizda qon oʻrniga mana oqadi.
+10n1tgb|Quyosh siz ruxsat berganingizda chiqadi.
+ty845l|Chang bosilganda, oyoqda faqat siz turgan edingiz.
+16ywm7v|Toj — usiz ishonishmaydiganlarga kerak.
+l64gv9|Siz haqingizda qadimiy devorlar ichida gapirishadi. Pichirlab.
+7xmwrx|Siz yaqinlashganda darvozalar titraydi. Ba'zilari ochilishga jurʼat ham qilmaydi.
+1t10lkk|Mana okeani — kaftingizdagi bir tomchi, xolos.
+bsn13i|Muz nuri
+r8h7q9|Tizimning sovuq yogʻdusi. Har bir ovchi undan boshlagan.
+zbm0su|<span class="own-b">KIYILGAN</span>
+3rzmw0|<span class="own-b">SINAB KOʻRISH</span>
+gffljx|<span class="own-b">SOTIB OLINGAN</span>
+elzewm|<span class="tt ctr">kiyilgan</span>
+jxmdsu|">Kiyish</button>
+ujhuwg|<button class="btn" data-a="trySkin" data-x="">Sinab koʻrishni bekor qilish</button>
+1qo2n3c|">Sinab koʻrish</button>
+14irdbm|Qayta tugʻilish: haftada bir marta seriyani oʻtkazib yuborilgan kundan qutqaradi
+17jcl15|tajriba
+12d92xp|mana
+1601v34|darvoza uchun tajriba
+13wqt09|reydga zarar
+z82azu|xususiyatlar oʻsishiga
+1b78vk8|Bonussiz — faqat sharaf
+4rsreg|×2 kirish mukofoti
+1i0p5a8|+20 mana
+1bx8kxw|Oʻram
+qkllj2|+40 mana
+11zhomu|Eliksir
+1q4ynus|Kristall
+o7t9vp|JEKPOT
+1k4d1ne|<div class="wheel"><svg viewBox="0 0 200 200" aria-label="Omad gʻildiragi"><circle cx="100" cy="100" r="99" fill="#05070f" stroke="#ffd36b" stroke-width="2"/><g id="whl" style="transform:rotate(
+objvjq|</div><div class="bl"><b>Bogʻlanish dar. 
+u2drzw|/10</b><span>uy hayvoni bonusi ×
+1pjexsp| ♥ keyingi darajagacha: 
+1cejlpw|<small>Maksimal bogʻlanish</small>
+1v1x4wq|Uy hayvonini siylang: <b>+
+rei30r| ♥</b> · qoldi: 
+1k58usw| bugun
+63hspw|Bugun uy hayvoni allaqachon siylandi. Ertaga keling
+1imwopd|</div><small>Har 10 XP uchun yana +1 ♥. Har bir yurakcha uy hayvoni bonusini 5% ga kuchaytiradi.</small></div>
+15lms2n|Bogʻlanish oshmoqda: 
+1l302ny| — dar. 
+19hqg0c|Tish yuvish
+1ry3x61|Shoshilmasdan, barcha tomonlarini, kamida ikki daqiqa
+7198qc|Yuz uchun mashqlar
+1a53nzj|«Tabassum — naycha», yuzni shishirish, iyak yuqoriga, yonoq suyaklari massaji
+fceqad|Parvarish marosimini bajaring: 
+3tvqhq| kun
+1evd2qa|Tozalang: 
+1wa4k1z| ta darvoza
+d4lke|Kundalik kvestni yoping: 
+10zpm73|Bajaring: 
+kqgkux| ta takror
+pcinkh|Maxfiy topshiriqni bajaring: 
+1ycm4jk| marta
+19jmoo7|Omad gʻildiragini aylantiring: 
+p271od|Tizimga kiring: 
+7iz80f|Mana xaltachasi (+30)
+1wecl8y|T I Z I M
+tpy57q|OVCHI KARTOCHKASI
+xluct4|DARAJA
+1tbhnwv|JANGOVAR QUDRAT
+1u2pen0|SERIYA
+msq6f1|DARVOZA
+fulizz|REYD
+gn4461| · jami tajriba 
+x1wjag|m</span>
+skf69z| aria-label="Raqam kiritish">±</button><button class="btn" data-a="
+hoihee|>Hammasi</button></div>
+1utihx2|Seriya: 
+12axkdq|Seriya boshlanmagan
+xs4t7f|</div><div class="ovl"><div class="lvo"><small>DARAJA</small><b>
+blucil|</div><div class="tt">Titul: 
+hkk1dd|</div><div class="rk">Ovchi unvoni: <b style="--rc:
+5c6zvm|%"></i></div><div class="xpn"><span>Tajriba 
+1molh5a|</span><span>keyingisi: LV.
+1oyp8e9|<p class="sub" style="margin:6px 0 0">Butun Tizim uchun bitta daraja: Oʻqish va Mashgʻulotlar tajribasi birga.</p>
+16mb3ne|</b><small>kunlar seriyasi</small></div><div><b>
+1ctytn5|</b><small>bugungi tajriba</small></div><div><b>
+1641lvk|</b><small>jami tajriba</small></div></div><button class="btn full" style="margin-top:12px" data-a="card">Ovchi kartochkasi</button></section>
+1g434jo|<span>Eliksir ×1.5 · 
+1xl9bp3| daq</span>
+18qqpks|<section class="win"><div class="wh">HAMROH<span>yoʻq</span></div><div class="comp"><div class="stage" style="--rc:#4a5a78" data-a="stab" data-x="pets"><div class="pimg pi-fox lockpet" style="background-position:48% 38%"></div><div class="lockq">?</div></div><div><p class="pname">Hozircha hamroh yoʻq</p><p class="sub" style="margin:6px 0 12px">Uy hayvonlari profilni bezaydi va bonuslar beradi: koʻproq tajriba, mana, reydga zarar.</p><button class="btn pri" data-a="stab" data-x="pets">Doʻkonda tanlash</button></div></div>
+no1590|59"><div class="wh">HAMROH<span>
+c7ro5m|meni siylang ♥
+1wjtjq2|siylandi
+gii1tq|<section class="win" style="--ln:#ffd36b;--lnd:rgba(255,211,107,.4)"><div class="wh">OMAD GʻILDIRAGI<span>
+1l3abgg|bugun bepul
+1oztfa3|yana bir marta — 40 mana
+8tlexr|<div class="wtx"><p class="sub" style="margin:0 0 10px">Har kuni — bitta bepul aylantirish. Mana, tajriba, eliksirlar, oʻramlar va noyob jekpot +250 mana.</p><button class="btn pri full" data-a="spin" id="spinb" 
+14z0sba|Bepul aylantirish
+1h60wnh|Aylantirish narxi: 
+w9tgik|<section class="win"><div class="wh">JANGOVAR QUDRAT<span>
+1c9yzqx| mana</span></div><div class="pw"><b>
+ox28o8|</b><small>daraja, xususiyatlar, darvozalar va reydlar</small></div>
+stxsgm|<p class="rew ctr" style="margin:6px 0 0">Kuchaytirish eliksiri faol: tajriba ×1.5, yana 
+3lgpk1| daq</p>
+d6qpn7|<section class="win"><div class="wh">XUSUSIYATLAR<span>
+1glb09s|Erkin: 
+12nbz1x|" aria-label="Oshirish: 
+4cr5fp|<section class="win"><div class="wh">BUGUN<span class="cd">
+z5oi8y|Mashgʻulot · 
+zeuwag|Kun kvesti · mashgʻulot
+197hxy4|Qorin pressi · dam olish kuni
+rhbcxl|bajarildi
+slfsa1| yond.
+1rxn6ms|%"></i></div><div class="qh" style="margin-top:14px"><b>Tozalangan darvozalar</b><span>
+1j1ka11|</span></div><div class="qh" style="margin-top:14px"><b>Kundalik parvarish</b><span class="
+z5igs3| / 2</span></div><div class="row" style="margin-top:12px"><button class="btn pri" data-a="go" data-x="quest">Kvestga</button><button class="btn" data-a="go" data-x="gates">Darvozalarga</button><button class="btn" data-a="settings">Sozlamalar</button></div></section>
+ftkhf0| yond. + qorin pressi
+xsr55s|</span><span class="chip">Qoldi: 
+3kxo02|MASHGʻULOT · 
+gujije|TIKLANISH KUNI
+cu79ey| yondashuv, har biri 8–12 takror. Yondashuv katagini bosing va qanchasini qilganingizni yozing. Yondashuvlar orasida dam olish 1,5–2 daqiqa. Har bir takror tajriba beradi: ×3, tortilish ×4.</p>
+6t3v7s|<p class="sub">Siz dam olayotganingizda mushaklar oʻsadi. Bugun faqat qorin pressi va parvarish. Press meʼyori — Sozlamalarda.</p><div class="qx"><div class="qh"><b>Qorin mashqi</b><span class="
+m9f5qe|</div><p class="sub" style="margin:12px 0 0">Keyingi mashgʻulot: <b style="color:var(--ink)">
+ydrksr|<p class="rew ctr" style="margin-top:16px">Kvest bajarildi. Mukofot olindi. Seriya: 
+aa8eq6|<div class="soft">Yangi Tizimning birinchi kuni — bugun jarima yoʻq. Bajarsangiz — mukofot sizniki.</div>
+zjqid9|<div class="warn">Diqqat: agar kvest yarim tungacha bajarilmasa, kun oʻtkazib yuborilgan deb hisoblanadi va seriya uziladi.</div>
+1m7vlg1|<p class="rew">Mukofot: +
+1ukh8qg| tajriba, +
+1k72dtd| mana, Iroda +1, seriya +1</p><button class="btn pri full" data-a="claim" 
+1hs4qdd|>Mukofotni olish</button>
+1o1c0dp|<section class="win care"><div class="wh">KUNDALIK PARVARISH<span>bonus</span></div><p class="sub">Ovchining kichik marosimlari. Jarima yoʻq — faqat yoqimli mukofotlar.</p>
+1rkk45b| mana</small></div><div class="ca">
+10jy7to|" aria-label="2 daqiqalik taymer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>2:00</button>
+yzhagp|">Tayyor</button>
+hkzq9p|Kun marosimi yakunlandi
+2zv98t|Kun uchun ikkala belgi
+oiwit4|</span><b>+20 XP · +25 mana</b></div><p class="rew" style="margin:10px 0 0">Parvarish seriyasi: 
+1pm245j| kun · har 7 kun ketma-ket — Kuchaytirish eliksiri</p></section>
+17vk7io|"><div class="wh">MAXFIY TOPSHIRIQ<span>+60 XP · +40 mana</span></div>
+1ci92w6|<div class="seclk"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>??? ??? ???</b><small>Kundalik kvest bajarilgandan keyin ochiladi</small></div></div>
+1vort7y|<button class="btn" data-a="secretTime">Boshlash</button>
+7gqj7n|<button class="btn pri" data-a="secret">Bajarildi</button></div>
+1ouonog|<section class="win" style="--ln:#4be39a;--lnd:rgba(75,227,154,.4)"><div class="wh">HAFTA SINOVLARI<span>yana 
+1asrmvh| kun</span></div>
+lp48w7| mana · +
+nfallr|<span class="stamp" style="font-size:12px">TAYYOR</span>
+wnlpiw|>Olish</button>
+1n6ti2f|Hafta bonusi olindi: Zindon kaliti
+1hds8bp|Uchalasini bajaring — Zindon kalitini olasiz
+z3wk7g|<section class="win"><div class="wh">DAM OLISH TAYMERI</div><div class="row"><button class="btn" data-a="rest" data-x="60">1 daq</button><button class="btn" data-a="rest" data-x="90">1:30</button><button class="btn" data-a="rest" data-x="120">2 daq</button><button class="btn" data-a="rest" data-x="180">3 daq</button></div></section>
+v813j7|JARIMA ZONASI
+1uu1py8|Mashgʻulot oʻtkazib yuborildi, seriya nolga tushdi. Imkoningiz boʻlganda uning mashqlarining yarmini bajaring. Bugungi kvest busiz ham ochiq. Jarima uchun tajriba berilmaydi.
+1j6gb3p|Jarima zonasidan chiqish
+16lww36|Kun kvestiga
+t0f63e|<div class="ovt"><span class="chip">Ochiq darvozalar: 
+84dfe1|</span></div></div><div class="cdbig"><div><p class="sub" style="margin:0">Darvozalar yopiladi va yangilari paydo boʻladi:</p><div class="cdv cd">
+4jk56k|</div></div></div><p class="sub" style="margin:10px 0 0">Darvozalarni tozalang — tajriba va mana toshlarini oling. Unvoningizdan yuqori darvozalar +50%, qizillari ×2 beradi.</p></section>
+134kgmx|<div class="ovt"><span class="tag">HAFTA REYDI</span><span class="chip">
+1s3gh2p|magʻlub etildi
+1sh7a5g|</span></div></div></div></div><p class="sub" style="margin:0">Kvest va darvozalardagi har bir takror zarar yetkazadi (mashgʻulot ×3–4, berpi ×2). Yetkazilgan zarar: <b style="color:var(--ink)">
+1wnectp|</b>.</p><p class="rew" style="margin:8px 0 12px">Mukofot: +500 tajriba, 300 mana, 2 xususiyat ochkosi</p>
+y4agz4|<span class="stamp">MAGʻLUB ETILDI</span>
+1l6u7y2|Reyd mukofotini olish
+1lunmcp|Boss hali tirik
+hir0s|Kalit · 
+hq3afc| mana</span></div><div class="ovl"><div>
+1875nr1|<span class="tag">QIZIL DARVOZA</span>
+1xb8sqf|<span class="stamp">TOZALANDI</span>
+1uoexh7|<span class="chip" style="color:#fff">Ichida · 
+1jyko9l|</p><div class="gmeta">Darvoza unvoni <b style="color:
+zvww7n| sinov, oxirgisi — boss</div></div><div>
+9mz199|Boss «
+9wswcl|">Boshlash</button>
+5508bh|" aria-label="Belgilash">
+14bcra9|>Darvozani tozalash</button>
+1r7rd3t|<span class="sub" style="align-self:center;margin:0">Chiqish yoʻq</span>
+741dkp|">Tark etish</button>
+3hofkn|">Darvozaga kirish</button>
+1se3v6v| Qayta hisoblash (
+niye93|Buyumlar
+1b7xv79|Uy hayvonlari
+1s91z4y|Titullar
+uztbnz|<div class="ovt"><span class="chip">Tizim doʻkoni</span></div><div class="ovl"><div class="bal">
+1jsqjgs|</b><small>mana toshi</small></div></div></div><p class="sub" style="margin:0">Mana buyumlar, uy hayvonlari, titullar va skinlarga sarflanadi. Qanday olinadi: mashgʻulot +40…150 (yondashuvlar soniga qarab), dam olish kunidagi qorin pressi +20, darvozalar unvoniga qarab +15…200 (qizillari ×2), kirish +10, parvarish +15…55, maxfiy topshiriq +40, hafta sinovlari +160…300, omad gʻildiragi, kuboklar va reyd +300.</p></section>
+18p9wv1|<section class="win sktry"><div><b>Sinab koʻrish: 
+8itinb|</b><small>Butun Tizim hozir shu skinda</small></div><div class="row"><button class="btn" data-a="trySkin" data-x="">Qaytarish</button><button class="btn pri" data-a="buySkin" data-x="
+5a30pq|<section class="win"><div class="wh">INTERFEYS SKINLARI<span>
+lilwx9|</span></div><p class="sub" style="margin:0">Skin butun Tizimning yogʻdusini oʻzgartiradi: oynalar, tugmalar, tajriba chiziqlari, zarrachalar, fon, taymer va ovchi kartochkasi. Sotib olishdan oldin koʻrish uchun «Sinab koʻrish»ni bosing.</p></section><div class="skgrid">
+1x25zy6|<section class="win"><div class="wh">UY HAYVONLARI<span>
+1h2geao|</span></div><p class="sub" style="margin:0">Faqat bitta hamroh faol boʻlishi mumkin. U Holatingizda yashaydi va oʻz bonusini beradi.</p></section><div class="pgrid">
+1wlndjv|<div class="phx-in"><span class="rar r5">OʻLMAS · YAGONA</span><div class="treveal big">
+ghopiw|Sinovdan oʻtildi
+1buck6e|Kul sinovi
+k17o0g|">Seriya 
+1m951mm|<span class="tt">sizda yonmoqda</span>
+tqholi|<section class="win"><div class="wh">MANA EVAZIGA TITULLAR<span>kiyilgani bonus beradi</span></div><p class="sub" style="margin:0">Bepul titullar qahramonliklar bilan ochiladi — Jurnalga qarang.</p></section>
+jm7ct1|<span class="tt">kiyilgan</span>
+17tr5g9|</span><span class="own">Inventarda: 
+1x7edju|">Ishlatish</button>
+b5ocby|>Sotib olish</button></div></div></section>
+q1614k|<section class="win"><div class="wh">OVCHI YOʻLI<span>LV 
+h3begb|<p class="sub" style="margin:12px 0 0">Keyingi unvon 
+17dpk2c| gacha qoldi: 
+1pnfvdh| daraja</p>
+1s9969g|<section class="win"><div class="wh">REKORDLAR</div><div class="kv"><div><b>
+ryhvqw|<section class="win"><div class="wh">FAOLLIK XARITASI<span>12 hafta</span></div>
+ce3kth|<div class="hleg"><span>kamroq</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>koʻproq</span><span style="margin-left:auto">ramka — kvest yopilgan</span></div><div class="kv"><div><b>
+ze8uxk|</b><small>kunlik tajriba rekordi</small></div><div><b>
+cws3fl|</b><small>eng yaxshi seriya</small></div><div><b>
+c2bof4|</b><small>reyd yakunlandi</small></div></div></section><section class="win"><div class="wh">14 KUNLIK TAJRIBA<span>seriya rekordi: 
+9ki4ou| tajriba"><div><i class="
+17yj3os|</div><p class="sub" style="margin:10px 0 0">Yashil ustunlar — kvest yopilgan kunlar.</p></section>
+1ec7gdt|<section class="win"><div class="wh">JAMI BAJARILDI<span>darvozalar: 
+145u3kq| son
+1fh5x07|<p class="sub">Hozircha boʻsh — kundalik kvestdan boshlang.</p>
+c2eoim|Doʻkondan sotib olingan
+121hzbq|Ochilgan
+oo918m|<section class="win"><div class="wh">TITULLAR ZALI<span>
+1wwv7ki|</span></div><p class="sub" style="margin:0 0 12px">Kiyilgan titul profilda porlaydi va oʻz bonusini beradi. Bepullari qahramonliklar bilan, pullilari — Doʻkonda ochiladi.</p><div class="tlist">
+fyujwq|<div class="wh" style="margin-top:18px">HALI OCHILMAGAN<span>
+dg1dhw|<button class="btn full" style="margin-top:14px" data-a="stab" data-x="titles">Doʻkondagi titullar</button></section>
+1bpesp2|<section class="win"><div class="wh">MAʼLUMOTLAR<span>
+182xkiy|bulut ✓
+1ea7oso|aloqa yoʻq
+vdnzux|sinxronlash
+1jeoo3h|qurilma
+1nhvobr|</span></div><p class="sub">Natijalar Tizim bulutida va qurilmada, haftada bir marta esa sahifaning oʻzida ham saqlanadi. Har kuni zaxira nusxalar oʻzi yaratiladi. Eksport — har ehtimolga qarshi shaxsiy nusxangiz.</p><div class="row"><button class="btn pri" data-a="backups">Zaxira nusxalar</button><button class="btn" data-a="export">Eksport</button><button class="btn" data-a="import">Import</button><button class="btn" data-a="settings">Sozlamalar</button><button class="btn" data-a="repair">Tekshirish</button><button class="btn" data-a="reset">Tiklash</button></div></section>
+vlzqyh|2 haftalik jurnal
+3yniru|<section class="win red"><div class="wh">KOʻRSATISHDA NOSOZLIK</div><p>Bu boʻlim ochilmadi. Natijalar xavfsiz.</p><div class="row"><button class="btn pri" data-a="repair">Tuzatish</button><button class="btn" data-a="export">Eksport</button>
+2aoo0k|<button class="btn" data-a="go" data-x="status">Holatga</button>
+19uzgqx|Gantelli dastur bajarildi
+15zbgt8|Kamida ikki mashgʻulot kuni kerak
+1hv40sd|Mashqni va necha martaligini yozing
+qpi521|Mashqlar saqlandi
+1slglrd|Kirish yopiq. Avval jarima topshirigʻini bajaring.
+14ys7g8|{0}-darajada ochiladi
+1fj82zq|<div class="wh">YONDASHUV 
+tyarn1|</p><p class="sub" style="margin:0 0 12px">Necha marta takrorladingiz?
+1i3k866| Hisoblang: 
+1clba44| Oʻtgan safar: 
+oq6ttr|</div><input type="number" id="rin" inputmode="numeric" min="1" max="100" placeholder="Boshqa raqam" style="margin-top:10px;text-align:center;font-size:20px">
+1p1q8du|Yozib qoʻyish
+at84wl|Raqamni bosing yoki oʻzingiznikini kiriting
+9zo128|Oʻchirish
+okqmoo|KRIT ×3!
+1370it6|Haftaning toʻliq hajmi: barcha 76 yondashuv!
+162wfhq|Barcha yondashuvlar yozildi — mukofotni oling!
+1f5qb6m|DAM · 
+le8g0r|Mashgʻulot yakunlandi
+10lq0xp|Kun kvesti bajarildi
+1rckl0b|. Iroda +1
+iapnk3|<div class="wh" style="--ln:#f3e7c4">CHINIQISH</div><div class="ctr"><div class="lvup">
+f4e94u|</div></div><p class="rew">Runlar doirasi tutashdi. Koloss chiniqdi: endi +
+19g28f5|% tajriba va mana.</p></div>
+ahoa09|Chiniqish doirasi: run 
+1bej5er|DAM
+k6n6bk|<div class="wh">QIZIL DARVOZA</div><p>Tajriba ×2, lekin chiqib boʻlmaydi.</p><p class="rew">Agar yarim tungacha tozalamasangiz — daraja tajribasining 10% ini yoʻqotasiz.</p>
+mpcj0d|BOSS «
+10ls7vc|<div class="wh">DARVOZA TOZALANDI</div><div class="artbox">
+ntbhds|</div></div></div><p class="sub">tajriba va 
+gct0xx| mana toshi</p></div>
+1v6s2f3|Darvozadan kubok tushdi: 
+8gpd5t|</div><p class="sub">Hozir bajarilgan: 
+1vejeoo|. Necha takror qoʻshish kerak? Manfiy raqam — xatoni tuzatish uchun.</p><input type="number" id="nin" inputmode="numeric" placeholder="Masalan, 17" style="font-size:22px;text-align:center">
+1vutizf|Raqam kiriting
+1mltd81|Maksimum: 
+p6jq66|Sotib olindi: 
+mbi0ps|Eliksir ichildi: tajriba ×1.5, yana 
+1ql0wkh|+1 xususiyat ochkosi
+zr1z01|Qoʻshimcha darvozalar ochildi, unvon: 
+1i8z14c|Darvoza sinovlari oʻzgartirildi
+1ogpynf|Maxfiy topshiriq bajarildi
+jigczc| — tayyor ✦
+1rqj2d9|<p class="rew">Parvarishning oʻtkazib yuborilmagan haftasi! Mukofot: Kuchaytirish eliksiri</p>
+41zs5e|<div class="wh" style="--ln:#7ee8fa">MAROSIM YAKUNLANDI</div><div class="ctr"><div class="careglow">
+4ewnmc|</div><p>Tana ham ovchining quroli. Bugun siz unga gʻamxoʻrlik qildingiz.</p><p class="rew">+20 XP · +25 mana · parvarish seriyasi: 
+12o16dp| kun</p>
+72pkb4|Ajoyib
+i98vdn|MAXFIY TOPSHIRIQ — 
+sosc08|<div class="wh">REYD YAKUNLANDI</div><div class="artbox">
+7nl3bh| magʻlub etildi</div><div class="bigt" style="color:#ff9ab0;text-shadow:0 0 22px #ff4d6d">+500</div></div></div><p class="sub">tajriba, 300 mana toshi va 2 xususiyat ochkosi</p></div>
+i3ajhx|Uy hayvonlari {0}-darajada ochiladi
+1i9zzj1|<div class="wh">YANGI HAMROH</div><div class="lvup" style="padding:0">
+11aouq1|Hurra!
+1vouu6n| endi siz bilan
+cf8m03|Uy hayvoni bugun allaqachon siylangan. Ertaga — yana +
+364kj0| ♥ har bir teginish uchun
+131vvn|Sinab koʻrish: 
+175o0u8|Skin «
+48r1qm|» kiyildi
+k72qav|<div class="wh">YANGI SKIN</div><div class="ctr"><div class="lvup">
+aylplz|Porlash
+80ca3o|Avval sinovdan oʻting
+fx2mm|Siz kuldan qayta tugʻildingiz
+sj6nvg|Abadiy yonish
+9gm0ua|Faxr bilan kiyish
+8lq2vh|Mana yetmaydi
+14z2l6r|">OMAD GʻILDIRAGI</div><div class="ctr"><div class="lvup">
+btukw7|<div><div class="sub">Sizga tushdi</div><div class="bigt" style="color:#fff;text-shadow:0 0 22px 
+s4k9k1|<p class="rew">Jekpot! Tizim sizga marhamatli.</p>
+15u6ygd|<p class="sub">Yangi aylantirish uchun ertaga keling.</p>
+1dqc28v|Olish
+1rcjizn|<div class="wh" style="--ln:#4be39a">HAFTANING BARCHA SINOVLARI</div><div class="ctr">
+a06ljw|<p class="rew">Mukofot: Zindon kaliti</p><p class="sub">U bilan Doʻkon → Buyumlar boʻlimida qoʻshimcha darvozalarni oching.</p></div>
+3svlnf|Kartochka chizilmoqda…
+1bnuvob|<div class="wh">OVCHI KARTOCHKASI</div><img src="
+w71rq2|" alt="Ovchi kartochkasi" class="cardimg"><p class="sub" style="margin:10px 0 0">
+1c46kwr|Saqlang va natijalaringizni doʻstlaringizga koʻrsating.
+7ea79g|Saqlash uchun rasmni bosib turing.
+10m8jb0|PNG yuklab olish
+frhxwf|Bekor qilindi
+ny8bib|Saqlab boʻlmadi
+992wtj|Kartochkani chizib boʻlmadi
+1yn3wyv|1 daq
+mw0efu|2 daq
+9mwab1|3 daq
+btex7p|<div class="wh">SOZLAMALAR</div><label class="f">Ovchi ismi<input type="text" id="s-name" maxlength="24" value="
+78g5mg|<p class="sub" style="margin:0 0 10px">Mashgʻulotlar: Du — orqa + triseps, Ch — oyoqlar + yelkalar, Pa — orqa + koʻkrak, Ju — koʻkrak + biseps, Sh — biseps + qorin pressi. Se va Ya — qorin pressi va parvarish. Istalgan kvestni oʻtkazib yuborish seriyani uzadi, jarima yoʻq.</p><label class="f">Press meʼyori: Se, Sh, Ya (qorin mashqi, kamida 10)<input type="number" min="10" max="2000" inputmode="numeric" id="s-crunch" value="
+1t5yv5y|<label class="f">Yondashuvdan keyin dam olish avtotaymeri<select id="s-rest">
+xnjs5|>Tizim ovozlari</label><label class="chk"><input type="checkbox" id="s-amb" 
+lix3km|>Fon muhiti</label>
+13oxla7|Press meʼyori — kamida 10 takror
+1e3m01d|<div class="wh">EKSPORT</div><p class="sub">Bu matndan nusxa olib saqlang. «Import» orqali uni boshqa qurilmaga qoʻyish mumkin.</p><textarea id="ex" readonly>
+1jxwio0|Nusxa olindi
+uw4ou0|Belgilab, qoʻlda nusxa oling
+uqld35|Faylni yuklab olish
+1jozzxt|Yuklab olish bekor qilindi
+11ka33v|<div class="wh">IMPORT</div><p class="sub">Eksport matnini qoʻying yoki fayl tanlang. Joriy natijalar almashtiriladi.</p><textarea id="im" placeholder="{...}"></textarea><input type="file" id="imf" accept=".json,application/json,text/plain" style="margin-top:10px;max-width:100%">
+13g4m87|Yuklash
+o9hr9t|Maʼlumotlarni oʻqib boʻlmadi
+y8ft5r|Tizim qayta tekshirildi
+12ptu79|Tuzatib boʻlmadi: 
+1q35rti| · tajriba 
+12moeex|">Qaytarish</button></div>
+1vgy6b|<p class="sub">Hozircha nusxalar yoʻq — ular ertaga paydo boʻladi.</p>
+wh8d6d|<div class="wh">ZAXIRA NUSXALAR</div><p class="sub">Xotira: 
+140c5qn|Tizim buluti (
+1co5bxl|sinxronlangan
+4jso5n|sahifa va qurilma
+4oahle|. Nusxalar har kuni oʻzi yaratiladi: bulutda 7 ta kunlik va 4 ta haftalik, qurilmada 7 kunlik.</p><div id="bkl">
+3kir2n|bulut
+67xg27|Nusxa shikastlangan
+1ljwcbi|<div class="wh">NUSXANI QAYTARASIZMI?</div><p>Joriy natijalar quyidagi sanadagi nusxa bilan almashtiriladi: <b>
+l8nsnx|, tajriba 
+tnaxk3|).</p><p class="sub">Undan oldin joriy holat qurilma nusxalariga saqlanadi.</p>
+1f1p2lu|Qaytarish
+1u2icgp|Nusxa tiklandi
+16i3eyc|<div class="wh">TIKLASH</div><p>Barcha natijalar qayta tiklab boʻlmaydigan tarzda oʻchiriladi. Agar kerak boʻlishi mumkin boʻlsa, avval eksport qiling.</p>
+obfpkj|Hammasini oʻchirish
+bddunl|Mashgʻulotlar · Hunter System
+1moryqj|Menga yetib ola olasizmi?
+z8lp9i|Mening unvonim
+13ae1om|Ovchi kartochkasi
+1k9luxb|Rasmni doʻstlaringizga yuboring. Taklif havolangiz izohda boʻladi: u orqali qoʻshilgan kishi bonus oladi, siz ham.
+vimfuk|Rasmni yuklab oling va doʻstlaringizga yuboring. Taklif havolangiz nusxalanadi: uni izohga qoʻying.
+nv9ya6|Ulashish
+122sxqz|Hunter Systemʼdagi unvonim. Menga yetib ola olasizmi? Havolam:
+46bbw3|Rasm saqlandi, havola nusxalandi. Havolani izohga qoʻying.
+seg54x|Rasm saqlandi.
+10w6p1k|Unvonimni ulashish
+njiep5|Bu hafta dunyodagi oʻrin: {0}

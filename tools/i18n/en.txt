@@ -1948,3 +1948,14 @@ xqc2da|Sending…
 6j46r6|Thanks. We'll review this player. They're hidden.
 8b809p|Couldn't send. Check your internet and try again.
 1pwwpm3|Made by {0}.
+1moryqj|Can you catch me?
+z8lp9i|My rank
+13ae1om|Hunter card
+1k9luxb|Send the picture to your friends. Your invite link goes in the caption: whoever joins through it gets a bonus, and so do you.
+vimfuk|Download the picture and send it to your friends. Your invite link will be copied: paste it in the caption.
+nv9ya6|Share
+122sxqz|My rank in Hunter System. Can you catch me? My link:
+46bbw3|Picture saved, link copied. Paste the link in the caption.
+seg54x|Picture saved.
+10w6p1k|Share my rank
+njiep5|World place this week: {0}
